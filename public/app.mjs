@@ -1,8 +1,11 @@
+import {analyzeSquad} from './squad-analysis.mjs';
+import {tacticalRows,slotsFor,tacticalSources} from './tactics.mjs';
+import {enrichPlayers,positionEvidence} from './positions-data.mjs';
 import {lineup,statuses,official,slots} from './engine.mjs';
 import {sportingData} from './sports-data.mjs';
 import {pendingOverview,profileFor,statsFor,fixtureFor} from './sports.mjs';
-import {formationRows,positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
-let state=window.RADAR_SEED, mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
+import {positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
+let state={...window.RADAR_SEED,players:enrichPlayers(window.RADAR_SEED.players)}, system='4-2-3-1', mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
 const $=id=>document.getElementById(id);
 const el=(tag,cls='',str='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=str;return n};
 const clear=n=>n.replaceChildren();
@@ -49,18 +52,17 @@ function playerButton(p,role,type='main'){
   return b;
 }
 function renderFormation(){
-  const l=lineup(state.players,mode),needs=new Set((state.needs||[]).map(n=>n.role));
+  const l=lineup(state.players,mode,slotsFor(system));
   const pitch=$('pitch'),nodes=$('pitch-players'),list=$('position-list');
   pitch.hidden=view==='list';list.hidden=view!=='list';pitch.classList.toggle('compact',view==='once');
   clear(nodes);clear(list);
   const byRole=Object.fromEntries(l.starters.map(slot=>[slot.role,slot.player]));
-  for(const row of formationRows){
+  for(const row of tacticalRows[system]){
     const rowNode=el('div','pitch-row '+row.name);
     for(const role of row.roles){
       const p=byRole[role],type=!p?'empty':p.status==='acuerdo'?'agreement':!official(p)?'negotiation':'confirmed';
       const marker=el('div','marker '+type);marker.dataset.role=role;
       marker.append(playerButton(p,role));
-      if(needs.has(role))marker.append(el('span','need-tag','Por reforzar'));
       for(const alt of l.alternatives[role])marker.append(playerButton(alt,role,'alt'));
       rowNode.append(marker);
       const position=el('div','position-row'),title=el('div','position-role',role),options=el('div','position-options');
@@ -72,7 +74,6 @@ function renderFormation(){
         options.append(b);
       };
       add(p,true);
-      if(needs.has(role))options.append(el('span','need-tag','Por reforzar'));
       for(const alt of l.alternatives[role])add(alt);
       position.append(title,options);list.append(position);
     }
@@ -107,9 +108,41 @@ function renderFocus(){
     item.append(el('span','avatar',p.name.split(' ').map(a=>a[0]).slice(0,2).join('')),inner,badge(p.status));item.onclick=()=>detail(p);n.append(item);
   }
   if(!focus.length)n.append(el('p','muted','Sin fichajes pendientes de seguimiento.'));
-  n=$('needs');clear(n);(state.needs||[]).forEach(p=>{let row=el('div','need');row.append(el('b','',p.role),el('span','',p.note));n.append(row)});
-  if(!state.needs?.length)n.append(el('p','muted','Sin posiciones pendientes.'));
+  renderNeeds();
 }
+function renderNeeds(){
+ const n=$('needs');clear(n);
+ const scenario={confirmed:'Vigente / oficial',projected:'Proyección',rumors:'Con rumores'}[mode];
+ n.append(el('p','muted analysis-context',system+' · '+scenario+' · Objetivo: 23 jugadores'));
+ const rows=analyzeSquad(state.players,mode,system), needs=rows.filter(r=>r.priority!=='Cubierto');
+ function rowFor(r){
+  const row=el('div','recommendation-row'),heading=el('div','recommendation-heading');
+  heading.append(el('strong','',r.name),el('span','recommendation-priority '+r.priority.toLowerCase(),r.priority));
+  const summary=el('div','recommendation-summary',r.covered+' / '+r.target+' plazas · '+r.confirmed+' del plantel vigente/oficial'+(r.pending?' · '+r.pending+' pendientes':''));
+  const meter=el('div','recommendation-meter'),fill=el('div','recommendation-fill '+r.priority.toLowerCase());
+  fill.style.width=(100*r.covered/r.target)+'%';meter.setAttribute('aria-label',r.covered+' de '+r.target+' plazas cubiertas');meter.append(fill);
+  const reason=r.starters<r.required?'Faltan '+(r.required-r.starters)+' titulares para este sistema.':r.missing?'Se necesitan '+r.missing+' plazas de recambio.':r.pending?'Cobertura condicionada a incorporaciones o renovaciones.':'Cobertura objetivo alcanzada.';
+  row.append(heading,summary,meter,el('p','recommendation-reason',reason));
+  const detail=el('details','recommendation-players');detail.append(el('summary','','Jugadores considerados'));
+  if(!r.assigned.length)detail.append(el('p','muted','No hay jugadores asignados a esta posición.'));
+  else for(const p of r.assigned){const b=el('button','chip',p.name+' · '+(official(p)?'Vigente / oficial':statuses[p.status]));b.type='button';b.onclick=()=>{const found=state.players.find(x=>x.id===p.id);if(found)detailPlayer(found)};detail.append(b)}
+  if(r.academy)detail.append(el('p','muted',r.academy+' canteranos compatibles (no cuentan para la cobertura sénior).'));
+  row.append(detail);return row;
+ }
+ // Render only the main three priorities; the full view includes covered positions.
+ if(!needs.length)n.append(el('p','muted','Sin déficits según el modelo.'));
+ for(const r of needs.slice(0,3))n.append(rowFor(r));
+ const extra=el('details','analysis-details');extra.append(el('summary','','Ver análisis completo de posiciones'));
+ for(const r of rows.slice().filter(r=>!needs.slice(0,3).includes(r)))extra.append(rowFor(r));
+ if(rows.length<=3)extra.append(el('p','muted','Todas las posiciones ya se muestran arriba.'));
+ n.append(extra);
+ const method=el('details','analysis-method');method.append(el('summary','','Cómo se calcula'));
+ method.append(el('p','muted','Cobertura y recambio por sistema: 35% titulares, 30% profundidad, 20% incertidumbre contractual y hasta 15% profundidad ponderada por relevancia táctica. Las prioridades son criterios editoriales; no son probabilidades ni peticiones oficiales del DT.'));
+ method.append(el('p','muted','Cada jugador se asigna una sola vez por sistema. Objetivo de 23 plazas: dos por puesto y tres arqueros. Los canteranos no cubren plazas sénior; el análisis de profundidad puede asignar jugadores de forma distinta al once editorial. No hay métricas de rendimiento histórico.'));
+ for(const source of tacticalSources)method.append(link(source.url,source.label+' ↗'));
+ n.append(method,el('p','muted','Modelo propio de planificación · No es una solicitud oficial del entrenador.'));
+}
+const detailPlayer=p=>detail(p);
 function renderTable(){
   const t=$('player-table');clear(t);
   const p=filterPlayers(state.players,$('player-search').value,$('status-filter').value,$('role-filter').value),info=pageInfo(p,playerLimit);
@@ -238,11 +271,13 @@ function renderProfile(n,p){
   field('Contrato',bio.contract);
   n.append(el('h3','detail-section-title','Ficha del jugador'),fields);
   if(bio.source)n.append(link(bio.source,'Datos físicos y dorsal de referencia ↗'));
+  const evidence=Object.hasOwn(positionEvidence,p.id)?positionEvidence[p.id]:null;
+  if(evidence){n.append(el('p','muted','Posición principal según fuente: '+positionNames[evidence.primary]+'. Secundarias: '+evidence.secondary.map(r=>positionNames[r]||r).join(' / ')+'.'),link(evidence.source,'Fuente de posiciones ↗'));}
   const stats=el('div','profile-stats');const season=sportingData.season;
   for(const stat of statsFor(p)){const item=el('div','profile-stat');item.append(el('strong','',stat.value==null?'—':String(stat.value)),el('span','',stat.label));stats.append(item)}
   n.append(el('h3','detail-section-title','Estadísticas UC · '+season.year),el('p','muted',season.scope+' · '+(season.status==='not_started'?'Temporada aún no iniciada al '+sportingData.checkedOn:'Datos disponibles de temporada')),stats);
   if(!official(p))n.append(el('p','muted','La ficha de seguimiento no acredita inscripción en el equipo.'));
-  n.append(el('p','muted','Sin estadísticas de temporadas anteriores en Radar Cruzado.'));
+  n.append(el('p','muted','Sin estadísticas de temporadas anteriores en Datos Cruzados.'));
 }
 function detail(p){
   const n=$('detail-body');clear(n);
@@ -258,11 +293,12 @@ function detail(p){
   n.append(h);if(!$('details').open)$('details').showModal();
 }
 Object.entries(statuses).forEach(([value,label])=>{let e=el('option','',label);e.value=value;$('status-filter').append(e)});
-slots.forEach(s=>{let e=el('option','',s.role+' · '+positionNames[s.role]);e.value=s.role;$('role-filter').append(e)});
+[...slots.map(s=>s.role),'MO','MC'].forEach(role=>{let e=el('option','',role+' · '+positionNames[role]);e.value=role;$('role-filter').append(e)});
 function activateGroup(selector,active){
   document.querySelectorAll(selector).forEach(x=>{x.classList.toggle('active',x===active);x.setAttribute('aria-pressed',String(x===active))});
 }
-document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation()}});
+$('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds()}});
+document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation();renderNeeds()}});
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{view=b.dataset.view;activateGroup('[data-view]',b);renderFormation()}});
 function resetPlayerPage(){playerLimit=12;renderTable()}
 ['player-search','status-filter','role-filter'].forEach(id=>$(id).addEventListener(id==='player-search'?'input':'change',resetPlayerPage));
@@ -293,9 +329,9 @@ async function load(){
   try{
     const res=await fetch('./api/state',{cache:'no-store'});if(!res.ok)throw Error('API no disponible');
     const data=await res.json();
-    if(!Array.isArray(data.players)||!data.players.length||!Array.isArray(data.events)||!Array.isArray(data.news)||!Array.isArray(data.needs)||!data.editorial_at)throw Error('API sin datos');
+    if(!Array.isArray(data.players)||!data.players.length||!Array.isArray(data.events)||!Array.isArray(data.news)||!data.editorial_at)throw Error('API sin datos');
     const signature=JSON.stringify(data);
-    if(signature!==lastSignature){state=data;lastSignature=signature;render()}
+    if(signature!==lastSignature){state={...data,players:enrichPlayers(data.players)};lastSignature=signature;render()}
     hadLiveData=true;showConnection(true);
   }catch{showConnection(false)}finally{loading=false}
 }

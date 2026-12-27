@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Radar Cruzado: noticias, fichajes y plantel proyectado de Universidad Católica.">
-  <title>Radar Cruzado | Mercado UC 2027</title>
+  <meta name="description" content="Datos Cruzados: fichajes, plantel, estadísticas y análisis deportivo de Universidad Católica.">
+  <title>Datos Cruzados | Fútbol UC 2027</title>
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,9 +13,9 @@
   <a class="skip" href="#plantilla">Ir a la plantilla</a>
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href="#inicio" aria-label="Radar Cruzado, inicio">
+      <a class="brand" href="#inicio" aria-label="Datos Cruzados, inicio">
         <img class="logo" src="favicon.png" alt="" width="40" height="40">
-        <span>RADAR<span class="blue">CRUZADO</span><small>Mercado UC · 2027</small></span>
+        <span>DATOS <span class="blue">CRUZADOS</span><small>Fútbol UC · Datos y análisis</small></span>
       </a>
       <nav aria-label="Secciones">
         <a href="#plantilla">Plantilla</a>
@@ -48,7 +48,7 @@
       <section class="panel formation" id="plantilla" aria-labelledby="formation-heading">
         <div class="panel-title">
           <div><h2 id="formation-heading">Once ideal</h2><p>Cristián Pellerano · proyección editorial</p></div>
-          <span class="formation-label">4–3–3</span>
+          <select id="formation-system" class="formation-label" aria-label="Sistema táctico"><option value="4-2-3-1" selected>4-2-3-1</option><option value="4-3-3">4-3-3</option></select>
         </div>
         <div class="seg modes" role="group" aria-label="Jugadores incluidos en la proyección">
           <button type="button" data-mode="confirmed" aria-pressed="false">Vigente / oficial</button>
@@ -82,7 +82,7 @@
       <aside class="right">
         <section class="panel match-panel" aria-labelledby="match-heading"><div class="panel-title"><h2 id="match-heading">Próximo partido</h2></div><div id="next-match"></div></section>
         <section class="panel focus" aria-labelledby="radar-heading"><div class="panel-title"><h2 id="radar-heading">Radar de fichajes</h2><span id="focus-count" class="count"></span></div><div id="focus"></div></section>
-        <section class="panel needs-panel"><div class="panel-title"><h2>Por reforzar</h2></div><div id="needs"></div></section>
+        <section class="panel needs-panel"><div class="panel-title"><h2>Se recomienda reforzar</h2></div><div id="needs" aria-live="polite"></div></section>
         <section class="panel reality"><h3>Estados verificables</h3><p>Las noticias detectadas son indicios. Una incorporación solo pasa al plantel oficial después de revisar la fuente y publicar el cambio editorial.</p><a href="#noticias">Ver noticias y fuentes</a></section>
       </aside>
     </div>
@@ -115,7 +115,7 @@
       <div class="show-more"><span id="news-progress" class="muted"></span><button id="more-news" type="button" class="secondary" hidden>Mostrar más noticias</button></div>
     </section>
   </main>
-  <footer><strong>RADAR CRUZADO</strong><span>Proyecto independiente de portafolio. No afiliado a Cruzados SADP.</span><span id="footer-date"></span><a href="https://github.com/Felipe-M-dev/radar-cruzado" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a></footer>
+  <footer><strong>DATOS CRUZADOS</strong><span>Proyecto independiente de portafolio. No afiliado a Cruzados SADP.</span><span id="footer-date"></span><a href="https://github.com/Felipe-M-dev/radar-cruzado" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a></footer>
   <dialog id="details" aria-labelledby="detail-title"><button id="close-dialog" aria-label="Cerrar detalle" type="button">×</button><div id="detail-body"></div></dialog>
   <script src="snapshot.js"></script>
   <script type="module" src="app.mjs"></script>

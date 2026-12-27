@@ -1,6 +1,8 @@
-# Radar Cruzado — UC 2027
+# Datos Cruzados — UC 2027
 
-Proyecto independiente de portafolio: seguimiento de fichajes en Chile, noticias con enlace a su fuente, formación 4-3-3 y trazabilidad editorial. No tiene afiliación con Cruzados SADP.
+**Nombre público:** Datos Cruzados (antes Radar Cruzado). Los identificadores técnicos `radar-cruzado` del repositorio, Worker y base D1 se conservan durante la transición para mantener la continuidad del servicio.
+
+Proyecto independiente de portafolio: seguimiento de fichajes en Chile, noticias con enlace a su fuente, formaciones 4-2-3-1 y 4-3-3 y trazabilidad editorial. No tiene afiliación con Cruzados SADP.
 
 ## Arquitectura MVP
 
@@ -23,7 +25,17 @@ flowchart LR
 - Motor de formación: optimización de asignaciones por rol, preferencias editoriales y disponibilidad; nunca reutiliza un jugador en dos puestos.
 
 ## Estado
-El snapshot editorial inicial está fechado el 26 de diciembre de 2026 a las 20:00 (Chile). La fecha vigente se toma de `data/editorial.json` y se publica al desplegar. Incluye fuentes vinculadas. "Vigente" significa plantel actual sin baja anunciada, no inscripción definitiva 2027. La banca presenta exclusivamente el plantel vigente y las incorporaciones o renovaciones oficializadas que no aparecen como titulares. Los acuerdos, negociaciones y renovaciones pendientes restantes quedan en una sección independiente; la cantera no se contabiliza como primer equipo. La cancha muestra hasta dos alternativas por posición, ordenadas por preferencia editorial, además de las necesidades de refuerzo. Las alternativas pueden repetirse en las listas inferiores, pero no en distintos puestos de la cancha.
+El snapshot editorial inicial está fechado el 26 de diciembre de 2026 a las 20:00 (Chile). La fecha vigente se toma de `data/editorial.json` y se publica al desplegar. Incluye fuentes vinculadas. "Vigente" significa plantel actual sin baja anunciada, no inscripción definitiva 2027. La banca presenta exclusivamente el plantel vigente y las incorporaciones o renovaciones oficializadas que no aparecen como titulares. Los acuerdos, negociaciones y renovaciones pendientes restantes quedan en una sección independiente; la cantera no se contabiliza como primer equipo. La cancha muestra hasta dos alternativas por posición, ordenadas por preferencia editorial, y muestra recomendaciones calculadas en un panel independiente. Las alternativas pueden repetirse en las listas inferiores, pero no en distintos puestos de la cancha.
+
+### Análisis de cobertura del plantel
+
+El selector utiliza 4-2-3-1 por defecto y permite 4-3-3, sistemas reportados durante el trabajo de Pellerano en Atlanta. El 4-4-2 descrito como organización defensiva no se presenta como un once inicial independiente. Las fuentes están en `public/tactics.mjs`. No se trata de una alineación oficial ni de una predicción del DT.
+
+- Cada sistema requiere 11 titulares y propone 23 plazas de plantel (dos por puesto de campo y tres porteros). Es una meta editorial ajustable, no una exigencia del club.
+- El motor de cobertura asigna jugadores elegibles una sola vez entre titulares y recambios dentro de cada sistema; la cantera se muestra aparte. Los jugadores polifuncionales no ocupan simultáneamente dos plazas. El escenario de proyección cuenta los acuerdos reportados; el de rumores añade candidatos aún menos seguros.
+- El índice de necesidad (0–100) combina 35% de vacantes titulares, 30% de déficit de profundidad, 20% de incertidumbre contractual y hasta 15% de déficit ponderado por importancia táctica. Los coeficientes editoriales de disponibilidad son 1 para vigentes/oficiales, 0,7 acuerdo, 0,5 renovación pendiente, 0,3 negociación y 0,1 rumor. No son probabilidades de fichaje. La prioridad es alta si falta un titular o el pivote carece de recambio confirmado y profundidad; media para los demás déficits; baja si las plazas se completan con pendientes.
+- `public/positions-data.mjs` amplía los roles de siete perfiles contrastados (Palavecino, González Metilli, Giani, Martínez, Ruiz, Valencia y Corral), con fuentes en su ficha. Conserva roles y rangos editoriales previos, añade preferencias para roles nuevos y no modifica contratos, estados ni estadísticas. El resto de los perfiles aún usa las posiciones editoriales existentes.
+- Las recomendaciones reflejan cobertura de posiciones y disponibilidad, no rendimiento, lesiones, minutos ni presupuesto. La asignación de planificación puede diferir del once elegido por las preferencias editoriales de la cancha.
 
 ### Demostración local sin instalar dependencias
 En Windows (PowerShell) o Linux, desde raíz:
@@ -198,7 +210,7 @@ Estados y tipo de evidencia:
 
 Las oficializaciones requieren enlace concreto a un comunicado de Cruzados (`/news/detail/...`) o publicación en su cuenta oficial de X; una nota de prensa que afirma que alguien firmó no basta. La validación de URL y esquema no certifica la autenticidad o el contenido del artículo: la revisión previa debe comprobarlo. Mantener la bandera de contradicción cuando las fuentes discrepen; no usarla para afirmar un estado oficial.
 
-Para jugadores desconocidos se requiere `expected_status: null` y objeto `new_player` con `name`, `roles`, `ranks` (por rol, 1–100), `nationality`, `age_group`, `aliases`. No convertir retornos o juveniles en plantel confirmado por una mención. Las preferencias tácticas de los jugadores existentes no se modifican al cambiar su estado. Opcionalmente incluir `needs` como lista de objetos `{"role":"CD","note":"Necesidad revisada"}` cuando cambien las posiciones por reforzar.
+Para jugadores desconocidos se requiere `expected_status: null` y objeto `new_player` con `name`, `roles`, `ranks` (por rol, 1–100), `nationality`, `age_group`, `aliases`. No convertir retornos o juveniles en plantel confirmado por una mención. Las preferencias tácticas de los jugadores existentes no se modifican al cambiar su estado. El campo histórico `needs` se conserva en el esquema por compatibilidad, pero ya no determina las recomendaciones del frontend.
 
 Uso local: `python scripts/apply_editorial.py --check` para verificar el estado; `python scripts/apply_editorial.py --proposal propuesta.json` para previsualizar. Con `--apply` escribe `data/editorial.json`, `public/snapshot.js` y `data/editorial_proposals/<id>.json`. Los archivos se escriben individualmente; validar y versionar juntos antes de fusionar. No modificar la migración 0002 desplegada. Las pruebas de regresión usan un fixture histórico inmutable para no bloquear cambios reales de plantel.
 
@@ -256,7 +268,7 @@ Las escrituras requieren tokens separados. El API de ingesta valida esquema y nu
 
 La sección Alternativas no oficializadas es un inventario de todos los acuerdos, negociaciones, rumores y renovaciones pendientes, incluso si un candidato figura en el once proyectado. No modifica el motor de formación ni la banca oficial.
 
-`public/sports-data.mjs` contiene información deportiva separada de los estados del mercado. Los dorsales y datos físicos registrados provienen de la ficha pública del primer equipo de Cruzados consultada el 27 de diciembre de 2026. Los dorsales existentes son referencias de la temporada 2026, no asignaciones 2027. Para confirmar un dorsal nuevo, registrar `number` y `numberSeason: 2027` con evidencia. Los campos desconocidos permanecen pendientes, sin inferencias. La ficha usa los roles/estados vigentes del API, no cambia el jugador editorial. El escudo del club identifica al equipo en el calendario y no sustituye el logo de Radar Cruzado.
+`public/sports-data.mjs` contiene información deportiva separada de los estados del mercado. Los dorsales y datos físicos registrados provienen de la ficha pública del primer equipo de Cruzados consultada el 27 de diciembre de 2026. Los dorsales existentes son referencias de la temporada 2026, no asignaciones 2027. Para confirmar un dorsal nuevo, registrar `number` y `numberSeason: 2027` con evidencia. Los campos desconocidos permanecen pendientes, sin inferencias. La ficha usa los roles/estados vigentes del API, no cambia el jugador editorial. El escudo del club identifica al equipo en el calendario y no sustituye el logo de Datos Cruzados.
 
 La temporada 2027 se inicializa como no iniciada: las estadísticas oficiales con UC son cero, no hay histórico. Después del inicio, cambiar `season.status` y registrar valores reales en `season.statistics` por ID; las estadísticas desconocidas se mostrarán como —. Los partidos confirmados se registran en `fixtures` con equipos, fecha UTC, competición, fase, estadio opcional y URL de evidencia. Se elige cronológicamente el primer partido futuro válido; si no existe, el portal no inventa rival, competición u horario. Las fichas deportivas y el calendario son datos versionados de frontend en esta versión; su integración automática con fuentes de resultados/fixture queda pendiente.
 

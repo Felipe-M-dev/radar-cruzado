@@ -1,15 +1,10 @@
 import {official} from './engine.mjs';
+import {tacticalRows} from './tactics.mjs';
 
-export const formationRows = [
-  {name:'attack',roles:['EI','DC','ED']},
-  {name:'midfield',roles:['MI','MD']},
-  {name:'holding',roles:['MCD']},
-  {name:'defense',roles:['LI','CI','CD','LD']},
-  {name:'goalkeeper',roles:['POR']}
-];
+export const formationRows=tacticalRows['4-3-3'];
 export const positionNames = {
   EI:'Extremo izquierdo',DC:'Delantero centro',ED:'Extremo derecho',
-  MI:'Volante izquierdo',MD:'Volante derecho',MCD:'Mediocentro defensivo',
+  MI:'Interior izquierdo',MD:'Interior derecho',MCD:'Mediocentro defensivo',MC:'Mediocentro',MO:'Mediapunta', 'MCD-I':'Pivote izquierdo','MCD-D':'Pivote derecho',
   LI:'Lateral izquierdo',CI:'Central izquierdo',CD:'Central derecho',LD:'Lateral derecho',POR:'Portero'
 };
 export const normalize = s => String(s||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();

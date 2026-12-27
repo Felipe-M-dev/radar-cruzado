@@ -9,7 +9,13 @@ const rec=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const arr=(a,n)=>Array.isArray(a)&&a.length<=n;
 const player=p=>rec(p)&&id(p.id)&&string(p.name,100)&&arr(p.roles,5)&&p.roles.length>0&&p.roles.every(x=>ROLES.has(x))&&rec(p.ranks)&&p.roles.every(r=>Number.isInteger(p.ranks[r])&&p.ranks[r]>=1&&p.ranks[r]<=100)&&STATUS.has(p.status)&&url(p.source_url)&&string(p.note,700)&&iso(p.updated_at)&&string(p.nationality,3)&&typeof p.age_group==='string'&&arr(p.aliases,12)&&p.aliases.every(x=>string(x,100))&&typeof p.contradiction==='boolean';
 const event=e=>rec(e)&&id(e.id)&&id(e.player_id)&&STATUS.has(e.status)&&string(e.note,700)&&url(e.source_url)&&iso(e.occurred_at);
-const story=n=>rec(n)&&id(n.id)&&string(n.title,350)&&string(n.source,150)&&url(n.url)&&iso(n.published_at)&&typeof n.summary==='string'&&n.summary.length<=700&&arr(n.player_ids,20)&&n.player_ids.every(id)&&(!n.signal||STATUS.has(n.signal))&&['editorial','feed'].includes(n.origin);
+const CLAIM=new Set(['rumor','negociacion','acuerdo','acuerdo_negado','renovacion_pendiente','salida_reportada','descartado','oficial','renovacion_oficial','salida_oficial','unclear']);
+const PRIORITY=new Set(['official_review','possible_change','possible_conflict','same_state','before_cutoff','unlinked','ambiguous','unclear']);
+const assessment=(a,n)=>rec(a)&&a.version===1&&CLAIM.has(a.claim)&&PRIORITY.has(a.priority)&&
+  ['club_direct','press'].includes(a.source_type)&&
+  (a.source_type!=='club_direct'||(url(n.url)&&['cruzados.cl','www.cruzados.cl'].includes(new URL(n.url).hostname)))&&
+  (n.player_ids.length===1?STATUS.has(a.baseline_status)&&iso(a.baseline_at):a.baseline_status===null&&a.baseline_at===null);
+const story=n=>rec(n)&&id(n.id)&&string(n.title,350)&&string(n.source,150)&&url(n.url)&&iso(n.published_at)&&typeof n.summary==='string'&&n.summary.length<=700&&arr(n.player_ids,20)&&n.player_ids.every(id)&&(!n.signal||STATUS.has(n.signal))&&['editorial','feed'].includes(n.origin)&&(n.assessment===undefined||(n.origin==='feed'&&assessment(n.assessment,n)));
 async function equalToken(a,b){if(!a||!b||a.length>1000)return false;const enc=new TextEncoder();const [x,y]=await Promise.all([crypto.subtle.digest('SHA-256',enc.encode(a)),crypto.subtle.digest('SHA-256',enc.encode(b))]);const xx=new Uint8Array(x),yy=new Uint8Array(y);let diff=0;for(let i=0;i<xx.length;i++)diff|=xx[i]^yy[i];return diff===0}
 async function authenticated(request,secret){const h=request.headers.get('authorization')||'';return h.startsWith('Bearer ')&&await equalToken(h.slice(7),secret)}
 const P='INSERT INTO players (id,status,updated_at,payload) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,updated_at=excluded.updated_at,payload=excluded.payload WHERE excluded.updated_at>=players.updated_at';

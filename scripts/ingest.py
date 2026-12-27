@@ -16,10 +16,11 @@ import os
 import pathlib
 import re
 import sys
-import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+
+from market import assess, legacy_signal, norm
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TRUSTED = (
@@ -34,13 +35,10 @@ MARKET = re.compile(
     r"\b(fichajes?|ficha|refuerzos?|mercado|renovacion(?:es)?|renueva|renovo|"
     r"salidas?|acuerdo|oferta|sondeo|contratos?|contratacion(?:es)?|contrata|"
     r"negocia|negociacion(?:es)?|tratativas|partida|incorpora|incorporacion(?:es)?|"
-    r"oficializa|oficializacion|transferencia|cierre de ciclo|vinculo contractual)\b"
+    r"oficializa|oficializacion|transferencia|cierre de ciclo|vinculo contractual|"
+    r"nuevo jugador|se suma a|se incorpora a|no continuara|no seguira|extiende su contrato|"
+    r"descarta|desiste|despide|despedida|renovara)\b"
 )
-
-
-def norm(s):
-    return "".join(c for c in unicodedata.normalize("NFKD", s.lower())
-                   if not unicodedata.combining(c))
 
 
 def now():
@@ -85,20 +83,7 @@ def match_players(title, players):
 
 
 def signal(title):
-    n = norm(title)
-    # An announcement headline alone must not be classified as an official
-    # player event, nor be given a misleading rumor label.
-    if re.search(r"\b(oficializa|oficializacion|contratacion|anuncio oficial)\b", n):
-        return ""
-    if re.search(r"\b(descarta|descartado|desiste|rechaza)\b", n):
-        return "rumor"
-    if re.search(r"\b(sale|salida|despide|deja)\b", n):
-        return "salida_reportada"
-    if re.search(r"\b(acuerdo|trato hecho|cerro)\b", n):
-        return "acuerdo"
-    if re.search(r"\b(oferta|negocia|negociacion|tratativas|avanza)\b", n):
-        return "negociacion"
-    return "rumor"
+    return legacy_signal(title)
 
 
 def recent(date, reference):
@@ -130,19 +115,22 @@ def news_id(source, title):
 
 def candidate(title, source, url, date, players, official_source=False):
     matched = match_players(title, players)
+    date_iso = stamp(date)
+    assessment = assess(title, [p for p in players if p["id"] in matched], date_iso, official_source)
     return {
         "id": news_id(source, title),
         "title": title[:350],
         "source": source[:150],
         "url": url,
-        "published_at": stamp(date),
+        "published_at": date_iso,
         "summary": (
             "Publicación detectada en el sitio oficial de Cruzados; pendiente de revisión editorial."
             if official_source else
             "Titular detectado por RSS; requiere revisión editorial."
         ),
         "player_ids": matched,
-        "signal": "" if official_source or not matched else signal(title),
+        "signal": "" if official_source or len(matched) != 1 else signal(title),
+        "assessment": assessment,
         "origin": "feed",
     }
 
@@ -170,8 +158,8 @@ def parse_rss(raw, feed, players, reference=None):
                 title = title[:-len(source) - 3].strip()
         if not title or not market_title(title):
             continue
-        if feed["kind"] != "direct" and not any(
-            x in norm(title) for x in ("uc", "catolica", "cruzado", "la franja")
+        if feed["kind"] != "direct" and not re.search(
+            r"\b(?:uc|catolica|cruzad[oa]s?|la franja)\b", norm(title)
         ):
             continue
         row = candidate(title, source, u, date, players)
@@ -271,6 +259,8 @@ def main():
         request(endpoint, {"news": news[start:start + 20]}, token)
     request(endpoint, {"news": [], "ingestion": ingestion}, token)
     print(f"Published {len(news)} candidate headlines; {successes} feeds available, {failures} failed.")
+    from collections import Counter
+    print("Assessment priorities:", json.dumps(dict(Counter(n["assessment"]["priority"] for n in news)), sort_keys=True))
     return 1 if not successes else 0
 
 

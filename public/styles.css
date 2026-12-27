@@ -34,3 +34,14 @@
   .alternative .alternative-status{font-size:9px}
   .need-tag{font-size:9px;padding:2px 3px}
 }
+
+/* Headline assessments are review labels, not player status badges. */
+.news-tags,.news-players{display:flex;flex-wrap:wrap;gap:5px}
+.news-tags .status{white-space:normal}
+.status.review-official_review{background:#214266;color:#c8e6ff}
+.status.review-possible_change{background:#473b21;color:#ffdc8b}
+.status.review-possible_conflict{background:#4a3227;color:#f3bf8f}
+.status.claim{background:#263b57;color:#dbe9fc}
+.status.source-direct{background:#203753;color:#9dc9fc}
+.news-card .news-baseline{flex:0;font-size:11px}
+.news-players .chip{white-space:normal;text-align:left}

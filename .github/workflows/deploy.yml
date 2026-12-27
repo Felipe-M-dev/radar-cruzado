@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --test tests/engine.test.mjs && python -m unittest discover -s tests -p 'test_*.py'
+      - run: node --test tests/*.test.mjs && python -m unittest discover -s tests -p 'test_*.py'
       - run: python scripts/configure.py && python scripts/generate_seed.py
       - run: npx --yes wrangler@4 d1 migrations apply DB --remote --force
       - run: npx --yes wrangler@4 deploy

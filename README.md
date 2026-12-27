@@ -34,7 +34,7 @@ Abrir http://localhost:8000. Se usa el snapshot si la API no responde; la interf
 
 ### Pruebas
 ```bash
-node --test tests/engine.test.mjs
+node --test tests/*.test.mjs
 ```
 ```bash
 python -m unittest discover -s tests -p "test_*.py" -v
@@ -47,6 +47,17 @@ Ingesta de prueba, sin escribir en la base:
 python scripts/ingest.py --dry-run
 ```
 La fuente primaria utiliza la API pública de WordPress de Cruzados para obtener título, fecha GMT y enlace (no el contenido del artículo). Google News RSS es un descubrimiento no contractual: puede fallar o cambiar. Ambas fuentes producen candidatos; el comunicado oficial también requiere revisión editorial antes de modificar jugadores. Este MVP no descarga artículos completos ni evade restricciones; compara condiciones de uso antes de activar nuevas fuentes. Si una fuente falla, se preserva la información anterior y el sistema marca el estado parcial/error.
+
+### Clasificación preliminar y cola de revisión
+
+`scripts/market.py` extrae indicios del titular, enlaza alias conocidos a IDs de jugadores y compara la fecha de la noticia con el último estado editorial de ese jugador. La clasificación determinista no requiere servicios de IA de pago. Cada noticia de ingesta guarda un objeto JSON `assessment` (versión, tipo de indicio, prioridad de revisión, procedencia y estado/fecha de referencia). El API conserva compatibilidad con noticias sin clasificación histórica.
+
+- **Revisar fuente oficial:** la API directa del club presenta un posible anuncio; requiere lectura y validación humana.
+- **Posible cambio / contradicción:** un titular posterior al corte sugiere un estado distinto o un retroceso en la negociación. No demuestra que el cambio realmente haya sucedido.
+- **Mismo estado / anterior al corte:** se conserva como contexto, no aparece en la cola de posibles novedades.
+- **Sin resolver:** jugador desconocido, titular con varios jugadores o indicio ambiguo. No se crea un fichaje ni se infiere un jugador de forma automática.
+
+En Noticias, los filtros **Posibles novedades** y **Sin resolver** permiten revisar estos casos. El portal muestra el estado editorial vigente y el enlace original. La ingesta no escribe en `players` ni en `player_events`; el estado oficial y la formación solo cambian con revisión editorial. Una noticia antigua o un titular repetido no constituyen un cambio material por sí solos. La clasificación usa solo metadatos, por lo que puede tener falsos positivos o no reconocer titulares indirectos.
 
 ## Despliegue, objetivo $0
 Mantener explícitamente Workers Free, D1 Free y repositorio sin runners de pago. Revisar antes de activar cualquier modalidad de pago. Los límites Free (a diciembre de 2026) están publicados en https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/d1/platform/pricing/. Los recursos excesivos pueden fallar, y las políticas pueden cambiar. El subdominio workers.dev no requiere comprar dominio.

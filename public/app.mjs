@@ -3,7 +3,9 @@ import {tacticalRows,slotsFor,tacticalSources} from './tactics.mjs';
 import {enrichPlayers,positionEvidence} from './positions-data.mjs';
 import {lineup,statuses,official,slots} from './engine.mjs';
 import {sportingData} from './sports-data.mjs';
-import {pendingOverview,profileFor,statsFor,fixturesFor} from './sports.mjs';
+import {calendarData} from './calendar-data.mjs';
+import {renderResults,renderStandings} from './competition-ui.mjs';
+import {pendingOverview,profileFor,statsFor,seasonStatStatus,fixturesFor} from './sports.mjs';
 import {fixtureDateLabel,undatedFixtures,coverageNote} from './calendar.mjs';
 import {positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
 let state={...window.RADAR_SEED,players:enrichPlayers(window.RADAR_SEED.players)}, system='4-2-3-1', mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
@@ -25,7 +27,11 @@ function render(){
   $('count-roster').textContent=p.filter(official).length;
   $('updated').textContent=date(state.editorial_at);
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
-  renderFormation();renderFocus();renderTable();renderNews();renderFixture();
+  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();
+}
+function renderCompetition(){
+  renderResults($('competition-results'),calendarData,$('results-competition').value||'all');
+  renderStandings($('competition-standings'),calendarData,$('standings-competition').value||'liga-primera');
 }
 function formationStatus(p){
   if(p.contradiction&&['negociacion','rumor'].includes(p.status))return 'Sondeo / neg. · versiones cruzadas';
@@ -299,7 +305,7 @@ function renderProfile(n,p){
   if(evidence){n.append(el('p','muted','Posición principal según fuente: '+positionNames[evidence.primary]+'. Secundarias: '+evidence.secondary.map(r=>positionNames[r]||r).join(' / ')+'.'),link(evidence.source,'Fuente de posiciones ↗'));}
   const stats=el('div','profile-stats');const season=sportingData.season;
   for(const stat of statsFor(p)){const item=el('div','profile-stat');item.append(el('strong','',stat.value==null?'—':String(stat.value)),el('span','',stat.label));stats.append(item)}
-  n.append(el('h3','detail-section-title','Estadísticas UC · '+season.year),el('p','muted',season.scope+' · '+(season.status==='not_started'?'Temporada aún no iniciada al '+sportingData.checkedOn:'Datos disponibles de temporada')),stats);
+  n.append(el('h3','detail-section-title','Estadísticas UC · '+season.year),el('p','muted',season.scope+' · '+(seasonStatStatus()==='not_started'?'Temporada aún no iniciada al '+sportingData.checkedOn:'Datos individuales registrados; — indica dato no disponible')),stats);
   if(!official(p))n.append(el('p','muted','La ficha de seguimiento no acredita inscripción en el equipo.'));
   n.append(el('p','muted','Sin estadísticas de temporadas anteriores en Datos Cruzados.'));
 }
@@ -321,6 +327,8 @@ Object.entries(statuses).forEach(([value,label])=>{let e=el('option','',label);e
 function activateGroup(selector,active){
   document.querySelectorAll(selector).forEach(x=>{x.classList.toggle('active',x===active);x.setAttribute('aria-pressed',String(x===active))});
 }
+$('results-competition').addEventListener('change',()=>renderResults($('competition-results'),calendarData,$('results-competition').value));
+$('standings-competition').addEventListener('change',()=>renderStandings($('competition-standings'),calendarData,$('standings-competition').value));
 $('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds()}});
 document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation();renderNeeds()}});
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{view=b.dataset.view;activateGroup('[data-view]',b);renderFormation()}});

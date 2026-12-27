@@ -1,7 +1,7 @@
 import {playerPhotos} from "./players-data.mjs";
 import {sportingData} from './sports-data.mjs';
 import {pendingStatus} from './engine.mjs';
-import {futureFixtures} from './calendar.mjs';
+import {futureFixtures,chileDay,validDay,validKickoff} from './calendar.mjs';
 
 export function pendingOverview(players, starters) {
   const picked = new Set(starters.map(s => s.player?.id));
@@ -26,11 +26,18 @@ export function profileFor(player, data=sportingData){
     age:ageAt(bio.birthDate,data.checkedOn)};
 }
 export const statLabels={matches:'Partidos',starts:'Titularidades',minutes:'Minutos',goals:'Goles',assists:'Asistencias',yellow:'Amarillas',red:'Rojas',cleanSheets:'Vallas invictas',saves:'Atajadas',goalsConceded:'Goles recibidos'};
-export function statsFor(player,data=sportingData){
+export function seasonStatStatus(data=sportingData,now=Date.now()){
+  if(data.season.status!=='not_started')return data.season.status;
+  const day=chileDay(now);
+  if((data.fixtures||[]).some(m=>m.status==='played'&&((validKickoff(m.kickoff)&&Date.parse(m.kickoff)<=now)||(validDay(m.date)&&m.date<=day))))return 'active';
+  if(day.slice(0,4)>=String(data.season.year))return 'unverified';
+  return 'not_started';
+}
+export function statsFor(player,data=sportingData,now=Date.now()){
   const keys=['matches','starts','minutes','goals','assists','yellow','red'];
   if(player.roles.includes('POR'))keys.push('cleanSheets','saves','goalsConceded');
   const row=data.season.statistics[player.id];
-  return keys.map(key=>({key,label:statLabels[key],value:Number.isInteger(row?.[key])&&row[key]>=0?row[key]:data.season.status==='not_started'?0:null}));
+  return keys.map(key=>({key,label:statLabels[key],value:Number.isInteger(row?.[key])&&row[key]>=0?row[key]:seasonStatStatus(data,now)==='not_started'?0:null}));
 }
 export function fixturesFor(data=sportingData,now=Date.now()){
   return futureFixtures(data,now);

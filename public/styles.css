@@ -405,3 +405,50 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .calendar-match a{text-align:left;font-size:11px}
 .calendar-coverage{margin:10px 0 4px}
 .calendar-checked{margin:4px 0 0}
+
+/* V7.2: Results and official standings, independent of the transfer market. */
+.competition-panel{margin-top:20px}
+.competition-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
+.competition-block{min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.competition-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.competition-heading h3{margin:0;color:var(--brand);font-size:15px}
+.competition-heading select{min-height:34px;font-size:12px;max-width:100%;padding:6px 9px}
+.result-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.result-metric{min-width:0;padding:10px 4px;border:1px solid var(--line);border-radius:8px;background:#f4f7fc;display:grid;gap:4px;text-align:center}
+.result-metric strong{color:var(--brand);font-size:23px;font-variant-numeric:tabular-nums}
+.result-metric small{color:var(--muted);font-size:11px}
+.result-count-note,.result-pending{font-size:11px;margin:7px 0 12px}
+.competition-empty{background:#f4f7fc;border:1px dashed var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.45}
+.competition-empty p{font-size:12px;margin:5px 0 0}
+.competition-source{display:inline-block;color:var(--brand);font-size:12px;font-weight:650;margin-top:7px}
+.result-form{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.result-form-label{display:grid;gap:3px;font-size:13px}.result-form-label small{font-size:10px}
+.result-form-badges{display:flex;gap:5px}
+.result-outcome{display:inline-grid;place-items:center;border-radius:5px;min-width:25px;height:25px;font-size:12px;font-weight:800}
+.outcome-V{background:#e5f5ed;color:#08764d}.outcome-E{background:#fff2d2;color:#805300}.outcome-D{background:#fde9ec;color:#a51c30}
+.result-goals,.result-heading{font-size:12px;margin:8px 0}.result-heading{font-size:14px;color:var(--brand)}
+.result-card{background:#f4f7fc;border:1px solid var(--line);border-radius:8px;padding:11px;display:grid;gap:7px}
+.result-card p{margin:0;font-size:11px;text-align:center}
+.result-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+.result-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:9px;align-items:center;text-align:center}
+.result-team{font-size:12px;overflow-wrap:anywhere}.result-score-number{font-size:25px;white-space:nowrap;color:var(--brand)}
+.result-penalties{font-weight:700;color:var(--muted)}.result-card .competition-source{text-align:center;margin-top:0}
+.results-history summary{font-size:12px;color:var(--brand);font-weight:700;cursor:pointer;padding:11px 0}
+.result-list{display:grid;gap:8px}
+.standings-meta{display:grid;gap:4px;margin:5px 0 9px;font-size:13px}
+.standings-meta span{font-size:11px}
+.standings-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:7px}
+.standings-table{table-layout:auto;min-width:560px;width:100%}
+.standings-table th,.standings-table td{padding:8px 6px;text-align:center;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.standings-table .standing-team,.standings-table thead th:nth-child(2){text-align:left}
+.standings-table .standing-team{font-weight:600;white-space:normal;min-width:115px}
+.standings-table .standing-uc,.standings-table .standing-uc:hover{background:#eaf1fc;color:var(--brand);font-weight:750}
+.standing-points{font-weight:800}
+@media(max-width:980px){.competition-grid{grid-template-columns:1fr}}
+@media(max-width:680px){
+ .competition-panel{margin-top:13px}.competition-grid{gap:12px}.competition-block{padding:10px}
+ .standings-table{display:table}.standings-table thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}.standings-table tbody{display:table-row-group}
+ .standings-table tbody tr{display:table-row;padding:0;border:0;border-radius:0;margin:0;gap:0;background:transparent}.standings-table tbody tr.standing-uc{background:#eaf1fc}
+ .standings-table tbody th,.standings-table tbody td{display:table-cell;padding:8px 6px;border-bottom:1px solid var(--line);font-size:11px}
+ .result-metric strong{font-size:20px}.result-metric small{font-size:10px}
+}

@@ -20,6 +20,7 @@
       <nav aria-label="Secciones">
         <a href="#plantilla">Plantilla</a>
         <a href="#mercado">Mercado</a>
+        <a href="#competicion">Competición</a>
         <a href="#noticias">Noticias</a>
       </nav>
       <span id="sync" class="sync" role="status" aria-live="polite"><i></i> Cargando</span>
@@ -86,6 +87,19 @@
         <section class="panel reality"><h3>Estados verificables</h3><p>Las noticias detectadas son indicios. Una incorporación solo pasa al plantel oficial después de revisar la fuente y publicar el cambio editorial.</p><a href="#noticias">Ver noticias y fuentes</a></section>
       </aside>
     </div>
+    <section class="panel competition-panel" id="competicion" aria-labelledby="competition-heading">
+      <div class="panel-title"><div><h2 id="competition-heading">Competición y rendimiento</h2><p>Temporada 2027 · resultados y clasificación oficial</p></div></div>
+      <div class="competition-grid">
+        <div class="competition-block">
+          <div class="competition-heading"><h3>Resultados UC</h3><select id="results-competition" aria-label="Filtrar resultados por competición"><option value="all">Todas las competiciones</option><option value="liga-primera">Liga de Primera</option><option value="copa-chile">Copa Chile</option><option value="copa-liga">Copa de la Liga</option><option value="sudamericana">CONMEBOL Sudamericana</option></select></div>
+          <div id="competition-results" aria-live="polite"></div>
+        </div>
+        <div class="competition-block">
+          <div class="competition-heading"><h3>Tabla de posiciones</h3><select id="standings-competition" aria-label="Seleccionar competición para la tabla"><option value="liga-primera">Liga de Primera</option><option value="copa-chile">Copa Chile</option><option value="copa-liga">Copa de la Liga</option><option value="sudamericana">CONMEBOL Sudamericana</option></select></div>
+          <div id="competition-standings" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
     <section class="panel market" id="mercado" aria-labelledby="market-heading">
       <div class="panel-title"><div><h2 id="market-heading">Plantel y mercado</h2><p>Jugadores, posiciones y evidencia del estado.</p></div><span id="player-count" class="count" aria-live="polite">—</span></div>
       <div class="filters">

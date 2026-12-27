@@ -11,14 +11,15 @@ export function chileDay(time){
  const get=type=>parts.find(p=>p.type===type).value;
  return get('year')+'-'+get('month')+'-'+get('day');
 }
-const localDayLabel=day=>new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
+export const localDayLabel=day=>new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
 export function fixtureDateLabel(match){
  if(!match)return 'Fecha y hora por confirmar';
- if((match.status||'scheduled')==='scheduled'&&validKickoff(match.kickoff)){
+ if(['scheduled','played'].includes(match.status||'scheduled')&&validKickoff(match.kickoff)){
   const d=new Date(match.kickoff),tz='America/Santiago';
   return new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(d)+' · '+new Intl.DateTimeFormat('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:tz}).format(d)+' h';
  }
  if(match.status==='date_only'&&validDay(match.date))return localDayLabel(match.date)+' · hora por confirmar';
+ if(match.status==='played'&&validDay(match.date))return localDayLabel(match.date);
  if(match.status==='weekend'&&validDay(match.date))return 'Fin de semana del '+localDayLabel(match.date)+' · día y horario por confirmar';
  return match.status==='postponed'?'Reprogramación pendiente':'Fecha y hora por confirmar';
 }

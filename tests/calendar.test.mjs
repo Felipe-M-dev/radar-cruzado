@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {calendarData} from '../public/calendar-data.mjs';
+import {validResult,validStandingTable} from '../public/competition.mjs';
 import {futureFixtures,undatedFixtures,fixtureDateLabel,validDay,validKickoff,coverageNote,chileDay} from '../public/calendar.mjs';
 const officialHosts=['cruzados.cl','www.cruzados.cl','campeonatochileno.cl','www.campeonatochileno.cl','conmebol.com','www.conmebol.com','gol.conmebol.com','anfp.cl','www.anfp.cl'];
 const officialSource=s=>{
@@ -36,11 +37,23 @@ test('calendar data is a pure JSON literal with official sources and stable iden
   assert.ok(officialSource(f.source));
   assert.ok(f.venue===null||typeof f.venue==='string'&&f.venue.trim());
   assert.ok(['scheduled','date_only','weekend','undated','postponed','cancelled','played'].includes(f.status));
-  if(f.status==='scheduled'||f.status==='played'){
+  if(f.status==='scheduled'){
    assert.ok(validKickoff(f.kickoff)&&chileDay(Date.parse(f.kickoff)).startsWith(String(d.season)));assert.equal(f.date,null);
+  }else if(f.status==='played'){
+   assert.ok(validResult(f,d,Date.parse(d.checkedOn+'T23:59:59Z')+4*3600000),'played must have a verified score and exact date or UTC kickoff');
   }else if(f.status==='date_only'||f.status==='weekend'){
    assert.ok(validDay(f.date)&&f.date.startsWith(String(d.season)));assert.equal(f.kickoff,null);
   }else{assert.equal(f.date,null);assert.equal(f.kickoff,null)}
+  if(f.status!=='played')assert.ok(f.result===null||f.result===undefined,'unplayed match cannot have a final result');
+ }
+ assert.deepEqual(Object.keys(d.standings).sort(),coverageIds.slice().sort());
+ for(const entry of Object.values(d.standings)){
+  assert.ok(['pending','not_applicable','published'].includes(entry.status)&&Array.isArray(entry.tables));
+  if(entry.status==='pending')assert.equal(entry.tables.length,0);
+  if(entry.status==='published')assert.ok(entry.tables.length>0);
+  if(entry.status==='not_applicable')assert.ok(typeof entry.phase==='string'&&entry.phase.trim()&&officialSource(entry.source));
+  const tableIds=new Set();
+  for(const table of entry.tables){assert.ok(validStandingTable(table,d,Date.parse(d.checkedOn+'T23:59:59Z')+4*3600000));assert.ok(!tableIds.has(table.id));tableIds.add(table.id)}
  }
 });
 test('future calendar reorders when earlier national dates are added and excludes elapsed or cancelled fixtures',()=>{

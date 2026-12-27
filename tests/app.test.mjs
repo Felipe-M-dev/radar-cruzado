@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 import {fixtureFor,fixturesFor} from '../public/sports.mjs';
 import {sportingData} from '../public/sports-data.mjs';
 import {fixtureDateLabel,coverageNote} from '../public/calendar.mjs';
+import {calendarData} from '../public/calendar-data.mjs';
+import {resultsFor,standingsFor} from '../public/competition.mjs';
 
 const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
 const seed=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
@@ -60,6 +62,18 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.ok(ids['next-match'].textContent.includes(coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
     assert.ok(ids['next-match'].textContent.includes('Calendario revisado:'));
     if(fixturesFor().length>1)assert.equal(byClass(ids['next-match'],'calendar-details').length,1);
+    assert.equal(byClass(ids['competition-results'],'result-metric').length,4);
+    const results=resultsFor(calendarData);
+    assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,String(results.length));
+    if(!results.length)assert.match(ids['competition-results'].textContent,/Sin resultados oficiales incorporados/);
+    ids['results-competition'].value='sudamericana';ids['results-competition'].listeners.change();
+    assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,String(resultsFor(calendarData,'sudamericana').length));
+    ids['standings-competition'].value='sudamericana';ids['standings-competition'].listeners.change();
+    const continental=standingsFor(calendarData,'sudamericana');
+    if(continental.status==='not_applicable')assert.match(ids['competition-standings'].textContent,/Sin tabla en esta fase/);
+    ids['standings-competition'].value='liga-primera';ids['standings-competition'].listeners.change();
+    if(standingsFor(calendarData,'liga-primera').status==='pending')assert.match(ids['competition-standings'].textContent,/Clasificación pendiente de publicación/);
+
     assert.equal(byClass(ids['pitch-players'],'shirt').find(x=>x.textContent==='9')?.textContent,'9');
     assert.ok(byClass(ids['pitch-players'],'marker').some(n=>n.dataset.role==='MO'));
     assert.ok(byClass(ids['pitch-players'],'marker').some(n=>n.dataset.role==='MCD-I'));

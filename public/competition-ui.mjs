@@ -1,0 +1,74 @@
+import {resultsFor,resultSummary,unverifiedResultCount,standingsFor,competitions} from './competition.mjs';
+import {fixtureDateLabel,localDayLabel} from './calendar.mjs';
+
+const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
+const sourceLink=(url,label='Fuente oficial ↗')=>{
+ const a=el('a','competition-source',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;
+};
+const outcomes={V:'Victoria',E:'Empate',D:'Derrota'};
+const outcomeBadge=code=>{const n=el('span','result-outcome outcome-'+code,code);n.title=outcomes[code];n.setAttribute('aria-label',outcomes[code]);return n};
+function matchCard(match){
+ const box=el('article','result-card'),header=el('div','result-card-top');
+ header.append(el('span','muted',fixtureDateLabel(match)),outcomeBadge(match.outcome));
+ const score=el('div','result-score');
+ score.append(el('strong','result-team',match.homeTeam.name),el('strong','result-score-number',match.result.homeGoals+' – '+match.result.awayGoals),el('strong','result-team',match.awayTeam.name));
+ box.append(header,score);
+ if(match.result.homePenalties!==null)box.append(el('p','result-penalties','Penales: '+match.result.homePenalties+' – '+match.result.awayPenalties));
+ box.append(el('p','muted',[match.competition,match.phase,match.venue].filter(Boolean).join(' · ')),sourceLink(match.result.source,'Resultado oficial ↗'));
+ return box;
+}
+export function renderResults(root,data,competitionId='all',now=Date.now()){
+ const results=resultsFor(data,competitionId,now),summary=resultSummary(results),missing=unverifiedResultCount(data,competitionId,now);
+ root.replaceChildren();
+ const metrics=el('div','result-metrics');
+ for(const [label,value] of [['Partidos',summary.played],['Victorias',summary.wins],['Empates',summary.draws],['Derrotas',summary.losses]]){
+  const metric=el('div','result-metric');metric.append(el('strong','',value),el('small','',label));metrics.append(metric);
+ }
+ root.append(metrics,el('p','muted result-count-note','Balance de resultados oficiales registrados.'));
+ if(!results.length){
+  const empty=el('div','competition-empty');empty.append(el('strong','','Sin resultados oficiales incorporados'),el('p','muted','Cuando se verifiquen los primeros resultados, aparecerán aquí el último partido, el historial y la forma reciente.'));
+  root.append(empty);
+ }else{
+  const form=el('div','result-form'),badges=el('div','result-form-badges');
+  for(const code of summary.recent)badges.append(outcomeBadge(code));
+  const heading=el('div','result-form-label');heading.append(el('strong','','Forma reciente'),el('small','muted','Más reciente primero'));
+  form.append(heading,badges);root.append(form);
+  root.append(el('p','result-goals','Goles a favor: '+summary.goalsFor+' · En contra: '+summary.goalsAgainst),el('h4','result-heading','Último resultado'),matchCard(results[0]));
+  if(results.length>1){
+   const details=el('details','results-history'),list=el('div','result-list');details.append(el('summary','','Ver resultados anteriores · '+(results.length-1)));
+   for(const m of results.slice(1))list.append(matchCard(m));
+   details.append(list);root.append(details);
+  }
+  if(results.some(m=>m.result.homePenalties!==null))root.append(el('p','muted','El balance utiliza el marcador del partido; la tanda de penales se muestra por separado.'));
+ }
+ if(missing)root.append(el('p','muted result-pending',missing+' encuentro'+(missing===1?' con fecha transcurrida o jugado sin resultado validado.':'s con fecha transcurrida o jugados sin resultado validado.')));
+}
+const cellValue=x=>x===null||x===undefined?'—':String(x);
+function renderTable(root,table,data){
+ const heading=el('div','standings-meta');heading.append(el('strong','',table.phase),el('span','muted','Al '+localDayLabel(table.asOf)+(table.coverage==='partial'?' · extracto oficial':'')));
+ const wrap=el('div','standings-scroll');wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tabla de posiciones, desplazable horizontalmente');wrap.tabIndex=0;
+ const t=el('table','standings-table'),head=el('thead'),body=el('tbody'),row=el('tr');
+ t.setAttribute('aria-label',table.phase+' · clasificación oficial');
+ const cols=[['Pos.','Posición'],['Equipo','Equipo'],['PJ','Partidos jugados'],['PG','Partidos ganados'],['PE','Partidos empatados'],['PP','Partidos perdidos'],['GF','Goles a favor'],['GC','Goles en contra'],['DG','Diferencia de gol'],['Pts','Puntos']];
+ for(const [label,full] of cols){const th=el('th','',label);th.scope='col';th.title=full;th.setAttribute('aria-label',full);row.append(th)}
+ head.append(row);
+ for(const r of table.rows){
+  const tr=el('tr',r.team==='uc'?'standing-uc':'');
+  const team=el('th','standing-team',data.teams[r.team].name);team.scope='row';
+  tr.append(el('td','',r.rank),team);
+  for(const key of ['played','wins','draws','losses','goalsFor','goalsAgainst','goalDifference','points'])tr.append(el('td',key==='points'?'standing-points':'',cellValue(r[key])));
+  body.append(tr);
+ }
+ t.append(head,body);wrap.append(t);root.append(heading,wrap,sourceLink(table.source,'Clasificación oficial ↗'));
+}
+export function renderStandings(root,data,competitionId='liga-primera',now=Date.now()){
+ const current=standingsFor(data,competitionId,now);
+ root.replaceChildren();
+ if(current.status==='not_applicable'){
+  const empty=el('div','competition-empty');empty.append(el('strong','','Sin tabla en esta fase'),el('p','muted',current.phase+' · Eliminación directa.'),sourceLink(current.source,'Formato oficial ↗'));root.append(empty);
+ }else if(!current.tables.length){
+  const empty=el('div','competition-empty');empty.append(el('strong','','Clasificación pendiente de publicación'),el('p','muted','Todavía no hay una tabla oficial incorporada para '+(competitions[competitionId]||'esta competición')+'.'));root.append(empty);
+ }
+ for(const table of current.tables)renderTable(root,table,data);
+ if(current.tables.length)root.append(el('p','muted result-count-note','Posiciones y puntos según el organizador; no se calculan a partir de los partidos de la UC.'));
+}

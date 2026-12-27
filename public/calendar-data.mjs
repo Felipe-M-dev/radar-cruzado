@@ -48,5 +48,25 @@ export const calendarData = {
       "venue": null,
       "source": "https://gol.conmebol.com/sudamericana/es/noticias/conmebol-sudamericana-2027-calendario-primera-fase"
     }
-  ]
+  ],
+  "standings": {
+    "liga-primera": {
+      "status": "pending",
+      "tables": []
+    },
+    "copa-chile": {
+      "status": "pending",
+      "tables": []
+    },
+    "copa-liga": {
+      "status": "pending",
+      "tables": []
+    },
+    "sudamericana": {
+      "status": "not_applicable",
+      "phase": "Primera fase · Ida y vuelta",
+      "source": "https://gol.conmebol.com/sudamericana/es/noticias/conmebol-sudamericana-2027-calendario-primera-fase",
+      "tables": []
+    }
+  }
 };

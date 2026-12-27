@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lineup,pendingStatus} from '../public/engine.mjs';
 import {sportingData} from '../public/sports-data.mjs';
-import {pendingOverview,ageAt,profileFor,statsFor,fixtureFor,fixturesFor} from '../public/sports.mjs';
+import {pendingOverview,ageAt,profileFor,statsFor,seasonStatStatus,fixtureFor,fixturesFor} from '../public/sports.mjs';
 const {players}=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
 const player=id=>players.find(p=>p.id===id);
 const baselineCalendar=JSON.parse(readFileSync(new URL('./fixtures/calendar_baseline.json',import.meta.url),'utf8'));
@@ -37,7 +37,10 @@ test('new players without profile do not acquire invented shirt or physical data
   assert.equal(profileFor({id:'new'}).heightCm,undefined);
 });
 test('season-zero statistics are initialized only before the season starts',()=>{
-  assert.ok(statsFor(player('zampedri')).every(s=>s.value===0));
+  assert.ok(statsFor(player('zampedri'),sportingData,Date.parse('2026-12-27')).every(s=>s.value===0));
+  const baselineSports={...sportingData,fixtures:baselineCalendar.fixtures};
+  assert.equal(seasonStatStatus(baselineSports,Date.parse('2027-01-10T12:00:00Z')),'unverified');
+  assert.ok(statsFor(player('zampedri'),baselineSports,Date.parse('2027-01-10T12:00:00Z')).every(s=>s.value===null));
   assert.ok(statsFor(player('bernedo')).some(s=>s.key==='cleanSheets'));
   assert.ok(!statsFor(player('zampedri')).some(s=>s.key==='cleanSheets'));
   const data=structuredClone(sportingData);

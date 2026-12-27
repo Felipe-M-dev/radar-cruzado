@@ -1,0 +1,87 @@
+name: Editorial inbox
+on:
+  push:
+    branches:
+      - 'editorial-inbox/*'
+    paths:
+      - 'data/editorial_inbox/*.json'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check pipeline without writes, or retry an existing inbox proposal
+        type: choice
+        options:
+          - check
+          - retry
+        default: check
+      proposal_id:
+        description: Existing inbox proposal ID (retry only)
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: radar-editorial
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate trusted baseline
+        run: |
+          python scripts/apply_editorial.py --check
+          python scripts/generate_seed.py
+          git diff --exit-code public/snapshot.js
+      - name: Extract and apply inbox proposal
+        if: github.event_name == 'push' || inputs.mode == 'retry'
+        env:
+          INPUT_PROPOSAL_ID: ${{ inputs.proposal_id }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            id="${GITHUB_REF#refs/heads/editorial-inbox/}"
+            python scripts/read_editorial_inbox.py --proposal-id "$id" --expected-head "$GITHUB_SHA" --output "$RUNNER_TEMP/editorial-inbox.json"
+          else
+            test "$GITHUB_REF" = refs/heads/main
+            id="$INPUT_PROPOSAL_ID"
+            python scripts/read_editorial_inbox.py --proposal-id "$id" --output "$RUNNER_TEMP/editorial-inbox.json"
+          fi
+          python scripts/apply_editorial.py --proposal "$RUNNER_TEMP/editorial-inbox.json" --apply
+          printf 'PROPOSAL_ID=%s\n' "$id" >> "$GITHUB_ENV"
+      - name: Run tests
+        run: |
+          python scripts/apply_editorial.py --check
+          node --test tests/*.test.mjs
+          python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Publish prepared branch only
+        if: github.event_name == 'push' || inputs.mode == 'retry'
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          branch="editorial/$PROPOSAL_ID"
+          git add -- data/editorial.json public/snapshot.js "data/editorial_proposals/$PROPOSAL_ID.json"
+          python scripts/generate_seed.py
+          git diff --exit-code public/snapshot.js
+          git diff --cached --check
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(editorial): reviewed proposal $PROPOSAL_ID"
+          # An empty expected ref means the branch must not already exist.
+          # Never overwrite a prepared proposal or push to main.
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+          echo "Prepared branch: $branch"
+          echo "Review: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch"

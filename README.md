@@ -196,7 +196,46 @@ Para jugadores desconocidos se requiere `expected_status: null` y objeto `new_pl
 
 Uso local: `python scripts/apply_editorial.py --check` para verificar el estado; `python scripts/apply_editorial.py --proposal propuesta.json` para previsualizar. Con `--apply` escribe `data/editorial.json`, `public/snapshot.js` y `data/editorial_proposals/<id>.json`. Los archivos se escriben individualmente; validar y versionar juntos antes de fusionar. No modificar la migración 0002 desplegada. Las pruebas de regresión usan un fixture histórico inmutable para no bloquear cambios reales de plantel.
 
-El despliegue existente publica la formación actualizada al fusionar el PR a main. No hace falta otro servicio, secreto ni modelo de IA. El seguimiento horario externo podrá alimentar propuestas revisadas en un paso posterior; v0.7 no lo conecta ni lo autoriza por sí solo. Deshabilitar Ingest RSS si se quiere detener la detección automática.
+El despliegue existente publica la formación actualizada al fusionar el PR a main. No hace falta otro servicio, secreto ni modelo de IA. La integración del seguimiento horario se realiza mediante la bandeja editorial descrita a continuación. Deshabilitar Ingest RSS si se quiere detener la detección automática.
+
+
+### Bandeja editorial del seguimiento horario (v0.8)
+
+La tarea horaria Mercado UC 2027 consulta las fuentes originales y compara las novedades materiales con `main:data/editorial.json`. La integración utiliza el conector GitHub autorizado por el propietario; no añade una API de IA, secreto, servidor ni escritura directa a D1.
+
+```mermaid
+flowchart LR
+  S[Seguimiento horario] -->|Solo novedades verificadas| I[Rama editorial-inbox]
+  I -->|GitHub Actions| V[Valida propuesta y ejecuta pruebas]
+  V --> B[Rama editorial preparada]
+  B --> P[PR creado por el seguimiento]
+  P -->|Merge manual| M[main]
+  M --> D[Deploy existente y D1]
+```
+
+Contrato de entrada:
+
+- La automatización crea desde el SHA de main una rama `editorial-inbox/<proposal_id>` y un único archivo nuevo `data/editorial_inbox/<proposal_id>.json` con el esquema de v0.7. No cambia el código ni publica el archivo en main.
+- `Editorial inbox` se dispara únicamente al recibir el JSON en esa familia de ramas. El workflow trabaja desde main, verifica que el commit de entrada añade exclusivamente el archivo indicado y que su padre pertenece al historial de main. Nunca ejecuta código de la rama de entrada.
+- Si la evidencia y el corte son válidos, aplica el JSON localmente, ejecuta todas las pruebas y crea `editorial/<proposal_id>` con los tres archivos generados: datos editoriales, snapshot público y JSON de auditoría. La rama de salida no se sobrescribe. No se usa el token de Cloudflare.
+- La tarea horaria comprueba que la rama preparada existe, que su propuesta coincide con la entrada y que su base editorial sigue vigente; abre un PR hacia main utilizando el conector GitHub, sin fusionarlo. Si la preparación tarda, puede recuperar la rama en su próxima revisión. El pipeline de entrada no necesita permiso para crear/aprobar PR mediante GitHub Actions.
+- El ID es determinista para el corte editorial y las transiciones propuestas. La tarea evita ramas y PR duplicados; si el corte cambia por una publicación, debe reconstruir las propuestas pendientes. Una propuesta cerrada no se vuelve a abrir automáticamente.
+- Sin cambios materiales no se crean ramas, commits ni despliegues. Si hay un PR editorial pendiente, se conserva y se evita abrir otro que compita por el mismo corte. No se presenta un rumor como oficial ni se incorpora a la banca un retorno de préstamo o juvenil sin continuidad confirmada.
+
+Validación remota sin modificar datos:
+
+```bash
+gh workflow run editorial_inbox.yml --ref main -f mode=check
+```
+
+Si existe una rama de entrada real y el disparo automático no ocurrió o falló antes de generar la rama preparada, puede solicitarse un nuevo intento (reemplazar el identificador por uno existente):
+
+```bash
+gh workflow run editorial_inbox.yml --ref main -f mode=retry -f proposal_id=ID_EXISTENTE
+```
+
+El modo retry no sobrescribe ramas de salida. Nunca se utiliza una noticia sintética en GitHub para probar una transferencia. La integración de extremo a extremo se valida con la primera novedad material real; las pruebas locales utilizan repositorios Git temporales y datos sintéticos. En caso de conflicto entre propuestas, revisar las fuentes y generar una propuesta actualizada al último corte en main antes del merge.
+
 
 ## Seguridad
 Las escrituras requieren tokens separados. El API de ingesta valida esquema y nunca cambia estados. SQL parametrizado. La interfaz usa textContent y valida destinos externos. Los secretos permanecen exclusivamente en el gestor de secretos. El API público solo lee datos de fútbol públicos. No incluir información personal ni credenciales en el repo.

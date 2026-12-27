@@ -1,6 +1,7 @@
 import {playerPhotos} from "./players-data.mjs";
 import {sportingData} from './sports-data.mjs';
 import {pendingStatus} from './engine.mjs';
+import {futureFixtures} from './calendar.mjs';
 
 export function pendingOverview(players, starters) {
   const picked = new Set(starters.map(s => s.player?.id));
@@ -32,14 +33,7 @@ export function statsFor(player,data=sportingData){
   return keys.map(key=>({key,label:statLabels[key],value:Number.isInteger(row?.[key])&&row[key]>=0?row[key]:data.season.status==='not_started'?0:null}));
 }
 export function fixturesFor(data=sportingData,now=Date.now()){
-  const matches=Array.isArray(data.fixtures)?data.fixtures:data.nextMatch?[data.nextMatch]:[];
-  return matches.filter(match=>{
-    const time=Date.parse(match?.kickoff);
-    return match&&data.teams[match.home]&&data.teams[match.away]&&match.home!==match.away&&
-      [match.home,match.away].includes('uc')&&Number.isFinite(time)&&time>now&&
-      typeof match.competition==='string'&&match.competition.trim()&&/^https:\/\//.test(match.source||'');
-  }).sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff))
-    .map(match=>({...match,homeTeam:data.teams[match.home],awayTeam:data.teams[match.away]}));
+  return futureFixtures(data,now);
 }
 export function fixtureFor(data=sportingData,now=Date.now()){
   return fixturesFor(data,now)[0]||null;

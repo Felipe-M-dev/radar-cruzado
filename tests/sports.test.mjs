@@ -6,6 +6,7 @@ import {sportingData} from '../public/sports-data.mjs';
 import {pendingOverview,ageAt,profileFor,statsFor,fixtureFor,fixturesFor} from '../public/sports.mjs';
 const {players}=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
 const player=id=>players.find(p=>p.id===id);
+const baselineCalendar=JSON.parse(readFileSync(new URL('./fixtures/calendar_baseline.json',import.meta.url),'utf8'));
 
 test('all pending players including projected starters are visible across modes',()=>{
   for (const mode of ['confirmed','projected','rumors']){
@@ -61,7 +62,7 @@ test('fixture pending is honest; future confirmed matches populate both teams',(
 
 test('official international calendar selects the next valid future fixture in order',()=>{
   const before=Date.parse('2026-12-27T00:00:00Z');
-  const data=structuredClone(sportingData);
+  const data={...structuredClone(sportingData),...structuredClone(baselineCalendar)};
   data.fixtures.reverse();
   data.fixtures.push({...data.fixtures[0],home:'unknown',kickoff:'2027-01-01T00:00:00Z'});
   const matches=fixturesFor(data,before);

@@ -3,14 +3,14 @@ import {tacticalRows,slotsFor,tacticalSources} from './tactics.mjs';
 import {enrichPlayers,positionEvidence} from './positions-data.mjs';
 import {lineup,statuses,official,slots} from './engine.mjs';
 import {sportingData} from './sports-data.mjs';
-import {pendingOverview,profileFor,statsFor,fixtureFor} from './sports.mjs';
+import {pendingOverview,profileFor,statsFor,fixturesFor} from './sports.mjs';
+import {fixtureDateLabel,undatedFixtures,coverageNote} from './calendar.mjs';
 import {positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
 let state={...window.RADAR_SEED,players:enrichPlayers(window.RADAR_SEED.players)}, system='4-2-3-1', mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
 const $=id=>document.getElementById(id);
 const el=(tag,cls='',str='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=str;return n};
 const clear=n=>n.replaceChildren();
 const date=s=>{if(!s)return 'Sin ejecución';try{return new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Santiago'}).format(new Date(s))}catch{return s}};
-const matchDate=s=>{const d=new Date(s),tz='America/Santiago';return new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(d)+' · '+new Intl.DateTimeFormat('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:tz}).format(d)+' h'};
 const flag=code=>/^[A-Z]{2}$/.test(code||'')?String.fromCodePoint(...Array.from(code,c=>127397+c.charCodeAt(0)))+' '+code:code||'';
 const nationalities={CL:'Chile',AR:'Argentina',PY:'Paraguay',CO:'Colombia',UY:'Uruguay',BR:'Brasil',EC:'Ecuador',PE:'Perú',VE:'Venezuela',BO:'Bolivia'};
 const nationalityLabel=code=>nationalities[code]?flag(code).split(" ")[0]+" "+nationalities[code]:flag(code);
@@ -241,19 +241,43 @@ function renderNews(){
   }
   if(!list.length)n.append(el('p','empty-state',f==='review'?'No hay posibles novedades detectadas para revisar.':'No hay noticias en esta categoría.'));
 }
+let fixtureSignature='';
 function renderFixture(){
+  const future=fixturesFor(),pending=undatedFixtures(sportingData),match=future[0];
+  const signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage]);
+  if(signature===fixtureSignature)return;
+  fixtureSignature=signature;
   const n=$('next-match');clear(n);
-  const match=fixtureFor();
-  const team=(t)=>{const box=el('div','match-team');if(t?.crest){const img=el('img','team-crest');img.src=t.crest;img.alt='Escudo de '+t.name;box.append(img)}else box.append(el('span','crest-placeholder','?'));box.append(el('strong','',t?.name||'Rival por confirmar'));return box};
+  const team=(t)=>{
+    const box=el('div','match-team'),name=el('strong','',t?.name||'Rival por confirmar');
+    const placeholder=()=>el('span','crest-placeholder',t?.short||'?');
+    if(t?.crest){
+      const img=el('img','team-crest');img.src=t.crest;img.alt='Escudo de '+t.name;
+      img.onerror=()=>{box.replaceChildren(placeholder(),name)};
+      box.append(img);
+    }else box.append(placeholder());
+    box.append(name);return box;
+  };
   const row=el('div','match-teams');
   row.append(team(match?.homeTeam||sportingData.teams.uc),el('span','match-vs','VS'),team(match?.awayTeam));
   n.append(row);
   if(match){
-    n.append(el('strong','match-date',matchDate(match.kickoff)),el('p','match-competition',[match.competition,match.phase,match.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')),link(match.source,'Programación oficial ↗'));
+    n.append(el('strong','match-date',fixtureDateLabel(match)),el('p','match-competition',[match.competition,match.phase,match.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')),link(match.source,'Programación oficial ↗'));
   }else{
-    n.append(el('strong','match-date','Fecha y hora por confirmar'),el('p','match-competition','Competición por confirmar'),el('p','muted','Sin encuentro futuro en el calendario incorporado.'),link(sportingData.calendarSource,'Consultar calendario ↗'));
+    n.append(el('strong','match-date','Fecha y hora por confirmar'),el('p','match-competition','Competición por confirmar'),el('p','muted','Sin encuentro futuro con fecha aproximada en el calendario incorporado.'),link(sportingData.calendarSource,'Consultar calendario ↗'));
   }
-  if(sportingData.calendarNote)n.append(el('p','muted',sportingData.calendarNote));
+  if(future.length>1||pending.length){
+    const details=el('details','calendar-details'),list=el('div','calendar-list');
+    details.append(el('summary','', 'Ver calendario · '+(future.length+pending.length)+' encuentros'));
+    for(const m of [...future,...pending]){
+      const card=el('div','calendar-match');
+      card.append(el('strong','',m.homeTeam.name+' vs '+m.awayTeam.name),el('span','',fixtureDateLabel(m)),el('small','',[m.competition,m.phase,m.venue].filter(Boolean).join(' · ')),link(m.source,'Fuente oficial ↗'));
+      list.append(card);
+    }
+    details.append(list);n.append(details);
+  }
+  n.append(el('p','muted calendar-coverage',coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
+  if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
 }
 function renderProfile(n,p){
   const bio=profileFor(p);
@@ -333,6 +357,6 @@ async function load(){
     const signature=JSON.stringify(data);
     if(signature!==lastSignature){state={...data,players:enrichPlayers(data.players)};lastSignature=signature;render()}
     hadLiveData=true;showConnection(true);
-  }catch{showConnection(false)}finally{loading=false}
+  }catch{showConnection(false)}finally{loading=false;renderFixture()}
 }
 load();setInterval(load,300000);

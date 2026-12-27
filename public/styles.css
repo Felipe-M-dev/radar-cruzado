@@ -393,3 +393,15 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .recommendation-players summary,.analysis-details summary,.analysis-method summary{font-size:12px;font-weight:650;color:var(--brand);cursor:pointer;padding:7px 0}
 .recommendation-players .chip{margin:4px 4px 0 0;display:inline-flex}
 .analysis-method a{display:block;font-size:12px;color:var(--brand);text-decoration:underline;margin:5px 0}
+
+
+/* Calendar, with honest dates and a neutral fallback for unverified crests. */
+.crest-placeholder{font-size:20px;font-weight:800;border-radius:12px;flex:none}
+.calendar-details{margin:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.calendar-details summary{font-size:12px;color:var(--brand);font-weight:700;cursor:pointer;padding:9px 0}
+.calendar-list{display:grid;gap:8px;padding:0 0 10px}
+.calendar-match{min-width:0;display:grid;gap:4px;padding:9px;background:#f4f7fc;border-radius:7px;font-size:12px;overflow-wrap:anywhere}
+.calendar-match span,.calendar-match small{color:var(--muted)}
+.calendar-match a{text-align:left;font-size:11px}
+.calendar-coverage{margin:10px 0 4px}
+.calendar-checked{margin:4px 0 0}

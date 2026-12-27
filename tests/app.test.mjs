@@ -1,6 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {fixtureFor,fixturesFor} from '../public/sports.mjs';
+import {sportingData} from '../public/sports-data.mjs';
+import {fixtureDateLabel,coverageNote} from '../public/calendar.mjs';
 
 const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
 const seed=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
@@ -47,10 +50,16 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids.pending.textContent,/Vicente Reyes/);
     assert.match(ids.pending.textContent,/González Metilli/);
     assert.match(ids.pending.textContent,/Once proyectado/);
-    assert.match(ids['next-match'].textContent,/Deportes La Serena/);
-    assert.match(ids['next-match'].textContent,/Claro Arena/);
-    assert.match(ids['next-match'].textContent,/programación nacional 2027 aún no está incorporada/);
-    assert.equal(byClass(ids['next-match'],'team-crest').length,2);
+    const next=fixtureFor();
+    if(next){
+      assert.ok(ids['next-match'].textContent.includes(next.homeTeam.name));
+      assert.ok(ids['next-match'].textContent.includes(next.awayTeam.name));
+      assert.ok(ids['next-match'].textContent.includes(fixtureDateLabel(next)));
+      assert.equal(byClass(ids['next-match'],'team-crest').length,[next.homeTeam,next.awayTeam].filter(t=>t.crest).length);
+    }else assert.match(ids['next-match'].textContent,/Fecha y hora por confirmar/);
+    assert.ok(ids['next-match'].textContent.includes(coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
+    assert.ok(ids['next-match'].textContent.includes('Calendario revisado:'));
+    if(fixturesFor().length>1)assert.equal(byClass(ids['next-match'],'calendar-details').length,1);
     assert.equal(byClass(ids['pitch-players'],'shirt').find(x=>x.textContent==='9')?.textContent,'9');
     assert.ok(byClass(ids['pitch-players'],'marker').some(n=>n.dataset.role==='MO'));
     assert.ok(byClass(ids['pitch-players'],'marker').some(n=>n.dataset.role==='MCD-I'));

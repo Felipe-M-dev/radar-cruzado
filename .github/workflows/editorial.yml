@@ -1,0 +1,93 @@
+name: Editorial review
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check snapshot, preview proposal, or prepare pull request
+        type: choice
+        options:
+          - check
+          - preview
+          - propose
+        default: check
+      proposal_json:
+        description: Reviewed proposal JSON (required in preview/propose)
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: radar-editorial
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: test "$GITHUB_REF" = "refs/heads/main"
+      - run: python scripts/apply_editorial.py --check
+      - run: node --test tests/*.test.mjs && python -m unittest discover -s tests -p 'test_*.py'
+      - run: python scripts/generate_seed.py && git diff --exit-code public/snapshot.js
+      - name: Preview reviewed proposal
+        if: inputs.mode != 'check'
+        env:
+          PROPOSAL_JSON: ${{ inputs.proposal_json }}
+        run: |
+          python -c 'import os,pathlib; pathlib.Path(os.environ["RUNNER_TEMP"],"editorial-proposal.json").write_text(os.environ["PROPOSAL_JSON"],encoding="utf-8")'
+          python scripts/apply_editorial.py --proposal "$RUNNER_TEMP/editorial-proposal.json"
+  propose:
+    if: inputs.mode == 'propose'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply reviewed proposal to isolated checkout
+        env:
+          PROPOSAL_JSON: ${{ inputs.proposal_json }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          python -c 'import os,pathlib; pathlib.Path(os.environ["RUNNER_TEMP"],"editorial-proposal.json").write_text(os.environ["PROPOSAL_JSON"],encoding="utf-8")'
+          python scripts/apply_editorial.py --proposal "$RUNNER_TEMP/editorial-proposal.json" --apply
+          python scripts/apply_editorial.py --check
+          node --test tests/*.test.mjs
+          python -m unittest discover -s tests -p 'test_*.py'
+          git add data/editorial.json public/snapshot.js data/editorial_proposals/
+          python scripts/generate_seed.py
+          git diff --exit-code public/snapshot.js
+          git diff --cached --check
+      - name: Publish proposal branch and open pull request (no merge)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          branch="editorial/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(editorial): reviewed proposal $GITHUB_RUN_ID"
+          git push origin "$branch"
+          printf 'Revisar las fuentes y el diff antes de fusionar.\n\nValidaciones ejecutadas en este workflow.\n\nNo se modifica producción hasta fusionar a main.\n' > "$RUNNER_TEMP/pr-body.md"
+          echo "Branch: $branch"
+          echo "Review: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          gh pr create --base main --head "$branch" --title "Editorial: propuesta revisada $GITHUB_RUN_ID" --body-file "$RUNNER_TEMP/pr-body.md"

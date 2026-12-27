@@ -23,7 +23,7 @@ flowchart LR
 - Motor de formación: optimización de asignaciones por rol, preferencias editoriales y disponibilidad; nunca reutiliza un jugador en dos puestos.
 
 ## Estado
-Snapshot editorial fechado 26 de diciembre de 2026 a las 20:00 (Chile); reproduce el seguimiento de la conversación, no un estado en vivo hasta desplegar. Incluye fuentes vinculadas. "Vigente" significa plantel actual sin baja anunciada, no inscripción definitiva 2027. La banca presenta exclusivamente el plantel vigente y las incorporaciones o renovaciones oficializadas que no aparecen como titulares. Los acuerdos, negociaciones y renovaciones pendientes restantes quedan en una sección independiente; la cantera no se contabiliza como primer equipo. La cancha muestra hasta dos alternativas por posición, ordenadas por preferencia editorial, además de las necesidades de refuerzo. Las alternativas pueden repetirse en las listas inferiores, pero no en distintos puestos de la cancha.
+El snapshot editorial inicial está fechado el 26 de diciembre de 2026 a las 20:00 (Chile). La fecha vigente se toma de `data/editorial.json` y se publica al desplegar. Incluye fuentes vinculadas. "Vigente" significa plantel actual sin baja anunciada, no inscripción definitiva 2027. La banca presenta exclusivamente el plantel vigente y las incorporaciones o renovaciones oficializadas que no aparecen como titulares. Los acuerdos, negociaciones y renovaciones pendientes restantes quedan en una sección independiente; la cantera no se contabiliza como primer equipo. La cancha muestra hasta dos alternativas por posición, ordenadas por preferencia editorial, además de las necesidades de refuerzo. Las alternativas pueden repetirse en las listas inferiores, pero no en distintos puestos de la cancha.
 
 ### Demostración local sin instalar dependencias
 En Windows (PowerShell) o Linux, desde raíz:
@@ -107,18 +107,102 @@ npx --yes wrangler@4 secret put EDITOR_TOKEN
 8. En GitHub, revisar el costo de Actions y la política de repos públicos; la ejecución horaria puede sufrir retrasos y pausarse por inactividad. No activar runners pagos. En Cloudflare, revisar Analytics/Observability y cuotas Free.
 9. Si el nombre del Worker está ocupado en tu cuenta, cambiar name en wrangler.template.json y la variable RADAR_URL de forma consistente.
 
-### Operación editorial
-- Editar `data/editorial.json`: modificar el estado del jugador, fecha fuente/nota y updated_at. Si se crea jugador, agregar id único, roles/ranks y valores restantes siguiendo modelo.
-- Añadir evento con id único y fecha UTC en `events`; nunca modificar el historial publicado. Actualizar editorial_at. Añadir noticias originales resumidas (sin copiar el artículo).
-- Regenerar `public/snapshot.js` mediante python scripts/generate_seed.py. No modificar la migración 0002 una vez desplegada.
-- El flujo Deploy aplica migraciones pendientes, publica y sincroniza editorial a D1. Un candidato RSS jamás puede editar players o player_events. Un cambio oficial requiere revisión de fuente primaria. La automatización de seguimiento ya existente se podrá conectar a GitHub para proponer cambios tras autorizar el repo.
-- Deshabilitar el workflow Ingest RSS si se desea dejar de consultar fuentes.
+### Flujo editorial versionado (v0.7)
+
+La detección automática y la publicación editorial son etapas distintas. La ingesta nunca modifica jugadores. Un revisor comprueba el artículo original, identifica al jugador y propone solo cambios materiales respecto al último corte editorial. El script `scripts/apply_editorial.py` valida la propuesta sin usar D1 ni servicios pagos; la generación de la formación sigue a cargo del motor existente.
+
+```mermaid
+flowchart LR
+    F[Noticias detectadas] --> R[Revisión de evidencia]
+    R --> P[Propuesta JSON]
+    P --> V[Validar y previsualizar]
+    V --> B[Rama editorial y pull request]
+    B -->|Merge manual| M[main]
+    M --> D[Deploy y sincronización D1]
+    D --> U[Formación actualizada]
+```
+
+**Modos de Editorial review** (`.github/workflows/editorial.yml`):
+
+- `check`: valida el snapshot vigente, ejecuta las pruebas y verifica que el snapshot estático sea reproducible. No requiere una propuesta ni modifica datos.
+- `preview`: valida una propuesta revisada y muestra el cambio de estado, sin escribir archivos.
+- `propose`: repite las validaciones, aplica la propuesta en una rama, guarda el JSON de auditoría y abre un PR. No fusiona automáticamente ni usa secretos de Cloudflare.
+
+Desde Git Bash con GitHub CLI autenticado:
+
+```bash
+gh workflow run editorial.yml --ref main -f mode=check
+```
+
+Para una propuesta real ya revisada, usando un archivo JSON local:
+
+```bash
+gh workflow run editorial.yml --ref main -f mode=preview -f "proposal_json=$(cat propuesta.json)"
+```
+
+```bash
+gh workflow run editorial.yml --ref main -f mode=propose -f "proposal_json=$(cat propuesta.json)"
+```
+
+GitHub debe permitir la creación de PR por Actions en este repositorio. Configurar solo si se quiere usar el modo propose: Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests. El workflow solo crea PR, nunca los aprueba. Si dicha opción está bloqueada o el PR no se puede abrir, la rama propuesta queda disponible para abrirlo manualmente. Los checks PR iniciados con el token automático pueden requerir aprobación de ejecución; las pruebas se ejecutan también antes de crear la rama. Véase [GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token) y [permisos de Actions](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication).
+
+#### Contrato de propuesta
+
+Ejemplo **esquemático**, no una noticia ni un JSON listo para ejecutar. Sustituir los campos por evidencia real revisada y la fecha editorial actual.
+
+```json
+{
+  "proposal_id": "id-unico-de-propuesta",
+  "expected_editorial_at": "CORTE_EDITORIAL_UTC",
+  "reviewed_at": "FECHA_REVISION_UTC",
+  "reviewed_by": "Nombre del revisor",
+  "changes": [
+    {
+      "player_id": "ID_EXISTENTE",
+      "expected_status": "rumor",
+      "status": "negociacion",
+      "contradiction": false,
+      "note": "Síntesis revisada del cambio material",
+      "evidence": {
+        "kind": "reported_negotiation",
+        "source": "Medio identificable",
+        "reporter": "Autor o periodista identificable",
+        "url": "URL_HTTPS_ARTICULO_ORIGINAL",
+        "published_at": "FECHA_PUBLICACION_UTC",
+        "title": "Titular original",
+        "summary": "Síntesis propia de la evidencia"
+      }
+    }
+  ]
+}
+```
+
+Fechas en UTC con segundos (`AAAA-MM-DDTHH:MM:SSZ`). Un cambio debe corresponder al estado previo y a un corte editorial exacto; si otra propuesta se fusiona primero, generar nuevamente la propuesta. No se aceptan cambios repetidos del mismo jugador, actualizaciones sin cambio de estado o contradicción, ni regresiones de continuidad confirmada a rumores de ingreso.
+
+Estados y tipo de evidencia:
+
+| Estado | Tipo requerido |
+|---|---|
+| rumor | reported_rumor |
+| negociacion, renovacion_pendiente | reported_negotiation |
+| acuerdo | reported_agreement |
+| oficial, renovacion_oficial, salida_oficial | official_announcement |
+| salida_reportada | reported_departure |
+| descartado | verified_discard |
+
+Las oficializaciones requieren enlace concreto a un comunicado de Cruzados (`/news/detail/...`) o publicación en su cuenta oficial de X; una nota de prensa que afirma que alguien firmó no basta. La validación de URL y esquema no certifica la autenticidad o el contenido del artículo: la revisión previa debe comprobarlo. Mantener la bandera de contradicción cuando las fuentes discrepen; no usarla para afirmar un estado oficial.
+
+Para jugadores desconocidos se requiere `expected_status: null` y objeto `new_player` con `name`, `roles`, `ranks` (por rol, 1–100), `nationality`, `age_group`, `aliases`. No convertir retornos o juveniles en plantel confirmado por una mención. Las preferencias tácticas de los jugadores existentes no se modifican al cambiar su estado. Opcionalmente incluir `needs` como lista de objetos `{"role":"CD","note":"Necesidad revisada"}` cuando cambien las posiciones por reforzar.
+
+Uso local: `python scripts/apply_editorial.py --check` para verificar el estado; `python scripts/apply_editorial.py --proposal propuesta.json` para previsualizar. Con `--apply` escribe `data/editorial.json`, `public/snapshot.js` y `data/editorial_proposals/<id>.json`. Los archivos se escriben individualmente; validar y versionar juntos antes de fusionar. No modificar la migración 0002 desplegada. Las pruebas de regresión usan un fixture histórico inmutable para no bloquear cambios reales de plantel.
+
+El despliegue existente publica la formación actualizada al fusionar el PR a main. No hace falta otro servicio, secreto ni modelo de IA. El seguimiento horario externo podrá alimentar propuestas revisadas en un paso posterior; v0.7 no lo conecta ni lo autoriza por sí solo. Deshabilitar Ingest RSS si se quiere detener la detección automática.
 
 ## Seguridad
 Las escrituras requieren tokens separados. El API de ingesta valida esquema y nunca cambia estados. SQL parametrizado. La interfaz usa textContent y valida destinos externos. Los secretos permanecen exclusivamente en el gestor de secretos. El API público solo lee datos de fútbol públicos. No incluir información personal ni credenciales en el repo.
 
 ## Limitaciones actuales
-- Verificado en entorno local con pruebas del motor, SQLite y parser RSS; el despliegue remoto y los feeds reales requieren acceso a cuentas e internet. El snapshot es estático hasta que se conecte D1.
+- Las pruebas locales cubren motor, SQLite, ingesta, clasificación, validación editorial y API simulada. Los workflows y la sincronización remota se validan en GitHub y Cloudflare; un snapshot estático se usa si la API no responde.
 - Los indicios de prensa se detectan por palabras clave, no son verificación. Incorporaciones desconocidas requieren revisión y alta editorial.
 - No se incluye scoring estadístico de rendimiento ni presupuestos; los ranks expresan una hipótesis táctica revisable.
 - Se recomienda evolucionar a TypeScript/React una vez aprobada la maqueta y antes de publicar como versión 1.0.

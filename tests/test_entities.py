@@ -17,7 +17,7 @@ NEW = "2026-12-27T00:00:00Z"
 
 class TestEntities(unittest.TestCase):
     def setUp(self):
-        self.data = json.loads((ROOT / "data/editorial.json").read_text(encoding="utf-8"))
+        self.data = json.loads((ROOT / "tests/fixtures/editorial_baseline.json").read_text(encoding="utf-8"))
         self.players = self.data["players"]
         self.cutoff = self.data["editorial_at"]
 

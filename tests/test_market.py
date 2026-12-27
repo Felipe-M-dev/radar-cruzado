@@ -17,7 +17,7 @@ OLD = "2026-12-26T22:55:00Z"
 
 class TestMarket(unittest.TestCase):
     def setUp(self):
-        self.players = json.loads((ROOT / "data/editorial.json").read_text(encoding="utf-8"))["players"]
+        self.players = json.loads((ROOT / "tests/fixtures/editorial_baseline.json").read_text(encoding="utf-8"))["players"]
         self.by_id = {p["id"]: p for p in self.players}
 
     def test_negation_and_offer(self):

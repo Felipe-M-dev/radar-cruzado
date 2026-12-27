@@ -21,7 +21,7 @@ WP = {"kind": "wordpress", "source": "Cruzados", "allowed_hosts": ["cruzados.cl"
 
 class TestEnrichment(unittest.TestCase):
     def setUp(self):
-        self.editorial = json.loads((ROOT / "data/editorial.json").read_text(encoding="utf-8"))
+        self.editorial = json.loads((ROOT / "tests/fixtures/editorial_baseline.json").read_text(encoding="utf-8"))
         self.players = self.editorial["players"]
 
     def article(self, title="Cruzados anuncia un refuerzo", **fields):

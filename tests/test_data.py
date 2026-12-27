@@ -15,7 +15,7 @@ WP = {"kind": "wordpress", "source": "Cruzados", "allowed_hosts": ["cruzados.cl"
 
 class TestData(unittest.TestCase):
     def setUp(self):
-        self.data = json.loads((ROOT / "data/editorial.json").read_text(encoding="utf-8"))
+        self.data = json.loads((ROOT / "tests/fixtures/editorial_baseline.json").read_text(encoding="utf-8"))
 
     def test_migrations(self):
         # The seed migration is immutable. Editorial updates may add rows
@@ -32,10 +32,11 @@ class TestData(unittest.TestCase):
         db.close()
 
     def test_unique(self):
+        live = json.loads((ROOT / "data/editorial.json").read_text(encoding="utf-8"))
         for key in ("players", "events", "news"):
-            self.assertEqual(len({x["id"] for x in self.data[key]}), len(self.data[key]))
-        player_ids = {p["id"] for p in self.data["players"]}
-        self.assertTrue(all(e["player_id"] in player_ids for e in self.data["events"]))
+            self.assertEqual(len({x["id"] for x in live[key]}), len(live[key]))
+        player_ids = {p["id"] for p in live["players"]}
+        self.assertTrue(all(e["player_id"] in player_ids for e in live["events"]))
 
     def test_rss_dedup(self):
         item = "<item><title>La UC cierra acuerdo por Vicente Reyes - Cooperativa</title><link>https://news.google.com/rss/articles/test</link><pubDate>Sat, 26 Dec 2026 19:09:00 GMT</pubDate><source>Cooperativa</source></item>"

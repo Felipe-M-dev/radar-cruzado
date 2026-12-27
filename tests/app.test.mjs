@@ -1,0 +1,76 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const seed=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
+class Element {
+  constructor(tag='div'){this.tagName=tag;this.children=[];this.dataset={};this.attrs={};this.style={};this.hidden=false;this.open=false;this.value='';this.className='';this._text='';this.listeners={};}
+  set textContent(s){this._text=String(s);this.children=[]}
+  get textContent(){return this._text+this.children.map(c=>c.textContent).join('')}
+  append(...children){this.children.push(...children)}
+  replaceChildren(...children){this._text='';this.children=children}
+  setAttribute(k,v){this.attrs[k]=String(v)}
+  removeAttribute(k){delete this.attrs[k]}
+  getAttribute(k){return this.attrs[k]}
+  addEventListener(k,fn){this.listeners[k]=fn}
+  showModal(){this.open=true}
+  close(){this.open=false}
+  get classList(){return {toggle:(c,yes)=>{const classes=new Set(this.className.split(/\s+/).filter(Boolean));if(yes)classes.add(c);else classes.delete(c);this.className=[...classes].join(' ')}}}
+}
+const walk=(node,fn)=>[...(fn(node)?[node]:[]),...node.children.flatMap(n=>walk(n,fn))];
+const byClass=(node,c)=>walk(node,n=>n.className.split(/\s+/).includes(c));
+
+test('frontend renders seed and responds to formation, market, news and details controls',async()=>{
+  const ids=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
+  assert.equal(Object.keys(ids).length,[...html.matchAll(/id="([^"]+)"/g)].length);
+  for(const id of ['player-search','status-filter','role-filter','news-filter'])ids[id].value=id==='player-search'?'':id==='news-filter'?'editorial':'all';
+  const groups={};
+  for(const key of ['mode','view','news','stat-filter']){
+    groups['[data-'+key+']']=[...html.matchAll(new RegExp('data-'+key+'="([^"]+)"','g'))].map(m=>{
+      const b=new Element('button');b.dataset[key==='stat-filter'?'statFilter':key]=m[1];return b;
+    });
+  }
+  groups['.nav nav a']=[];
+  globalThis.document={getElementById:id=>ids[id],createElement:tag=>new Element(tag),createTextNode:s=>{const n=new Element('#text');n.textContent=s;return n},querySelectorAll:s=>groups[s]||[]};
+  globalThis.window={RADAR_SEED:seed,addEventListener:()=>{}};
+  globalThis.location={hash:''};
+  globalThis.fetch=async()=>({ok:false});
+  const timer=globalThis.setInterval;globalThis.setInterval=()=>0;
+  try{
+    await import('../public/app.mjs');
+    await Promise.resolve();
+    assert.equal(ids['count-official'].textContent,'2');
+    assert.equal(byClass(ids['pitch-players'],'marker').length,11);
+    assert.equal(ids['pending-count'].textContent,'6');
+    assert.match(ids.pending.textContent,/Vicente Reyes/);
+    assert.match(ids.pending.textContent,/González Metilli/);
+    assert.match(ids.pending.textContent,/Once proyectado/);
+    assert.match(ids['next-match'].textContent,/Fecha y hora por confirmar/);
+    assert.equal(byClass(ids['pitch-players'],'shirt').find(x=>x.textContent==='9')?.textContent,'9');
+    const mcd=byClass(ids['pitch-players'],'marker').find(n=>n.dataset.role==='MCD');
+    assert.match(mcd.textContent,/Pablo Ruiz/);
+    groups['[data-view]'].find(b=>b.dataset.view==='list').onclick();
+    assert.equal(ids.pitch.hidden,true);assert.equal(ids['position-list'].hidden,false);
+    assert.equal(byClass(ids['position-list'],'position-row').length,11);
+    groups['[data-mode]'].find(b=>b.dataset.mode==='confirmed').onclick();
+    assert.doesNotMatch(ids['position-list'].textContent,/Pablo Ruiz/);
+    groups['[data-view]'].find(b=>b.dataset.view==='once').onclick();
+    assert.match(ids.pitch.className,/compact/);assert.equal(ids.pitch.hidden,false);
+    groups['[data-stat-filter]'].find(b=>b.dataset.statFilter==='oficial').onclick();
+    assert.equal(ids['player-table'].children.length,2);assert.equal(location.hash,'mercado');
+    ids['reset-players'].onclick();assert.equal(ids['player-table'].children.length,12);
+    ids['more-players'].onclick();assert.equal(ids['player-table'].children.length,24);
+    ids['player-search'].value='pablo';ids['player-search'].listeners.input();
+    assert.equal(ids['player-table'].children.length,1);
+    byClass(ids['player-table'],'player-link')[0].onclick();assert.equal(ids.details.open,true);
+    assert.match(ids['detail-body'].textContent,/Pablo Ruiz/);
+    assert.match(ids['detail-body'].textContent,/Ficha del jugador/);
+    assert.match(ids['detail-body'].textContent,/Estadísticas UC · 2027/);
+    assert.equal(byClass(ids['detail-body'],'profile-stat').length,7);
+    ids['close-dialog'].onclick();assert.equal(ids.details.open,false);
+    groups['[data-news]'].find(b=>b.dataset.news==='all').onclick();
+    assert.equal(byClass(ids['news-list'],'news-card').length,9);
+    assert.match(ids.sync.textContent,/Demostración/);
+  }finally{globalThis.setInterval=timer}
+});

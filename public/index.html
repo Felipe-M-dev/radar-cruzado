@@ -1,11 +1,123 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Mercado cruzado: noticias, seguimiento de fichajes y plantilla proyectada de Universidad Católica."><title>Radar Cruzado | Mercado UC 2027</title><link rel="stylesheet" href="styles.css"></head>
-<body><header class="nav"><a class="brand" href="#"><span class="logo" aria-hidden="true">RC</span><span>RADAR<span class="blue">CRUZADO</span><small>Mercado UC · 2027</small></span></a><nav><a href="#plantilla">Plantilla</a><a href="#mercado">Mercado</a><a href="#noticias">Noticias</a></nav><span id="sync" class="sync"><i></i> Cargando</span></header>
-<main><section class="hero"><div><div class="eyebrow"><span></span> UNIVERSIDAD CATÓLICA · TEMPORADA 2027</div><h1>El futuro de <em>La Franja.</em></h1><p>Fichajes, negociaciones y once ideal en un solo lugar.</p></div><div class="season"><span>Mercado de verano</span><strong>2027</strong><small id="updated">Actualizando información…</small></div></section>
-<section class="stats" aria-label="Estado del mercado"><div><span class="stat-icon official">✓</span><small>Refuerzos oficiales</small><strong id="count-official">—</strong></div><div><span class="stat-icon agreement">↗</span><small>Acuerdos pendientes</small><strong id="count-agree">—</strong></div><div><span class="stat-icon rumor">◎</span><small>Negociaciones / rumores</small><strong id="count-rumor">—</strong></div><div><span class="stat-icon squad">▦</span><small>Plantel vigente + altas</small><strong id="count-roster">—</strong></div></section>
-<div class="content"><section class="panel formation" id="plantilla"><div class="panel-title"><div><h2>Once ideal</h2><p>4-3-3 · Cristián Pellerano</p></div><span class="formation-label">4–3–3</span></div><div class="seg" role="group" aria-label="Composición de plantilla"><button data-mode="confirmed">Vigente/oficial</button><button data-mode="projected" class="active">Proyección</button><button data-mode="rumors">Con rumores</button></div><div class="pitch" id="pitch" aria-label="Formación en cancha"><div class="area top"></div><div class="area small top"></div><div class="area bottom"></div><div class="area small bottom"></div><div class="midline"></div><div class="circle"></div></div><div class="pitch-legend"><span><i class="dot current"></i> Vigente / oficial</span><span><i class="dot agreement"></i> Acuerdo</span><span><i class="dot rumor"></i> Negociación / rumor</span><span><i class="dot academy"></i> Cantera</span></div><p id="formation-note" class="muted"></p><div class="subsection"><h3>Banca · plantel vigente / oficial <span id="bench-count"></span></h3><div id="bench" class="chips"></div></div><div class="subsection" id="pending-section"><h3>Alternativas no oficializadas <span id="pending-count"></span></h3><div id="pending" class="chips"></div></div><div class="subsection"><h3>Cantera · por definir <span id="academy-count"></span></h3><div id="academy" class="chips"></div></div></section>
-<aside class="right"><section class="panel focus"><div class="panel-title"><h2>Radar de fichajes</h2><span class="subtle">Seguimiento</span></div><div id="focus"></div></section><section class="panel"><div class="panel-title"><h2>Por reforzar</h2></div><div id="needs"></div></section><section class="panel reality"><h3>Verificación editorial</h3><p>Las noticias detectadas automáticamente son indicios. Solo una fuente revisada cambia el estado oficial del jugador.</p><a href="#mercado">Ver estados →</a></section></aside></div>
-<section class="panel market" id="mercado"><div class="panel-title"><div><h2>Plantel y mercado</h2><p>Explora jugadores, estados y fuentes verificadas.</p></div></div><div class="filters"><input type="search" id="player-search" placeholder="Buscar jugador…" aria-label="Buscar jugador"><select id="status-filter" aria-label="Filtrar estado"><option value="all">Todos los estados</option></select><select id="role-filter" aria-label="Filtrar posición"><option value="all">Todas las posiciones</option></select></div><div class="table-wrap"><table><thead><tr><th>Jugador</th><th>Posición</th><th>Estado</th><th>Fuente</th></tr></thead><tbody id="player-table"></tbody></table></div></section>
-<section class="panel news" id="noticias"><div class="panel-title"><div><h2>Últimas noticias</h2><p>Fuentes enlazadas · sin republicar artículos completos.</p></div><select id="news-filter" aria-label="Filtrar noticias"><option value="all">Todas las noticias</option><option value="editorial">Revisadas</option><option value="feed">Detectadas</option><option value="review">Posibles novedades</option><option value="unresolved">Sin resolver</option><option value="names">Nombres por revisar</option><option value="historical">Anteriores al corte</option><option value="outside">Fuera de alcance</option></select></div><div id="news-list" class="news-grid"></div></section></main>
-<footer><strong>RADAR CRUZADO</strong> · Proyecto independiente de portafolio. No afiliado a Cruzados SADP. <span id="footer-date"></span></footer>
-<dialog id="details"><button id="close-dialog" aria-label="Cerrar detalle">×</button><div id="detail-body"></div></dialog><script src="snapshot.js"></script><script type="module" src="app.mjs"></script></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1b32">
+  <meta name="description" content="Radar Cruzado: noticias, fichajes y plantel proyectado de Universidad Católica.">
+  <title>Radar Cruzado | Mercado UC 2027</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#plantilla">Ir a la plantilla</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio" aria-label="Radar Cruzado, inicio">
+        <img class="logo" src="favicon.png" alt="" width="40" height="40">
+        <span>RADAR<span class="blue">CRUZADO</span><small>Mercado UC · 2027</small></span>
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#plantilla">Plantilla</a>
+        <a href="#mercado">Mercado</a>
+        <a href="#noticias">Noticias</a>
+      </nav>
+      <span id="sync" class="sync" role="status" aria-live="polite"><i></i> Cargando</span>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow">UNIVERSIDAD CATÓLICA · TEMPORADA 2027</p>
+        <h1 id="headline">El futuro de <em>La Franja.</em></h1>
+        <p>El mercado cruzado, jugador por jugador.</p>
+      </div>
+      <div class="season">
+        <span>Corte editorial</span>
+        <strong id="updated">Consultando…</strong>
+        <small id="ingestion-date">Ingesta: consultando…</small>
+      </div>
+    </section>
+    <section class="stats" aria-label="Estado del mercado">
+      <button type="button" data-stat-filter="oficial"><span class="stat-icon official">✓</span><span class="stat-copy"><small>Refuerzos oficiales</small><strong id="count-official">—</strong></span><span class="stat-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" data-stat-filter="acuerdo"><span class="stat-icon agreement">↗</span><span class="stat-copy"><small>Acuerdos pendientes</small><strong id="count-agree">—</strong></span><span class="stat-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" data-stat-filter="group-rumors"><span class="stat-icon rumor">◎</span><span class="stat-copy"><small>Negociaciones y rumores</small><strong id="count-rumor">—</strong></span><span class="stat-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" data-stat-filter="group-confirmed"><span class="stat-icon squad">▦</span><span class="stat-copy"><small>Plantel vigente + altas</small><strong id="count-roster">—</strong></span><span class="stat-arrow" aria-hidden="true">↗</span></button>
+    </section>
+    <div class="content">
+      <section class="panel formation" id="plantilla" aria-labelledby="formation-heading">
+        <div class="panel-title">
+          <div><h2 id="formation-heading">Once ideal</h2><p>Cristián Pellerano · proyección editorial</p></div>
+          <span class="formation-label">4–3–3</span>
+        </div>
+        <div class="seg modes" role="group" aria-label="Jugadores incluidos en la proyección">
+          <button type="button" data-mode="confirmed" aria-pressed="false">Vigente / oficial</button>
+          <button type="button" data-mode="projected" class="active" aria-pressed="true">Proyección</button>
+          <button type="button" data-mode="rumors" aria-pressed="false">Con rumores</button>
+        </div>
+        <div class="formation-toolbar">
+          <span id="lineup-summary" class="muted" aria-live="polite"></span>
+          <div class="seg views" role="group" aria-label="Vista de la formación">
+            <button type="button" data-view="depth" aria-pressed="true" class="active">Profundidad</button>
+            <button type="button" data-view="once" aria-pressed="false">Once</button>
+            <button type="button" data-view="list" aria-pressed="false">Lista</button>
+          </div>
+        </div>
+        <div class="pitch" id="pitch" aria-label="Formación en cancha">
+          <div class="field-lines" aria-hidden="true">
+            <div class="area top"></div><div class="area small top"></div>
+            <div class="area bottom"></div><div class="area small bottom"></div>
+            <div class="midline"></div><div class="circle"></div>
+          </div>
+          <div id="pitch-players" class="pitch-players"></div>
+        </div>
+        <div id="position-list" class="position-list" hidden aria-label="Plantilla agrupada por posición"></div>
+        <div class="pitch-legend"><span><i class="dot current"></i> Vigente / oficial</span><span><i class="dot agreement"></i> Acuerdo</span><span><i class="dot rumor"></i> Negociación / rumor</span><span><i class="dot academy"></i> Cantera</span></div>
+        <p id="formation-note" class="muted"></p>
+        <p class="muted number-note">Dorsales de referencia 2026; — = sin número confirmado. Los dorsales 2027 se actualizarán al oficializarse.</p>
+        <div class="subsection"><h3>Banca · vigente / oficial <span id="bench-count" class="count"></span></h3><div id="bench" class="chips"></div></div>
+        <div class="subsection" id="pending-section"><h3>Alternativas no oficializadas <span id="pending-count" class="count"></span></h3><p class="muted">Incluye todos los acuerdos, negociaciones y renovaciones pendientes, incluso los del once proyectado.</p><div id="pending" class="chips"></div></div>
+        <div class="subsection"><h3>Cantera · por definir <span id="academy-count" class="count"></span></h3><div id="academy" class="chips"></div></div>
+      </section>
+      <aside class="right">
+        <section class="panel match-panel" aria-labelledby="match-heading"><div class="panel-title"><h2 id="match-heading">Próximo partido</h2></div><div id="next-match"></div></section>
+        <section class="panel focus" aria-labelledby="radar-heading"><div class="panel-title"><h2 id="radar-heading">Radar de fichajes</h2><span id="focus-count" class="count"></span></div><div id="focus"></div></section>
+        <section class="panel needs-panel"><div class="panel-title"><h2>Por reforzar</h2></div><div id="needs"></div></section>
+        <section class="panel reality"><h3>Estados verificables</h3><p>Las noticias detectadas son indicios. Una incorporación solo pasa al plantel oficial después de revisar la fuente y publicar el cambio editorial.</p><a href="#noticias">Ver noticias y fuentes</a></section>
+      </aside>
+    </div>
+    <section class="panel market" id="mercado" aria-labelledby="market-heading">
+      <div class="panel-title"><div><h2 id="market-heading">Plantel y mercado</h2><p>Jugadores, posiciones y evidencia del estado.</p></div><span id="player-count" class="count" aria-live="polite">—</span></div>
+      <div class="filters">
+        <input type="search" id="player-search" placeholder="Buscar jugador…" aria-label="Buscar jugador">
+        <select id="status-filter" aria-label="Filtrar estado"><option value="all">Todos los estados</option><option value="group-confirmed">Plantel vigente + altas</option><option value="group-rumors">Negociaciones y rumores</option></select>
+        <select id="role-filter" aria-label="Filtrar posición"><option value="all">Todas las posiciones</option></select>
+        <button id="reset-players" type="button" class="secondary">Limpiar filtros</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th scope="col">Jugador</th><th scope="col">Posición</th><th scope="col">Estado</th><th scope="col">Fuente</th></tr></thead><tbody id="player-table"></tbody></table>
+      </div>
+      <div class="show-more"><span id="player-progress" class="muted"></span><button id="more-players" type="button" class="secondary" hidden>Mostrar más jugadores</button></div>
+    </section>
+    <section class="panel news" id="noticias" aria-labelledby="news-heading">
+      <div class="panel-title"><div><h2 id="news-heading">Últimas noticias</h2><p>Revisión editorial y detección automática.</p></div><span id="news-count" class="count" aria-live="polite">—</span></div>
+      <div class="news-controls">
+        <div class="seg news-tabs" role="group" aria-label="Tipo de noticias">
+          <button type="button" data-news="editorial" class="active" aria-pressed="true">Revisadas</button>
+          <button type="button" data-news="review" aria-pressed="false">Por revisar <span id="review-count"></span></button>
+          <button type="button" data-news="all" aria-pressed="false">Todas</button>
+        </div>
+        <select id="news-filter" aria-label="Filtrar noticias">
+          <option value="all">Todas las noticias</option><option value="editorial" selected>Revisadas</option><option value="feed">Detectadas</option><option value="review">Posibles novedades</option><option value="unresolved">Sin resolver</option><option value="names">Nombres por revisar</option><option value="historical">Anteriores al corte</option><option value="outside">Fuera de alcance</option>
+        </select>
+      </div>
+      <div id="news-list" class="news-grid"></div>
+      <div class="show-more"><span id="news-progress" class="muted"></span><button id="more-news" type="button" class="secondary" hidden>Mostrar más noticias</button></div>
+    </section>
+  </main>
+  <footer><strong>RADAR CRUZADO</strong><span>Proyecto independiente de portafolio. No afiliado a Cruzados SADP.</span><span id="footer-date"></span><a href="https://github.com/Felipe-M-dev/radar-cruzado" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a></footer>
+  <dialog id="details" aria-labelledby="detail-title"><button id="close-dialog" aria-label="Cerrar detalle" type="button">×</button><div id="detail-body"></div></dialog>
+  <script src="snapshot.js"></script>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

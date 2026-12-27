@@ -1,10 +1,12 @@
 import {lineup,statuses,official,slots} from './engine.mjs';
-let state=window.RADAR_SEED, mode='projected';
+import {sportingData} from './sports-data.mjs';
+import {pendingOverview,profileFor,statsFor,fixtureFor} from './sports.mjs';
+import {formationRows,positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
+let state=window.RADAR_SEED, mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
 const $=id=>document.getElementById(id);
-const el=(tag, cls='', str='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=str;return n};
+const el=(tag,cls='',str='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=str;return n};
 const clear=n=>n.replaceChildren();
 const date=s=>{if(!s)return 'Sin ejecución';try{return new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Santiago'}).format(new Date(s))}catch{return s}};
-const norm=s=>String(s||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 const badge=s=>el('span','status '+s,statuses[s]||'Por revisar');
 function link(url,label='Ver fuente ↗'){const a=el('a','',label);try{let u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')return el('span','','Sin fuente');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{return el('span','','Sin fuente')}return a}
 function short(name){const parts=name.split(' ');if(parts.length<=2)return name;return parts[0][0]+'. '+parts.slice(1).join(' ')}
@@ -14,9 +16,9 @@ function render(){
   $('count-agree').textContent=p.filter(x=>x.status==='acuerdo').length;
   $('count-rumor').textContent=p.filter(x=>['negociacion','rumor'].includes(x.status)).length;
   $('count-roster').textContent=p.filter(official).length;
-  $('updated').textContent='Estados revisados · '+date(state.editorial_at);
+  $('updated').textContent=date(state.editorial_at);
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
-  renderFormation();renderFocus();renderTable();renderNews();
+  renderFormation();renderFocus();renderTable();renderNews();renderFixture();
 }
 function formationStatus(p){
   if(p.contradiction&&['negociacion','rumor'].includes(p.status))return 'Sondeo / neg. · versiones cruzadas';
@@ -25,48 +27,98 @@ function formationStatus(p){
   if(p.status==='renovacion_pendiente')return 'Renovación pendiente';
   return statuses[p.status]||'Por revisar';
 }
+function playerButton(p,role,type='main'){
+  const isMain=type==='main', b=el('button',isMain?'marker-main':'alternative '+p.status);
+  const label=p?formationStatus(p)+(p.age_group?' · '+p.age_group:''):'Sin alternativa';
+  b.type='button';b.title=p?p.name+' · '+label:role+' sin alternativa';b.setAttribute('aria-label',b.title);
+  if(isMain){
+    const bio=p?profileFor(p):null;
+    const shirt=el('span','shirt',bio?.dorsal==null?'—':String(bio.dorsal));
+    shirt.title=bio?.dorsalStatus==='reference'?'Dorsal 2026 de referencia':bio?.dorsalStatus==='confirmed'?'Dorsal confirmado 2027':'Dorsal 2027 por confirmar';
+    if(bio?.dorsalStatus==='reference')shirt.className+=' reference-number';
+    if(bio?.dorsal==null)shirt.className+=' unknown-number';
+    const name=el('strong','');name.append(el('span','role-in-name',role),el('span','',p?short(p.name):'Vacante'));
+    b.append(shirt,name);
+    if(p&&!official(p))b.append(el('small','starter-status',formationStatus(p)));
+  }else b.append(el('span','alternative-name',role+' · '+short(p.name)),el('small','alternative-status',label));
+  if(p)b.onclick=()=>detail(p);else b.disabled=true;
+  return b;
+}
 function renderFormation(){
-  $('pitch').querySelectorAll('.marker').forEach(x=>x.remove());
-  const l=lineup(state.players,mode);
-  const needs=new Set((state.needs||[]).map(n=>n.role));
-  for(const slot of l.starters){
-    const p=slot.player,type=!p?'empty':p.status==='acuerdo'?'agreement':!official(p)?'negotiation':'confirmed';
-    const m=el('div','marker '+type);m.style.left=slot.x+'%';m.style.top=slot.y+'%';
-    const main=el('button','marker-main');main.type='button';main.title=p?p.name+' · '+formationStatus(p):slot.role+' sin alternativa';main.setAttribute('aria-label',main.title);
-    main.append(el('span','shirt',slot.role),el('strong','',p?short(p.name):'Vacante'));
-    if(p&&!official(p))main.append(el('small','starter-status',formationStatus(p)));
-    if(p)main.addEventListener('click',()=>detail(p));else main.disabled=true;
-    m.append(main);
-    if(needs.has(slot.role))m.append(el('span','need-tag','Por reforzar'));
-    for(const alt of l.alternatives[slot.role]){
-      const b=el('button','alternative '+alt.status);b.type='button';
-      const label=formationStatus(alt)+(alt.age_group?' · '+alt.age_group:'');
-      b.title=alt.name+' · '+label;b.setAttribute('aria-label',b.title);
-      b.append(el('span','alternative-name',short(alt.name)),el('small','alternative-status',label));
-      b.onclick=()=>detail(alt);m.append(b);
+  const l=lineup(state.players,mode),needs=new Set((state.needs||[]).map(n=>n.role));
+  const pitch=$('pitch'),nodes=$('pitch-players'),list=$('position-list');
+  pitch.hidden=view==='list';list.hidden=view!=='list';pitch.classList.toggle('compact',view==='once');
+  clear(nodes);clear(list);
+  const byRole=Object.fromEntries(l.starters.map(slot=>[slot.role,slot.player]));
+  for(const row of formationRows){
+    const rowNode=el('div','pitch-row '+row.name);
+    for(const role of row.roles){
+      const p=byRole[role],type=!p?'empty':p.status==='acuerdo'?'agreement':!official(p)?'negotiation':'confirmed';
+      const marker=el('div','marker '+type);marker.dataset.role=role;
+      marker.append(playerButton(p,role));
+      if(needs.has(role))marker.append(el('span','need-tag','Por reforzar'));
+      for(const alt of l.alternatives[role])marker.append(playerButton(alt,role,'alt'));
+      rowNode.append(marker);
+      const position=el('div','position-row'),title=el('div','position-role',role),options=el('div','position-options');
+      title.append(el('small','',positionNames[role]));
+      const add=(player,main=false)=>{
+        const b=el('button',main?'position-main':'position-alt',player?player.name:'Vacante');
+        b.type='button';if(player){b.append(badge(player.status));b.onclick=()=>detail(player)}else b.disabled=true;
+        if(player?.contradiction)b.append(el('span','status claim','Versiones cruzadas'));
+        options.append(b);
+      };
+      add(p,true);
+      if(needs.has(role))options.append(el('span','need-tag','Por reforzar'));
+      for(const alt of l.alternatives[role])add(alt);
+      position.append(title,options);list.append(position);
     }
-    $('pitch').append(m);
+    nodes.append(rowNode);
   }
-  const label=mode==='confirmed'?'Solo plantel vigente y altas oficiales. La continuidad vigente no equivale a inscripción definitiva.':mode==='projected'?'El once incluye acuerdos reportados; las negociaciones y rumores son solo alternativas.':'El once puede incluir negociaciones, rumores y renovaciones pendientes.';
-  $('formation-note').textContent=label+' Hasta dos alternativas por puesto según preferencia editorial. No es una alineación oficial.';
+  const count=projectedSummary(l.starters);
+  $('lineup-summary').textContent=count.confirmed+' vigentes/oficiales · '+count.pending+' pendientes'+(count.vacant?' · '+count.vacant+' vacantes':'');
+  const label=mode==='confirmed'?'Solo plantel vigente y altas oficiales; no equivale a inscripción definitiva.':mode==='projected'?'Incluye acuerdos reportados. Negociaciones y rumores solo como alternativas.':'Puede incluir negociaciones, rumores y renovaciones pendientes.';
+  $('formation-note').textContent=label+(view==='once'?' Vista Once: alternativas ocultas.':' Hasta dos alternativas por puesto.')+' No es una alineación oficial.';
   renderChips('bench',l.bench,'bench-count');
-  $('pending-section').hidden=mode==='confirmed';
-  renderChips('pending',l.pending,'pending-count',true);
+  $('pending-section').hidden=false;
+  renderChips('pending',pendingOverview(state.players,l.starters),'pending-count',true);
   renderChips('academy',l.cantera,'academy-count');
 }
 function renderChips(id,players,count,showStatus=false){
   const node=$(id);clear(node);$(count).textContent=players.length;
   players.forEach(p=>{
-    const b=el('button','chip');b.type='button';
-    b.append(el('b','',p.roles[0]),el('span','',p.name));
+    const b=el('button','chip');b.type='button';b.append(el('b','',p.roles[0]),el('span','',p.name));
     if(p.age_group)b.append(el('small','',p.age_group));
-    if(showStatus){const flag=badge(p.status);flag.textContent=formationStatus(p);b.append(flag)}
+    if(showStatus){const flag=badge(p.status);flag.textContent=formationStatus(p);b.append(flag);if(p.inProjectedXI)b.append(el('small','projected-xi','Once proyectado'))}
     b.onclick=()=>detail(p);node.append(b);
   });
   if(!players.length)node.append(el('span','muted','Sin jugadores'));
 }
-function renderFocus(){let n=$('focus');clear(n);state.players.filter(p=>!official(p)&&p.status!=='cantera').sort((a,b)=>({acuerdo:0,negociacion:1,rumor:2,renovacion_pendiente:3,salida_reportada:4}[a.status]??9)-({acuerdo:0,negociacion:1,rumor:2,renovacion_pendiente:3,salida_reportada:4}[b.status]??9)).forEach(p=>{const item=el('div','focus-item');item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label','Detalles de '+p.name);let inner=el('div');inner.append(el('h4','',p.name),el('p','',p.roles.join(' / ')+(p.contradiction?' · versiones cruzadas':'')));item.append(el('div','avatar',p.name.split(' ').map(a=>a[0]).slice(0,2).join('')),inner,badge(p.status));item.onclick=()=>detail(p);item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detail(p)}};n.append(item)});n=$('needs');clear(n);(state.needs||[]).forEach(p=>{let row=el('div','need');row.append(el('b','',p.role),el('span','',p.note));n.append(row)})}
-function renderTable(){let t=$('player-table');clear(t);const q=norm($('player-search').value),status=$('status-filter').value,role=$('role-filter').value;const p=state.players.filter(p=>norm(p.name).includes(q)&&(status==='all'||p.status===status)&&(role==='all'||p.roles.includes(role)));for(const row of p){const tr=el('tr'),nm=el('td'),b=el('button','player-link',row.name+(row.age_group?' · '+row.age_group:''));b.onclick=()=>detail(row);nm.append(b);const st=el('td');st.append(badge(row.status));const td=el('td');td.append(link(row.source_url));tr.append(nm,el('td','',row.roles.join(' / ')),st,td);t.append(tr)}if(!p.length){let r=el('tr');let c=el('td','empty-state','No hay jugadores con esos filtros.');c.colSpan=4;r.append(c);t.append(r)}}
+function renderFocus(){
+  let n=$('focus');clear(n);
+  const focus=state.players.filter(p=>!official(p)&&p.status!=='cantera').sort((a,b)=>({acuerdo:0,negociacion:1,rumor:2,renovacion_pendiente:3,salida_reportada:4}[a.status]??9)-({acuerdo:0,negociacion:1,rumor:2,renovacion_pendiente:3,salida_reportada:4}[b.status]??9));
+  $('focus-count').textContent=focus.length;
+  for(const p of focus){
+    const item=el('button','focus-item');item.type='button';item.setAttribute('aria-label','Detalles de '+p.name);
+    let inner=el('span');inner.append(el('span','focus-name',p.name),el('span','focus-role',p.roles.join(' / ')+(p.contradiction?' · versiones cruzadas':'')));
+    item.append(el('span','avatar',p.name.split(' ').map(a=>a[0]).slice(0,2).join('')),inner,badge(p.status));item.onclick=()=>detail(p);n.append(item);
+  }
+  if(!focus.length)n.append(el('p','muted','Sin fichajes pendientes de seguimiento.'));
+  n=$('needs');clear(n);(state.needs||[]).forEach(p=>{let row=el('div','need');row.append(el('b','',p.role),el('span','',p.note));n.append(row)});
+  if(!state.needs?.length)n.append(el('p','muted','Sin posiciones pendientes.'));
+}
+function renderTable(){
+  const t=$('player-table');clear(t);
+  const p=filterPlayers(state.players,$('player-search').value,$('status-filter').value,$('role-filter').value),info=pageInfo(p,playerLimit);
+  $('player-count').textContent=info.count+' jugadores';$('player-progress').textContent=info.count?'Mostrando '+info.visible.length+' de '+info.count:'';$('more-players').hidden=!info.more;
+  for(const row of info.visible){
+    const tr=el('tr'),nm=el('td'),b=el('button','player-link',row.name);b.type='button';
+    if(row.age_group)b.append(el('span','player-age',row.age_group));
+    b.onclick=()=>detail(row);nm.append(b);
+    const st=el('td');st.append(badge(row.status));const td=el('td');td.append(link(row.source_url,'Fuente ↗'));
+    tr.append(nm,el('td','',row.roles.join(' / ')),st,td);t.append(tr);
+  }
+  if(!p.length){let r=el('tr');let c=el('td','empty-state','No hay jugadores con esos filtros.');c.colSpan=4;r.append(c);t.append(r)}
+}
 const claims={
   rumor:'Sondeo / rumor',negociacion:'Posible negociación',acuerdo:'Posible acuerdo',acuerdo_negado:'Acuerdo negado en titular',
   renovacion_pendiente:'Posible renovación pendiente',salida_reportada:'Posible salida',
@@ -107,10 +159,18 @@ function renderNews(){
     (f==='historical'&&s.origin==='feed'&&reviewPriority(s)==='before_cutoff')||
     (f==='outside'&&s.origin==='feed'&&reviewPriority(s)==='out_of_scope'))
     .sort((a,b)=>b.published_at.localeCompare(a.published_at));
-  for(const s of list.slice(0,36)){
+  const info=pageInfo(list,newsLimit);
+  $('news-count').textContent=info.count+' noticias';
+  $('review-count').textContent=state.news.filter(reviewQueue).length;
+  $('news-progress').textContent=info.count?'Mostrando '+info.visible.length+' de '+info.count:'';
+  $('more-news').hidden=!info.more;
+  document.querySelectorAll('[data-news]').forEach(b=>{b.classList.toggle('active',b.dataset.news===f);b.setAttribute('aria-pressed',String(b.dataset.news===f))});
+  for(const s of info.visible){
     const card=el('article','news-card'), meta=el('div','meta');
-    meta.append(el('span','',s.source),el('span','',date(s.published_at)));
+    meta.append(el('span','source',s.source),el('span','',date(s.published_at)));
     card.append(meta,el('h3','',s.title),el('p','',s.summary||'Noticia detectada automáticamente; requiere revisión editorial.'));
+    if(s.origin==='editorial')card.append(el('span','status source-direct','Revisada'));
+    else if(!s.assessment)card.append(el('span','status claim','Detectada · por revisar'));
     if(s.origin==='feed'&&s.assessment){
       const a=s.assessment,k=reviewPriority(s);
       const tags=el('div','news-tags');
@@ -144,9 +204,95 @@ function renderNews(){
   }
   if(!list.length)n.append(el('p','empty-state',f==='review'?'No hay posibles novedades detectadas para revisar.':'No hay noticias en esta categoría.'));
 }
-function detail(p){let n=$('detail-body');clear(n);let meta=el('div','detail-meta');meta.append(badge(p.status),el('span','status',p.roles.join(' / ')),el('span','status',p.nationality));if(p.age_group)meta.append(el('span','status',p.age_group));n.append(el('h2','',p.name),meta,el('p','',p.note),link(p.source_url,'Evidencia del estado ↗'));const h=el('div','history');h.append(el('h3','','Historial'));state.events.filter(e=>e.player_id===p.id).sort((a,b)=>b.occurred_at.localeCompare(a.occurred_at)).forEach(e=>{const q=el('div');q.append(badge(e.status),el('p','',date(e.occurred_at)+' · '+e.note),link(e.source_url));h.append(q)});n.append(h);if(!$('details').open)$('details').showModal()}
-Object.entries(statuses).forEach(([value,label])=>{let e=el('option','',label);e.value=value;$('status-filter').append(e)});slots.forEach(s=>{let e=el('option','',s.role);e.value=s.role;$('role-filter').append(e)});
-document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});renderFormation()}});
-['player-search','status-filter','role-filter'].forEach(id=>$(id).addEventListener(id==='player-search'?'input':'change',renderTable));$('news-filter').onchange=renderNews;$('close-dialog').onclick=()=>$('details').close();$('details').addEventListener('click',e=>{if(e.target===$('details'))$('details').close()});
-render();async function load(){try{const res=await fetch('./api/state',{cache:'no-store'});if(!res.ok)throw Error('API no disponible');const data=await res.json();if(!Array.isArray(data.players)||!data.players.length)throw Error('API sin datos');state=data;render();$('sync').className='sync';$('sync').replaceChildren(el('i'),document.createTextNode(' '+(state.ingestion?.last_checked_at?(state.ingestion.status==='error'?'Error de ingesta: ':state.ingestion.status==='partial'?'Ingesta parcial: ':'Ingesta: ')+date(state.ingestion.last_checked_at):'API conectada · sin ingesta')))}catch{ $('sync').className='sync offline';$('sync').replaceChildren(el('i'),document.createTextNode(' Vista de demostración'));}}
+function renderFixture(){
+  const n=$('next-match');clear(n);
+  const match=fixtureFor();
+  const team=(t)=>{const box=el('div','match-team');if(t?.crest){const img=el('img','team-crest');img.src=t.crest;img.alt='Escudo de '+t.name;box.append(img)}else box.append(el('span','crest-placeholder','?'));box.append(el('strong','',t?.name||'Rival por confirmar'));return box};
+  const row=el('div','match-teams');
+  row.append(team(match?.homeTeam||sportingData.teams.uc),el('span','match-vs','VS'),team(match?.awayTeam));
+  n.append(row);
+  if(match){
+    n.append(el('strong','match-date',date(match.kickoff)),el('p','match-competition',match.competition+(match.venue?' · '+match.venue:'')),link(match.source,'Programación ↗'));
+  }else{
+    n.append(el('strong','match-date','Fecha y hora por confirmar'),el('p','match-competition','Competición por confirmar'),el('p','muted','Sin partido próximo confirmado al '+sportingData.checkedOn+'.'),link(sportingData.calendarSource,'Consultar calendario ↗'));
+  }
+}
+function renderProfile(n,p){
+  const bio=profileFor(p);
+  const fields=el('dl','profile-grid');
+  const nationalities={CL:'Chile',AR:'Argentina',PY:'Paraguay',CO:'Colombia',UY:'Uruguay',BR:'Brasil',EC:'Ecuador',PE:'Perú',VE:'Venezuela',BO:'Bolivia'};
+  const field=(label,value)=>{const item=el('div','profile-field');item.append(el('dt','',label),el('dd','',value??'Por verificar'));fields.append(item)};
+  field('Dorsal 2027',bio.dorsalStatus==='confirmed'?String(bio.dorsal):'Por confirmar');
+  field('Dorsal 2026',bio.previousNumber==null?'Sin registro':String(bio.previousNumber)+' · referencia');
+  field('Posición',p.roles.map(r=>positionNames[r]||r).join(' / '));
+  field('Nacionalidad',nationalities[p.nationality]||p.nationality);
+  field('Nacimiento',bio.birthDate?bio.birthDate.split('-').reverse().join('/'):'Por verificar');
+  field('Edad',bio.age==null?'Por verificar':bio.age+' años');
+  field('Altura',bio.heightCm==null?'Por verificar':bio.heightCm+' cm');
+  field('Peso',bio.weightKg==null?'Por verificar':bio.weightKg+' kg');
+  field('Pie hábil',bio.preferredFoot);
+  field('Contrato',bio.contract);
+  n.append(el('h3','detail-section-title','Ficha del jugador'),fields);
+  if(bio.source)n.append(link(bio.source,'Datos físicos y dorsal de referencia ↗'));
+  const stats=el('div','profile-stats');const season=sportingData.season;
+  for(const stat of statsFor(p)){const item=el('div','profile-stat');item.append(el('strong','',stat.value==null?'—':String(stat.value)),el('span','',stat.label));stats.append(item)}
+  n.append(el('h3','detail-section-title','Estadísticas UC · '+season.year),el('p','muted',season.scope+' · '+(season.status==='not_started'?'Temporada aún no iniciada al '+sportingData.checkedOn:'Datos disponibles de temporada')),stats);
+  if(!official(p))n.append(el('p','muted','La ficha de seguimiento no acredita inscripción en el equipo.'));
+  n.append(el('p','muted','Sin estadísticas de temporadas anteriores en Radar Cruzado.'));
+}
+function detail(p){
+  const n=$('detail-body');clear(n);
+  const title=el('h2','',p.name);title.id='detail-title';
+  const meta=el('div','detail-meta');meta.append(badge(p.status),el('span','status',p.roles.join(' / ')),el('span','status',p.nationality));
+  if(p.age_group)meta.append(el('span','status',p.age_group));
+  if(p.contradiction)meta.append(el('span','status claim','Versiones cruzadas'));
+  n.append(title,meta);renderProfile(n,p);n.append(el('h3','detail-section-title','Mercado de fichajes'),el('p','muted','Estado revisado: '+date(p.updated_at)),el('p','',p.note),link(p.source_url,'Evidencia del estado ↗'));
+  const h=el('div','history');h.append(el('h3','','Historial'));
+  const events=state.events.filter(e=>e.player_id===p.id).sort((a,b)=>b.occurred_at.localeCompare(a.occurred_at));
+  for(const e of events){const q=el('div','history-entry'),time=el('time','',date(e.occurred_at));time.dateTime=e.occurred_at;q.append(badge(e.status),time,el('p','',e.note),link(e.source_url));h.append(q)}
+  if(!events.length)h.append(el('p','muted','Sin movimientos registrados.'));
+  n.append(h);if(!$('details').open)$('details').showModal();
+}
+Object.entries(statuses).forEach(([value,label])=>{let e=el('option','',label);e.value=value;$('status-filter').append(e)});
+slots.forEach(s=>{let e=el('option','',s.role+' · '+positionNames[s.role]);e.value=s.role;$('role-filter').append(e)});
+function activateGroup(selector,active){
+  document.querySelectorAll(selector).forEach(x=>{x.classList.toggle('active',x===active);x.setAttribute('aria-pressed',String(x===active))});
+}
+document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation()}});
+document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{view=b.dataset.view;activateGroup('[data-view]',b);renderFormation()}});
+function resetPlayerPage(){playerLimit=12;renderTable()}
+['player-search','status-filter','role-filter'].forEach(id=>$(id).addEventListener(id==='player-search'?'input':'change',resetPlayerPage));
+$('reset-players').onclick=()=>{$('player-search').value='';$('role-filter').value='all';$('status-filter').value='all';resetPlayerPage()};
+document.querySelectorAll('[data-stat-filter]').forEach(b=>{b.onclick=()=>{
+  $('player-search').value='';$('role-filter').value='all';$('status-filter').value=b.dataset.statFilter;resetPlayerPage();location.hash='mercado';
+}});
+$('more-players').onclick=()=>{playerLimit+=12;renderTable()};
+function resetNewsPage(){newsLimit=9;renderNews()}
+$('news-filter').onchange=resetNewsPage;
+document.querySelectorAll('[data-news]').forEach(b=>{b.onclick=()=>{$('news-filter').value=b.dataset.news;resetNewsPage()}});
+$('more-news').onclick=()=>{newsLimit+=9;renderNews()};
+$('close-dialog').onclick=()=>$('details').close();
+$('details').addEventListener('click',e=>{if(e.target===$('details'))$('details').close()});
+function highlightNav(){
+  const hash=location.hash;document.querySelectorAll('.nav nav a').forEach(a=>{if(a.getAttribute('href')===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('hashchange',highlightNav);highlightNav();
+function showConnection(connected){
+  const info=connectionLabel(state.ingestion,connected,hadLiveData);
+  $('sync').className='sync '+info.className;
+  $('sync').replaceChildren(el('i'),document.createTextNode(' '+info.label));
+  $('ingestion-date').textContent=connected&&state.ingestion?.last_checked_at?info.detail+': '+date(state.ingestion.last_checked_at):!connected&&hadLiveData?info.detail+' · '+date(state.ingestion?.last_checked_at||state.editorial_at):info.detail;
+}
+render();
+async function load(){
+  if(loading)return;loading=true;
+  try{
+    const res=await fetch('./api/state',{cache:'no-store'});if(!res.ok)throw Error('API no disponible');
+    const data=await res.json();
+    if(!Array.isArray(data.players)||!data.players.length||!Array.isArray(data.events)||!Array.isArray(data.news)||!Array.isArray(data.needs)||!data.editorial_at)throw Error('API sin datos');
+    const signature=JSON.stringify(data);
+    if(signature!==lastSignature){state=data;lastSignature=signature;render()}
+    hadLiveData=true;showConnection(true);
+  }catch{showConnection(false)}finally{loading=false}
+}
 load();setInterval(load,300000);

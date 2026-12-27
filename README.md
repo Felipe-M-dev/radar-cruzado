@@ -75,6 +75,12 @@ Al finalizar una consulta real, el job lee el estado público del radar y reclas
 
 Los metadatos de ingesta agregan `reclassified`, `enriched`, `assessment_version` y `backlog_status`; son compatibles con registros históricos. `count` sigue indicando las noticias recogidas en las fuentes, no las reclasificadas. No se crean tablas, servicios o secretos adicionales.
 
+### Experiencia de usuario (v0.9)
+
+La interfaz responsiva usa la misma proyección del motor en tres vistas: **Profundidad** (titulares y alternativas), **Once** (solo titulares y necesidades) y **Lista** (nombres completos por rol). Los modos vigente/oficial, proyección y con rumores conservan sus reglas originales. Por defecto se muestra profundidad. En móvil, la navegación de secciones sigue visible y el plantel usa tarjetas sin desplazamiento horizontal; la tabla de escritorio conserva filtros y paginación.
+
+Las tarjetas de resumen llevan al filtro de mercado correspondiente. El buscador ignora tildes, y ambos listados permiten cargar más resultados. Las noticias abren inicialmente en Revisadas; se puede seleccionar Por revisar, Todas o categorías específicas. Se muestran por separado el corte editorial y la última ingesta. En caso de desconexión, la interfaz distingue una demostración estática de una copia previa de datos conectados. El favicon es un monograma propio, no el escudo oficial. La presentación v0.9 no añade dependencias de frontend, cambios de API o escrituras en D1.
+
 ## Despliegue, objetivo $0
 Mantener explícitamente Workers Free, D1 Free y repositorio sin runners de pago. Revisar antes de activar cualquier modalidad de pago. Los límites Free (a diciembre de 2026) están publicados en https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/d1/platform/pricing/. Los recursos excesivos pueden fallar, y las políticas pueden cambiar. El subdominio workers.dev no requiere comprar dominio.
 
@@ -245,3 +251,11 @@ Las escrituras requieren tokens separados. El API de ingesta valida esquema y nu
 - Los indicios de prensa se detectan por palabras clave, no son verificación. Incorporaciones desconocidas requieren revisión y alta editorial.
 - No se incluye scoring estadístico de rendimiento ni presupuestos; los ranks expresan una hipótesis táctica revisable.
 - Se recomienda evolucionar a TypeScript/React una vez aprobada la maqueta y antes de publicar como versión 1.0.
+
+### Ficha deportiva y calendario (v0.9.1)
+
+La sección Alternativas no oficializadas es un inventario de todos los acuerdos, negociaciones, rumores y renovaciones pendientes, incluso si un candidato figura en el once proyectado. No modifica el motor de formación ni la banca oficial.
+
+`public/sports-data.mjs` contiene información deportiva separada de los estados del mercado. Los dorsales y datos físicos registrados provienen de la ficha pública del primer equipo de Cruzados consultada el 27 de diciembre de 2026. Los dorsales existentes son referencias de la temporada 2026, no asignaciones 2027. Para confirmar un dorsal nuevo, registrar `number` y `numberSeason: 2027` con evidencia. Los campos desconocidos permanecen pendientes, sin inferencias. La ficha usa los roles/estados vigentes del API, no cambia el jugador editorial. El escudo del club identifica al equipo en el calendario y no sustituye el logo de Radar Cruzado.
+
+La temporada 2027 se inicializa como no iniciada: las estadísticas oficiales con UC son cero, no hay histórico. Después del inicio, cambiar `season.status` y registrar valores reales en `season.statistics` por ID; las estadísticas desconocidas se mostrarán como —. Un próximo partido confirmado se registra en `nextMatch` con equipos, fecha UTC, competición, estadio opcional y URL de evidencia. Si no hay programación confirmada o la fecha pasó, el portal no inventa rival, competición u horario. Las fichas deportivas y el calendario son datos versionados de frontend en esta versión; su integración automática con fuentes de resultados/fixture queda pendiente.

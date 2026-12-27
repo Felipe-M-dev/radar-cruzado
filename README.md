@@ -6,7 +6,7 @@ Proyecto independiente de portafolio: seguimiento de fichajes en Chile, noticias
 
 ```mermaid
 flowchart LR
-    RSS[Fuentes RSS] --> ETL[Python · GitHub Actions]
+    RSS[API Cruzados + RSS] --> ETL[Python · GitHub Actions]
     ETL -->|POST con token| W[Cloudflare Worker]
     E[Datos editoriales versionados] -->|POST con token separado| W
     W --> D[(D1 · SQLite)]
@@ -18,7 +18,7 @@ flowchart LR
 - Frontend: HTML/CSS + ES modules, responsive; transición posible a React/Vite + TypeScript.
 - API: Worker JavaScript, API REST JSON.
 - D1: estados de los jugadores, historial, noticias y metadatos.
-- Python 3.12 sin dependencias externas: RSS, normalización, deduplicación y clasificación preliminar; no declara fichajes oficiales.
+- Python 3.12 sin dependencias externas: API WordPress y RSS, normalización, deduplicación y clasificación preliminar; no declara fichajes oficiales.
 - GitHub Actions: pruebas, despliegue por cambios en main y job horario de ingesta.
 - Motor de formación: optimización de asignaciones por rol, preferencias editoriales y disponibilidad; nunca reutiliza un jugador en dos puestos.
 
@@ -46,7 +46,7 @@ Ingesta de prueba, sin escribir en la base:
 ```bash
 python scripts/ingest.py --dry-run
 ```
-El endpoint directo RSS de Cruzados queda sujeto a comprobar en producción. Google News RSS es un descubrimiento no contractual: puede fallar o cambiar. Este MVP usa solo títulos/enlaces de feeds y no descarga artículos completos ni evade restricciones; compara condiciones de uso antes de activar nuevas fuentes. Si una fuente falla, se preserva la información anterior y el sistema marca el estado parcial/error.
+La fuente primaria utiliza la API pública de WordPress de Cruzados para obtener título, fecha GMT y enlace (no el contenido del artículo). Google News RSS es un descubrimiento no contractual: puede fallar o cambiar. Ambas fuentes producen candidatos; el comunicado oficial también requiere revisión editorial antes de modificar jugadores. Este MVP no descarga artículos completos ni evade restricciones; compara condiciones de uso antes de activar nuevas fuentes. Si una fuente falla, se preserva la información anterior y el sistema marca el estado parcial/error.
 
 ## Despliegue, objetivo $0
 Mantener explícitamente Workers Free, D1 Free y repositorio sin runners de pago. Revisar antes de activar cualquier modalidad de pago. Los límites Free (a diciembre de 2026) están publicados en https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/d1/platform/pricing/. Los recursos excesivos pueden fallar, y las políticas pueden cambiar. El subdominio workers.dev no requiere comprar dominio.

@@ -1,4 +1,14 @@
 [
-  {"name":"Cruzados directo (endpoint RSS a validar)","url":"https://cruzados.cl/feed/","kind":"direct","source":"Cruzados"},
-  {"name":"Google News RSS · búsqueda de mercado UC","url":"https://news.google.com/rss/search?q=%22Universidad+Cat%C3%B3lica%22+%28refuerzo+OR+fichaje+OR+mercado+OR+renovaci%C3%B3n%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419","kind":"aggregator"}
+  {
+    "name": "Cruzados · API oficial WordPress",
+    "url": "https://cruzados.cl/wp-json/wp/v2/posts?per_page=30&orderby=date&order=desc&_fields=id,date_gmt,link,title",
+    "kind": "wordpress",
+    "source": "Cruzados",
+    "allowed_hosts": ["cruzados.cl", "www.cruzados.cl"]
+  },
+  {
+    "name": "Google News RSS · búsqueda de mercado UC",
+    "url": "https://news.google.com/rss/search?q=%22Universidad+Cat%C3%B3lica%22+%28refuerzo+OR+fichaje+OR+mercado+OR+renovaci%C3%B3n%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419",
+    "kind": "aggregator"
+  }
 ]

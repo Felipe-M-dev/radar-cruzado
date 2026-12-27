@@ -59,6 +59,14 @@ La fuente primaria utiliza la API pública de WordPress de Cruzados para obtener
 
 En Noticias, los filtros **Posibles novedades** y **Sin resolver** permiten revisar estos casos. El portal muestra el estado editorial vigente y el enlace original. La ingesta no escribe en `players` ni en `player_events`; el estado oficial y la formación solo cambian con revisión editorial. Una noticia antigua o un titular repetido no constituyen un cambio material por sí solos. La clasificación usa solo metadatos, por lo que puede tener falsos positivos o no reconocer titulares indirectos.
 
+### Resolución de entidades (v0.5)
+
+`scripts/entities.py` y `data/entity_aliases.json` separan nombres completos, alias cortos revisados, menciones sin ficha y cuerpo técnico. Los alias cortos distinguen mayúsculas, evitan coincidencias ambiguas y no identifican a una persona cuando el titular muestra otro nombre de pila. Las menciones sin ficha se extraen de contextos explícitos del titular con una heurística conservadora, o de una lista editorial de nombres ya observados. No son altas de jugadores ni evidencia de su posición o continuidad.
+
+Los titulares genéricos sin nombre se conservan sin vincular. No se intenta adivinar su contenido ni acceder a artículos completos. Si la noticia no tiene un jugador único, se usa el corte editorial global para separar publicaciones anteriores de posibles novedades. **Anterior al corte** solo indica la fecha; no garantiza que la noticia haya sido revisada. Las menciones de cuerpo técnico u otros clubes se etiquetan fuera del mercado masculino UC solo cuando las reglas detectan un caso explícito; permanecen disponibles para revisión.
+
+El objeto `assessment` v2 agrega procedencia de la coincidencia, nombres no vinculados, alcance y corte global. El Worker acepta también v1 y registros antiguos sin evaluación. Los filtros Nombres por revisar, Anteriores al corte y Fuera de alcance ayudan a mantener la cola de novedades limpia. Los nombres potenciales nunca crean jugadores ni alteran la formación. Para titulares anónimos sigue siendo necesario consultar la fuente original.
+
 ## Despliegue, objetivo $0
 Mantener explícitamente Workers Free, D1 Free y repositorio sin runners de pago. Revisar antes de activar cualquier modalidad de pago. Los límites Free (a diciembre de 2026) están publicados en https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/d1/platform/pricing/. Los recursos excesivos pueden fallar, y las políticas pueden cambiar. El subdominio workers.dev no requiere comprar dominio.
 

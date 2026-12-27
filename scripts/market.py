@@ -8,10 +8,10 @@ from __future__ import annotations
 import re
 import unicodedata
 
-VERSION = 1
+VERSION = 2
 PRIORITY = frozenset({
     "official_review", "possible_change", "possible_conflict", "same_state",
-    "before_cutoff", "unlinked", "ambiguous", "unclear",
+    "before_cutoff", "unlinked", "ambiguous", "unclear", "new_name_review", "out_of_scope",
 })
 
 
@@ -79,7 +79,12 @@ def classify(title):
     return "unclear"
 
 
-def assess(title, matched_players, published_at, direct_official=False):
+def assess(title, matched_players, published_at, direct_official=False, *, editorial_at=None, entities=None):
+    entities = entities or {
+        "scope": "player_market" if matched_players else "unresolved",
+        "possible_names": [],
+        "match_methods": {p["id"]: "full" for p in matched_players},
+    }
     claim = classify(title)
     source_type = "club_direct" if direct_official else "press"
     # A definitive departure claim from the verified club is a candidate for
@@ -89,16 +94,22 @@ def assess(title, matched_players, published_at, direct_official=False):
         norm(title),
     ):
         claim = "salida_oficial"
-    current = None
-    cutoff = None
-    if not matched_players:
-        priority = "unlinked"
-    elif len(matched_players) != 1:
-        priority = "ambiguous"
+    current = matched_players[0]["status"] if len(matched_players) == 1 else None
+    cutoff = matched_players[0]["updated_at"] if len(matched_players) == 1 else None
+    if entities["scope"] in {"staff", "other_team"}:
+        priority = "out_of_scope"
+    elif not matched_players or len(matched_players) != 1 or entities["possible_names"]:
+        # A headline without a unique roster subject is compared to the
+        # global editorial cutoff. This does not prove it was reviewed.
+        if editorial_at and published_at <= editorial_at:
+            priority = "before_cutoff"
+        elif len(matched_players) > 1 or (matched_players and entities["possible_names"]):
+            priority = "ambiguous"
+        elif entities["possible_names"]:
+            priority = "new_name_review"
+        else:
+            priority = "unlinked"
     else:
-        p = matched_players[0]
-        current = p["status"]
-        cutoff = p["updated_at"]
         if published_at <= cutoff:
             priority = "before_cutoff"
         elif claim == "unclear":
@@ -128,6 +139,10 @@ def assess(title, matched_players, published_at, direct_official=False):
         "source_type": source_type,
         "baseline_status": current,
         "baseline_at": cutoff,
+        "editorial_at": editorial_at,
+        "scope": entities["scope"],
+        "possible_names": entities["possible_names"],
+        "match_methods": entities["match_methods"],
     }
 
 

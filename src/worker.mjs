@@ -11,7 +11,17 @@ const player=p=>rec(p)&&id(p.id)&&string(p.name,100)&&arr(p.roles,5)&&p.roles.le
 const event=e=>rec(e)&&id(e.id)&&id(e.player_id)&&STATUS.has(e.status)&&string(e.note,700)&&url(e.source_url)&&iso(e.occurred_at);
 const CLAIM=new Set(['rumor','negociacion','acuerdo','acuerdo_negado','renovacion_pendiente','salida_reportada','descartado','oficial','renovacion_oficial','salida_oficial','unclear']);
 const PRIORITY=new Set(['official_review','possible_change','possible_conflict','same_state','before_cutoff','unlinked','ambiguous','unclear']);
-const assessment=(a,n)=>rec(a)&&a.version===1&&CLAIM.has(a.claim)&&PRIORITY.has(a.priority)&&
+const PRIORITY_V2=new Set([...PRIORITY,'new_name_review','out_of_scope']);
+const SCOPE=new Set(['player_market','unresolved','staff','other_team']);
+const assessmentV2=(a,n)=>PRIORITY_V2.has(a.priority)&&SCOPE.has(a.scope)&&
+  (a.editorial_at===null||iso(a.editorial_at))&&arr(a.possible_names,8)&&a.possible_names.every(name=>string(name,100))&&
+  new Set(a.possible_names).size===a.possible_names.length&&rec(a.match_methods)&&
+  Object.keys(a.match_methods).length===n.player_ids.length&&
+  n.player_ids.every(pid=>Object.hasOwn(a.match_methods,pid)&&['full','short_alias'].includes(a.match_methods[pid]))&&
+  (a.priority!=='new_name_review'||(a.possible_names.length>0&&n.player_ids.length===0))&&
+  (a.priority!=='out_of_scope'||['staff','other_team'].includes(a.scope));
+const assessment=(a,n)=>rec(a)&&CLAIM.has(a.claim)&&
+  ((a.version===1&&PRIORITY.has(a.priority))||(a.version===2&&assessmentV2(a,n)))&&
   ['club_direct','press'].includes(a.source_type)&&
   (a.source_type!=='club_direct'||(url(n.url)&&['cruzados.cl','www.cruzados.cl'].includes(new URL(n.url).hostname)))&&
   (n.player_ids.length===1?STATUS.has(a.baseline_status)&&iso(a.baseline_at):a.baseline_status===null&&a.baseline_at===null);

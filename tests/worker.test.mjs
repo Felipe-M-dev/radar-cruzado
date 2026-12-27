@@ -59,3 +59,23 @@ test('ingest token does not authorize editorial writes',async()=>{
   assert.equal((await send(env,[story],token,'/api/editorial')).status,401);
   assert.equal(calls.length,0);
 });
+
+test('v2 supports unresolved names without a roster id and retains v1 compatibility',async()=>{
+  const {env,calls}=mock();
+  const v2={...story,player_ids:[],assessment:{
+    version:2,claim:'negociacion',priority:'new_name_review',source_type:'press',
+    baseline_status:null,baseline_at:null,editorial_at:'2026-12-26T23:00:00Z',
+    scope:'player_market',possible_names:['Persona de Prueba'],match_methods:{}
+  }};
+  assert.equal((await send(env,[v2])).status,200);
+  assert.deepEqual(JSON.parse(calls[0].args[3]).assessment,v2.assessment);
+  assert(calls.every(s=>s.query.startsWith('INSERT INTO news ')));
+});
+test('v2 rejects mismatch between alias evidence and actual player id',async()=>{
+  const {env,calls}=mock();
+  const v2={...story,assessment:{...story.assessment,version:2,editorial_at:'2026-12-26T23:00:00Z',
+    scope:'player_market',possible_names:[],match_methods:{ruiz:'full'}
+  }};
+  assert.equal((await send(env,[v2])).status,400);
+  assert.equal(calls.length,0);
+});

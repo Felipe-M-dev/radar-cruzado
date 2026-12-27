@@ -1,0 +1,19 @@
+{
+  "short_player_aliases": {
+    "bernedo": ["Bernedo"],
+    "pavez": ["Pavez"],
+    "lhuillier": ["L'Huillier"],
+    "servin": ["Servín"],
+    "ampuero": ["Ampuero"],
+    "arancibia": ["Arancibia"],
+    "sekgotta": ["Sekgota"],
+    "palavecino": ["Palavecino"],
+    "metilli": ["Metilli"],
+    "giani": ["Giani"],
+    "zampedri": ["Zampedri"],
+    "rossel": ["Rossel"]
+  },
+  "staff_names": ["Cristián Pellerano", "Cristian Pellerano", "Pellerano", "Daniel Garnero", "Garnero"],
+  "unregistered_mentions": ["Gary Medel", "Eugenio Mena", "Ethan Espinoza", "Darío Melo"],
+  "non_person_names": ["Universidad Católica", "Colo Colo", "Independiente del Valle", "Liga de Quito", "Liga Deportiva Universitaria", "La Franja", "Red Gol", "Cruzados SADP", "En Cancha", "Copa Libertadores", "Copa Sudamericana", "Primera División", "Audax Italiano", "Unión Española", "Unión La Calera", "Deportes Temuco", "Deportes La Serena", "Coquimbo Unido", "O'Higgins", "San Luis", "San Lorenzo", "New York", "Real Madrid", "Inter Miami", "Boca Juniors", "River Plate", "Norwich City", "Racing Club", "Cerro Porteño", "Mercado de Fichajes"]
+}

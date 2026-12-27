@@ -45,3 +45,6 @@
 .status.source-direct{background:#203753;color:#9dc9fc}
 .news-card .news-baseline{flex:0;font-size:11px}
 .news-players .chip{white-space:normal;text-align:left}
+
+.status.review-new_name_review{background:#473b21;color:#ffdc8b}
+.status.review-out_of_scope{background:#26354a;color:#b9c8db}

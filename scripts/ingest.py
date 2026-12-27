@@ -21,6 +21,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 from market import assess, legacy_signal, norm
+from entities import identify, match_players
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TRUSTED = (
@@ -73,15 +74,6 @@ def clean_title(s):
     return " ".join(html.unescape(re.sub(r"<[^>]*>", "", s)).split())
 
 
-def match_players(title, players):
-    n = norm(title)
-    return [p["id"] for p in players if any(
-        re.search(r"(?<!\w)" + re.escape(norm(a)) + r"(?!\w)", n)
-        for a in p.get("aliases", [p["name"]])
-        if isinstance(a, str) and a
-    )]
-
-
 def signal(title):
     return legacy_signal(title)
 
@@ -113,10 +105,12 @@ def news_id(source, title):
     return "feed-" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:32]
 
 
-def candidate(title, source, url, date, players, official_source=False):
-    matched = match_players(title, players)
+def candidate(title, source, url, date, players, official_source=False, editorial_at=None):
+    entities = identify(title, players)
+    matched = entities["player_ids"]
     date_iso = stamp(date)
-    assessment = assess(title, [p for p in players if p["id"] in matched], date_iso, official_source)
+    assessment = assess(title, [p for p in players if p["id"] in matched], date_iso, official_source,
+                        editorial_at=editorial_at, entities=entities)
     return {
         "id": news_id(source, title),
         "title": title[:350],
@@ -129,13 +123,13 @@ def candidate(title, source, url, date, players, official_source=False):
             "Titular detectado por RSS; requiere revisión editorial."
         ),
         "player_ids": matched,
-        "signal": "" if official_source or len(matched) != 1 else signal(title),
+        "signal": "" if official_source or len(matched) != 1 or entities["possible_names"] else signal(title),
         "assessment": assessment,
         "origin": "feed",
     }
 
 
-def parse_rss(raw, feed, players, reference=None):
+def parse_rss(raw, feed, players, reference=None, editorial_at=None):
     if len(raw) > MAX_BYTES:
         raise ValueError("feed exceeds max size")
     root = ET.fromstring(raw)
@@ -162,12 +156,12 @@ def parse_rss(raw, feed, players, reference=None):
             r"\b(?:uc|catolica|cruzad[oa]s?|la franja)\b", norm(title)
         ):
             continue
-        row = candidate(title, source, u, date, players)
+        row = candidate(title, source, u, date, players, editorial_at=editorial_at)
         found[row["id"]] = row
     return list(found.values())
 
 
-def parse_wordpress(raw, feed, players, reference=None):
+def parse_wordpress(raw, feed, players, reference=None, editorial_at=None):
     """Read only public metadata from a verified WordPress posts endpoint."""
     if len(raw) > MAX_BYTES:
         raise ValueError("feed exceeds max size")
@@ -192,7 +186,7 @@ def parse_wordpress(raw, feed, players, reference=None):
             continue
         if not market_title(title):
             continue
-        row = candidate(title, feed["source"], u, date, players, official_source=True)
+        row = candidate(title, feed["source"], u, date, players, official_source=True, editorial_at=editorial_at)
         found[row["id"]] = row
     return list(found.values())
 
@@ -233,7 +227,7 @@ def main():
         try:
             raw = args.fixture.read_bytes() if args.fixture else request(feed["url"])
             parser = parse_wordpress if feed["kind"] == "wordpress" else parse_rss
-            partial = parser(raw, feed, editorial["players"])
+            partial = parser(raw, feed, editorial["players"], editorial_at=editorial["editorial_at"])
             successes += 1
             for news in partial:
                 # In feeds.json, the direct official source comes first.

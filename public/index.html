@@ -102,11 +102,12 @@
       </div>
     </section>
     <section class="panel player-stats-panel" id="estadisticas" aria-labelledby="player-stats-heading">
-      <div class="panel-title"><div><h2 id="player-stats-heading">Estadísticas de jugadores</h2><p>Comparación del plantel vigente y oficial</p></div></div>
+      <div class="panel-title"><div><h2 id="player-stats-heading">Estadísticas de jugadores</h2><p>Planteles y rendimiento por temporada</p></div></div>
       <div class="stats-filters">
         <select id="stats-season" aria-label="Temporada de estadísticas"></select>
         <select id="stats-competition" aria-label="Competición de estadísticas"><option value="all">Todas las competiciones</option><option value="liga-primera">Liga de Primera</option><option value="copa-chile">Copa Chile</option><option value="copa-liga">Copa de la Liga</option><option value="sudamericana">CONMEBOL Sudamericana</option></select>
         <select id="stats-position" aria-label="Posición de comparación"><option value="all">Todas las posiciones</option></select>
+        <select id="stats-order" aria-label="Orden de estadísticas"><option value="name">Orden: nombre</option><option value="matches">Orden: partidos</option><option value="starts">Orden: titularidades</option><option value="minutes">Orden: minutos</option><option value="goals">Orden: goles</option><option value="assists">Orden: asistencias</option></select>
       </div>
       <div id="player-stats-comparison" aria-live="polite"></div>
     </section>

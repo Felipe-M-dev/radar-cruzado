@@ -1692,7 +1692,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -1700,7 +1701,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 81,
           "goals": null,
           "assists": null,
@@ -1710,13 +1711,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -1726,13 +1728,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -1742,13 +1745,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -1758,13 +1762,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -1774,13 +1779,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 70,
           "goals": null,
           "assists": null,
@@ -1790,13 +1796,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -1806,13 +1813,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -1822,7 +1830,120 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -1837,7 +1958,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -1845,9 +1967,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 76,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -1855,15 +1977,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -1871,15 +1994,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 2,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -1887,15 +2011,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 12,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -1903,15 +2028,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 86,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -1919,15 +2045,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -1935,15 +2062,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 89,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -1951,7 +2079,136 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COQUIMBO-UNIDO.pdf"
           ]
         }
       ]
@@ -1968,7 +2225,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -1976,7 +2234,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 28,
           "goals": null,
           "assists": null,
@@ -1986,13 +2244,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2002,13 +2261,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2018,13 +2278,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2034,13 +2295,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 67,
           "goals": null,
           "assists": null,
@@ -2050,13 +2312,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 23,
           "goals": null,
           "assists": null,
@@ -2066,13 +2329,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 79,
           "goals": null,
           "assists": null,
@@ -2082,13 +2346,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2098,13 +2363,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2114,7 +2380,104 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -2131,7 +2494,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -2139,9 +2503,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 15,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2149,15 +2513,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "lhuillier",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2165,15 +2530,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2181,15 +2547,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 2,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2197,15 +2564,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2213,15 +2581,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2229,15 +2598,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 69,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2245,15 +2615,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 2,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2261,15 +2632,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 75,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2277,15 +2649,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2293,7 +2666,104 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-PALESTINO.pdf"
           ]
         }
       ]
@@ -2310,7 +2780,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -2318,7 +2789,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 6,
           "goals": null,
           "assists": null,
@@ -2328,13 +2799,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 55,
           "goals": null,
           "assists": null,
@@ -2344,13 +2816,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2360,13 +2833,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2376,13 +2850,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2392,13 +2867,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2408,13 +2884,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 19,
           "goals": null,
           "assists": null,
@@ -2424,13 +2901,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 89,
           "goals": null,
           "assists": null,
@@ -2440,13 +2918,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 85,
           "goals": null,
           "assists": null,
@@ -2456,13 +2935,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 89,
           "goals": null,
           "assists": null,
@@ -2472,13 +2952,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 19,
           "goals": null,
           "assists": null,
@@ -2488,7 +2969,104 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-DEPORTES-LIMACHE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -2507,7 +3085,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -2515,7 +3094,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 19,
           "goals": null,
           "assists": null,
@@ -2525,13 +3104,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
           "goals": null,
           "assists": null,
@@ -2541,13 +3121,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2557,13 +3138,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2573,13 +3155,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
           "goals": null,
           "assists": null,
@@ -2589,13 +3172,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2605,13 +3189,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2621,13 +3206,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2637,13 +3223,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 72,
           "goals": null,
           "assists": null,
@@ -2653,13 +3240,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 18,
           "goals": null,
           "assists": null,
@@ -2669,13 +3257,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2685,13 +3274,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 72,
           "goals": null,
           "assists": null,
@@ -2701,13 +3291,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2717,7 +3308,40 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COLO-COLO.pdf"
           ]
         }
       ]
@@ -2727,7 +3351,8 @@ export const historyData = {
       "checkedOn": "2026-12-27",
       "sources": [
         "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
-        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -2735,7 +3360,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 5,
           "goals": null,
           "assists": null,
@@ -2745,13 +3370,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 64,
           "goals": null,
           "assists": null,
@@ -2761,13 +3387,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "lhuillier",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -2777,13 +3404,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 64,
           "goals": null,
           "assists": null,
@@ -2793,7 +3421,200 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-HUACHIPATO-FC-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -2809,7 +3630,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -2817,9 +3639,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2827,15 +3649,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 85,
-          "goals": null,
+          "goals": 3,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2843,15 +3666,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2859,15 +3683,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 73,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2875,15 +3700,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2891,15 +3717,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 85,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2907,15 +3734,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2923,15 +3751,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2939,7 +3768,136 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/06/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         }
       ]
@@ -2955,7 +3913,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -2963,9 +3922,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 65,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2973,15 +3932,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 8,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -2989,15 +3949,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3005,15 +3966,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 2,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3021,15 +3983,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3037,15 +4000,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3053,15 +4017,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 26,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3069,15 +4034,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 26,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3085,15 +4051,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 82,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3101,15 +4068,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 82,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3117,7 +4085,88 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/07/Informe-Arbitro-UNIVERSIDAD-CATOLICA-LA-SERENA.pdf"
           ]
         }
       ]
@@ -3132,7 +4181,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -3140,9 +4190,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 69,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3150,15 +4200,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "perez-i",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 5,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3166,15 +4217,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 21,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3182,15 +4234,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3198,15 +4251,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3214,15 +4268,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 85,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3230,15 +4285,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3246,15 +4302,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 69,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3262,15 +4319,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3278,7 +4336,120 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-DEPORTES-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -3294,7 +4465,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -3302,7 +4474,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 73,
           "goals": null,
           "assists": null,
@@ -3312,13 +4484,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "daza",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 73,
           "goals": null,
           "assists": null,
@@ -3328,13 +4501,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3344,13 +4518,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3360,13 +4535,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 74,
           "goals": null,
           "assists": null,
@@ -3376,13 +4552,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 87,
           "goals": null,
           "assists": null,
@@ -3392,13 +4569,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
           "goals": null,
           "assists": null,
@@ -3408,13 +4586,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3424,13 +4603,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3440,7 +4620,120 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-COBRESAL.pdf"
           ]
         }
       ]
@@ -3449,7 +4742,8 @@ export const historyData = {
       "fixtureId": "2026-liga-primera-f19",
       "checkedOn": "2026-12-27",
       "sources": [
-        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -3457,7 +4751,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 30,
           "goals": null,
           "assists": null,
@@ -3467,13 +4761,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 83,
           "goals": null,
           "assists": null,
@@ -3483,7 +4778,232 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-COQUIMBO-UNIDO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -3493,7 +5013,8 @@ export const historyData = {
       "checkedOn": "2026-12-27",
       "sources": [
         "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
-        "https://www.campeonatochileno.cl/jugador/justo-giani/"
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -3501,9 +5022,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 25,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3511,15 +5032,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3527,15 +5049,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3543,7 +5066,200 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/08/Informe-Arbitro-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
           ]
         }
       ]
@@ -3738,7 +5454,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -3746,7 +5463,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 61,
           "goals": null,
           "assists": null,
@@ -3756,13 +5473,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3772,13 +5490,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3788,13 +5507,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3804,13 +5524,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3820,13 +5541,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3836,13 +5558,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3852,13 +5575,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3868,13 +5592,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
           "goals": null,
           "assists": null,
@@ -3884,7 +5609,88 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-EVERTON-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -3900,7 +5706,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -3908,9 +5715,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 61,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3918,15 +5725,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "lhuillier",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 0,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3934,15 +5742,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 82,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3950,15 +5759,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3966,15 +5776,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 2,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3982,15 +5793,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -3998,15 +5810,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4014,15 +5827,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4030,15 +5844,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4046,15 +5861,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4062,7 +5878,104 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-PALESTINO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -4079,7 +5992,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -4087,9 +6001,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 56,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4097,15 +6011,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 10,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4113,15 +6028,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 71,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4129,15 +6045,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4145,15 +6062,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4161,15 +6079,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4177,15 +6096,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4193,15 +6113,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 70,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4209,15 +6130,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 14,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4225,15 +6147,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 56,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4241,15 +6164,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 34,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4257,7 +6181,88 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -4266,7 +6271,8 @@ export const historyData = {
       "fixtureId": "2026-liga-primera-f26",
       "checkedOn": "2026-12-27",
       "sources": [
-        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -4290,7 +6296,7 @@ export const historyData = {
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
           "goals": null,
           "assists": null,
@@ -4300,13 +6306,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 41,
           "goals": null,
           "assists": null,
@@ -4316,7 +6323,216 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CHILE.pdf"
           ]
         }
       ]
@@ -4325,7 +6541,8 @@ export const historyData = {
       "fixtureId": "2026-liga-primera-f27",
       "checkedOn": "2026-12-27",
       "sources": [
-        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -4333,7 +6550,7 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 27,
           "goals": null,
           "assists": null,
@@ -4343,13 +6560,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 63,
           "goals": null,
           "assists": null,
@@ -4359,7 +6577,232 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-DEPORTES-LIMACHE.pdf"
           ]
         }
       ]
@@ -4368,7 +6811,8 @@ export const historyData = {
       "fixtureId": "2026-liga-primera-f29",
       "checkedOn": "2026-12-27",
       "sources": [
-        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -4376,9 +6820,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 39,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4386,15 +6830,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
           ]
         },
         {
           "playerId": "lhuillier",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4402,7 +6847,216 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-UNIVERSIDAD-CATOLICA-HUACHIPATO-FC.pdf"
           ]
         }
       ]
@@ -4675,7 +7329,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -4683,9 +7338,9 @@ export const historyData = {
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 9,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4693,15 +7348,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4709,15 +7365,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4725,15 +7382,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 81,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4741,15 +7399,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4757,15 +7416,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4773,15 +7433,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 81,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4789,15 +7450,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 9,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4805,15 +7467,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4821,15 +7484,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 67,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4837,7 +7501,88 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-CATOLICA-UNION-LA-CALERA.pdf"
           ]
         }
       ]
@@ -4854,7 +7599,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -4862,9 +7608,9 @@ export const historyData = {
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 12,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4872,15 +7618,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "arancibia",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4888,15 +7635,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4904,15 +7652,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4920,15 +7669,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4936,15 +7686,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 80,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4952,15 +7703,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 69,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4968,15 +7720,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -4984,15 +7737,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5000,15 +7754,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5016,7 +7771,88 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-UNIVERSIDAD-DE-CHILE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -5025,7 +7861,8 @@ export const historyData = {
       "fixtureId": "2026-liga-primera-f28",
       "checkedOn": "2026-12-27",
       "sources": [
-        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -5033,9 +7870,9 @@ export const historyData = {
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5043,7 +7880,216 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/11/Informe-Arbitro-COLO-COLO-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -5096,7 +8142,8 @@ export const historyData = {
       "fixtureId": "2026-liga-primera-f24",
       "checkedOn": "2026-12-27",
       "sources": [
-        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -5106,7 +8153,7 @@ export const historyData = {
           "matches": 1,
           "starts": null,
           "minutes": 33,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5114,7 +8161,248 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/10/Informe-Arbitro-UNIVERSIDAD-CATOLICA-AUDAX-ITALIANO.pdf"
           ]
         }
       ]
@@ -5130,7 +8418,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -5138,9 +8427,9 @@ export const historyData = {
         {
           "playerId": "corral",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5148,15 +8437,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5164,15 +8454,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 45,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5180,15 +8471,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5196,15 +8488,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5212,15 +8505,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 76,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5228,15 +8522,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5244,15 +8539,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 58,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5260,15 +8556,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 14,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5276,7 +8573,120 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/04/Informe-Arbitro-COPA-DE-LA-LIGA-COBRESAL-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -5403,7 +8813,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -5411,9 +8822,9 @@ export const historyData = {
         {
           "playerId": "rossel",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 62,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5421,15 +8832,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "lhuillier",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 62,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5437,15 +8849,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5453,15 +8866,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5469,15 +8883,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "gonzalez-d",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5485,15 +8900,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5501,15 +8917,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 80,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5517,15 +8934,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5533,15 +8951,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 17,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5549,15 +8968,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5565,7 +8985,72 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-UNIVERSIDAD-DE-CONCEPCION.pdf"
           ]
         }
       ]
@@ -5581,7 +9066,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -5589,9 +9075,9 @@ export const historyData = {
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5599,15 +9085,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         },
         {
           "playerId": "zampedri",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5615,15 +9102,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 68,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5631,15 +9119,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         },
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 87,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5647,15 +9136,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         },
         {
           "playerId": "martinez",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5663,15 +9153,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5679,15 +9170,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 0,
           "minutes": 22,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5695,15 +9187,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5711,7 +9204,104 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
           ]
         }
       ]
@@ -5725,7 +9315,8 @@ export const historyData = {
         "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
         "https://www.campeonatochileno.cl/jugador/justo-giani/",
         "https://www.campeonatochileno.cl/jugador/clemente-montes/",
-        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -5733,9 +9324,9 @@ export const historyData = {
         {
           "playerId": "bernedo",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5743,15 +9334,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "ampuero",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5759,15 +9351,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "valencia",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5775,15 +9368,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5791,15 +9385,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5807,15 +9402,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "cuevas",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 90,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5823,7 +9419,152 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-b",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-COPA-DE-LA-LIGA-NUBLENSE-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -5833,7 +9574,8 @@ export const historyData = {
       "checkedOn": "2026-12-27",
       "sources": [
         "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
-        "https://www.campeonatochileno.cl/jugador/justo-giani/"
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -5841,9 +9583,9 @@ export const historyData = {
         {
           "playerId": "palavecino",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 45,
-          "goals": null,
+          "goals": 0,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5851,15 +9593,16 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
           ]
         },
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": 66,
-          "goals": null,
+          "goals": 1,
           "assists": null,
           "yellow": null,
           "red": null,
@@ -5867,7 +9610,216 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+            "https://www.campeonatochileno.cl/jugador/justo-giani/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Informe-Arbitro-COPA-DE-LA-LIGA-UNIVERSIDAD-CATOLICA-NUBLENSE.pdf"
           ]
         }
       ]
@@ -6233,8 +10185,8 @@ export const historyData = {
         "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "zampedri",
@@ -6580,6 +10532,150 @@ export const historyData = {
           "sources": [
             "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
           ]
+        },
+        {
+          "playerId": "gonzalez-b",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
         }
       ]
     },
@@ -6587,7 +10683,8 @@ export const historyData = {
       "fixtureId": "2026-liga-primera-f30",
       "checkedOn": "2026-12-27",
       "sources": [
-        "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/"
+        "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
       ],
       "appearanceCoverage": "partial",
       "disciplineComplete": false,
@@ -6595,7 +10692,7 @@ export const historyData = {
         {
           "playerId": "giani",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": null,
           "goals": 1,
           "assists": null,
@@ -6605,13 +10702,14 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/"
+            "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         },
         {
           "playerId": "montes",
           "matches": 1,
-          "starts": null,
+          "starts": 1,
           "minutes": null,
           "goals": 1,
           "assists": null,
@@ -6621,7 +10719,232 @@ export const historyData = {
           "saves": null,
           "goalsConceded": null,
           "sources": [
-            "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/"
+            "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/",
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "contreras-mathias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-UNIVERSIDAD-DE-CONCEPCION-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]
@@ -6632,8 +10955,8 @@ export const historyData = {
       "sources": [
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "bernedo",
@@ -6970,6 +11293,118 @@ export const historyData = {
           "sources": [
             "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
           ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
         }
       ]
     },
@@ -6979,8 +11414,8 @@ export const historyData = {
       "sources": [
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "bernedo",
@@ -7317,6 +11752,134 @@ export const historyData = {
           "sources": [
             "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
           ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
         }
       ]
     },
@@ -7326,8 +11889,8 @@ export const historyData = {
       "sources": [
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "bernedo",
@@ -7651,6 +12214,150 @@ export const historyData = {
         },
         {
           "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cerezo",
           "matches": 0,
           "starts": 0,
           "minutes": 0,
@@ -7673,8 +12380,8 @@ export const historyData = {
       "sources": [
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "bernedo",
@@ -8011,6 +12718,150 @@ export const historyData = {
           "sources": [
             "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
           ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
         }
       ]
     },
@@ -8020,8 +12871,8 @@ export const historyData = {
       "sources": [
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "bernedo",
@@ -8345,6 +13196,150 @@ export const historyData = {
         },
         {
           "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cerezo",
           "matches": 0,
           "starts": 0,
           "minutes": 0,
@@ -8367,8 +13362,8 @@ export const historyData = {
       "sources": [
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "bernedo",
@@ -8705,6 +13700,134 @@ export const historyData = {
           "sources": [
             "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
           ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
         }
       ]
     },
@@ -8714,8 +13837,8 @@ export const historyData = {
       "sources": [
         "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
       ],
-      "appearanceCoverage": "partial",
-      "disciplineComplete": false,
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
       "players": [
         {
           "playerId": "bernedo",
@@ -9051,6 +14174,684 @@ export const historyData = {
           "goalsConceded": null,
           "sources": [
             "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "melo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f06",
+      "checkedOn": "2026-12-27",
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+      ],
+      "players": [
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "carcamo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/03/Informe-Arbitro-OHIGGINS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-supercopa-final",
+      "checkedOn": "2026-12-27",
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+      ],
+      "players": [
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "mena",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "medel",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/01/Informe-Arbitro-SuperCopa-FINAL-COQUIMBOS-VS-UNIVERSIDAD-CATOLICA.pdf"
           ]
         }
       ]

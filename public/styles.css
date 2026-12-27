@@ -471,3 +471,10 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .stats-sources summary{cursor:pointer;font-weight:700}
 .stats-source-item{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 @media(max-width:680px){.player-stats-panel{margin-top:13px}.nav nav{flex-wrap:wrap;justify-content:center}.nav nav a{flex:0 1 auto;padding:7px 6px;font-size:12px}.player-stats-table{min-width:740px}}
+
+/* Historical roster and season comparison */
+.roster-coverage{margin:0 0 12px}
+.roster-coverage a,.stats-sources>a{display:block;margin:6px 0}
+.historical-exit{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.season-comparison-table{min-width:360px;font-size:11px}
+.season-comparison-table th:first-child{text-align:left;min-width:120px;white-space:normal}

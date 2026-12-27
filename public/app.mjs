@@ -1,3 +1,4 @@
+import {historicalGroups,historicalRosterFor} from './historical-roster.mjs';
 import {analyzeSquad} from './squad-analysis.mjs';
 import {tacticalRows,slotsFor,tacticalSources} from './tactics.mjs';
 import {enrichPlayers,positionEvidence} from './positions-data.mjs';
@@ -38,7 +39,7 @@ function renderCompetition(){
 }
 function renderPlayerComparison(){
   const scope=buildPlayerScope({year:$('stats-season').value,competition:$('stats-competition').value||'all'});
-  renderComparison($('player-stats-comparison'),state.players,scope,$('stats-position').value||'DC',detail);
+  renderComparison($('player-stats-comparison'),state.players,scope,$('stats-position').value||'all',p=>historicalRosterFor(scope.year)?detailHistorical(p,scope):detail(p,{initialYear:scope.year,initialCompetition:scope.competition}),{order:$('stats-order').value||'name'});
 }
 function formationStatus(p){
   if(p.contradiction&&['negociacion','rumor'].includes(p.status))return 'Sondeo / neg. · versiones cruzadas';
@@ -292,7 +293,7 @@ function renderFixture(){
   n.append(el('p','muted calendar-coverage',coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
   if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
 }
-function renderProfile(n,p){
+function renderProfile(n,p,statsOptions={}){
   const bio=profileFor(p);
   const fields=el('dl','profile-grid');
   const field=(label,value)=>{const item=el('div','profile-field');item.append(el('dt','',label),el('dd','',value??'Por verificar'));fields.append(item)};
@@ -310,16 +311,43 @@ function renderProfile(n,p){
   if(bio.source)n.append(link(bio.source,'Datos físicos y dorsal de referencia ↗'));
   const evidence=Object.hasOwn(positionEvidence,p.id)?positionEvidence[p.id]:null;
   if(evidence){n.append(el('p','muted','Posición principal según fuente: '+positionNames[evidence.primary]+'. Secundarias: '+evidence.secondary.map(r=>positionNames[r]||r).join(' / ')+'.'),link(evidence.source,'Fuente de posiciones ↗'));}
-  n.append(createProfileStatistics(p));
+  n.append(createProfileStatistics(p,{livePlayers:state.players,...statsOptions}));
   if(!official(p))n.append(el('p','muted','La ficha de seguimiento no acredita inscripción en el equipo.'));
 }
-function detail(p){
+function renderPortrait(n,p,title,meta){
+  const header=el('div','profile-header'), portrait=el('img','profile-portrait'), identity=el('div','profile-identity'); const bio=profileFor(p); portrait.alt=bio.photo?'Fotografía de '+p.name:'Silueta de jugador sin fotografía'; portrait.src=bio.photo||'players/default.svg'; portrait.onerror=()=>{portrait.onerror=null;portrait.src='players/default.svg';portrait.alt='Silueta de jugador sin fotografía'}; const photoBox=el('div','profile-photo-box');photoBox.append(portrait);identity.append(title,meta);header.append(photoBox,identity);n.append(header);if(bio.photo&&bio.photoSource){const credits=el('details','photo-credits'), toggle=el('summary','photo-credit-toggle','ⓘ'), content=el('div','photo-credit-content');toggle.setAttribute('aria-label','Créditos de fotografía');toggle.title='Créditos de fotografía';content.append(el('strong','','Créditos de fotografía'),link(bio.photoSource,'Fotografía: '+(bio.photoAuthor||'Fuente original')+' ↗'));if(bio.photoLicense==='CC BY-SA 4.0')content.append(link('https://creativecommons.org/licenses/by-sa/4.0/','Licencia CC BY-SA 4.0 ↗'));if(bio.photoLicense==='CC BY 4.0')content.append(link('https://creativecommons.org/licenses/by/4.0/','Licencia CC BY 4.0 ↗'));if(bio.photoChanges)content.append(el('span','',bio.photoChanges));credits.append(toggle,content);photoBox.append(credits);const fallback=portrait.onerror;portrait.onerror=()=>{fallback();credits.hidden=true};}
+}
+function detailHistorical(p,scope){
+  const n=$('detail-body');clear(n);
+  const title=el('h2','',p.name);title.id='detail-title';
+  const meta=el('div','detail-meta');meta.append(el('span','status','Plantel '+scope.year),el('span','status',p.roles.map(r=>historicalGroups[r]||r).join(' / ')));
+  renderPortrait(n,p,title,meta);
+  const grid=el('dl','profile-grid'),bio=profileFor(p);
+  const fields=[['Posición registrada',p.roles.map(r=>historicalGroups[r]||r).join(' / ')],['Dorsal de referencia',p.number===null?'Sin dato':p.number+' · '+p.numberContext]];
+  if(bio.source&&bio.previousSeason===Number(scope.year)){
+   if(bio.birthDate)fields.push(['Nacimiento',bio.birthDate.split('-').reverse().join('/')]);
+   if(bio.heightCm!=null)fields.push(['Altura de referencia',bio.heightCm+' cm']);
+   if(bio.weightKg!=null)fields.push(['Peso de referencia',bio.weightKg+' kg']);
+  }
+  for(const [label,value] of fields){
+   const field=el('div','profile-field');field.append(el('dt','',label),el('dd','',value));grid.append(field);
+  }
+  n.append(el('h3','detail-section-title','Ficha histórica · '+scope.year),grid);
+  if(bio.source&&bio.previousSeason===Number(scope.year))n.append(link(bio.source,'Datos biográficos de referencia ↗'));
+  const sources=el('details','stats-sources');sources.append(el('summary','','Fuentes de la nómina'));
+  for(const [i,url] of p.sources.entries())sources.append(link(url,'Fuente '+(i+1)+' ↗'));
+  n.append(sources);
+  if(p.departureSource)n.append(el('p','muted','Salida comunicada al cierre de 2026.'),link(p.departureSource,'Comunicado oficial ↗'));
+  n.append(createProfileStatistics(p,{initialYear:scope.year,initialCompetition:scope.competition,livePlayers:state.players,historical:true}));
+  if(!$('details').open)$('details').showModal();
+}
+function detail(p,statsOptions={}){
   const n=$('detail-body');clear(n);
   const title=el('h2','',p.name);title.id='detail-title';
   const meta=el('div','detail-meta');meta.append(badge(p.status),el('span','status',p.roles.join(' / ')),el('span','status',nationalityLabel(p.nationality)));
   if(p.age_group)meta.append(el('span','status',p.age_group));
   if(p.contradiction)meta.append(el('span','status claim','Versiones cruzadas'));
-  const header=el('div','profile-header'), portrait=el('img','profile-portrait'), identity=el('div','profile-identity'); const bio=profileFor(p); portrait.alt=bio.photo?'Fotografía de '+p.name:'Silueta de jugador sin fotografía'; portrait.src=bio.photo||'players/default.svg'; portrait.onerror=()=>{portrait.onerror=null;portrait.src='players/default.svg';portrait.alt='Silueta de jugador sin fotografía'}; const photoBox=el('div','profile-photo-box');photoBox.append(portrait);identity.append(title,meta);header.append(photoBox,identity);n.append(header);if(bio.photo&&bio.photoSource){const credits=el('details','photo-credits'), toggle=el('summary','photo-credit-toggle','ⓘ'), content=el('div','photo-credit-content');toggle.setAttribute('aria-label','Créditos de fotografía');toggle.title='Créditos de fotografía';content.append(el('strong','','Créditos de fotografía'),link(bio.photoSource,'Fotografía: '+(bio.photoAuthor||'Fuente original')+' ↗'));if(bio.photoLicense==='CC BY-SA 4.0')content.append(link('https://creativecommons.org/licenses/by-sa/4.0/','Licencia CC BY-SA 4.0 ↗'));if(bio.photoLicense==='CC BY 4.0')content.append(link('https://creativecommons.org/licenses/by/4.0/','Licencia CC BY 4.0 ↗'));if(bio.photoChanges)content.append(el('span','',bio.photoChanges));credits.append(toggle,content);photoBox.append(credits);const fallback=portrait.onerror;portrait.onerror=()=>{fallback();credits.hidden=true};}renderProfile(n,p);n.append(el('h3','detail-section-title','Mercado de fichajes'),el('p','muted','Estado revisado: '+date(p.updated_at)),el('p','',p.note),link(p.source_url,'Evidencia del estado ↗'));
+  renderPortrait(n,p,title,meta);renderProfile(n,p,statsOptions);n.append(el('h3','detail-section-title','Mercado de fichajes'),el('p','muted','Estado revisado: '+date(p.updated_at)),el('p','',p.note),link(p.source_url,'Evidencia del estado ↗'));
   const h=el('div','history');h.append(el('h3','','Historial'));
   const events=state.events.filter(e=>e.player_id===p.id).sort((a,b)=>b.occurred_at.localeCompare(a.occurred_at));
   for(const e of events){const q=el('div','history-entry'),time=el('time','',date(e.occurred_at));time.dateTime=e.occurred_at;q.append(badge(e.status),time,el('p','',e.note),link(e.source_url));h.append(q)}
@@ -336,11 +364,16 @@ $('competition-season').value=String(calendarData.season);
 function refreshCompetitionFilters(){const year=$('competition-season').value;competitionOptions($('results-competition'),year);competitionOptions($('standings-competition'),year,{includeAll:false})}
 refreshCompetitionFilters();
 $('stats-season').value=String(calendarData.season);
-for(const [role,label] of Object.entries(positionNames))if(!role.startsWith('MCD-'))addOption($('stats-position'),role,label);
-$('stats-position').value='DC';
+function refreshStatsPositions(){
+ const select=$('stats-position'),archive=historicalRosterFor($('stats-season').value),labels=archive?historicalGroups:positionNames;
+ select.replaceChildren();addOption(select,'all','Todas las posiciones');
+ for(const [role,label] of Object.entries(labels))if(!role.startsWith('MCD-'))addOption(select,role,label);
+ select.value=archive?'all':'DC';
+}
+refreshStatsPositions();$('stats-order').value='name';
 competitionOptions($('stats-competition'),$('stats-season').value);
-$('stats-season').addEventListener('change',()=>{competitionOptions($('stats-competition'),$('stats-season').value);renderPlayerComparison()});
-for(const id of ['stats-competition','stats-position'])$(id).addEventListener('change',renderPlayerComparison);
+$('stats-season').addEventListener('change',()=>{competitionOptions($('stats-competition'),$('stats-season').value);refreshStatsPositions();renderPlayerComparison()});
+for(const id of ['stats-competition','stats-position','stats-order'])$(id).addEventListener('change',renderPlayerComparison);
 $('competition-season').addEventListener('change',()=>{refreshCompetitionFilters();renderCompetition()});
 for(const id of ['results-competition','standings-competition'])$(id).addEventListener('change',renderCompetition);
 $('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds()}});

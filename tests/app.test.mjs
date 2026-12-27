@@ -89,12 +89,31 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.ok(!ids['results-competition'].children.some(n=>n.value==='libertadores'));
     ids['stats-season'].value='2026';ids['stats-season'].listeners.change();
     ids['stats-competition'].value='liga-primera';ids['stats-competition'].listeners.change();
-    ids['stats-position'].value='DC';ids['stats-position'].listeners.change();
+    assert.equal(ids['stats-position'].value,'all');
+    assert.match(ids['player-stats-comparison'].textContent,/Plantel 2026 · 45 futbolistas documentados/);
+    assert.match(ids['player-stats-comparison'].textContent,/Gary Medel/);
+    assert.doesNotMatch(ids['player-stats-comparison'].textContent,/Vicente Reyes/);
+    ids['stats-position'].value='DEL';ids['stats-position'].listeners.change();
     assert.match(ids['player-stats-comparison'].textContent,/28/);
-    assert.match(ids['player-stats-comparison'].textContent,/Histórico UC del plantel vigente actual/);
+    assert.doesNotMatch(ids['player-stats-comparison'].textContent,/Gary Medel/);
+    ids['stats-order'].value='goals';ids['stats-order'].listeners.change();
+    assert.equal(byClass(ids['player-stats-comparison'],'stats-player')[0].textContent,'Fernando Zampedri');
+    ids['stats-position'].value='all';ids['stats-position'].listeners.change();
+    byClass(ids['player-stats-comparison'],'stats-player').find(x=>x.textContent==='Gary Medel').onclick();
+    assert.match(ids['detail-body'].textContent,/Ficha histórica · 2026/);
+    assert.match(ids['detail-body'].textContent,/Estadísticas UC · 2026/);
+    assert.match(ids['detail-body'].textContent,/Comparar temporadas/);
+    assert.match(ids['detail-body'].textContent,/2027 · Sin registro en plantel/);
+    assert.doesNotMatch(ids['detail-body'].textContent,/Mercado de fichajes/);
+    assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/default.svg');
+    ids['close-dialog'].onclick();
+    byClass(ids['player-stats-comparison'],'stats-player').find(x=>x.textContent==='Fernando Zampedri').onclick();
+    assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/zampedri.webp');
+    assert.match(ids['detail-body'].textContent,/2027 · No iniciada/);
+    ids['close-dialog'].onclick();
     ids['stats-season'].value='2027';ids['stats-season'].listeners.change();
     assert.match(ids['player-stats-comparison'].textContent,/Temporada aún no iniciada/);
-
+    assert.doesNotMatch(ids['player-stats-comparison'].textContent,/Gary Medel/);
 
     assert.equal(byClass(ids['pitch-players'],'shirt').find(x=>x.textContent==='9')?.textContent,'9');
     assert.ok(byClass(ids['pitch-players'],'marker').some(n=>n.dataset.role==='MO'));

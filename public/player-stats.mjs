@@ -1,6 +1,7 @@
 import {calendarData} from './calendar-data.mjs';
 import {playerStatsData} from './player-stats-data.mjs';
 import {historyData} from './history-data.mjs';
+import {historicalRosterFor} from './historical-roster.mjs';
 export const combinedPlayerStatsData={...playerStatsData,checkedOn:[playerStatsData.checkedOn,historyData.calendar.checkedOn].sort().at(-1),seasons:{...playerStatsData.seasons,2026:historyData}};
 import {competitions,resultsFor,validResult,playedDay,officialSportSource,unverifiedResultCount} from './competition.mjs';
 import {chileDay,validDay} from './calendar.mjs';
@@ -60,7 +61,7 @@ export function buildPlayerScope({year=calendarData.season,competition='all',dat
  const missing=unverifiedResultCount(cal,competition,now);
  const expected=fixtures.length+missing;
  const preseason=expected===0&&chileDay(now).slice(0,4)<String(year);
- return {year,competition,fixtures,records,expected,missing,preseason,available:true,checkedOn:data.checkedOn,calendar:cal,totals:season.officialTotals||[],now};
+ return {year,competition,fixtures,records,expected,missing,preseason,available:true,checkedOn:data.checkedOn,calendar:cal,totals:season.officialTotals||[],rosterIds:historicalRosterFor(year)?new Set(historicalRosterFor(year).players.map(p=>p.id)):null,now};
 }
 function matchValue(record,id,key){
  if(!record)return null;
@@ -77,6 +78,7 @@ function matchValue(record,id,key){
  return null;
 }
 function metric(scope,id,key){
+ if(scope.rosterIds&&!scope.rosterIds.has(id)||!scope.available)return {key,value:null,known:0,expected:scope.expected,status:'unknown'};
  if(scope.preseason)return {key,value:0,known:0,expected:scope.expected,status:'preseason'};
  let sum=0,known=0;const officialTotals=[];
  const competitionsInScope=new Set(scope.fixtures.map(f=>f.competitionId));
@@ -105,6 +107,7 @@ export function playerStatsFor(player,scope){
  const keys=player.roles?.includes('POR')?[...baseMetrics,...keeperMetrics]:baseMetrics;
  const metrics=Object.fromEntries(keys.map(key=>[key,metric(scope,player.id,key)]));
  const sources=scope.fixtures.flatMap(f=>{
+  if(scope.rosterIds&&!scope.rosterIds.has(player.id))return [];
   const record=scope.records.get(f.id);
   if(!record)return [];
   const row=record.players.find(r=>r.playerId===player.id);

@@ -3,7 +3,9 @@ export const competitions={
  'liga-primera':'Liga de Primera',
  'copa-chile':'Copa Chile',
  'copa-liga':'Copa de la Liga',
- 'sudamericana':'CONMEBOL Sudamericana'
+ 'sudamericana':'CONMEBOL Sudamericana',
+ 'libertadores':'CONMEBOL Libertadores',
+ 'supercopa':'Supercopa'
 };
 const officialHosts=new Set(['cruzados.cl','www.cruzados.cl','campeonatochileno.cl','www.campeonatochileno.cl','conmebol.com','www.conmebol.com','gol.conmebol.com','anfp.cl','www.anfp.cl']);
 export function officialSportSource(value){

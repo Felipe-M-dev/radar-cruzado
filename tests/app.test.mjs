@@ -81,6 +81,20 @@ test('frontend renders seed and responds to formation, market, news and details 
     if(continental.status==='not_applicable')assert.match(ids['competition-standings'].textContent,/Sin tabla en esta fase/);
     ids['standings-competition'].value='liga-primera';ids['standings-competition'].listeners.change();
     if(standingsFor(calendarData,'liga-primera').status==='pending')assert.match(ids['competition-standings'].textContent,/Clasificación pendiente de publicación/);
+    ids['competition-season'].value='2026';ids['competition-season'].listeners.change();
+    assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,'54');
+    assert.ok(ids['results-competition'].children.some(n=>n.value==='libertadores'));
+    assert.match(ids['competition-standings'].textContent,/Clasificación final/);
+    ids['competition-season'].value='2027';ids['competition-season'].listeners.change();
+    assert.ok(!ids['results-competition'].children.some(n=>n.value==='libertadores'));
+    ids['stats-season'].value='2026';ids['stats-season'].listeners.change();
+    ids['stats-competition'].value='liga-primera';ids['stats-competition'].listeners.change();
+    ids['stats-position'].value='DC';ids['stats-position'].listeners.change();
+    assert.match(ids['player-stats-comparison'].textContent,/28/);
+    assert.match(ids['player-stats-comparison'].textContent,/Histórico UC del plantel vigente actual/);
+    ids['stats-season'].value='2027';ids['stats-season'].listeners.change();
+    assert.match(ids['player-stats-comparison'].textContent,/Temporada aún no iniciada/);
+
 
     assert.equal(byClass(ids['pitch-players'],'shirt').find(x=>x.textContent==='9')?.textContent,'9');
     assert.ok(byClass(ids['pitch-players'],'marker').some(n=>n.dataset.role==='MO'));

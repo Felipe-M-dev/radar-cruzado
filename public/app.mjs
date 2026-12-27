@@ -5,8 +5,8 @@ import {lineup,statuses,official,slots} from './engine.mjs';
 import {sportingData} from './sports-data.mjs';
 import {calendarData} from './calendar-data.mjs';
 import {renderResults,renderStandings} from './competition-ui.mjs';
-import {buildPlayerScope,seasonsFor} from './player-stats.mjs';
-import {addOption,renderComparison,createProfileStatistics} from './player-stats-ui.mjs';
+import {buildPlayerScope,seasonsFor,seasonCalendar} from './player-stats.mjs';
+import {addOption,competitionOptions,renderComparison,createProfileStatistics} from './player-stats-ui.mjs';
 import {pendingOverview,profileFor,fixturesFor} from './sports.mjs';
 import {fixtureDateLabel,undatedFixtures,coverageNote} from './calendar.mjs';
 import {positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
@@ -32,8 +32,9 @@ function render(){
   renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderPlayerComparison();
 }
 function renderCompetition(){
-  renderResults($('competition-results'),calendarData,$('results-competition').value||'all');
-  renderStandings($('competition-standings'),calendarData,$('standings-competition').value||'liga-primera');
+  const cal=seasonCalendar($('competition-season').value)||calendarData;
+  renderResults($('competition-results'),cal,$('results-competition').value||'all');
+  renderStandings($('competition-standings'),cal,$('standings-competition').value||'liga-primera');
 }
 function renderPlayerComparison(){
   const scope=buildPlayerScope({year:$('stats-season').value,competition:$('stats-competition').value||'all'});
@@ -330,14 +331,18 @@ Object.entries(statuses).forEach(([value,label])=>{let e=el('option','',label);e
 function activateGroup(selector,active){
   document.querySelectorAll(selector).forEach(x=>{x.classList.toggle('active',x===active);x.setAttribute('aria-pressed',String(x===active))});
 }
-for(const year of seasonsFor())addOption($('stats-season'),year,year);
+for(const year of seasonsFor()){addOption($('stats-season'),year,year);addOption($('competition-season'),year,year)}
+$('competition-season').value=String(calendarData.season);
+function refreshCompetitionFilters(){const year=$('competition-season').value;competitionOptions($('results-competition'),year);competitionOptions($('standings-competition'),year,{includeAll:false})}
+refreshCompetitionFilters();
 $('stats-season').value=String(calendarData.season);
 for(const [role,label] of Object.entries(positionNames))if(!role.startsWith('MCD-'))addOption($('stats-position'),role,label);
 $('stats-position').value='DC';
-$('stats-competition').value='all';
-for(const id of ['stats-season','stats-competition','stats-position'])$(id).addEventListener('change',renderPlayerComparison);
-$('results-competition').addEventListener('change',()=>renderResults($('competition-results'),calendarData,$('results-competition').value));
-$('standings-competition').addEventListener('change',()=>renderStandings($('competition-standings'),calendarData,$('standings-competition').value));
+competitionOptions($('stats-competition'),$('stats-season').value);
+$('stats-season').addEventListener('change',()=>{competitionOptions($('stats-competition'),$('stats-season').value);renderPlayerComparison()});
+for(const id of ['stats-competition','stats-position'])$(id).addEventListener('change',renderPlayerComparison);
+$('competition-season').addEventListener('change',()=>{refreshCompetitionFilters();renderCompetition()});
+for(const id of ['results-competition','standings-competition'])$(id).addEventListener('change',renderCompetition);
 $('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds()}});
 document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation();renderNeeds()}});
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{view=b.dataset.view;activateGroup('[data-view]',b);renderFormation()}});

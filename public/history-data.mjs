@@ -1,0 +1,9085 @@
+export const historyData = {
+  "calendar": {
+    "season": 2026,
+    "checkedOn": "2026-12-27",
+    "coverage": {
+      "liga-primera": "complete",
+      "copa-liga": "complete",
+      "copa-chile": "complete",
+      "libertadores": "complete",
+      "supercopa": "complete"
+    },
+    "teams": {
+      "uc": {
+        "name": "Universidad Católica",
+        "short": "UC",
+        "crest": "crests/uc.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/catolica.png"
+      },
+      "la-serena": {
+        "name": "Deportes La Serena",
+        "short": "DLS",
+        "crest": "crests/la-serena.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/laserena.png"
+      },
+      "deportes-concepcion": {
+        "name": "Deportes Concepción",
+        "short": "DCO",
+        "crest": null,
+        "source": null
+      },
+      "cobresal": {
+        "name": "Cobresal",
+        "short": "CSL",
+        "crest": null,
+        "source": null
+      },
+      "coquimbo-unido": {
+        "name": "Coquimbo Unido",
+        "short": "COQ",
+        "crest": null,
+        "source": null
+      },
+      "nublense": {
+        "name": "Ñublense",
+        "short": "ÑUB",
+        "crest": null,
+        "source": null
+      },
+      "ohiggins": {
+        "name": "O'Higgins",
+        "short": "OHI",
+        "crest": null,
+        "source": null
+      },
+      "everton": {
+        "name": "Everton",
+        "short": "EVE",
+        "crest": null,
+        "source": null
+      },
+      "palestino": {
+        "name": "Palestino",
+        "short": "PAL",
+        "crest": null,
+        "source": null
+      },
+      "audax-italiano": {
+        "name": "Audax Italiano",
+        "short": "AUD",
+        "crest": null,
+        "source": null
+      },
+      "union-la-calera": {
+        "name": "Unión La Calera",
+        "short": "ULC",
+        "crest": null,
+        "source": null
+      },
+      "universidad-de-chile": {
+        "name": "Universidad de Chile",
+        "short": "UCH",
+        "crest": null,
+        "source": null
+      },
+      "deportes-limache": {
+        "name": "Deportes Limache",
+        "short": "LIM",
+        "crest": null,
+        "source": null
+      },
+      "colo-colo": {
+        "name": "Colo-Colo",
+        "short": "CC",
+        "crest": null,
+        "source": null
+      },
+      "huachipato": {
+        "name": "Huachipato",
+        "short": "HUA",
+        "crest": null,
+        "source": null
+      },
+      "universidad-de-concepcion": {
+        "name": "Universidad de Concepción",
+        "short": "UDEC",
+        "crest": null,
+        "source": null
+      },
+      "deportes-copiapo": {
+        "name": "Deportes Copiapó",
+        "short": "DCP",
+        "crest": null,
+        "source": null
+      },
+      "san-luis": {
+        "name": "San Luis",
+        "short": "SLQ",
+        "crest": null,
+        "source": null
+      },
+      "boca-juniors": {
+        "name": "Boca Juniors",
+        "short": "BOC",
+        "crest": null,
+        "source": null
+      },
+      "cruzeiro": {
+        "name": "Cruzeiro",
+        "short": "CRU",
+        "crest": null,
+        "source": null
+      },
+      "barcelona-sc": {
+        "name": "Barcelona SC",
+        "short": "BSC",
+        "crest": null,
+        "source": null
+      },
+      "estudiantes": {
+        "name": "Estudiantes de La Plata",
+        "short": "EDLP",
+        "crest": null,
+        "source": null
+      }
+    },
+    "fixtures": [
+      {
+        "id": "2026-liga-primera-f01",
+        "home": "la-serena",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 1",
+        "status": "played",
+        "kickoff": "2026-02-01T21:00:00Z",
+        "date": null,
+        "venue": "Estadio La Portada",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f02",
+        "home": "uc",
+        "away": "deportes-concepcion",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 2",
+        "status": "played",
+        "kickoff": "2026-02-08T23:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f03",
+        "home": "cobresal",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 3",
+        "status": "played",
+        "kickoff": "2026-02-14T23:30:00Z",
+        "date": null,
+        "venue": "Estadio El Cobre",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f04",
+        "home": "uc",
+        "away": "coquimbo-unido",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 4",
+        "status": "played",
+        "kickoff": "2026-02-21T23:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f05",
+        "home": "nublense",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 5",
+        "status": "played",
+        "kickoff": "2026-03-01T23:30:00Z",
+        "date": null,
+        "venue": "Estadio Bicentenario Nelson Oyarzún",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f06",
+        "home": "ohiggins",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 6",
+        "status": "played",
+        "kickoff": "2026-03-07T23:30:00Z",
+        "date": null,
+        "venue": "Estadio Codelco El Teniente",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f07",
+        "home": "uc",
+        "away": "everton",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 7",
+        "status": "played",
+        "kickoff": "2026-03-14T23:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f08",
+        "home": "uc",
+        "away": "palestino",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 8",
+        "status": "played",
+        "kickoff": "2026-04-02T21:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 6,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f09",
+        "home": "audax-italiano",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 9",
+        "status": "played",
+        "kickoff": "2026-04-11T21:30:00Z",
+        "date": null,
+        "venue": "Estadio Bicentenario de La Florida",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 4,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f10",
+        "home": "uc",
+        "away": "union-la-calera",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 10",
+        "status": "played",
+        "kickoff": "2026-04-21T00:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f11",
+        "home": "universidad-de-chile",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 11",
+        "status": "played",
+        "kickoff": "2026-04-25T22:00:00Z",
+        "date": null,
+        "venue": "Estadio Nacional Julio Martínez Prádanos",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f12",
+        "home": "deportes-limache",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 12",
+        "status": "played",
+        "kickoff": "2026-05-17T00:00:00Z",
+        "date": null,
+        "venue": "Municipal Lucio Fariña Fernández",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f13",
+        "home": "uc",
+        "away": "colo-colo",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 13",
+        "status": "played",
+        "kickoff": "2026-05-24T22:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f14",
+        "home": "huachipato",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 14",
+        "status": "played",
+        "kickoff": "2026-05-31T19:00:00Z",
+        "date": null,
+        "venue": "Estadio Huachipato",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f15",
+        "home": "uc",
+        "away": "universidad-de-concepcion",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 15",
+        "status": "played",
+        "kickoff": "2026-06-14T21:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 5,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f16",
+        "home": "uc",
+        "away": "la-serena",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 16",
+        "status": "played",
+        "kickoff": "2026-07-26T00:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f17",
+        "home": "deportes-concepcion",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 17",
+        "status": "played",
+        "kickoff": "2026-08-02T16:30:00Z",
+        "date": null,
+        "venue": "Ester Roa Rebolledo",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f18",
+        "home": "uc",
+        "away": "cobresal",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 18",
+        "status": "played",
+        "kickoff": "2026-08-08T00:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f19",
+        "home": "coquimbo-unido",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 19",
+        "status": "played",
+        "kickoff": "2026-08-26T22:00:00Z",
+        "date": null,
+        "venue": "Estadio Municipal Francisco Sánchez Rumoroso",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f20",
+        "home": "uc",
+        "away": "nublense",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 20",
+        "status": "played",
+        "kickoff": "2026-08-23T00:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f21",
+        "home": "uc",
+        "away": "ohiggins",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 21",
+        "status": "played",
+        "kickoff": "2026-09-01T00:45:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f22",
+        "home": "everton",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 22",
+        "status": "played",
+        "kickoff": "2026-09-05T21:30:00Z",
+        "date": null,
+        "venue": "Sausalito",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f23",
+        "home": "palestino",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 23",
+        "status": "played",
+        "kickoff": "2026-09-12T23:00:00Z",
+        "date": null,
+        "venue": "Estadio Municipal de La Cisterna",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f24",
+        "home": "uc",
+        "away": "audax-italiano",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 24",
+        "status": "played",
+        "kickoff": "2026-10-28T23:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f25",
+        "home": "union-la-calera",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 25",
+        "status": "played",
+        "kickoff": "2026-10-25T18:00:00Z",
+        "date": null,
+        "venue": "Estadio Nicolás Chahuán",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f26",
+        "home": "uc",
+        "away": "universidad-de-chile",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 26",
+        "status": "played",
+        "kickoff": "2026-11-01T15:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f27",
+        "home": "uc",
+        "away": "deportes-limache",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 27",
+        "status": "played",
+        "kickoff": "2026-11-08T15:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f28",
+        "home": "colo-colo",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 28",
+        "status": "played",
+        "kickoff": "2026-11-22T21:00:00Z",
+        "date": null,
+        "venue": "Estadio Monumental David Arellano",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 3,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f29",
+        "home": "uc",
+        "away": "huachipato",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 29",
+        "status": "played",
+        "kickoff": "2026-11-29T21:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-liga-primera-f30",
+        "home": "universidad-de-concepcion",
+        "away": "uc",
+        "competitionId": "liga-primera",
+        "competition": "Liga de Primera",
+        "phase": "Fecha 30",
+        "status": "played",
+        "kickoff": "2026-12-06T15:00:00Z",
+        "date": null,
+        "venue": "Ester Roa Rebolledo",
+        "source": "https://www.campeonatochileno.cl/pagina-2026/",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/pagina-2026/"
+        }
+      },
+      {
+        "id": "2026-copa-liga-f01",
+        "home": "uc",
+        "away": "universidad-de-concepcion",
+        "competitionId": "copa-liga",
+        "competition": "Copa de la Liga",
+        "phase": "Fase de grupos · Fecha 1",
+        "status": "played",
+        "kickoff": "2026-03-22T21:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/"
+        }
+      },
+      {
+        "id": "2026-copa-liga-f02",
+        "home": "nublense",
+        "away": "uc",
+        "competitionId": "copa-liga",
+        "competition": "Copa de la Liga",
+        "phase": "Fase de grupos · Fecha 2",
+        "status": "played",
+        "kickoff": "2026-03-25T21:00:00Z",
+        "date": null,
+        "venue": "Estadio Bicentenario Nelson Oyarzún",
+        "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/"
+        }
+      },
+      {
+        "id": "2026-copa-liga-f03",
+        "home": "cobresal",
+        "away": "uc",
+        "competitionId": "copa-liga",
+        "competition": "Copa de la Liga",
+        "phase": "Fase de grupos · Fecha 3",
+        "status": "played",
+        "kickoff": "2026-03-30T21:00:00Z",
+        "date": null,
+        "venue": "Estadio El Cobre",
+        "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/"
+        }
+      },
+      {
+        "id": "2026-copa-liga-f04",
+        "home": "universidad-de-concepcion",
+        "away": "uc",
+        "competitionId": "copa-liga",
+        "competition": "Copa de la Liga",
+        "phase": "Fase de grupos · Fecha 4",
+        "status": "played",
+        "kickoff": "2026-05-03T16:30:00Z",
+        "date": null,
+        "venue": "Ester Roa Rebolledo",
+        "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/"
+        }
+      },
+      {
+        "id": "2026-copa-liga-f05",
+        "home": "uc",
+        "away": "nublense",
+        "competitionId": "copa-liga",
+        "competition": "Copa de la Liga",
+        "phase": "Fase de grupos · Fecha 5",
+        "status": "played",
+        "kickoff": "2026-05-10T21:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/"
+        }
+      },
+      {
+        "id": "2026-copa-liga-f06",
+        "home": "uc",
+        "away": "cobresal",
+        "competitionId": "copa-liga",
+        "competition": "Copa de la Liga",
+        "phase": "Fase de grupos · Fecha 6",
+        "status": "played",
+        "kickoff": "2026-06-06T22:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/",
+        "result": {
+          "homeGoals": 5,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-f01",
+        "home": "everton",
+        "away": "uc",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Fase de grupos · Fecha 1",
+        "status": "played",
+        "kickoff": "2026-06-24T00:30:00Z",
+        "date": null,
+        "venue": "Sausalito",
+        "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-f02",
+        "home": "uc",
+        "away": "everton",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Fase de grupos · Fecha 2",
+        "status": "played",
+        "kickoff": "2026-07-01T00:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-f03",
+        "home": "deportes-copiapo",
+        "away": "uc",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Fase de grupos · Fecha 3",
+        "status": "played",
+        "kickoff": "2026-06-20T19:00:00Z",
+        "date": null,
+        "venue": "Luis Valenzuela Hermosilla",
+        "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-f04",
+        "home": "uc",
+        "away": "san-luis",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Fase de grupos · Fecha 4",
+        "status": "played",
+        "kickoff": "2026-06-28T00:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "result": {
+          "homeGoals": 4,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-f05",
+        "home": "uc",
+        "away": "deportes-copiapo",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Fase de grupos · Fecha 5",
+        "status": "played",
+        "kickoff": "2026-07-05T00:30:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-f06",
+        "home": "san-luis",
+        "away": "uc",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Fase de grupos · Fecha 6",
+        "status": "played",
+        "kickoff": "2026-07-11T21:30:00Z",
+        "date": null,
+        "venue": "Municipal Lucio Fariña Fernández",
+        "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "result": {
+          "homeGoals": 4,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-ida",
+        "home": "union-la-calera",
+        "away": "uc",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Octavos de final · Ida",
+        "status": "played",
+        "kickoff": "2026-09-23T23:30:00Z",
+        "date": null,
+        "venue": "Estadio Nicolás Chahuán",
+        "source": "https://www.campeonatochileno.cl/match/uni%C3%B3n-la-calera-universidad-cat%C3%B3lica-2026-09-23/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/match/uni%C3%B3n-la-calera-universidad-cat%C3%B3lica-2026-09-23/"
+        }
+      },
+      {
+        "id": "2026-copa-chile-vuelta",
+        "home": "uc",
+        "away": "union-la-calera",
+        "competitionId": "copa-chile",
+        "competition": "Copa Chile",
+        "phase": "Octavos de final · Vuelta",
+        "status": "played",
+        "kickoff": "2026-09-26T23:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 0,
+          "homePenalties": 2,
+          "awayPenalties": 4,
+          "confirmedOn": "2026-12-27",
+          "source": "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+        }
+      },
+      {
+        "id": "2026-supercopa-semi",
+        "home": "huachipato",
+        "away": "uc",
+        "competitionId": "supercopa",
+        "competition": "Supercopa",
+        "phase": "Semifinal",
+        "status": "played",
+        "kickoff": "2026-01-20T22:00:00Z",
+        "date": null,
+        "venue": "Sausalito",
+        "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 4,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/"
+        }
+      },
+      {
+        "id": "2026-supercopa-final",
+        "home": "coquimbo-unido",
+        "away": "uc",
+        "competitionId": "supercopa",
+        "competition": "Supercopa",
+        "phase": "Final",
+        "status": "played",
+        "kickoff": "2026-01-25T22:00:00Z",
+        "date": null,
+        "venue": "Sausalito",
+        "source": "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 0,
+          "homePenalties": 8,
+          "awayPenalties": 7,
+          "confirmedOn": "2026-12-27",
+          "source": "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+        }
+      },
+      {
+        "id": "2026-libertadores-f01",
+        "home": "uc",
+        "away": "boca-juniors",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Fase de grupos · Fecha 1",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-04-07",
+        "venue": "Claro Arena",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+        }
+      },
+      {
+        "id": "2026-libertadores-f02",
+        "home": "cruzeiro",
+        "away": "uc",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Fase de grupos · Fecha 2",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-04-15",
+        "venue": "Estádio Governador Magalhães Pinto",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+        }
+      },
+      {
+        "id": "2026-libertadores-f03",
+        "home": "barcelona-sc",
+        "away": "uc",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Fase de grupos · Fecha 3",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-04-29",
+        "venue": "Estadio Monumental Banco Pichincha",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 2,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+        }
+      },
+      {
+        "id": "2026-libertadores-f04",
+        "home": "uc",
+        "away": "cruzeiro",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Fase de grupos · Fecha 4",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-05-06",
+        "venue": "Claro Arena",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+        }
+      },
+      {
+        "id": "2026-libertadores-f05",
+        "home": "uc",
+        "away": "barcelona-sc",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Fase de grupos · Fecha 5",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-05-21",
+        "venue": "Claro Arena",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona",
+        "result": {
+          "homeGoals": 2,
+          "awayGoals": 0,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+        }
+      },
+      {
+        "id": "2026-libertadores-f06",
+        "home": "boca-juniors",
+        "away": "uc",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Fase de grupos · Fecha 6",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-05-28",
+        "venue": "Estadio Alberto José Armando",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+        }
+      },
+      {
+        "id": "2026-libertadores-ida",
+        "home": "estudiantes",
+        "away": "uc",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Octavos de final · Ida",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-08-11",
+        "venue": "Estadio Jorge Luis Hirschi",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 1,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+        }
+      },
+      {
+        "id": "2026-libertadores-vuelta",
+        "home": "uc",
+        "away": "estudiantes",
+        "competitionId": "libertadores",
+        "competition": "CONMEBOL Libertadores",
+        "phase": "Octavos de final · Vuelta",
+        "status": "played",
+        "kickoff": null,
+        "date": "2026-08-18",
+        "venue": "Claro Arena",
+        "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes",
+        "result": {
+          "homeGoals": 0,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-27",
+          "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+        }
+      }
+    ],
+    "standings": {
+      "liga-primera": {
+        "status": "published",
+        "tables": [
+          {
+            "id": "2026-liga-primera-tabla",
+            "phase": "Clasificación final",
+            "asOf": "2026-12-06",
+            "coverage": "complete",
+            "source": "https://www.campeonatochileno.cl/table/liga-de-primera-grupo-1/",
+            "rows": [
+              {
+                "team": "colo-colo",
+                "rank": 1,
+                "played": 30,
+                "wins": 20,
+                "draws": 5,
+                "losses": 5,
+                "goalsFor": 64,
+                "goalsAgainst": null,
+                "goalDifference": 31,
+                "points": 65
+              },
+              {
+                "team": "universidad-de-chile",
+                "rank": 2,
+                "played": 30,
+                "wins": 17,
+                "draws": 6,
+                "losses": 7,
+                "goalsFor": 53,
+                "goalsAgainst": null,
+                "goalDifference": 29,
+                "points": 57
+              },
+              {
+                "team": "uc",
+                "rank": 3,
+                "played": 30,
+                "wins": 17,
+                "draws": 4,
+                "losses": 9,
+                "goalsFor": 61,
+                "goalsAgainst": null,
+                "goalDifference": 20,
+                "points": 55
+              },
+              {
+                "team": "everton",
+                "rank": 4,
+                "played": 30,
+                "wins": 12,
+                "draws": 8,
+                "losses": 10,
+                "goalsFor": 49,
+                "goalsAgainst": null,
+                "goalDifference": 10,
+                "points": 44
+              },
+              {
+                "team": "coquimbo-unido",
+                "rank": 5,
+                "played": 30,
+                "wins": 13,
+                "draws": 5,
+                "losses": 12,
+                "goalsFor": 45,
+                "goalsAgainst": null,
+                "goalDifference": 5,
+                "points": 44
+              },
+              {
+                "team": "deportes-limache",
+                "rank": 6,
+                "played": 30,
+                "wins": 13,
+                "draws": 4,
+                "losses": 13,
+                "goalsFor": 51,
+                "goalsAgainst": null,
+                "goalDifference": 6,
+                "points": 43
+              },
+              {
+                "team": "la-serena",
+                "rank": 7,
+                "played": 30,
+                "wins": 10,
+                "draws": 12,
+                "losses": 8,
+                "goalsFor": 44,
+                "goalsAgainst": null,
+                "goalDifference": -1,
+                "points": 42
+              },
+              {
+                "team": "nublense",
+                "rank": 8,
+                "played": 30,
+                "wins": 11,
+                "draws": 9,
+                "losses": 10,
+                "goalsFor": 37,
+                "goalsAgainst": null,
+                "goalDifference": -7,
+                "points": 42
+              },
+              {
+                "team": "deportes-concepcion",
+                "rank": 9,
+                "played": 30,
+                "wins": 11,
+                "draws": 6,
+                "losses": 13,
+                "goalsFor": 31,
+                "goalsAgainst": null,
+                "goalDifference": -5,
+                "points": 39
+              },
+              {
+                "team": "palestino",
+                "rank": 10,
+                "played": 30,
+                "wins": 11,
+                "draws": 5,
+                "losses": 14,
+                "goalsFor": 40,
+                "goalsAgainst": null,
+                "goalDifference": -4,
+                "points": 38
+              },
+              {
+                "team": "huachipato",
+                "rank": 11,
+                "played": 30,
+                "wins": 10,
+                "draws": 8,
+                "losses": 12,
+                "goalsFor": 37,
+                "goalsAgainst": null,
+                "goalDifference": -7,
+                "points": 38
+              },
+              {
+                "team": "ohiggins",
+                "rank": 12,
+                "played": 30,
+                "wins": 10,
+                "draws": 5,
+                "losses": 15,
+                "goalsFor": 36,
+                "goalsAgainst": null,
+                "goalDifference": -10,
+                "points": 35
+              },
+              {
+                "team": "audax-italiano",
+                "rank": 13,
+                "played": 30,
+                "wins": 8,
+                "draws": 10,
+                "losses": 12,
+                "goalsFor": 32,
+                "goalsAgainst": null,
+                "goalDifference": -8,
+                "points": 34
+              },
+              {
+                "team": "cobresal",
+                "rank": 14,
+                "played": 30,
+                "wins": 9,
+                "draws": 6,
+                "losses": 15,
+                "goalsFor": 43,
+                "goalsAgainst": null,
+                "goalDifference": -11,
+                "points": 33
+              },
+              {
+                "team": "union-la-calera",
+                "rank": 15,
+                "played": 30,
+                "wins": 9,
+                "draws": 6,
+                "losses": 15,
+                "goalsFor": 28,
+                "goalsAgainst": null,
+                "goalDifference": -16,
+                "points": 33
+              },
+              {
+                "team": "universidad-de-concepcion",
+                "rank": 16,
+                "played": 30,
+                "wins": 7,
+                "draws": 5,
+                "losses": 18,
+                "goalsFor": 25,
+                "goalsAgainst": null,
+                "goalDifference": -32,
+                "points": 26
+              }
+            ]
+          }
+        ]
+      },
+      "copa-liga": {
+        "status": "published",
+        "tables": [
+          {
+            "id": "2026-copa-liga-tabla",
+            "phase": "Grupo B · Clasificación final",
+            "asOf": "2026-06-06",
+            "coverage": "complete",
+            "source": "https://www.campeonatochileno.cl/competition/copa-de-la-liga/",
+            "rows": [
+              {
+                "team": "nublense",
+                "rank": 1,
+                "played": 6,
+                "wins": 4,
+                "draws": 2,
+                "losses": 0,
+                "goalsFor": 9,
+                "goalsAgainst": 3,
+                "goalDifference": 6,
+                "points": 14
+              },
+              {
+                "team": "uc",
+                "rank": 2,
+                "played": 6,
+                "wins": 3,
+                "draws": 2,
+                "losses": 1,
+                "goalsFor": 13,
+                "goalsAgainst": 7,
+                "goalDifference": 6,
+                "points": 11
+              },
+              {
+                "team": "universidad-de-concepcion",
+                "rank": 3,
+                "played": 6,
+                "wins": 1,
+                "draws": 1,
+                "losses": 4,
+                "goalsFor": 7,
+                "goalsAgainst": 11,
+                "goalDifference": -4,
+                "points": 4
+              },
+              {
+                "team": "cobresal",
+                "rank": 4,
+                "played": 6,
+                "wins": 1,
+                "draws": 1,
+                "losses": 4,
+                "goalsFor": 6,
+                "goalsAgainst": 14,
+                "goalDifference": -8,
+                "points": 4
+              }
+            ]
+          }
+        ]
+      },
+      "copa-chile": {
+        "status": "published",
+        "tables": [
+          {
+            "id": "2026-copa-chile-tabla",
+            "phase": "Grupo B · Clasificación final",
+            "asOf": "2026-07-11",
+            "coverage": "complete",
+            "source": "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+            "rows": [
+              {
+                "team": "uc",
+                "rank": 1,
+                "played": 6,
+                "wins": 5,
+                "draws": 0,
+                "losses": 1,
+                "goalsFor": 14,
+                "goalsAgainst": 9,
+                "goalDifference": 5,
+                "points": 15
+              },
+              {
+                "team": "everton",
+                "rank": 2,
+                "played": 6,
+                "wins": 2,
+                "draws": 2,
+                "losses": 2,
+                "goalsFor": 10,
+                "goalsAgainst": 9,
+                "goalDifference": 1,
+                "points": 8
+              },
+              {
+                "team": "san-luis",
+                "rank": 3,
+                "played": 6,
+                "wins": 1,
+                "draws": 3,
+                "losses": 2,
+                "goalsFor": 11,
+                "goalsAgainst": 10,
+                "goalDifference": 1,
+                "points": 6
+              },
+              {
+                "team": "deportes-copiapo",
+                "rank": 4,
+                "played": 6,
+                "wins": 1,
+                "draws": 1,
+                "losses": 4,
+                "goalsFor": 3,
+                "goalsAgainst": 10,
+                "goalDifference": -7,
+                "points": 4
+              }
+            ]
+          }
+        ]
+      },
+      "libertadores": {
+        "status": "published",
+        "tables": [
+          {
+            "id": "2026-libertadores-tabla",
+            "phase": "Grupo D · Clasificación final",
+            "asOf": "2026-05-28",
+            "coverage": "complete",
+            "source": "https://gol.conmebol.com/libertadores/es/equipos/universidad-catolica",
+            "rows": [
+              {
+                "team": "uc",
+                "rank": 1,
+                "played": 6,
+                "wins": null,
+                "draws": null,
+                "losses": null,
+                "goalsFor": null,
+                "goalsAgainst": null,
+                "goalDifference": 4,
+                "points": 13
+              },
+              {
+                "team": "cruzeiro",
+                "rank": 2,
+                "played": 6,
+                "wins": null,
+                "draws": null,
+                "losses": null,
+                "goalsFor": null,
+                "goalsAgainst": null,
+                "goalDifference": 5,
+                "points": 11
+              },
+              {
+                "team": "boca-juniors",
+                "rank": 3,
+                "played": 6,
+                "wins": null,
+                "draws": null,
+                "losses": null,
+                "goalsFor": null,
+                "goalsAgainst": null,
+                "goalDifference": 1,
+                "points": 7
+              },
+              {
+                "team": "barcelona-sc",
+                "rank": 4,
+                "played": 6,
+                "wins": null,
+                "draws": null,
+                "losses": null,
+                "goalsFor": null,
+                "goalsAgainst": null,
+                "goalDifference": -10,
+                "points": 3
+              }
+            ]
+          }
+        ]
+      },
+      "supercopa": {
+        "status": "not_applicable",
+        "phase": "Semifinal y final",
+        "source": "https://www.campeonatochileno.cl/noticias/todo-listo-para-la-supercopa-2026/",
+        "tables": []
+      }
+    }
+  },
+  "matches": [
+    {
+      "fixtureId": "2026-liga-primera-f03",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 81,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 70,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f04",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 76,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 12,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 86,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 89,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f05",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 28,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 67,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 23,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 79,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f08",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 15,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 69,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 75,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f12",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 6,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 55,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 19,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 89,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 85,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 89,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 19,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f13",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 19,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 72,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 18,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 72,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f14",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 5,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 64,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 64,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f15",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 85,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 73,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 85,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f16",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 65,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 8,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 26,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 26,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 82,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 82,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f17",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 69,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 1,
+          "starts": null,
+          "minutes": 5,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 21,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 85,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 69,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f18",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 73,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 1,
+          "starts": null,
+          "minutes": 73,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 74,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 87,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f19",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 30,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 83,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f20",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 25,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f21",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 59,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 88,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 2,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 31,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 88,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 31,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 59,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f22",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 61,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f23",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 61,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": null,
+          "minutes": 0,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 82,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f25",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 56,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 10,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 71,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 70,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 14,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 56,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 34,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f26",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 4,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 41,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f27",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 27,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 63,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f29",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 39,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f01",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 15,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f09",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 12,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": null,
+          "minutes": 39,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 34,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 79,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 57,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 33,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 57,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 51,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f10",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 9,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 81,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 81,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 9,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 67,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f11",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 12,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 80,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 69,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f28",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f02",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": null,
+          "minutes": 9,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 77,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f24",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 33,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Tabla-Oficial-Minutos-LDP-2026.pptx.pdf#page=6"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-liga-f03",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 76,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 58,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 14,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-liga-f04",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": 63,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 1,
+          "starts": null,
+          "minutes": 31,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 63,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-liga-f01",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6",
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": 62,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": null,
+          "minutes": 62,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/05/Tabla-Oficial-Minutos-Copa-de-la-liga-2026.pptx.pdf#page=6"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/daniel-gonzalez/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 80,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 17,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f07",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/fernando-zampedri/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/jimmy-martinez/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/fernando-zampedri/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 68,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 87,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jimmy-martinez/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 22,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-liga-f02",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/jugador/vicente-bernedo/",
+        "https://www.campeonatochileno.cl/jugador/branco-ampuero/",
+        "https://www.campeonatochileno.cl/jugador/jhojan-valencia/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/",
+        "https://www.campeonatochileno.cl/jugador/clemente-montes/",
+        "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/vicente-bernedo/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/branco-ampuero/"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/jhojan-valencia/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/clemente-montes/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": 90,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/cristian-cuevas/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-liga-f05",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/jugador/matias-palavecino/",
+        "https://www.campeonatochileno.cl/jugador/justo-giani/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": 45,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/matias-palavecino/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": 66,
+          "goals": null,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/jugador/justo-giani/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-chile-f01",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-chile-f02",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 2,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-chile-f03",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-chile-f04",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-chile-f05",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-liga-f06",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-goleo-5-1-a-cobresal-y-en-la-fecha-6-de-la-copa-de-la-liga-2026/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-f05",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 2,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-se-impuso-por-2-0-a-barcelona-en-claro-arena-por-la-fecha-5-de-la-conmebol-libertadores-2026/",
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 1,
+          "saves": null,
+          "goalsConceded": 0,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0085-univ-catolica-barcelona"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-liga-primera-f30",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/liga-de-primera/fecha-30-union-la-calera-descendio-pese-a-vencer-a-universidad-de-chile/"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-vuelta",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 0,
+          "saves": null,
+          "goalsConceded": 3,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-ida",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 0,
+          "saves": null,
+          "goalsConceded": 1,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0037-estudiantes-univ-catolica"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-f06",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 1,
+          "saves": null,
+          "goalsConceded": 0,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0086-boca-univ-catolica"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-f04",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 1,
+          "saves": null,
+          "goalsConceded": 0,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0082-univ-catolica-cruzeiro"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-f03",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 0,
+          "saves": null,
+          "goalsConceded": 1,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0081-barcelona-univ-catolica"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-f02",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": 0,
+          "saves": null,
+          "goalsConceded": 1,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0078-cruzeiro-univ-catolica"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-libertadores-f01",
+      "checkedOn": "2026-12-27",
+      "sources": [
+        "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 0,
+          "saves": null,
+          "goalsConceded": 2,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "ampuero",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "lhuillier",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "rossel",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "daza",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "giron",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "pino",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "perez-i",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "perez-a",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "valdes",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        },
+        {
+          "playerId": "salas-j",
+          "matches": 0,
+          "starts": 0,
+          "minutes": 0,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0077-univ-catolica-boca"
+          ]
+        }
+      ]
+    }
+  ],
+  "officialTotals": [
+    {
+      "playerId": "zampedri",
+      "competitionId": "liga-primera",
+      "metric": "goals",
+      "value": 30,
+      "source": "https://www.campeonatochileno.cl/noticias/la-gala-crack-premio-a-los-mejores-de-la-temporada-2026/",
+      "checkedOn": "2026-12-27"
+    },
+    {
+      "playerId": "zampedri",
+      "competitionId": "liga-primera",
+      "metric": "matches",
+      "value": 28,
+      "source": "https://www.campeonatochileno.cl/noticias/la-gala-crack-premio-a-los-mejores-de-la-temporada-2026/",
+      "checkedOn": "2026-12-27"
+    },
+    {
+      "playerId": "zampedri",
+      "competitionId": "libertadores",
+      "metric": "goals",
+      "value": 4,
+      "source": "https://gol.conmebol.com/libertadores/es/estadisticas",
+      "checkedOn": "2026-12-27"
+    }
+  ]
+};

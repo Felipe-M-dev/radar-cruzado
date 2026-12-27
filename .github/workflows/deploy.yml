@@ -1,0 +1,45 @@
+name: Deploy Cloudflare Free
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'src/**'
+      - 'data/editorial.json'
+      - 'migrations/**'
+      - 'scripts/configure.py'
+      - 'scripts/generate_seed.py'
+      - 'scripts/sync_editorial.py'
+      - 'wrangler.template.json'
+      - '.github/workflows/deploy.yml'
+permissions:
+  contents: read
+concurrency:
+  group: radar-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+      RADAR_URL: ${{ vars.RADAR_URL }}
+      EDITOR_TOKEN: ${{ secrets.EDITOR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test tests/engine.test.mjs && python -m unittest discover -s tests -p 'test_*.py'
+      - run: python scripts/configure.py && python scripts/generate_seed.py
+      - run: npx --yes wrangler@4 d1 migrations apply DB --remote --force
+      - run: npx --yes wrangler@4 deploy
+      - run: python scripts/sync_editorial.py
+      - run: curl --fail --silent --show-error --retry 3 --retry-all-errors "$RADAR_URL/api/health"

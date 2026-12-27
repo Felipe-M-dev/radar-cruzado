@@ -1,0 +1,97 @@
+# Radar Cruzado — UC 2027
+
+Proyecto independiente de portafolio: seguimiento de fichajes en Chile, noticias con enlace a su fuente, formación 4-3-3 y trazabilidad editorial. No tiene afiliación con Cruzados SADP.
+
+## Arquitectura MVP
+
+```mermaid
+flowchart LR
+    RSS[Fuentes RSS] --> ETL[Python · GitHub Actions]
+    ETL -->|POST con token| W[Cloudflare Worker]
+    E[Datos editoriales versionados] -->|POST con token separado| W
+    W --> D[(D1 · SQLite)]
+    D --> W
+    W -->|API JSON| UI[Portal estático]
+    GH[GitHub · CI/CD] -->|Wrangler| W
+```
+
+- Frontend: HTML/CSS + ES modules, responsive; transición posible a React/Vite + TypeScript.
+- API: Worker JavaScript, API REST JSON.
+- D1: estados de los jugadores, historial, noticias y metadatos.
+- Python 3.12 sin dependencias externas: RSS, normalización, deduplicación y clasificación preliminar; no declara fichajes oficiales.
+- GitHub Actions: pruebas, despliegue por cambios en main y job horario de ingesta.
+- Motor de formación: optimización de asignaciones por rol, preferencias editoriales y disponibilidad; nunca reutiliza un jugador en dos puestos.
+
+## Estado
+Snapshot editorial fechado 26 de diciembre de 2026 a las 20:00 (Chile); reproduce el seguimiento de la conversación, no un estado en vivo hasta desplegar. Incluye fuentes vinculadas. "Vigente" significa plantel actual sin baja anunciada, no inscripción definitiva 2027. Cantera separada.
+
+### Demostración local sin instalar dependencias
+En Windows (PowerShell) o Linux, desde raíz:
+```bash
+python -m http.server 8000 --directory public
+```
+Abrir http://localhost:8000. Se usa el snapshot si la API no responde; la interfaz informa "Vista de demostración".
+
+### Pruebas
+```bash
+node --test tests/engine.test.mjs
+```
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+```bash
+node --check src/worker.mjs
+```
+Ingesta de prueba, sin escribir en la base:
+```bash
+python scripts/ingest.py --dry-run
+```
+El endpoint directo RSS de Cruzados queda sujeto a comprobar en producción. Google News RSS es un descubrimiento no contractual: puede fallar o cambiar. Este MVP usa solo títulos/enlaces de feeds y no descarga artículos completos ni evade restricciones; compara condiciones de uso antes de activar nuevas fuentes. Si una fuente falla, se preserva la información anterior y el sistema marca el estado parcial/error.
+
+## Despliegue, objetivo $0
+Mantener explícitamente Workers Free, D1 Free y repositorio sin runners de pago. Revisar antes de activar cualquier modalidad de pago. Los límites Free (a diciembre de 2026) están publicados en https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/d1/platform/pricing/. Los recursos excesivos pueden fallar, y las políticas pueden cambiar. El subdominio workers.dev no requiere comprar dominio.
+
+1. Crear una cuenta Cloudflare y un repositorio personal GitHub (público si se quiere mostrar el código). En Cloudflare Workers & Pages habilitar el subdominio de workers.dev y crear la base D1 `radar-cruzado`. Copiar el UUID (no es un secreto).
+2. Generar en Cloudflare un token API restringido a la cuenta personal; permisos mínimos para editar Workers Scripts y D1. No usar Global API Key ni una cuenta empresarial.
+3. Crear dos secretos de aplicación independientes, aleatorios, de 32 bytes o más: INGEST_TOKEN y EDITOR_TOKEN. No enviarlos por chat ni guardarlos en Git.
+4. En el repo, configurar Actions secrets `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `INGEST_TOKEN`, `EDITOR_TOKEN`. Configurar Actions variables `D1_DATABASE_ID` y `RADAR_URL` (ej. https://radar-cruzado.TU-SUBDOMINIO.workers.dev). Los primeros dos también deben estar disponibles en el entorno GitHub `production`; puede heredar secretos a nivel repo.
+5. **Primer despliegue manual:** configurar el archivo Wrangler en una máquina con Node/npm y autenticar Cloudflare. Ejemplo Bash/Git Bash, reemplazando UUID:
+```bash
+D1_DATABASE_ID=UUID_REAL python scripts/configure.py
+```
+```bash
+npx --yes wrangler@4 login
+```
+```bash
+npx --yes wrangler@4 d1 migrations apply DB --remote
+```
+```bash
+npx --yes wrangler@4 deploy
+```
+**Estos comandos provisionan o modifican recursos externos y npx descarga Wrangler.** Ejecutarlos solo tras aprobar el plan y confirmar cuenta/proyecto. No cambian de plan ni crean recursos de pago por sí mismos.
+6. Guardar secretos de una en una, en el Worker desde Settings → Variables and Secrets, la misma pareja de valores guardada en GitHub; o mediante prompts:
+```bash
+npx --yes wrangler@4 secret put INGEST_TOKEN
+```
+```bash
+npx --yes wrangler@4 secret put EDITOR_TOKEN
+```
+7. Validar GET /api/health, GET /api/state. Subir el contenido al repositorio y habilitar workflows. Ejecutar Deploy Cloudflare Free manual y luego Ingest RSS manual. Validar que el portal diga API conectada y muestre fecha/estado de ingesta.
+8. En GitHub, revisar el costo de Actions y la política de repos públicos; la ejecución horaria puede sufrir retrasos y pausarse por inactividad. No activar runners pagos. En Cloudflare, revisar Analytics/Observability y cuotas Free.
+9. Si el nombre del Worker está ocupado en tu cuenta, cambiar name en wrangler.template.json y la variable RADAR_URL de forma consistente.
+
+### Operación editorial
+- Editar `data/editorial.json`: modificar el estado del jugador, fecha fuente/nota y updated_at. Si se crea jugador, agregar id único, roles/ranks y valores restantes siguiendo modelo.
+- Añadir evento con id único y fecha UTC en `events`; nunca modificar el historial publicado. Actualizar editorial_at. Añadir noticias originales resumidas (sin copiar el artículo).
+- Regenerar `public/snapshot.js` mediante python scripts/generate_seed.py. No modificar la migración 0002 una vez desplegada.
+- El flujo Deploy aplica migraciones pendientes, publica y sincroniza editorial a D1. Un candidato RSS jamás puede editar players o player_events. Un cambio oficial requiere revisión de fuente primaria. La automatización de seguimiento ya existente se podrá conectar a GitHub para proponer cambios tras autorizar el repo.
+- Deshabilitar el workflow Ingest RSS si se desea dejar de consultar fuentes.
+
+## Seguridad
+Las escrituras requieren tokens separados. El API de ingesta valida esquema y nunca cambia estados. SQL parametrizado. La interfaz usa textContent y valida destinos externos. Los secretos permanecen exclusivamente en el gestor de secretos. El API público solo lee datos de fútbol públicos. No incluir información personal ni credenciales en el repo.
+
+## Limitaciones actuales
+- Verificado en entorno local con pruebas del motor, SQLite y parser RSS; el despliegue remoto y los feeds reales requieren acceso a cuentas e internet. El snapshot es estático hasta que se conecte D1.
+- Los indicios de prensa se detectan por palabras clave, no son verificación. Incorporaciones desconocidas requieren revisión y alta editorial.
+- No se incluye scoring estadístico de rendimiento ni presupuestos; los ranks expresan una hipótesis táctica revisable.
+- Se recomienda evolucionar a TypeScript/React una vez aprobada la maqueta y antes de publicar como versión 1.0.

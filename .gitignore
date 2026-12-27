@@ -1,0 +1,9 @@
+wrangler.json
+.wrangler/
+.dev.vars
+.env
+.env.*
+__pycache__/
+*.pyc
+node_modules/
+screenshots/

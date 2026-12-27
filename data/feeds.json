@@ -1,0 +1,4 @@
+[
+  {"name":"Cruzados directo (endpoint RSS a validar)","url":"https://cruzados.cl/feed/","kind":"direct","source":"Cruzados"},
+  {"name":"Google News RSS · búsqueda de mercado UC","url":"https://news.google.com/rss/search?q=%22Universidad+Cat%C3%B3lica%22+%28refuerzo+OR+fichaje+OR+mercado+OR+renovaci%C3%B3n%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419","kind":"aggregator"}
+]

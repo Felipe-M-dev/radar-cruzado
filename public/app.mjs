@@ -212,10 +212,11 @@ function renderFixture(){
   row.append(team(match?.homeTeam||sportingData.teams.uc),el('span','match-vs','VS'),team(match?.awayTeam));
   n.append(row);
   if(match){
-    n.append(el('strong','match-date',date(match.kickoff)),el('p','match-competition',match.competition+(match.venue?' · '+match.venue:'')),link(match.source,'Programación ↗'));
+    n.append(el('strong','match-date',date(match.kickoff)),el('p','match-competition',[match.competition,match.phase,match.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')),link(match.source,'Programación oficial ↗'));
   }else{
-    n.append(el('strong','match-date','Fecha y hora por confirmar'),el('p','match-competition','Competición por confirmar'),el('p','muted','Sin partido próximo confirmado al '+sportingData.checkedOn+'.'),link(sportingData.calendarSource,'Consultar calendario ↗'));
+    n.append(el('strong','match-date','Fecha y hora por confirmar'),el('p','match-competition','Competición por confirmar'),el('p','muted','Sin encuentro futuro en el calendario incorporado.'),link(sportingData.calendarSource,'Consultar calendario ↗'));
   }
+  if(sportingData.calendarNote)n.append(el('p','muted',sportingData.calendarNote));
 }
 function renderProfile(n,p){
   const bio=profileFor(p);

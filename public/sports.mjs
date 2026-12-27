@@ -30,10 +30,16 @@ export function statsFor(player,data=sportingData){
   const row=data.season.statistics[player.id];
   return keys.map(key=>({key,label:statLabels[key],value:Number.isInteger(row?.[key])&&row[key]>=0?row[key]:data.season.status==='not_started'?0:null}));
 }
+export function fixturesFor(data=sportingData,now=Date.now()){
+  const matches=Array.isArray(data.fixtures)?data.fixtures:data.nextMatch?[data.nextMatch]:[];
+  return matches.filter(match=>{
+    const time=Date.parse(match?.kickoff);
+    return match&&data.teams[match.home]&&data.teams[match.away]&&match.home!==match.away&&
+      [match.home,match.away].includes('uc')&&Number.isFinite(time)&&time>now&&
+      typeof match.competition==='string'&&match.competition.trim()&&/^https:\/\//.test(match.source||'');
+  }).sort((a,b)=>Date.parse(a.kickoff)-Date.parse(b.kickoff))
+    .map(match=>({...match,homeTeam:data.teams[match.home],awayTeam:data.teams[match.away]}));
+}
 export function fixtureFor(data=sportingData,now=Date.now()){
-  const match=data.nextMatch;
-  const time=Date.parse(match?.kickoff);
-  if(!match||!data.teams[match.home]||!data.teams[match.away]||match.home===match.away||
-     ![match.home,match.away].includes('uc')||!Number.isFinite(time)||time<=now||!match.competition||!/^https:\/\//.test(match.source||''))return null;
-  return {...match,homeTeam:data.teams[match.home],awayTeam:data.teams[match.away]};
+  return fixturesFor(data,now)[0]||null;
 }

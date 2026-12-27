@@ -37,6 +37,7 @@ test('frontend renders seed and responds to formation, market, news and details 
   globalThis.location={hash:''};
   globalThis.fetch=async()=>({ok:false});
   const timer=globalThis.setInterval;globalThis.setInterval=()=>0;
+  const realNow=Date.now;Date.now=()=>Date.parse('2026-12-27T12:00:00Z');
   try{
     await import('../public/app.mjs');
     await Promise.resolve();
@@ -46,7 +47,10 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids.pending.textContent,/Vicente Reyes/);
     assert.match(ids.pending.textContent,/González Metilli/);
     assert.match(ids.pending.textContent,/Once proyectado/);
-    assert.match(ids['next-match'].textContent,/Fecha y hora por confirmar/);
+    assert.match(ids['next-match'].textContent,/Deportes La Serena/);
+    assert.match(ids['next-match'].textContent,/Claro Arena/);
+    assert.match(ids['next-match'].textContent,/programación nacional 2027 aún no está incorporada/);
+    assert.equal(byClass(ids['next-match'],'team-crest').length,2);
     assert.equal(byClass(ids['pitch-players'],'shirt').find(x=>x.textContent==='9')?.textContent,'9');
     const mcd=byClass(ids['pitch-players'],'marker').find(n=>n.dataset.role==='MCD');
     assert.match(mcd.textContent,/Pablo Ruiz/);
@@ -72,5 +76,5 @@ test('frontend renders seed and responds to formation, market, news and details 
     groups['[data-news]'].find(b=>b.dataset.news==='all').onclick();
     assert.equal(byClass(ids['news-list'],'news-card').length,9);
     assert.match(ids.sync.textContent,/Demostración/);
-  }finally{globalThis.setInterval=timer}
+  }finally{globalThis.setInterval=timer;Date.now=realNow}
 });

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {lineup,pendingStatus} from '../public/engine.mjs';
 import {sportingData} from '../public/sports-data.mjs';
-import {pendingOverview,ageAt,profileFor,statsFor,fixtureFor} from '../public/sports.mjs';
+import {pendingOverview,ageAt,profileFor,statsFor,fixtureFor,fixturesFor} from '../public/sports.mjs';
 const {players}=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
 const player=id=>players.find(p=>p.id===id);
 
@@ -46,8 +46,10 @@ test('season-zero statistics are initialized only before the season starts',()=>
   assert.equal(statsFor(player('zampedri'),data).find(s=>s.key==='assists').value,null);
 });
 test('fixture pending is honest; future confirmed matches populate both teams',()=>{
-  assert.equal(fixtureFor(),null);
   const data=structuredClone(sportingData);
+  data.fixtures=[];
+  assert.equal(fixtureFor(data),null);
+  delete data.fixtures;
   data.teams.rival={name:'Equipo de prueba',crest:'crests/example.png'};
   data.nextMatch={home:'rival',away:'uc',kickoff:'2027-02-01T20:00:00Z',competition:'Prueba',source:'https://example.com/fixture'};
   const before=Date.parse('2027-01-01T00:00:00Z');
@@ -55,4 +57,24 @@ test('fixture pending is honest; future confirmed matches populate both teams',(
   assert.equal(fixtureFor(data,Date.parse('2027-02-02')),null);
   data.nextMatch.home='unknown';
   assert.equal(fixtureFor(data,before),null);
+});
+
+test('official international calendar selects the next valid future fixture in order',()=>{
+  const before=Date.parse('2026-12-27T00:00:00Z');
+  const data=structuredClone(sportingData);
+  data.fixtures.reverse();
+  data.fixtures.push({...data.fixtures[0],home:'unknown',kickoff:'2027-01-01T00:00:00Z'});
+  const matches=fixturesFor(data,before);
+  assert.equal(matches.length,2);
+  assert.equal(matches[0].home,'uc');
+  assert.equal(matches[0].away,'la-serena');
+  assert.equal(matches[0].kickoff,'2027-02-25T22:00:00Z');
+  assert.equal(matches[0].venue,'Claro Arena');
+  assert.equal(matches[1].kickoff,'2027-03-04T22:00:00Z');
+  assert.equal(matches[1].venue,null);
+  assert.equal(fixtureFor(data,Date.parse('2027-02-25T22:00:00Z')).home,'la-serena');
+  assert.equal(fixtureFor(data,Date.parse('2027-03-05T00:00:00Z')),null);
+  for(const team of Object.values(data.teams)){
+    assert.ok(readFileSync(new URL('../public/'+team.crest,import.meta.url)).length>0);
+  }
 });

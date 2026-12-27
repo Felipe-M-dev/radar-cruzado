@@ -7,6 +7,10 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls='',str='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=str;return n};
 const clear=n=>n.replaceChildren();
 const date=s=>{if(!s)return 'Sin ejecución';try{return new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Santiago'}).format(new Date(s))}catch{return s}};
+const matchDate=s=>{const d=new Date(s),tz='America/Santiago';return new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'long',year:'numeric',timeZone:tz}).format(d)+' · '+new Intl.DateTimeFormat('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:tz}).format(d)+' h'};
+const flag=code=>/^[A-Z]{2}$/.test(code||'')?String.fromCodePoint(...Array.from(code,c=>127397+c.charCodeAt(0)))+' '+code:code||'';
+const nationalities={CL:'Chile',AR:'Argentina',PY:'Paraguay',CO:'Colombia',UY:'Uruguay',BR:'Brasil',EC:'Ecuador',PE:'Perú',VE:'Venezuela',BO:'Bolivia'};
+const nationalityLabel=code=>nationalities[code]?flag(code).split(" ")[0]+" "+nationalities[code]:flag(code);
 const badge=s=>el('span','status '+s,statuses[s]||'Por revisar');
 function link(url,label='Ver fuente ↗'){const a=el('a','',label);try{let u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')return el('span','','Sin fuente');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{return el('span','','Sin fuente')}return a}
 function short(name){const parts=name.split(' ');if(parts.length<=2)return name;return parts[0][0]+'. '+parts.slice(1).join(' ')}
@@ -212,7 +216,7 @@ function renderFixture(){
   row.append(team(match?.homeTeam||sportingData.teams.uc),el('span','match-vs','VS'),team(match?.awayTeam));
   n.append(row);
   if(match){
-    n.append(el('strong','match-date',date(match.kickoff)),el('p','match-competition',[match.competition,match.phase,match.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')),link(match.source,'Programación oficial ↗'));
+    n.append(el('strong','match-date',matchDate(match.kickoff)),el('p','match-competition',[match.competition,match.phase,match.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')),link(match.source,'Programación oficial ↗'));
   }else{
     n.append(el('strong','match-date','Fecha y hora por confirmar'),el('p','match-competition','Competición por confirmar'),el('p','muted','Sin encuentro futuro en el calendario incorporado.'),link(sportingData.calendarSource,'Consultar calendario ↗'));
   }
@@ -221,12 +225,11 @@ function renderFixture(){
 function renderProfile(n,p){
   const bio=profileFor(p);
   const fields=el('dl','profile-grid');
-  const nationalities={CL:'Chile',AR:'Argentina',PY:'Paraguay',CO:'Colombia',UY:'Uruguay',BR:'Brasil',EC:'Ecuador',PE:'Perú',VE:'Venezuela',BO:'Bolivia'};
   const field=(label,value)=>{const item=el('div','profile-field');item.append(el('dt','',label),el('dd','',value??'Por verificar'));fields.append(item)};
   field('Dorsal 2027',bio.dorsalStatus==='confirmed'?String(bio.dorsal):'Por confirmar');
   field('Dorsal 2026',bio.previousNumber==null?'Sin registro':String(bio.previousNumber)+' · referencia');
   field('Posición',p.roles.map(r=>positionNames[r]||r).join(' / '));
-  field('Nacionalidad',nationalities[p.nationality]||p.nationality);
+  field('Nacionalidad',nationalityLabel(p.nationality));
   field('Nacimiento',bio.birthDate?bio.birthDate.split('-').reverse().join('/'):'Por verificar');
   field('Edad',bio.age==null?'Por verificar':bio.age+' años');
   field('Altura',bio.heightCm==null?'Por verificar':bio.heightCm+' cm');
@@ -244,10 +247,10 @@ function renderProfile(n,p){
 function detail(p){
   const n=$('detail-body');clear(n);
   const title=el('h2','',p.name);title.id='detail-title';
-  const meta=el('div','detail-meta');meta.append(badge(p.status),el('span','status',p.roles.join(' / ')),el('span','status',p.nationality));
+  const meta=el('div','detail-meta');meta.append(badge(p.status),el('span','status',p.roles.join(' / ')),el('span','status',nationalityLabel(p.nationality)));
   if(p.age_group)meta.append(el('span','status',p.age_group));
   if(p.contradiction)meta.append(el('span','status claim','Versiones cruzadas'));
-  n.append(title,meta);renderProfile(n,p);n.append(el('h3','detail-section-title','Mercado de fichajes'),el('p','muted','Estado revisado: '+date(p.updated_at)),el('p','',p.note),link(p.source_url,'Evidencia del estado ↗'));
+  const header=el('div','profile-header'), portrait=el('img','profile-portrait'), identity=el('div','profile-identity'); const bio=profileFor(p); portrait.alt=bio.photo?'Fotografía de '+p.name:'Silueta de jugador sin fotografía'; portrait.src=bio.photo||'players/default.svg'; portrait.onerror=()=>{portrait.onerror=null;portrait.src='players/default.svg';portrait.alt='Silueta de jugador sin fotografía'}; const photoBox=el('div','profile-photo-box');photoBox.append(portrait);identity.append(title,meta);header.append(photoBox,identity);n.append(header);if(bio.photo&&bio.photoSource){const credits=el('details','photo-credits'), toggle=el('summary','photo-credit-toggle','ⓘ'), content=el('div','photo-credit-content');toggle.setAttribute('aria-label','Créditos de fotografía');toggle.title='Créditos de fotografía';content.append(el('strong','','Créditos de fotografía'),link(bio.photoSource,'Fotografía: '+(bio.photoAuthor||'Fuente original')+' ↗'));if(bio.photoLicense==='CC BY-SA 4.0')content.append(link('https://creativecommons.org/licenses/by-sa/4.0/','Licencia CC BY-SA 4.0 ↗'));if(bio.photoChanges)content.append(el('span','',bio.photoChanges));credits.append(toggle,content);photoBox.append(credits);const fallback=portrait.onerror;portrait.onerror=()=>{fallback();credits.hidden=true};}renderProfile(n,p);n.append(el('h3','detail-section-title','Mercado de fichajes'),el('p','muted','Estado revisado: '+date(p.updated_at)),el('p','',p.note),link(p.source_url,'Evidencia del estado ↗'));
   const h=el('div','history');h.append(el('h3','','Historial'));
   const events=state.events.filter(e=>e.player_id===p.id).sort((a,b)=>b.occurred_at.localeCompare(a.occurred_at));
   for(const e of events){const q=el('div','history-entry'),time=el('time','',date(e.occurred_at));time.dateTime=e.occurred_at;q.append(badge(e.status),time,el('p','',e.note),link(e.source_url));h.append(q)}

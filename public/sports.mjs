@@ -1,3 +1,4 @@
+import {playerPhotos} from "./players-data.mjs";
 import {sportingData} from './sports-data.mjs';
 import {pendingStatus} from './engine.mjs';
 
@@ -20,7 +21,7 @@ export function profileFor(player, data=sportingData){
   const confirmed=valid(bio.number)&&bio.numberSeason===data.season.year;
   const previous=!confirmed&&valid(bio.previousNumber)&&bio.previousSeason===data.season.year-1;
   const dorsal=confirmed?bio.number:previous?bio.previousNumber:null;
-  return {...bio,dorsal,dorsalStatus:confirmed?'confirmed':previous?'reference':'unknown',
+  return {...bio,...playerPhotos[player.id],dorsal,dorsalStatus:confirmed?'confirmed':previous?'reference':'unknown',
     age:ageAt(bio.birthDate,data.checkedOn)};
 }
 export const statLabels={matches:'Partidos',starts:'Titularidades',minutes:'Minutos',goals:'Goles',assists:'Asistencias',yellow:'Amarillas',red:'Rojas',cleanSheets:'Vallas invictas',saves:'Atajadas',goalsConceded:'Goles recibidos'};

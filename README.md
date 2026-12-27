@@ -23,7 +23,7 @@ flowchart LR
 - Motor de formación: optimización de asignaciones por rol, preferencias editoriales y disponibilidad; nunca reutiliza un jugador en dos puestos.
 
 ## Estado
-Snapshot editorial fechado 26 de diciembre de 2026 a las 20:00 (Chile); reproduce el seguimiento de la conversación, no un estado en vivo hasta desplegar. Incluye fuentes vinculadas. "Vigente" significa plantel actual sin baja anunciada, no inscripción definitiva 2027. Cantera separada.
+Snapshot editorial fechado 26 de diciembre de 2026 a las 20:00 (Chile); reproduce el seguimiento de la conversación, no un estado en vivo hasta desplegar. Incluye fuentes vinculadas. "Vigente" significa plantel actual sin baja anunciada, no inscripción definitiva 2027. La banca presenta exclusivamente el plantel vigente y las incorporaciones o renovaciones oficializadas que no aparecen como titulares. Los acuerdos, negociaciones y renovaciones pendientes restantes quedan en una sección independiente; la cantera no se contabiliza como primer equipo. La cancha muestra hasta dos alternativas por posición, ordenadas por preferencia editorial, además de las necesidades de refuerzo. Las alternativas pueden repetirse en las listas inferiores, pero no en distintos puestos de la cancha.
 
 ### Demostración local sin instalar dependencias
 En Windows (PowerShell) o Linux, desde raíz:

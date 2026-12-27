@@ -5,7 +5,9 @@ import {lineup,statuses,official,slots} from './engine.mjs';
 import {sportingData} from './sports-data.mjs';
 import {calendarData} from './calendar-data.mjs';
 import {renderResults,renderStandings} from './competition-ui.mjs';
-import {pendingOverview,profileFor,statsFor,seasonStatStatus,fixturesFor} from './sports.mjs';
+import {buildPlayerScope,seasonsFor} from './player-stats.mjs';
+import {addOption,renderComparison,createProfileStatistics} from './player-stats-ui.mjs';
+import {pendingOverview,profileFor,fixturesFor} from './sports.mjs';
 import {fixtureDateLabel,undatedFixtures,coverageNote} from './calendar.mjs';
 import {positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
 let state={...window.RADAR_SEED,players:enrichPlayers(window.RADAR_SEED.players)}, system='4-2-3-1', mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
@@ -27,11 +29,15 @@ function render(){
   $('count-roster').textContent=p.filter(official).length;
   $('updated').textContent=date(state.editorial_at);
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
-  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();
+  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderPlayerComparison();
 }
 function renderCompetition(){
   renderResults($('competition-results'),calendarData,$('results-competition').value||'all');
   renderStandings($('competition-standings'),calendarData,$('standings-competition').value||'liga-primera');
+}
+function renderPlayerComparison(){
+  const scope=buildPlayerScope({year:$('stats-season').value,competition:$('stats-competition').value||'all'});
+  renderComparison($('player-stats-comparison'),state.players,scope,$('stats-position').value||'DC',detail);
 }
 function formationStatus(p){
   if(p.contradiction&&['negociacion','rumor'].includes(p.status))return 'Sondeo / neg. · versiones cruzadas';
@@ -303,11 +309,8 @@ function renderProfile(n,p){
   if(bio.source)n.append(link(bio.source,'Datos físicos y dorsal de referencia ↗'));
   const evidence=Object.hasOwn(positionEvidence,p.id)?positionEvidence[p.id]:null;
   if(evidence){n.append(el('p','muted','Posición principal según fuente: '+positionNames[evidence.primary]+'. Secundarias: '+evidence.secondary.map(r=>positionNames[r]||r).join(' / ')+'.'),link(evidence.source,'Fuente de posiciones ↗'));}
-  const stats=el('div','profile-stats');const season=sportingData.season;
-  for(const stat of statsFor(p)){const item=el('div','profile-stat');item.append(el('strong','',stat.value==null?'—':String(stat.value)),el('span','',stat.label));stats.append(item)}
-  n.append(el('h3','detail-section-title','Estadísticas UC · '+season.year),el('p','muted',season.scope+' · '+(seasonStatStatus()==='not_started'?'Temporada aún no iniciada al '+sportingData.checkedOn:'Datos individuales registrados; — indica dato no disponible')),stats);
+  n.append(createProfileStatistics(p));
   if(!official(p))n.append(el('p','muted','La ficha de seguimiento no acredita inscripción en el equipo.'));
-  n.append(el('p','muted','Sin estadísticas de temporadas anteriores en Datos Cruzados.'));
 }
 function detail(p){
   const n=$('detail-body');clear(n);
@@ -327,6 +330,12 @@ Object.entries(statuses).forEach(([value,label])=>{let e=el('option','',label);e
 function activateGroup(selector,active){
   document.querySelectorAll(selector).forEach(x=>{x.classList.toggle('active',x===active);x.setAttribute('aria-pressed',String(x===active))});
 }
+for(const year of seasonsFor())addOption($('stats-season'),year,year);
+$('stats-season').value=String(calendarData.season);
+for(const [role,label] of Object.entries(positionNames))if(!role.startsWith('MCD-'))addOption($('stats-position'),role,label);
+$('stats-position').value='DC';
+$('stats-competition').value='all';
+for(const id of ['stats-season','stats-competition','stats-position'])$(id).addEventListener('change',renderPlayerComparison);
 $('results-competition').addEventListener('change',()=>renderResults($('competition-results'),calendarData,$('results-competition').value));
 $('standings-competition').addEventListener('change',()=>renderStandings($('competition-standings'),calendarData,$('standings-competition').value));
 $('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds()}});

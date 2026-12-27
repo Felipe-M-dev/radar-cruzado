@@ -63,6 +63,14 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.ok(ids['next-match'].textContent.includes('Calendario revisado:'));
     if(fixturesFor().length>1)assert.equal(byClass(ids['next-match'],'calendar-details').length,1);
     assert.equal(byClass(ids['competition-results'],'result-metric').length,4);
+    assert.match(ids['player-stats-comparison'].textContent,/Temporada aún no iniciada/);
+    assert.match(ids['player-stats-comparison'].textContent,/Fernando Zampedri/);
+    ids['stats-position'].value='POR';ids['stats-position'].listeners.change();
+    assert.match(ids['player-stats-comparison'].textContent,/Vicente Bernedo/);
+    assert.doesNotMatch(ids['player-stats-comparison'].textContent,/Vicente Reyes/);
+    ids['stats-competition'].value='sudamericana';ids['stats-competition'].listeners.change();
+    assert.match(ids['player-stats-comparison'].textContent,/VI/);
+
     const results=resultsFor(calendarData);
     assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,String(results.length));
     if(!results.length)assert.match(ids['competition-results'].textContent,/Sin resultados oficiales incorporados/);
@@ -110,9 +118,34 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids['detail-body'].textContent,/Ficha del jugador/);
     assert.match(ids['detail-body'].textContent,/Estadísticas UC · 2027/);
     assert.equal(byClass(ids['detail-body'],'profile-stat').length,7);
+    assert.equal(byClass(ids['detail-body'],'profile-rate').length,2);
     ids['close-dialog'].onclick();assert.equal(ids.details.open,false);
     groups['[data-news]'].find(b=>b.dataset.news==='all').onclick();
     assert.equal(byClass(ids['news-list'],'news-card').length,9);
     assert.match(ids.sync.textContent,/Demostración/);
   }finally{globalThis.setInterval=timer;Date.now=realNow}
+});
+
+test('individual statistics UI shows verified metrics, partial totals, filters and source links',async()=>{
+  const {createProfileStatistics,renderComparison}=await import('../public/player-stats-ui.mjs');
+  const {buildPlayerScope}=await import('../public/player-stats.mjs');
+  const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+  try{
+    const player={id:'zampedri',name:'Fernando Zampedri',roles:['DC'],status:'vigente'};
+    const source='https://www.campeonatochileno.cl/match/example/';
+    const match={id:'sample',home:'uc',away:'la-serena',competitionId:'liga-primera',competition:'Liga de Primera',phase:'Prueba',status:'played',kickoff:'2027-03-01T22:00:00Z',date:null,venue:null,source,result:{homeGoals:2,awayGoals:1,homePenalties:null,awayPenalties:null,confirmedOn:'2027-03-01',source}};
+    const calendar={...structuredClone(calendarData),fixtures:[match,{...match,id:'sample-cup',competitionId:'copa-chile',competition:'Copa Chile'}],checkedOn:'2027-03-02'};
+    const record={fixtureId:'sample',checkedOn:'2027-03-02',sources:[source],appearanceCoverage:'partial',disciplineComplete:false,players:[{playerId:'zampedri',matches:1,starts:1,minutes:90,goals:2,assists:null,yellow:0,red:0,cleanSheets:null,saves:null,goalsConceded:null}]};
+    const data={schemaVersion:1,checkedOn:'2027-03-02',seasons:{2027:{matches:[record]}}};
+    const now=Date.parse('2027-03-03T15:00:00Z');
+    const root=createProfileStatistics(player,{calendar,data,now});
+    assert.match(root.textContent,/2\*Goles/);assert.match(root.textContent,/—Asistencias/);
+    assert.equal(walk(root,n=>n.tagName==='a')[0].href,source);
+    const selects=walk(root,n=>n.tagName==='select');selects[1].value='liga-primera';selects[1].listeners.change();
+    assert.equal(byClass(root,'profile-stat')[3].children[0].textContent,'2');
+    assert.equal(byClass(root,'profile-rate')[0].children[0].textContent,'2,00');
+    const comparison=new Element();let selected;
+    renderComparison(comparison,[player],buildPlayerScope({calendar,data,now,competition:'liga-primera'}),'DC',p=>{selected=p});
+    assert.match(comparison.textContent,/2,00/);byClass(comparison,'stats-player')[0].onclick();assert.equal(selected,player);
+  }finally{globalThis.document=previous}
 });

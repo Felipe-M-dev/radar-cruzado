@@ -130,3 +130,44 @@ def identify(title, players, rules=RULES):
 
 def match_players(title, players):
     return identify(title, players)["player_ids"]
+
+
+def enrich_official(title, players, *, excerpt="", slug=""):
+    """Use bounded metadata only if the title has no identified subject.
+
+    The extract may contain background names, not the headline's protagonist.
+    Supplemental associations always require review; never infer a player state.
+    """
+    result = identify(title, players)
+    available = [field for field, value in (("excerpt", excerpt), ("slug", slug)) if value]
+    result["metadata_available"] = available
+    result["metadata_fields"] = []
+    if result["player_ids"] or result["possible_names"] or result["scope"] != "unresolved":
+        return result
+    methods = {}
+    possible = []
+    # Slugs are lowercase, so only full/explicit multi-word aliases can match.
+    if slug:
+        slug_text = norm(re.sub(r"[-_]+", " ", slug))[:350]
+        e = identify(slug_text, players)
+        for pid, method in e["match_methods"].items():
+            if method == "full":
+                methods[pid] = "official_slug"
+        if methods:
+            result["metadata_fields"].append("slug")
+    if excerpt:
+        # Excerpts may mention multiple players. Preserve the ambiguity rather
+        # than selecting the first name or claiming that the headline is about it.
+        e = identify(excerpt[:700], players)
+        excerpt_matches = {pid for pid, method in e["match_methods"].items() if method == "full"}
+        for pid in excerpt_matches:
+            methods.setdefault(pid, "official_excerpt")
+        possible = e["possible_names"]
+        if excerpt_matches or possible:
+            result["metadata_fields"].append("excerpt")
+    if methods or possible:
+        result["player_ids"] = [p["id"] for p in players if p["id"] in methods]
+        result["match_methods"] = methods
+        result["possible_names"] = possible
+        result["scope"] = "player_market"
+    return result

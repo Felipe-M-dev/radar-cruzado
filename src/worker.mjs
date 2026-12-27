@@ -12,20 +12,39 @@ const event=e=>rec(e)&&id(e.id)&&id(e.player_id)&&STATUS.has(e.status)&&string(e
 const CLAIM=new Set(['rumor','negociacion','acuerdo','acuerdo_negado','renovacion_pendiente','salida_reportada','descartado','oficial','renovacion_oficial','salida_oficial','unclear']);
 const PRIORITY=new Set(['official_review','possible_change','possible_conflict','same_state','before_cutoff','unlinked','ambiguous','unclear']);
 const PRIORITY_V2=new Set([...PRIORITY,'new_name_review','out_of_scope']);
+const PRIORITY_V3=new Set([...PRIORITY_V2,'metadata_review']);
 const SCOPE=new Set(['player_market','unresolved','staff','other_team']);
-const assessmentV2=(a,n)=>PRIORITY_V2.has(a.priority)&&SCOPE.has(a.scope)&&
+const assessmentV2=(a,n,priorities=PRIORITY_V2,methods=['full','short_alias'])=>priorities.has(a.priority)&&SCOPE.has(a.scope)&&
   (a.editorial_at===null||iso(a.editorial_at))&&arr(a.possible_names,8)&&a.possible_names.every(name=>string(name,100))&&
   new Set(a.possible_names).size===a.possible_names.length&&rec(a.match_methods)&&
   Object.keys(a.match_methods).length===n.player_ids.length&&
-  n.player_ids.every(pid=>Object.hasOwn(a.match_methods,pid)&&['full','short_alias'].includes(a.match_methods[pid]))&&
+  n.player_ids.every(pid=>Object.hasOwn(a.match_methods,pid)&&methods.includes(a.match_methods[pid]))&&
   (a.priority!=='new_name_review'||(a.possible_names.length>0&&n.player_ids.length===0))&&
   (a.priority!=='out_of_scope'||['staff','other_team'].includes(a.scope));
+const metadataFields=a=>arr(a,2)&&new Set(a).size===a.length&&a.every(x=>['excerpt','slug'].includes(x));
+const assessmentV3=(a,n)=>assessmentV2(a,n,PRIORITY_V3,['full','short_alias','official_excerpt','official_slug'])&&
+  metadataFields(a.metadata_available)&&metadataFields(a.metadata_fields)&&
+  a.metadata_fields.every(x=>a.metadata_available.includes(x))&&
+  (a.source_type==='club_direct'||(a.metadata_available.length===0&&a.metadata_fields.length===0))&&
+  (a.priority!=='metadata_review'||a.metadata_fields.length>0)&&
+  Object.values(a.match_methods).every(m=>!m.startsWith('official_')||a.metadata_fields.includes(m.slice(9)));
 const assessment=(a,n)=>rec(a)&&CLAIM.has(a.claim)&&
-  ((a.version===1&&PRIORITY.has(a.priority))||(a.version===2&&assessmentV2(a,n)))&&
+  ((a.version===1&&PRIORITY.has(a.priority))||(a.version===2&&assessmentV2(a,n))||(a.version===3&&assessmentV3(a,n)))&&
   ['club_direct','press'].includes(a.source_type)&&
   (a.source_type!=='club_direct'||(url(n.url)&&['cruzados.cl','www.cruzados.cl'].includes(new URL(n.url).hostname)))&&
   (n.player_ids.length===1?STATUS.has(a.baseline_status)&&iso(a.baseline_at):a.baseline_status===null&&a.baseline_at===null);
 const story=n=>rec(n)&&id(n.id)&&string(n.title,350)&&string(n.source,150)&&url(n.url)&&iso(n.published_at)&&typeof n.summary==='string'&&n.summary.length<=700&&arr(n.player_ids,20)&&n.player_ids.every(id)&&(!n.signal||STATUS.has(n.signal))&&['editorial','feed'].includes(n.origin)&&(n.assessment===undefined||(n.origin==='feed'&&assessment(n.assessment,n)));
+const nonnegative=(x,max=1000)=>Number.isInteger(x)&&x>=0&&x<=max;
+const ingestionValid=x=>rec(x)&&iso(x.last_checked_at)&&['ok','partial','error'].includes(x.status)&&nonnegative(x.count)&&
+  (x.reclassified===undefined||nonnegative(x.reclassified))&&
+  (x.assessment_version===undefined||[1,2,3].includes(x.assessment_version))&&
+  (x.enriched===undefined||nonnegative(x.enriched,x.count))&&
+  (x.backlog_status===undefined||['ok','error'].includes(x.backlog_status));
+function ingestionMeta(x){
+  const result={last_checked_at:x.last_checked_at,status:x.status,count:x.count};
+  for(const k of ['reclassified','assessment_version','enriched','backlog_status'])if(x[k]!==undefined)result[k]=x[k];
+  return result;
+}
 async function equalToken(a,b){if(!a||!b||a.length>1000)return false;const enc=new TextEncoder();const [x,y]=await Promise.all([crypto.subtle.digest('SHA-256',enc.encode(a)),crypto.subtle.digest('SHA-256',enc.encode(b))]);const xx=new Uint8Array(x),yy=new Uint8Array(y);let diff=0;for(let i=0;i<xx.length;i++)diff|=xx[i]^yy[i];return diff===0}
 async function authenticated(request,secret){const h=request.headers.get('authorization')||'';return h.startsWith('Bearer ')&&await equalToken(h.slice(7),secret)}
 const P='INSERT INTO players (id,status,updated_at,payload) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,updated_at=excluded.updated_at,payload=excluded.payload WHERE excluded.updated_at>=players.updated_at';
@@ -44,9 +63,9 @@ export default {async fetch(req,env){
     if(path==='/api/ingest'&&req.method==='POST'){
       if(!await authenticated(req,env.INGEST_TOKEN))return json({error:'unauthorized'},401);
       let b;try{b=await body(req)}catch{return json({error:'invalid body'},400)}
-      if(!rec(b)||!arr(b.news,25)||!b.news.every(n=>story(n)&&n.origin==='feed')||(b.ingestion&&(!rec(b.ingestion)||!iso(b.ingestion.last_checked_at)||!['ok','partial','error'].includes(b.ingestion.status)||!Number.isInteger(b.ingestion.count)||b.ingestion.count<0)))return json({error:'invalid feed schema'},400);
+      if(!rec(b)||!arr(b.news,25)||!b.news.every(n=>story(n)&&n.origin==='feed')||(b.ingestion!==undefined&&!ingestionValid(b.ingestion)))return json({error:'invalid feed schema'},400);
       let stmts=b.news.map(n=>nStatement(env.DB,n));
-      if(b.ingestion)stmts.push(bind(env.DB,M,'ingestion',JSON.stringify({last_checked_at:b.ingestion.last_checked_at,status:b.ingestion.status,count:b.ingestion.count})));
+      if(b.ingestion)stmts.push(bind(env.DB,M,'ingestion',JSON.stringify(ingestionMeta(b.ingestion))));
       if(stmts.length)await env.DB.batch(stmts);
       return json({accepted:b.news.length});
     }

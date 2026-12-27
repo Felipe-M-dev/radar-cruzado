@@ -8,10 +8,10 @@ from __future__ import annotations
 import re
 import unicodedata
 
-VERSION = 2
+VERSION = 3
 PRIORITY = frozenset({
     "official_review", "possible_change", "possible_conflict", "same_state",
-    "before_cutoff", "unlinked", "ambiguous", "unclear", "new_name_review", "out_of_scope",
+    "before_cutoff", "unlinked", "ambiguous", "unclear", "new_name_review", "out_of_scope", "metadata_review",
 })
 
 
@@ -98,6 +98,13 @@ def assess(title, matched_players, published_at, direct_official=False, *, edito
     cutoff = matched_players[0]["updated_at"] if len(matched_players) == 1 else None
     if entities["scope"] in {"staff", "other_team"}:
         priority = "out_of_scope"
+    elif entities.get("metadata_fields"):
+        if (editorial_at and published_at <= editorial_at) or (cutoff and published_at <= cutoff):
+            priority = "before_cutoff"
+        elif len(matched_players) > 1 or (matched_players and entities["possible_names"]):
+            priority = "ambiguous"
+        else:
+            priority = "metadata_review"
     elif not matched_players or len(matched_players) != 1 or entities["possible_names"]:
         # A headline without a unique roster subject is compared to the
         # global editorial cutoff. This does not prove it was reviewed.
@@ -143,6 +150,8 @@ def assess(title, matched_players, published_at, direct_official=False, *, edito
         "scope": entities["scope"],
         "possible_names": entities["possible_names"],
         "match_methods": entities["match_methods"],
+        "metadata_available": entities.get("metadata_available", []),
+        "metadata_fields": entities.get("metadata_fields", []),
     }
 
 

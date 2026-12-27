@@ -1,7 +1,7 @@
 [
   {
     "name": "Cruzados · API oficial WordPress",
-    "url": "https://cruzados.cl/wp-json/wp/v2/posts?per_page=30&orderby=date&order=desc&_fields=id,date_gmt,link,title",
+    "url": "https://cruzados.cl/wp-json/wp/v2/posts?per_page=30&orderby=date&order=desc&_fields=id,date_gmt,link,title,excerpt,slug",
     "kind": "wordpress",
     "source": "Cruzados",
     "allowed_hosts": ["cruzados.cl", "www.cruzados.cl"]

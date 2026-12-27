@@ -46,7 +46,7 @@ Ingesta de prueba, sin escribir en la base:
 ```bash
 python scripts/ingest.py --dry-run
 ```
-La fuente primaria utiliza la API pública de WordPress de Cruzados para obtener título, fecha GMT y enlace (no el contenido del artículo). Google News RSS es un descubrimiento no contractual: puede fallar o cambiar. Ambas fuentes producen candidatos; el comunicado oficial también requiere revisión editorial antes de modificar jugadores. Este MVP no descarga artículos completos ni evade restricciones; compara condiciones de uso antes de activar nuevas fuentes. Si una fuente falla, se preserva la información anterior y el sistema marca el estado parcial/error.
+La fuente primaria utiliza la API pública de WordPress de Cruzados para obtener título, fecha GMT, enlace, slug y extracto público (no el contenido completo del artículo). Google News RSS es un descubrimiento no contractual: puede fallar o cambiar. Ambas fuentes producen candidatos; el comunicado oficial también requiere revisión editorial antes de modificar jugadores. Este MVP no descarga artículos completos ni evade restricciones; compara condiciones de uso antes de activar nuevas fuentes. Si una fuente falla, se preserva la información anterior y el sistema marca el estado parcial/error.
 
 ### Clasificación preliminar y cola de revisión
 
@@ -66,6 +66,14 @@ En Noticias, los filtros **Posibles novedades** y **Sin resolver** permiten revi
 Los titulares genéricos sin nombre se conservan sin vincular. No se intenta adivinar su contenido ni acceder a artículos completos. Si la noticia no tiene un jugador único, se usa el corte editorial global para separar publicaciones anteriores de posibles novedades. **Anterior al corte** solo indica la fecha; no garantiza que la noticia haya sido revisada. Las menciones de cuerpo técnico u otros clubes se etiquetan fuera del mercado masculino UC solo cuando las reglas detectan un caso explícito; permanecen disponibles para revisión.
 
 El objeto `assessment` v2 agrega procedencia de la coincidencia, nombres no vinculados, alcance y corte global. El Worker acepta también v1 y registros antiguos sin evaluación. Los filtros Nombres por revisar, Anteriores al corte y Fuera de alcance ayudan a mantener la cola de novedades limpia. Los nombres potenciales nunca crean jugadores ni alteran la formación. Para titulares anónimos sigue siendo necesario consultar la fuente original.
+
+### Enriquecimiento de fuentes y reclasificación histórica (v0.6)
+
+La API oficial de Cruzados expone `excerpt` y `slug`. Si el titular del club no identifica a un jugador, el pipeline puede obtener menciones adicionales desde los metadatos oficiales acotados (extracto de máximo 700 caracteres y slug de máximo 350). Se guardan los nombres/IDs y la procedencia de la coincidencia, no el texto del extracto. Un nombre en el extracto no necesariamente es el protagonista; la clasificación v3 utiliza una prioridad específica **Nombre en metadatos · verificar**, conserva las menciones múltiples como ambiguas y no modifica estados oficiales. Las noticias cuya fuente es Google News continúan usando únicamente el titular: sus enlaces opacos no proporcionan por sí mismos el contenido del artículo.
+
+Al finalizar una consulta real, el job lee el estado público del radar y reclasifica hasta 50 registros de origen feed con evaluación anterior a v3 o sin evaluación, que no aparezcan en los resultados frescos. Conserva ID, URL y fecha original. No reescribe noticias editoriales ni vuelve a procesar registros ya actualizados por esta vía. La lectura está acotada a las 150 noticias expuestas por el API; no es una migración del historial completo. Si no puede leer el estado, registra una ingesta parcial y conserva las noticias anteriores para un futuro intento.
+
+Los metadatos de ingesta agregan `reclassified`, `enriched`, `assessment_version` y `backlog_status`; son compatibles con registros históricos. `count` sigue indicando las noticias recogidas en las fuentes, no las reclasificadas. No se crean tablas, servicios o secretos adicionales.
 
 ## Despliegue, objetivo $0
 Mantener explícitamente Workers Free, D1 Free y repositorio sin runners de pago. Revisar antes de activar cualquier modalidad de pago. Los límites Free (a diciembre de 2026) están publicados en https://developers.cloudflare.com/workers/platform/limits/ y https://developers.cloudflare.com/d1/platform/pricing/. Los recursos excesivos pueden fallar, y las políticas pueden cambiar. El subdominio workers.dev no requiere comprar dominio.

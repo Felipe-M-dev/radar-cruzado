@@ -1,6 +1,7 @@
 """Collect public source metadata, deduplicate it, and publish candidate news.
 
-WordPress: title, publication date and permalink only.
+WordPress: title, publication date, permalink, public excerpt and slug.
+Only derived name associations are stored; never persist the excerpt itself.
 RSS: title, source, publication date and permalink only.
 Never changes player states or marks a signing official automatically.
 """
@@ -20,8 +21,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from market import assess, legacy_signal, norm
-from entities import identify, match_players
+from market import VERSION, assess, legacy_signal, norm
+from entities import enrich_official, identify, match_players
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TRUSTED = (
@@ -105,8 +106,10 @@ def news_id(source, title):
     return "feed-" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:32]
 
 
-def candidate(title, source, url, date, players, official_source=False, editorial_at=None):
-    entities = identify(title, players)
+def candidate(title, source, url, date, players, official_source=False, editorial_at=None, *, excerpt="", slug=""):
+    # Do not trust metadata from an aggregator or an unrelated publisher.
+    official_source = official_source and https_url(url, {"cruzados.cl", "www.cruzados.cl"})
+    entities = enrich_official(title, players, excerpt=excerpt, slug=slug) if official_source else identify(title, players)
     matched = entities["player_ids"]
     date_iso = stamp(date)
     assessment = assess(title, [p for p in players if p["id"] in matched], date_iso, official_source,
@@ -123,7 +126,7 @@ def candidate(title, source, url, date, players, official_source=False, editoria
             "Titular detectado por RSS; requiere revisión editorial."
         ),
         "player_ids": matched,
-        "signal": "" if official_source or len(matched) != 1 or entities["possible_names"] else signal(title),
+        "signal": "" if official_source or len(matched) != 1 or entities["possible_names"] or entities.get("metadata_fields") else signal(title),
         "assessment": assessment,
         "origin": "feed",
     }
@@ -186,7 +189,12 @@ def parse_wordpress(raw, feed, players, reference=None, editorial_at=None):
             continue
         if not market_title(title):
             continue
-        row = candidate(title, feed["source"], u, date, players, official_source=True, editorial_at=editorial_at)
+        raw_excerpt = post.get("excerpt")
+        excerpt = clean_title(raw_excerpt.get("rendered", ""))[:700] if isinstance(raw_excerpt, dict) else ""
+        slug = post.get("slug", "")
+        slug = slug[:350] if isinstance(slug, str) else ""
+        row = candidate(title, feed["source"], u, date, players, official_source=True,
+                        editorial_at=editorial_at, excerpt=excerpt, slug=slug)
         found[row["id"]] = row
     return list(found.values())
 
@@ -209,6 +217,41 @@ def request(url, payload=None, token=None):
             raise ValueError("response exceeds limit")
         return buf
 
+
+
+def reclassify_backlog(stored_news, current_ids, editorial, limit=50):
+    """Upgrade visible old feed records in place, preserving their identity.
+    Freshly collected rows take precedence. Never rewrite editorial stories.
+    """
+    if not isinstance(stored_news, list):
+        raise ValueError("Expected news list from state API")
+    upgraded = []
+    seen = set(current_ids)
+    for old in stored_news:
+        if len(upgraded) >= limit:
+            break
+        if not isinstance(old, dict) or old.get("origin") != "feed":
+            continue
+        old_id = old.get("id")
+        if not isinstance(old_id, str) or not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", old_id) or old_id in seen:
+            continue
+        old_assessment = old.get("assessment")
+        if isinstance(old_assessment, dict) and isinstance(old_assessment.get("version"), int) and old_assessment["version"] >= VERSION:
+            continue
+        title, source, u = old.get("title"), old.get("source"), old.get("url")
+        date = parsed(old.get("published_at"))
+        if not isinstance(title, str) or not title or not isinstance(source, str) or not source or not date or not https_url(u):
+            continue
+        direct = source == "Cruzados" and https_url(u, {"cruzados.cl", "www.cruzados.cl"})
+        row = candidate(title, source, u, date, editorial["players"], official_source=direct,
+                        editorial_at=editorial["editorial_at"])
+        # Preserve id and original source metadata even if normalization changed.
+        row["id"] = old_id
+        row["published_at"] = old["published_at"]
+        row["summary"] = old.get("summary", row["summary"])
+        upgraded.append(row)
+        seen.add(old_id)
+    return upgraded
 
 def main():
     cli = argparse.ArgumentParser()
@@ -247,14 +290,33 @@ def main():
     if args.dry_run:
         print(json.dumps({"news": news, "ingestion": ingestion}, ensure_ascii=False, indent=2))
         return 1 if not successes else 0
-    endpoint = os.environ["RADAR_URL"].rstrip("/") + "/api/ingest"
+    base = os.environ["RADAR_URL"].rstrip("/")
+    endpoint = base + "/api/ingest"
     token = os.environ["INGEST_TOKEN"]
-    for start in range(0, len(news), 20):
-        request(endpoint, {"news": news[start:start + 20]}, token)
+    backlog = []
+    backlog_status = "ok"
+    try:
+        stored = json.loads(request(base + "/api/state"))
+        backlog = reclassify_backlog(stored["news"], {n["id"] for n in news}, editorial)
+    except Exception as error:
+        backlog_status = "error"
+        print(f"Historical reclassification unavailable: {type(error).__name__}", file=sys.stderr)
+        if ingestion["status"] == "ok":
+            ingestion["status"] = "partial"
+    combined = news + backlog
+    for start in range(0, len(combined), 20):
+        request(endpoint, {"news": combined[start:start + 20]}, token)
+    ingestion.update({
+        "reclassified": len(backlog),
+        "assessment_version": VERSION,
+        "enriched": sum(bool(n["assessment"]["metadata_fields"]) for n in news),
+        "backlog_status": backlog_status,
+    })
     request(endpoint, {"news": [], "ingestion": ingestion}, token)
     print(f"Published {len(news)} candidate headlines; {successes} feeds available, {failures} failed.")
+    print(f"Historical reclassified: {len(backlog)}; enriched via official metadata: {ingestion['enriched']}; backlog: {backlog_status}")
     from collections import Counter
-    print("Assessment priorities:", json.dumps(dict(Counter(n["assessment"]["priority"] for n in news)), sort_keys=True))
+    print("Assessment priorities:", json.dumps(dict(Counter(n["assessment"]["priority"] for n in combined)), sort_keys=True))
     return 1 if not successes else 0
 
 

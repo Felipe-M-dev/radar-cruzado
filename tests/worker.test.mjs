@@ -79,3 +79,40 @@ test('v2 rejects mismatch between alias evidence and actual player id',async()=>
   assert.equal((await send(env,[v2])).status,400);
   assert.equal(calls.length,0);
 });
+
+test('v3 accepts official metadata association as review only',async()=>{
+  const {env,calls}=mock();
+  const v3={...story,assessment:{...story.assessment,version:3,priority:'metadata_review',
+    editorial_at:'2026-12-26T23:00:00Z',scope:'player_market',possible_names:[],
+    match_methods:{reyes:'official_excerpt'},metadata_available:['excerpt','slug'],metadata_fields:['excerpt']}};
+  assert.equal((await send(env,[v3])).status,200);
+  assert.equal(JSON.parse(calls[0].args[3]).assessment.priority,'metadata_review');
+  assert(calls.every(s=>s.query.startsWith('INSERT INTO news ')));
+});
+test('v3 rejects metadata claimed by a press source or with inconsistent provenance',async()=>{
+  const v3={...story,assessment:{...story.assessment,version:3,priority:'metadata_review',
+    editorial_at:'2026-12-26T23:00:00Z',scope:'player_market',possible_names:[],
+    match_methods:{reyes:'official_excerpt'},metadata_available:['excerpt'],metadata_fields:['excerpt']}};
+  for(const invalid of [
+    {...v3,assessment:{...v3.assessment,source_type:'press'}},
+    {...v3,assessment:{...v3.assessment,metadata_available:[]}},
+    {...v3,assessment:{...v3.assessment,match_methods:{reyes:'official_slug'}}}
+  ]){
+    const {env,calls}=mock();
+    assert.equal((await send(env,[invalid])).status,400);
+    assert.equal(calls.length,0);
+  }
+});
+test('ingestion metadata stores historical classification counters compatibly',async()=>{
+  const {env,calls}=mock();
+  const ingestion={last_checked_at:date,status:'ok',count:20,reclassified:5,
+    assessment_version:3,enriched:2,backlog_status:'ok'};
+  const res=await worker.fetch(new Request('https://example.test/api/ingest',{
+    method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+    body:JSON.stringify({news:[],ingestion})
+  }),env);
+  assert.equal(res.status,200);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].args[0],'ingestion');
+  assert.deepEqual(JSON.parse(calls[0].args[1]),ingestion);
+});

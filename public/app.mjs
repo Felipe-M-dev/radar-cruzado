@@ -79,13 +79,13 @@ const priorities={
   possible_conflict:'Posible contradicción',same_state:'Mismo estado',
   before_cutoff:'Anterior al último corte',unlinked:'Sin jugador vinculado',
   ambiguous:'Varios nombres · revisar',unclear:'Indicio no concluyente',
-  new_name_review:'Nombre no registrado · verificar',out_of_scope:'Fuera del mercado UC'
+  new_name_review:'Nombre no registrado · verificar',out_of_scope:'Fuera del mercado UC',metadata_review:'Nombre en metadatos · verificar'
 };
 function reviewPriority(story){
   const a=story.assessment;
   if(!a)return '';
   if(a.priority==='out_of_scope')return a.priority;
-  if(a.version===2&&(story.player_ids.length!==1||a.possible_names?.length)){
+  if(a.version>=2&&(story.player_ids.length!==1||a.possible_names?.length||a.metadata_fields?.length)){
     if(Date.parse(story.published_at)<=Date.parse(state.editorial_at))return 'before_cutoff';
     return a.priority;
   }
@@ -96,7 +96,7 @@ function reviewPriority(story){
   }
   return a.priority;
 }
-const reviewQueue=s=>s.origin==='feed'&&['official_review','possible_change','possible_conflict','new_name_review'].includes(reviewPriority(s));
+const reviewQueue=s=>s.origin==='feed'&&['official_review','possible_change','possible_conflict','new_name_review','metadata_review'].includes(reviewPriority(s));
 const unresolved=s=>s.origin==='feed'&&(!s.assessment||['unlinked','ambiguous','unclear'].includes(reviewPriority(s)));
 function renderNews(){
   const n=$('news-list'), f=$('news-filter').value;
@@ -117,6 +117,7 @@ function renderNews(){
       tags.append(el('span','status review-'+k,priorities[k]||'Por revisar'));
       if(a.claim!=='unclear'&&k!=='out_of_scope')tags.append(el('span','status claim',claims[a.claim]||'Por revisar'));
       if(a.source_type==='club_direct')tags.append(el('span','status source-direct','Cruzados · fuente directa'));
+      if(a.metadata_fields?.length)tags.append(el('span','status source-direct','Metadatos: '+a.metadata_fields.map(x=>x==='excerpt'?'extracto':'slug').join(' + ')));
       if(a.scope==='staff')tags.append(el('span','status claim','Cuerpo técnico'));
       if(a.scope==='other_team')tags.append(el('span','status claim','Otro club / exjugador'));
       card.append(tags);
@@ -127,11 +128,12 @@ function renderNews(){
       if(linked.length){
         const group=el('div','news-players');
         for(const p of linked){
-          const b=el('button','chip',p.name+' · '+p.roles.join(' / ')+(a.match_methods?.[p.id]==='short_alias'?' · alias':''));
+          const b=el('button','chip',p.name+' · '+p.roles.join(' / ')+(a.match_methods?.[p.id]==='short_alias'?' · alias':a.match_methods?.[p.id]==='official_excerpt'?' · extracto':a.match_methods?.[p.id]==='official_slug'?' · slug':''));
           b.type='button';b.onclick=()=>detail(p);group.append(b);
         }
         card.append(group);
         if(linked.length===1)card.append(el('p','news-baseline','Estado vigente en el radar: '+statuses[linked[0].status]));
+        if(a.metadata_fields?.length)card.append(el('p','news-baseline','La mención en metadatos no confirma que el jugador sea el protagonista del titular.'));
       }
     }else if(s.signal){
       const flag=badge(s.signal);

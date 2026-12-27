@@ -1,14 +1,15 @@
-
+"""Synchronize the reviewed editorial snapshot with the Radar Cruzado API."""
 import json
 import os
 import pathlib
-import urllib.request
 import urllib.error
+import urllib.request
 
 root = pathlib.Path(__file__).resolve().parents[1]
 
 radar_url = os.environ["RADAR_URL"].rstrip("/")
 token = os.environ["EDITOR_TOKEN"]
+user_agent = "RadarCruzado/0.1 (+https://github.com/Felipe-M-dev/radar-cruzado)"
 
 data = json.loads(
     (root / "data/editorial.json").read_text(encoding="utf-8")
@@ -44,7 +45,8 @@ def execute(request, label):
 
 
 health_request = urllib.request.Request(
-    radar_url + "/api/health"
+    radar_url + "/api/health",
+    headers={"User-Agent": user_agent}
 )
 
 if not execute(health_request, "HEALTH CHECK"):
@@ -54,6 +56,7 @@ editorial_request = urllib.request.Request(
     radar_url + "/api/editorial",
     data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
     headers={
+        "User-Agent": user_agent,
         "Content-Type": "application/json",
         "Authorization": "Bearer " + token
     }

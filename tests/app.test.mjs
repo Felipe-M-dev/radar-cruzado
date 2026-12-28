@@ -55,6 +55,8 @@ test('frontend renders seed and responds to formation, market, news and details 
     await import('../public/app.mjs');
     await Promise.resolve();
     assertPage('inicio');
+    // Opening Inicio must not build expensive, invisible views.
+    for(const id of ['pitch-players','needs','focus','player-table','match-preview','player-stats-comparison','league-history-results','competition-results','news-list'])assert.equal(ids[id].children.length,0,id);
     assert.equal(byClass(ids['home-news'],'home-news-row').length,3);
     assert.match(ids['home-result'].textContent,/Resultado oficial/);
     assert.match(ids['home-result'].textContent,/2026/);
@@ -137,10 +139,15 @@ test('frontend renders seed and responds to formation, market, news and details 
         }
         assert.match(analysis.textContent,/Fernando Zampedri/);
       }else assert.match(analysis.textContent,/Estimación no disponible/);
+      location.hash='#plantilla';windowEvents.hashchange();assertPage('plantilla');
       ids['formation-system'].value='4-3-3';ids['formation-system'].listeners.change();
+      location.hash='#analisis';windowEvents.hashchange();assertPage('analisis');
       assert.match(analysis.textContent,/4-3-3 · Proyección/);
       assert.equal(byClass(analysis,'preview-player').length,11);
+      location.hash='#plantilla';windowEvents.hashchange();
       ids['formation-system'].value='4-2-3-1';ids['formation-system'].listeners.change();
+      location.hash='#analisis';windowEvents.hashchange();
+      assert.match(analysis.textContent,/4-2-3-1 · Proyección/);
     }
 
     assert.ok(html.includes('href="#analisis-previo"'));
@@ -300,6 +307,20 @@ test('frontend renders seed and responds to formation, market, news and details 
     groups['[data-news]'].find(b=>b.dataset.news==='all').onclick();
     assert.equal(byClass(ids['news-list'],'news-card').length,9);
     assert.match(ids.sync.textContent,/Demostración/);
+    // A new API revision updates only the visible route; the others refresh on entry.
+    location.hash='#noticias';windowEvents.hashchange();assertPage('noticias');
+    const oldHome=ids['home-news'].children[0],fresh=JSON.parse(JSON.stringify(seed));
+    const news=fresh.news.find(s=>s.origin==='editorial');news.title='Noticia de validación de actualización';news.published_at='2026-12-27T11:59:00Z';
+    globalThis.fetch=async()=>({ok:true,json:async()=>fresh});
+    await windowEvents.online();
+    assert.match(ids['news-list'].textContent,/Noticia de validación de actualización/);
+    assert.equal(ids['home-news'].children[0],oldHome);
+    location.hash='#inicio';windowEvents.hashchange();assertPage('inicio');
+    assert.match(ids['home-news'].textContent,/Noticia de validación de actualización/);
+    assert.notEqual(ids['home-news'].children[0],oldHome);
+    const refreshedHome=ids['home-news'].children[0];
+    location.hash='#mercado';windowEvents.hashchange();assertPage('mercado');
+    location.hash='#inicio';windowEvents.hashchange();assert.equal(ids['home-news'].children[0],refreshedHome);
   }finally{globalThis.setInterval=timer;Date.now=realNow}
 });
 

@@ -91,13 +91,21 @@ export function playerHighlights(starters,reference,scope){
  }
  return out;
 }
+// Home needs only the existing reference forecast, not the walk-forward evaluation,
+// historical player scopes or alternative model. Keep both paths on the same formula.
+export function buildMatchPreviewSummary(calendars,match,{now=Date.now()}={}){
+ const day=previewDay(match,now);
+ if(!day)return {match:null,reference:null,forecast:null};
+ const reference=leagueReference(calendars,match,now);
+ return {match,reference,forecast:forecastFor(reference,match)};
+}
 export function buildMatchPreview(calendars,match,{now=Date.now(),starters=[],scopeFor=buildPlayerScope}={}){
  const historicalCalendar=calendars.find(c=>c.season===2026);
  const archive=historicalCalendar?verifiedLeagueArchive(now,historicalCalendar):null;
  const evaluation=backtestLeague(archive);
- const day=previewDay(match,now);
- if(!day)return {match:null,reference:null,forecast:null,recent:[],highlights:[],league:null,evaluation};
- const reference=leagueReference(calendars,match,now),forecast=forecastFor(reference,match);
+ const summary=buildMatchPreviewSummary(calendars,match,{now});
+ if(!summary.match)return {...summary,recent:[],highlights:[],league:null,evaluation};
+ const day=previewDay(match,now),{reference,forecast}=summary;
  const scope=reference?scopeFor({year:reference.year,competition:'liga-primera',now}):null;
  const prefix=archive&&reference?.year===String(archive.season)?leagueSnapshot(archive,day):null;
  const rival=opponentId(match);

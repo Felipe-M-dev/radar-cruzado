@@ -1,8 +1,8 @@
-import {applyRoute,routeForHash} from './navigation.mjs';
+import {applyRoute,routeForHash,routes} from './navigation.mjs';
 import {resultsFor,playedDay,competitions} from './competition.mjs';
 import {verifiedLeagueArchive} from './league-analysis.mjs';
 import {leagueTeamOptions,renderLeagueHistory} from './league-history-ui.mjs';
-import {buildMatchPreview} from './match-preview.mjs';
+import {buildMatchPreview,buildMatchPreviewSummary} from './match-preview.mjs';
 import {renderMatchPreview,createMatchPreviewLink} from './match-preview-ui.mjs';
 import {availableCalendars,opponentId,rivalsFor,competitionsForRivalHistory,rivalHistory} from './head-to-head.mjs';
 import {renderRivalHistory,createRivalPreview} from './head-to-head-ui.mjs';
@@ -18,8 +18,10 @@ import {renderResults,renderStandings} from './competition-ui.mjs';
 import {buildPlayerScope,seasonsFor,seasonCalendar} from './player-stats.mjs';
 import {addOption,competitionOptions,renderComparison,createProfileStatistics} from './player-stats-ui.mjs';
 import {pendingOverview,profileFor,fixturesFor} from './sports.mjs';
-import {fixtureDateLabel,undatedFixtures,coverageNote,localDayLabel} from './calendar.mjs';
+import {fixtureDateLabel,undatedFixtures,coverageNote,localDayLabel,chileDay} from './calendar.mjs';
 import {positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
+const dirtyPages=new Set(routes);
+let stateRevision=0;
 let state={...window.RADAR_SEED,players:enrichPlayers(window.RADAR_SEED.players)}, system='4-2-3-1', mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
 const $=id=>document.getElementById(id);
 const el=(tag,cls='',str='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=str;return n};
@@ -39,18 +41,19 @@ function render(){
   $('count-roster').textContent=p.filter(official).length;
   $('updated').textContent=date(state.editorial_at);
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
-  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderHeadToHead();renderLeagueArchive();renderPlayerComparison();renderHome();
+  stateRevision++;for(const page of routes)dirtyPages.add(page);
+  if(activeRoute)renderActivePage();
 }
 function internalLink(route,label,cls='view-link'){
   const a=el('a',cls,label);a.href='#'+route;return a;
 }
 function showCompetitionYear(year){
   $('competition-season').value=String(year);refreshCompetitionFilters();
-  $('results-competition').value='all';renderCompetition();navigate('competicion');
+  $('results-competition').value='all';dirtyPages.add('competicion');navigate('competicion');
 }
 function showStatsYear(year){
   $('stats-season').value=String(year);competitionOptions($('stats-competition'),year);
-  $('stats-competition').value='all';refreshStatsPositions();renderPlayerComparison();navigate('estadisticas');
+  $('stats-competition').value='all';refreshStatsPositions();dirtyPages.add('estadisticas');navigate('estadisticas');
 }
 function renderHome(){
   const results=$('home-result'),news=$('home-news');clear(results);clear(news);
@@ -108,10 +111,12 @@ function renderHeadToHead(){
 }
 function openRivalHistory(rivalId){
   $('h2h-rival').value=rivalId;$('h2h-season').value='all';refreshH2hCompetition();$('h2h-competition').value='all';
-  renderHeadToHead();navigate('enfrentamientos');
+  dirtyPages.add('historico');navigate('enfrentamientos');
 }
 function renderLeagueArchive(){
- renderLeagueHistory($('league-history-results'),verifiedLeagueArchive(),$('league-team').value,$('league-venue').value||'all');
+ const archive=verifiedLeagueArchive(),select=$('league-team');
+ if(!select.children.length){for(const [id,name] of leagueTeamOptions(archive))addOption(select,id,name);select.value='uc'}
+ renderLeagueHistory($('league-history-results'),archive,select.value,$('league-venue').value||'all');
 }
 const peerSelection={};
 function renderCompetition(){
@@ -154,7 +159,6 @@ function playerButton(p,role,type='main'){
 }
 function renderFormation(){
   const l=lineup(state.players,mode,slotsFor(system));
-  currentStarters=l.starters;
   const pitch=$('pitch'),nodes=$('pitch-players'),list=$('position-list');
   pitch.hidden=view==='list';list.hidden=view!=='list';pitch.classList.toggle('compact',view==='once');
   clear(nodes);clear(list);
@@ -210,7 +214,6 @@ function renderFocus(){
     item.append(el('span','avatar',p.name.split(' ').map(a=>a[0]).slice(0,2).join('')),inner,badge(p.status));item.onclick=()=>detail(p);n.append(item);
   }
   if(!focus.length)n.append(el('p','muted','Sin fichajes pendientes de seguimiento.'));
-  renderNeeds();
 }
 function renderNeeds(){
  const n=$('needs');clear(n);
@@ -353,7 +356,7 @@ function renderNews(){
   }
   if(!list.length)n.append(el('p','empty-state',f==='review'?'No hay posibles novedades detectadas para revisar.':'No hay noticias en esta categoría.'));
 }
-let fixtureSignature='', previewSignature='', currentStarters=[];
+let fixtureSignature='', calendarSignature='', previewSignature='';
 function renderCompetitionCalendar(future,pending){
   const n=$('competition-calendar');clear(n);
   const list=el('div','competition-calendar-grid');
@@ -368,24 +371,33 @@ function renderCompetitionCalendar(future,pending){
   n.append(el('p','muted calendar-coverage',coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
   if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
 }
+function upcoming(){return {future:fixturesFor(),pending:undatedFixtures(sportingData)}}
+function renderUpcomingCalendar(){
+  const {future,pending}=upcoming(),signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage]);
+  if(signature===calendarSignature)return;
+  calendarSignature=signature;renderCompetitionCalendar(future,pending);
+}
+function renderAnalysis(){
+  const match=fixturesFor()[0],now=Date.now();
+  const signature=JSON.stringify([match,chileDay(now),Math.floor(now/300000),stateRevision,system,mode]);
+  if(signature===previewSignature)return;
+  const starters=lineup(state.players,mode,slotsFor(system)).starters;
+  const preview=buildMatchPreview(h2hCalendars,match,{starters,now});
+  renderMatchPreview($('match-preview'),preview,{starters,system,mode,onPlayer:p=>detail(p)});
+  previewSignature=signature;
+}
 function renderFixture(){
-  const future=fixturesFor(),pending=undatedFixtures(sportingData),match=future[0];
-  const preview=buildMatchPreview(h2hCalendars,match,{starters:currentStarters});
-  const analysisSignature=JSON.stringify([preview,currentStarters,system,mode]);
-  if(analysisSignature!==previewSignature){
-    previewSignature=analysisSignature;
-    renderMatchPreview($('match-preview'),preview,{starters:currentStarters,system,mode,onPlayer:p=>detail(p)});
-  }
-  const signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage,preview.forecast?.rounded,preview.reference?.year]);
+  const {future,pending}=upcoming(),match=future[0],now=Date.now();
+  const signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage,chileDay(now),Math.floor(now/300000)]);
   if(signature===fixtureSignature)return;
+  const preview=buildMatchPreviewSummary(h2hCalendars,match,{now});
   fixtureSignature=signature;
-  renderCompetitionCalendar(future,pending);
   const n=$('next-match');clear(n);
   const team=(t)=>{
     const box=el('div','match-team'),name=el('strong','',t?.name||'Rival por confirmar');
     const placeholder=()=>el('span','crest-placeholder',t?.short||'?');
     if(t?.crest){
-      const img=el('img','team-crest');img.src=t.crest;img.alt='Escudo de '+t.name;
+      const img=el('img','team-crest');img.decoding='async';img.src=t.crest;img.alt='Escudo de '+t.name;
       img.onerror=()=>{box.replaceChildren(placeholder(),name)};
       box.append(img);
     }else box.append(placeholder());
@@ -439,7 +451,7 @@ function renderProfile(n,p,statsOptions={}){
   if(!official(p))n.append(el('p','muted','La ficha de seguimiento no acredita inscripción en el equipo.'));
 }
 function renderPortrait(n,p,title,meta){
-  const header=el('div','profile-header'), portrait=el('img','profile-portrait'), identity=el('div','profile-identity'); const bio=profileFor(p); portrait.alt=bio.photo?'Fotografía de '+p.name:'Silueta de jugador sin fotografía'; portrait.src=bio.photo||'players/default.svg'; portrait.onerror=()=>{portrait.onerror=null;portrait.src='players/default.svg';portrait.alt='Silueta de jugador sin fotografía'}; const photoBox=el('div','profile-photo-box');photoBox.append(portrait);identity.append(title,meta);header.append(photoBox,identity);n.append(header);if(bio.photo&&bio.photoSource){const credits=el('details','photo-credits'), toggle=el('summary','photo-credit-toggle','ⓘ'), content=el('div','photo-credit-content');toggle.setAttribute('aria-label','Créditos de fotografía');toggle.title='Créditos de fotografía';content.append(el('strong','','Créditos de fotografía'),link(bio.photoSource,'Fotografía: '+(bio.photoAuthor||'Fuente original')+' ↗'));if(bio.photoLicense==='CC BY-SA 4.0')content.append(link('https://creativecommons.org/licenses/by-sa/4.0/','Licencia CC BY-SA 4.0 ↗'));if(bio.photoLicense==='CC BY 4.0')content.append(link('https://creativecommons.org/licenses/by/4.0/','Licencia CC BY 4.0 ↗'));if(bio.photoChanges)content.append(el('span','',bio.photoChanges));credits.append(toggle,content);photoBox.append(credits);const fallback=portrait.onerror;portrait.onerror=()=>{fallback();credits.hidden=true};}
+  const header=el('div','profile-header'), portrait=el('img','profile-portrait'), identity=el('div','profile-identity'); const bio=profileFor(p); portrait.alt=bio.photo?'Fotografía de '+p.name:'Silueta de jugador sin fotografía'; portrait.decoding='async';portrait.src=bio.photo||'players/default.svg'; portrait.onerror=()=>{portrait.onerror=null;portrait.src='players/default.svg';portrait.alt='Silueta de jugador sin fotografía'}; const photoBox=el('div','profile-photo-box');photoBox.append(portrait);identity.append(title,meta);header.append(photoBox,identity);n.append(header);if(bio.photo&&bio.photoSource){const credits=el('details','photo-credits'), toggle=el('summary','photo-credit-toggle','ⓘ'), content=el('div','photo-credit-content');toggle.setAttribute('aria-label','Créditos de fotografía');toggle.title='Créditos de fotografía';content.append(el('strong','','Créditos de fotografía'),link(bio.photoSource,'Fotografía: '+(bio.photoAuthor||'Fuente original')+' ↗'));if(bio.photoLicense==='CC BY-SA 4.0')content.append(link('https://creativecommons.org/licenses/by-sa/4.0/','Licencia CC BY-SA 4.0 ↗'));if(bio.photoLicense==='CC BY 4.0')content.append(link('https://creativecommons.org/licenses/by/4.0/','Licencia CC BY 4.0 ↗'));if(bio.photoChanges)content.append(el('span','',bio.photoChanges));credits.append(toggle,content);photoBox.append(credits);const fallback=portrait.onerror;portrait.onerror=()=>{fallback();credits.hidden=true};}
 }
 function detailHistorical(p,scope){
   const n=$('detail-body');clear(n);
@@ -495,7 +507,6 @@ for(const year of h2hCalendars.map(c=>String(c.season)).sort((a,b)=>Number(b)-Nu
 $('h2h-season').value='all';refreshH2hCompetition();
 $('h2h-season').addEventListener('change',()=>{refreshH2hCompetition();renderHeadToHead()});
 for(const id of ['h2h-rival','h2h-competition'])$(id).addEventListener('change',renderHeadToHead);
-for(const [id,name] of leagueTeamOptions(verifiedLeagueArchive()))addOption($('league-team'),id,name);
 $('league-team').value='uc';$('league-venue').value='all';
 for(const id of ['league-team','league-venue'])$(id).addEventListener('change',renderLeagueArchive);
 
@@ -512,8 +523,8 @@ $('stats-season').addEventListener('change',()=>{competitionOptions($('stats-com
 for(const id of ['stats-competition','stats-position','stats-order'])$(id).addEventListener('change',renderPlayerComparison);
 $('competition-season').addEventListener('change',()=>{refreshCompetitionFilters();renderCompetition()});
 for(const id of ['results-competition','standings-competition'])$(id).addEventListener('change',renderCompetition);
-$('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds();renderFixture()}});
-document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation();renderNeeds();renderFixture()}});
+$('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds();dirtyPages.add('analisis')}});
+document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation();renderNeeds();dirtyPages.add('analisis')}});
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{view=b.dataset.view;activateGroup('[data-view]',b);renderFormation()}});
 function resetPlayerPage(){playerLimit=12;renderTable()}
 ['player-search','status-filter','role-filter'].forEach(id=>$(id).addEventListener(id==='player-search'?'input':'change',resetPlayerPage));
@@ -528,12 +539,32 @@ document.querySelectorAll('[data-news]').forEach(b=>{b.onclick=()=>{$('news-filt
 $('more-news').onclick=()=>{newsLimit+=9;renderNews()};
 $('close-dialog').onclick=()=>$('details').close();
 $('details').addEventListener('click',e=>{if(e.target===$('details'))$('details').close()});
+const pageRenderers={
+  inicio:()=>{renderHome();renderFixture()},
+  plantilla:()=>{renderFormation();renderNeeds()},
+  mercado:()=>{renderFocus();renderTable()},
+  competicion:()=>{renderUpcomingCalendar();renderCompetition()},
+  estadisticas:renderPlayerComparison,
+  analisis:renderAnalysis,
+  historico:()=>{renderHistorySeasons();renderHeadToHead();renderLeagueArchive()},
+  noticias:renderNews
+};
+function renderActivePage(){
+  const page=activeRoute?.page;
+  if(!page)return;
+  if(dirtyPages.has(page)){pageRenderers[page]();dirtyPages.delete(page)}
+  // A new time window can advance the next fixture without any API changes.
+  else if(page==='inicio')renderFixture();
+  else if(page==='competicion')renderUpcomingCalendar();
+  else if(page==='analisis')renderAnalysis();
+}
 let activeRoute=null;
 function headingFor(route){return $(route.page==='inicio'?'headline':'page-'+route.page)}
 function applyNavigation({scroll=true,focus=true}={}){
   const before=activeRoute;
   const route=applyRoute(location.hash,$,document.querySelectorAll('.nav nav a'));
   activeRoute=route;
+  renderActivePage();
   if(focus&&(!before||before.page!==route.page||before.target!==route.target)){
     const target=route.target?$(route.target):headingFor(route);
     if(route.target)target.setAttribute('tabindex','-1');
@@ -565,7 +596,7 @@ function showConnection(connected){
   $('sync').replaceChildren(el('i'),document.createTextNode(' '+info.label));
   $('ingestion-date').textContent=connected&&state.ingestion?.last_checked_at?info.detail+': '+date(state.ingestion.last_checked_at):!connected&&hadLiveData?info.detail+' · '+date(state.ingestion?.last_checked_at||state.editorial_at):info.detail;
 }
-render();renderHistorySeasons();applyNavigation({focus:false});
+render();applyNavigation({focus:false});
 async function load(){
   if(loading)return;loading=true;
   try{
@@ -575,6 +606,9 @@ async function load(){
     const signature=JSON.stringify(data);
     if(signature!==lastSignature){state={...data,players:enrichPlayers(data.players)};lastSignature=signature;render()}
     hadLiveData=true;showConnection(true);
-  }catch{showConnection(false)}finally{loading=false;renderFixture()}
+  }catch{showConnection(false)}finally{loading=false;renderActivePage()}
 }
-load();setInterval(load,300000);
+load();
+setInterval(()=>{if(!document.hidden)load()},300000);
+document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)load()});
+window.addEventListener('online',()=>load());

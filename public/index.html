@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CL">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Datos Cruzados: fichajes, plantel, estadísticas y análisis deportivo de Universidad Católica.">
-  <title>Datos Cruzados | Fútbol UC 2027</title>
+  <meta name="description" content="Datos Cruzados: plantel, fichajes, calendario, resultados y estadísticas de Universidad Católica de Chile. Proyecto independiente de análisis deportivo.">
+  <title>Datos Cruzados | Universidad Católica · Fútbol, datos y análisis</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Datos Cruzados">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:title" content="Datos Cruzados | Fútbol UC">
+  <meta property="og:description" content="Plantel, fichajes, calendario, resultados y análisis de Universidad Católica de Chile.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Datos Cruzados | Fútbol UC">
+  <meta name="twitter:description" content="Plantel, fichajes, calendario, resultados y análisis de Universidad Católica de Chile.">
+  <!-- site-metadata:start -->
+  <!-- site-metadata:end -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Datos Cruzados">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -33,12 +45,13 @@
     </div>
   </header>
   <main id="contenido">
+    <noscript><p class="panel">Datos Cruzados es un proyecto independiente de seguimiento y análisis del fútbol masculino de Universidad Católica. Activa JavaScript para consultar el plantel, el mercado de fichajes, el calendario, los resultados y las estadísticas.</p></noscript>
     <section class="page-view" id="view-inicio" aria-labelledby="headline">
     <section class="hero" id="inicio" aria-labelledby="headline">
       <div>
         <p class="eyebrow">UNIVERSIDAD CATÓLICA · TEMPORADA 2027</p>
         <h1 id="headline" tabindex="-1">El futuro de <em>La Franja.</em></h1>
-        <p>Plantel, mercado, resultados y análisis de la UC.</p>
+        <p>Plantel, mercado, calendario, resultados y estadísticas de Universidad Católica de Chile.</p>
       </div>
       <div class="season">
         <span>Corte editorial</span>
@@ -216,9 +229,17 @@
     </section>
     </section>
   </main>
-  <footer><strong>DATOS CRUZADOS</strong><span>Proyecto independiente de portafolio. No afiliado a Cruzados SADP.</span><span id="footer-date"></span><a href="https://github.com/Felipe-M-dev/radar-cruzado" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a></footer>
+  <footer><strong>DATOS CRUZADOS</strong><span>Proyecto independiente de portafolio. No afiliado a Cruzados SADP.</span><span id="footer-date"></span><a href="https://github.com/Felipe-M-dev/radar-cruzado" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a>
+    <details id="install-help" class="install-help"><summary>Instalar aplicación</summary><div class="install-panel">
+      <button id="install-app" type="button" class="secondary" hidden>Instalar Datos Cruzados</button>
+      <p><strong>iPhone:</strong> en Safari, toca Compartir y luego «Agregar a pantalla de inicio».</p>
+      <p><strong>Android y escritorio:</strong> usa la opción de instalación o acceso directo del menú del navegador, si está disponible.</p>
+      <p>La aplicación necesita conexión para consultar datos actualizados.</p>
+    </div></details>
+  </footer>
   <dialog id="details" aria-labelledby="detail-title"><button id="close-dialog" aria-label="Cerrar detalle" type="button">×</button><div id="detail-body"></div></dialog>
   <script src="snapshot.js"></script>
   <script type="module" src="app.mjs"></script>
+  <script type="module" src="pwa.mjs"></script>
 </body>
 </html>

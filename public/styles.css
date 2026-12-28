@@ -697,3 +697,26 @@ html{scroll-padding-top:96px}
   .home-quicklinks{padding:5px 13px}
 }
 @media(max-width:360px){.nav nav a{font-size:11px}.brand{font-size:12px}.brand small{font-size:9px}.sync{font-size:10px}}
+
+/* V8.1 — mobile touch targets, safe-area padding and install guidance. */
+.install-help{flex-basis:100%;color:var(--brand)}
+.install-help>summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center;gap:7px;width:max-content;max-width:100%}
+.install-help>summary::before{content:"+";font-size:18px;font-weight:600}
+.install-help[open]>summary::before{content:"−"}
+.install-panel{max-width:520px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted)}
+.install-panel p{margin:6px 0;line-height:1.5}
+.install-panel button{min-height:44px}
+.nav nav a:focus-visible,.install-help summary:focus-visible{outline:2px solid #003da5;outline-offset:2px}
+@media(max-width:680px){
+  html{scroll-padding-top:174px}
+  .nav-inner{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .nav nav a{min-height:44px;display:grid;place-items:center;padding:5px 2px;line-height:1.15}
+  main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+  .secondary,.filters select,.filters input,.stats-filters select,.h2h-filters select,.league-history-filters select,.competition-heading select,.seg button{min-height:44px}
+  .filters input,.filters select,.stats-filters select,.h2h-filters select,.league-history-filters select,.competition-heading select{font-size:16px}
+  .home-quicklinks a{min-height:44px}
+  .stats button{min-height:64px}
+  #close-dialog{min-width:44px;min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

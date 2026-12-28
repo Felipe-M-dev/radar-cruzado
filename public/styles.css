@@ -478,3 +478,32 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .historical-exit{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
 .season-comparison-table{min-width:360px;font-size:11px}
 .season-comparison-table th:first-child{text-align:left;min-width:120px;white-space:normal}
+
+/* V7.6 — performance, native CSS charts with explicit missing-data states. */
+.venue-performance{margin-top:17px;border-top:1px solid var(--line);padding-top:10px}
+.venue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.venue-card{min-width:0;border:1px solid var(--line);border-radius:9px;background:#f7f9fd;padding:10px;display:grid;gap:5px}
+.venue-card-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;justify-content:space-between;font-size:11px}
+.venue-rate{font-size:24px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums}
+.venue-card small,.venue-goals{font-size:11px;margin:0}.venue-goals{font-weight:700}
+.venue-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:#e7ebf1;margin:3px 0}
+.venue-segment.wins{background:#003da5}.venue-segment.draws{background:#a7b5c7}.venue-segment.losses{background:#bb3346}
+.venue-counts{display:flex;justify-content:space-between;gap:4px;font-size:11px;font-weight:700}.venue-count.wins{color:#003da5}.venue-count.losses{color:#a52238}.venue-count.draws{color:#53677d}
+.peer-comparison{margin:12px 0 16px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#f7f9fd}
+.peer-comparison h3{font-size:14px;color:var(--brand);margin:0 0 6px}.peer-comparison p{font-size:12px;margin:6px 0 0}
+.peer-chart{display:grid;gap:12px}.peer-row{min-width:0;display:grid;gap:4px}.peer-row-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.peer-value{font-size:16px;color:var(--brand);font-variant-numeric:tabular-nums}
+.peer-track{height:18px;background:#e7edf5;border-radius:4px;overflow:hidden;display:flex;align-items:center}
+.peer-bar{height:100%;background:#003da5;border-radius:3px}.peer-bar.partial{background:repeating-linear-gradient(135deg,#2a5cae 0,#2a5cae 6px,#89a8d6 6px,#89a8d6 11px)}
+.peer-no-data{font-size:10px;color:var(--muted);padding-left:6px}.peer-zero{height:100%;width:2px;background:#003da5}.peer-row small{font-size:11px}
+.performance-details{border:1px solid var(--line);border-radius:9px;margin:12px 0;padding:9px;background:#f7f9fd}
+.performance-details summary,.recommendation-history summary{color:var(--brand);font-size:12px;font-weight:700;cursor:pointer}
+.timeline-scroll{max-width:100%;overflow-x:auto;padding:5px 2px 8px;overscroll-behavior-x:contain}
+.timeline-chart{display:flex;gap:5px;width:max-content;min-width:100%;align-items:stretch}
+.timeline-point{display:grid;grid-template-rows:20px 100px 18px 28px;align-items:center;justify-items:center;min-width:56px;width:56px;flex:none;padding:4px 2px;border:1px solid transparent;border-radius:6px;background:#fff;color:var(--white);cursor:pointer}
+.timeline-point.selected{background:#eaf1fc;border-color:#7b9dcf}.timeline-point:focus-visible{outline:2px solid #003da5;outline-offset:-2px}
+.timeline-plot{height:100%;width:22px;position:relative;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid #a8b9ce;background:repeating-linear-gradient(to top,transparent 0,transparent 24px,#dce6f1 24px,#dce6f1 25px)}
+.timeline-bar{width:15px;background:#003da5;border-radius:3px 3px 0 0}.timeline-zero{width:16px;height:3px;border-radius:2px;background:#003da5}.timeline-unknown{font-weight:700;color:#718299;align-self:center}
+.timeline-value{font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--brand)}.timeline-date,.timeline-opponent{font-size:10px;line-height:1.2;text-align:center;overflow:hidden;max-width:100%;overflow-wrap:anywhere}.timeline-opponent{color:var(--muted)}
+.timeline-scale{font-size:11px;margin:5px 0}.timeline-match-detail{background:#fff;border:1px solid var(--line);padding:9px;border-radius:7px;display:grid;gap:4px;font-size:12px}.timeline-match-detail a{margin:0;overflow-wrap:anywhere}
+.recommendation-history{margin:4px 0 7px}.recommendation-history summary{font-size:11px;color:#52647a}.recommendation-history p{font-size:11px;margin:4px 0}.history-player-evidence{color:var(--muted)}
+@media(max-width:460px){.venue-card{padding:8px}.venue-rate{font-size:20px}.peer-comparison{padding:10px}.peer-filters select{flex-basis:100%}}

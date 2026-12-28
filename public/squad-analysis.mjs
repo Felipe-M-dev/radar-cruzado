@@ -1,3 +1,4 @@
+import {continuityEvidence} from './performance.mjs';
 import {official,eligible} from './engine.mjs';
 import {enrichPlayers} from './positions-data.mjs';
 // Depth targets are editorial planning assumptions, not official coach requests.
@@ -42,7 +43,7 @@ function allocate(players,groups){
  }
  return refs.filter(x=>x.e.cap===0);
 }
-export function analyzeSquad(players,mode='projected',system='4-3-3'){
+export function analyzeSquad(players,mode='projected',system='4-3-3',{historyScope=null}={}){
  const gs=systems[system]||systems['4-3-3'];
  const enriched=enrichPlayers(players);
  const pool=[...new Map(enriched.filter(p=>eligible(p,mode)).map(p=>[p.id,p])).values()].sort((a,b)=>a.id.localeCompare(b.id));
@@ -53,11 +54,13 @@ export function analyzeSquad(players,mode='projected',system='4-3-3'){
   const covered=picks.length,confirmed=picks.filter(x=>official(x.p)).length,pending=covered-confirmed;
   const vacancy=1-starters/g.required,depth=1-covered/g.target;
   const risk=picks.reduce((n,x)=>n+1-(availability[x.p.status]??0),0)/g.target;
-  const score=Math.round(100*(.35*vacancy+.30*depth+.20*risk+.15*depth*g.importance));
+  const baseScore=Math.round(100*(.35*vacancy+.30*depth+.20*risk+.15*depth*g.importance));
   const priority=starters<g.required||(g.role==='MCD'&&confirmed<=g.required&&covered<g.target)?'Alta':covered<g.target?'Media':pending?'Baja':'Cubierto';
-  return {...g,system,covered,starters,confirmed,pending,missing:g.target-covered,score,priority,
-   academy:enriched.filter(p=>p.status==='cantera'&&fits(p,g)).length,
-   assigned:picks.map(x=>({id:x.p.id,name:x.p.name,status:x.p.status,starter:x.s.starter}))};
+  const assigned=picks.map(x=>({id:x.p.id,name:x.p.name,status:x.p.status,starter:x.s.starter}));
+  const continuity=historyScope?continuityEvidence(assigned,historyScope):null;
+  const score=Math.min(100,baseScore+(priority==='Cubierto'?0:continuity?.adjustment||0));
+  return {...g,system,covered,starters,confirmed,pending,missing:g.target-covered,score,baseScore,priority,continuity,
+   academy:enriched.filter(p=>p.status==='cantera'&&fits(p,g)).length,assigned};
  }).sort((a,b)=>({'Alta':3,'Media':2,'Baja':1,'Cubierto':0}[b.priority]-{'Alta':3,'Media':2,'Baja':1,'Cubierto':0}[a.priority])||b.score-a.score||a.role.localeCompare(b.role));
 }
-export function recommend(players,mode='projected',system='4-3-3'){return analyzeSquad(players,mode,system).filter(r=>r.priority!=='Cubierto')}
+export function recommend(players,mode='projected',system='4-3-3',options={}){return analyzeSquad(players,mode,system,options).filter(r=>r.priority!=='Cubierto')}

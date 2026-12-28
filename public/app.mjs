@@ -1,3 +1,4 @@
+import {renderVenuePerformance,renderPeerComparison} from './performance-ui.mjs';
 import {historicalGroups,historicalRosterFor} from './historical-roster.mjs';
 import {analyzeSquad} from './squad-analysis.mjs';
 import {tacticalRows,slotsFor,tacticalSources} from './tactics.mjs';
@@ -32,14 +33,20 @@ function render(){
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
   renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderPlayerComparison();
 }
+const peerSelection={};
 function renderCompetition(){
   const cal=seasonCalendar($('competition-season').value)||calendarData;
-  renderResults($('competition-results'),cal,$('results-competition').value||'all');
+  const competition=$('results-competition').value||'all';
+  renderResults($('competition-results'),cal,competition);
+  renderVenuePerformance($('venue-performance'),cal,competition);
   renderStandings($('competition-standings'),cal,$('standings-competition').value||'liga-primera');
 }
 function renderPlayerComparison(){
   const scope=buildPlayerScope({year:$('stats-season').value,competition:$('stats-competition').value||'all'});
-  renderComparison($('player-stats-comparison'),state.players,scope,$('stats-position').value||'all',p=>historicalRosterFor(scope.year)?detailHistorical(p,scope):detail(p,{initialYear:scope.year,initialCompetition:scope.competition}),{order:$('stats-order').value||'name'});
+  const role=$('stats-position').value||'all';
+  const onPlayer=p=>historicalRosterFor(scope.year)?detailHistorical(p,scope):detail(p,{initialYear:scope.year,initialCompetition:scope.competition});
+  renderComparison($('player-stats-comparison'),state.players,scope,role,onPlayer,{order:$('stats-order').value||'name'});
+  renderPeerComparison($('performance-compare'),state.players,scope,role,onPlayer,peerSelection);
 }
 function formationStatus(p){
   if(p.contradiction&&['negociacion','rumor'].includes(p.status))return 'Sondeo / neg. · versiones cruzadas';
@@ -128,7 +135,9 @@ function renderNeeds(){
  const n=$('needs');clear(n);
  const scenario={confirmed:'Vigente / oficial',projected:'Proyección',rumors:'Con rumores'}[mode];
  n.append(el('p','muted analysis-context',system+' · '+scenario+' · Objetivo: 23 jugadores'));
- const rows=analyzeSquad(state.players,mode,system), needs=rows.filter(r=>r.priority!=='Cubierto');
+ const priorYear=Number(calendarData.season)-1;
+ const historyScope=buildPlayerScope({year:priorYear,competition:'liga-primera'});
+ const rows=analyzeSquad(state.players,mode,system,{historyScope}), needs=rows.filter(r=>r.priority!=='Cubierto');
  function rowFor(r){
   const row=el('div','recommendation-row'),heading=el('div','recommendation-heading');
   heading.append(el('strong','',r.name),el('span','recommendation-priority '+r.priority.toLowerCase(),r.priority));
@@ -137,6 +146,14 @@ function renderNeeds(){
   fill.style.width=(100*r.covered/r.target)+'%';meter.setAttribute('aria-label',r.covered+' de '+r.target+' plazas cubiertas');meter.append(fill);
   const reason=r.starters<r.required?'Faltan '+(r.required-r.starters)+' titulares para este sistema.':r.missing?'Se necesitan '+r.missing+' plazas de recambio.':r.pending?'Cobertura condicionada a incorporaciones o renovaciones.':'Cobertura objetivo alcanzada.';
   row.append(heading,summary,meter,el('p','recommendation-reason',reason));
+  const evidence=r.continuity;
+  if(evidence){
+   const note=el('details','recommendation-history'),label=evidence.ready?'Continuidad histórica: '+Math.round(evidence.average*100)+'% de PJ':evidence.complete+'/'+evidence.assigned+' con PJ completos · sin ajuste';
+   note.append(el('summary','',label));
+   note.append(el('p','muted','Liga '+priorYear+' · '+evidence.expected+' partidos conocidos. '+(evidence.ready?'Participación promedio de los asignados en UC. Ajuste de orden: '+(r.score-r.baseScore)+' puntos.':'Cobertura insuficiente o jugadores pendientes; se conserva el puntaje táctico.')));
+   for(const p of evidence.players)note.append(el('p','history-player-evidence',p.name+': '+(p.item?.value==null?'—':String(p.item.value)+(p.item.status==='partial'?'*':''))+' PJ'+(p.item?.status==='partial'?' · parcial':!p.member?' · sin registro UC en esa temporada':'')));
+   row.append(note);
+  }
   const detail=el('details','recommendation-players');detail.append(el('summary','','Jugadores considerados'));
   if(!r.assigned.length)detail.append(el('p','muted','No hay jugadores asignados a esta posición.'));
   else for(const p of r.assigned){const b=el('button','chip',p.name+' · '+(official(p)?'Vigente / oficial':statuses[p.status]));b.type='button';b.onclick=()=>{const found=state.players.find(x=>x.id===p.id);if(found)detailPlayer(found)};detail.append(b)}
@@ -152,7 +169,7 @@ function renderNeeds(){
  n.append(extra);
  const method=el('details','analysis-method');method.append(el('summary','','Cómo se calcula'));
  method.append(el('p','muted','Cobertura y recambio por sistema: 35% titulares, 30% profundidad, 20% incertidumbre contractual y hasta 15% profundidad ponderada por relevancia táctica. Las prioridades son criterios editoriales; no son probabilidades ni peticiones oficiales del DT.'));
- method.append(el('p','muted','Cada jugador se asigna una sola vez por sistema. Objetivo de 23 plazas: dos por puesto y tres arqueros. Los canteranos no cubren plazas sénior; el análisis de profundidad puede asignar jugadores de forma distinta al once editorial. No hay métricas de rendimiento histórico.'));
+ method.append(el('p','muted','Cada jugador se asigna una sola vez por sistema. Objetivo de 23 plazas: dos por puesto y tres arqueros. Los canteranos no cubren plazas sénior; el análisis de profundidad puede asignar jugadores de forma distinta al once editorial. La participación verificada de la Liga anterior aporta una señal secundaria de continuidad, no mide calidad deportiva. Solo si todos los asignados son oficiales y tienen PJ completos en una Liga de al menos 12 partidos con calendario completo, se añade hasta 10 puntos por baja participación promedio (menos del 50%). Nunca cambia la prioridad ni la asignación táctica. No se penalizan fichajes nuevos, rumores ni datos faltantes.'));
  for(const source of tacticalSources)method.append(link(source.url,source.label+' ↗'));
  n.append(method,el('p','muted','Modelo propio de planificación · No es una solicitud oficial del entrenador.'));
 }

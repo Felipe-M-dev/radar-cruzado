@@ -77,6 +77,15 @@ function matchValue(record,id,key){
  }
  return null;
 }
+// Match-level evidence only. Published season totals are never distributed across fixtures.
+export function playerMatchMetrics(player,scope,fixtureId){
+ const eligible=scope.available&&(!scope.rosterIds||scope.rosterIds.has(player.id))&&scope.fixtures.some(f=>f.id===fixtureId);
+ const record=eligible?scope.records.get(fixtureId):null,row=record?.players.find(p=>p.playerId===player.id);
+ const keys=player.roles?.includes('POR')?[...baseMetrics,...keeperMetrics]:baseMetrics;
+ const metrics=Object.fromEntries(keys.map(key=>[key,matchValue(record,player.id,key)]));
+ const sources=record&&(row||record.appearanceCoverage==='complete')?(row?.sources||record.sources):[];
+ return {metrics,sources,appearance:metrics.matches===0?'absent':metrics.matches===1?metrics.starts===1?'starter':metrics.starts===0?'substitute':'played':'unknown'};
+}
 function metric(scope,id,key){
  if(scope.rosterIds&&!scope.rosterIds.has(id)||!scope.available)return {key,value:null,known:0,expected:scope.expected,status:'unknown'};
  if(scope.preseason)return {key,value:0,known:0,expected:scope.expected,status:'preseason'};

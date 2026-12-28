@@ -1,3 +1,4 @@
+import {createPlayerTimeline} from './performance-ui.mjs';
 import {historicalGroups,historicalRosterFor,historicalPlayerFor,seasonPlayers,compareStatRows} from './historical-roster.mjs';
 import {official} from './engine.mjs';
 import {calendarData} from './calendar-data.mjs';
@@ -88,6 +89,7 @@ export function createProfileStatistics(player,{data=combinedPlayerStatsData,cal
    const box=el('div','profile-stat profile-rate');box.className='profile-rate';box.append(el('strong','',rateText(stats.rates[key])),el('span','',label));rates.append(box);
   }
   content.replaceChildren(el('p','stats-coverage',coverageText(scope)),grid,rates,el('p','muted stats-legend',legend+' Las tasas requieren cobertura completa y minutos positivos.'));
+  if(member(year.value))content.append(createPlayerTimeline(player,scope));
   if(livePlayers&&seasonsFor(data).length>1)content.append(comparison());
   if(stats.totalSources.length){
    const details=el('details','stats-sources');details.append(el('summary','','Totales oficiales publicados'));

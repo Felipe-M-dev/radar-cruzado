@@ -411,3 +411,6 @@ Cada métrica se suma desde partidos verificados, sin duplicar jugadores por enc
 ### Limpieza visual (V8.2.1)
 
 - Los créditos de la fotografía permanecen accesibles desde un botón de información discreto sobre la portada; se elimina la línea de atribución bajo la imagen. El pie de página contiene únicamente el nombre y la declaración de independencia. El corte editorial y última ingesta permanecen en Inicio, junto a las instrucciones opcionales de instalación PWA fuera del pie de página. No se alteran los datos ni las funcionalidades.
+
+### V8.3 — interfaz interior
+Sistema visual de las siete vistas interiores: encabezados, paneles, cancha, tarjetas, tablas, probabilidades y controles móviles. Conserva la portada V8.2.1, los identificadores DOM, los retratos con créditos y toda la lógica deportiva. Sin dependencias nuevas.

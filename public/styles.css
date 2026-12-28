@@ -896,3 +896,61 @@ html{scroll-padding-top:96px}
   #view-inicio #next-match{display:flex;flex:1;flex-direction:column}
   #view-inicio .calendar-coverage{margin-top:auto;padding-top:10px}
 }
+
+/* V8.3 — interior visual system, isolated from the photographic landing. */
+.page-view:not(#view-inicio){--interior-ink:#132b4f;--interior-line:#dce3ec;--interior-soft:#f5f8fd}
+.page-view:not(#view-inicio) .page-heading{position:relative;background:#fff;border:1px solid var(--interior-line);border-left:5px solid #003da5;border-radius:14px;padding:22px 26px;margin-bottom:20px}
+.page-view:not(#view-inicio) .page-heading h1{color:var(--interior-ink)}
+.page-view:not(#view-inicio) .panel{min-width:0;border-radius:16px;padding:22px;box-shadow:0 4px 16px #152b500d;border-color:var(--interior-line)}
+.page-view:not(#view-inicio) .panel-title{gap:12px;margin-bottom:18px}
+.page-view:not(#view-inicio) .panel-title h2{color:var(--interior-ink);font-size:clamp(19px,1.7vw,25px);letter-spacing:-.035em;line-height:1.2}
+.page-view:not(#view-inicio) .seg{border-radius:10px;padding:3px}
+.page-view:not(#view-inicio) .seg button{border-radius:7px;min-height:38px}
+.page-view:not(#view-inicio) :is(select,input){border-radius:9px;max-width:100%}
+#view-plantilla .pitch{background:repeating-linear-gradient(0deg,#26783d 0%,#26783d 12.5%,#308546 12.5%,#308546 25%);border:1px solid #206335;border-radius:14px;padding:22px 12px}
+#view-plantilla .field-lines{inset:7px;border:1px solid #ffffff80;border-radius:4px;opacity:1}
+#view-plantilla .marker-main strong{border-radius:8px;padding:7px 9px;box-shadow:0 2px 5px #092e2460}
+#view-plantilla .shirt{filter:drop-shadow(0 2px 2px #123c2b70)}
+#view-plantilla .alternative{border-radius:8px;background:#fff;box-shadow:0 1px 3px #123c2b30}
+#view-plantilla .alternative:hover{background:#eaf1fc}
+#view-plantilla .subsection{padding-top:16px;margin-top:18px;border-top:1px solid var(--interior-line)}
+#view-plantilla .chip{border-radius:9px;padding:9px 10px;background:var(--interior-soft)}
+#view-plantilla .recommendation-row{border-radius:10px;padding:12px;background:var(--interior-soft);margin-bottom:9px}
+#view-mercado .focus-item{border-radius:10px;padding:12px 8px;margin-bottom:5px;background:var(--interior-soft)}
+#view-mercado .focus-item:hover{background:#eaf1fc}
+#view-mercado .table-wrap,#view-estadisticas .table-wrap,#view-competicion .standings-scroll{border:1px solid var(--interior-line);border-radius:10px;overflow:auto}
+.page-view:not(#view-inicio) th{background:#edf3fb;color:#234875;font-weight:750}
+.page-view:not(#view-inicio) td{font-variant-numeric:tabular-nums}
+.page-view:not(#view-inicio) tbody tr:nth-child(even):not(.standing-uc){background:#f8fafd}
+#view-competicion .calendar-match{border-radius:12px;background:var(--interior-soft);border-left:3px solid #003da5;padding:16px}
+#view-competicion .result-card{border-radius:12px;padding:14px;background:#fff}
+#view-competicion .result-score-number{font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums;color:var(--brand)}
+#view-competicion .result-metric,#view-competicion .venue-card{border-radius:12px;background:var(--interior-soft)}
+#view-estadisticas .peer-comparison,#view-estadisticas .peer-chart{border-radius:12px}
+#view-estadisticas .peer-track{border-radius:8px;overflow:hidden}
+#view-estadisticas .peer-bar{border-radius:8px}
+#view-analisis .preview-block,#view-analisis .preview-team{border-radius:12px}
+#view-analisis .preview-probability{border-radius:12px;padding:16px 5px;background:#edf4ff}
+#view-analisis .preview-probability.draw{background:#fff7e5}
+#view-analisis .preview-probability.loss{background:#fff0f2}
+#view-analisis .preview-probability strong{font-size:clamp(23px,3vw,34px);font-variant-numeric:tabular-nums}
+#view-historico .history-season-row{border-radius:12px;padding:16px;border-left:3px solid #003da5}
+#view-historico .h2h-match,#view-historico .league-match,#view-historico .h2h-venue-card{border-radius:10px;background:var(--interior-soft)}
+#view-noticias .news-grid{gap:14px}
+#view-noticias .news-card{display:flex;flex-direction:column;min-width:0;border-radius:12px;padding:18px;border-top:3px solid #003da5;background:#fff}
+#view-noticias .news-card h3{color:var(--interior-ink);font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+#view-noticias .news-card a{overflow-wrap:anywhere}
+#details .profile-header{background:#f5f8fd;border-radius:12px;padding:14px}
+#details .profile-stat,#details .profile-field{border-radius:10px}
+@media(max-width:680px){
+ .page-view:not(#view-inicio) .page-heading{padding:15px 16px;margin-bottom:13px;border-radius:11px}
+ .page-view:not(#view-inicio) .panel{padding:15px 12px;border-radius:13px}
+ .page-view:not(#view-inicio) .panel-title{margin-bottom:13px;flex-wrap:wrap}
+ .page-view:not(#view-inicio) .seg button{min-height:44px}
+ #view-plantilla .pitch{padding:14px 5px}
+ #view-plantilla .marker-main strong{padding:5px 3px;font-size:11px}
+ #view-plantilla .alternative{padding:6px 3px}
+ #view-plantilla .pitch-row{gap:4px}
+ #view-noticias .news-card{padding:14px}
+ #view-competicion .result-card{padding:10px}
+}

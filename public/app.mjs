@@ -1,3 +1,5 @@
+import {availableCalendars,opponentId,rivalsFor,competitionsForRivalHistory,rivalHistory} from './head-to-head.mjs';
+import {renderRivalHistory,createRivalPreview} from './head-to-head-ui.mjs';
 import {renderVenuePerformance,renderPeerComparison} from './performance-ui.mjs';
 import {historicalGroups,historicalRosterFor} from './historical-roster.mjs';
 import {analyzeSquad} from './squad-analysis.mjs';
@@ -31,7 +33,23 @@ function render(){
   $('count-roster').textContent=p.filter(official).length;
   $('updated').textContent=date(state.editorial_at);
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
-  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderPlayerComparison();
+  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderHeadToHead();renderPlayerComparison();
+}
+const h2hCalendars=availableCalendars(),h2hRivals=rivalsFor(h2hCalendars);
+function refreshH2hCompetition(){
+  const select=$('h2h-competition'),previous=select.value,options=competitionsForRivalHistory(h2hCalendars,$('h2h-season').value);
+  select.replaceChildren();addOption(select,'all','Todas las competiciones');
+  for(const [id,label] of options)addOption(select,id,label);
+  select.value=options.some(([id])=>id===previous)?previous:'all';
+}
+function renderHeadToHead(){
+  const rival=h2hRivals.find(r=>r.id===$('h2h-rival').value);
+  const history=rivalHistory(h2hCalendars,rival?.id,{season:$('h2h-season').value,competition:$('h2h-competition').value});
+  renderRivalHistory($('h2h-results'),history,rival);
+}
+function openRivalHistory(rivalId){
+  $('h2h-rival').value=rivalId;$('h2h-season').value='all';refreshH2hCompetition();$('h2h-competition').value='all';
+  renderHeadToHead();location.hash='enfrentamientos';
 }
 const peerSelection={};
 function renderCompetition(){
@@ -307,6 +325,10 @@ function renderFixture(){
     }
     details.append(list);n.append(details);
   }
+  if(match){
+    const rival=h2hRivals.find(r=>r.id===opponentId(match));
+    if(rival)n.append(createRivalPreview(rivalHistory(h2hCalendars,rival.id),rival,()=>openRivalHistory(rival.id)));
+  }
   n.append(el('p','muted calendar-coverage',coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
   if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
 }
@@ -380,6 +402,14 @@ for(const year of seasonsFor()){addOption($('stats-season'),year,year);addOption
 $('competition-season').value=String(calendarData.season);
 function refreshCompetitionFilters(){const year=$('competition-season').value;competitionOptions($('results-competition'),year);competitionOptions($('standings-competition'),year,{includeAll:false})}
 refreshCompetitionFilters();
+for(const rival of h2hRivals)addOption($('h2h-rival'),rival.id,rival.name);
+const firstRival=opponentId(fixturesFor()[0]);
+$('h2h-rival').value=h2hRivals.some(r=>r.id===firstRival)?firstRival:h2hRivals[0]?.id||'';
+addOption($('h2h-season'),'all','Todas las temporadas');
+for(const year of h2hCalendars.map(c=>String(c.season)).sort((a,b)=>Number(b)-Number(a)))addOption($('h2h-season'),year,year);
+$('h2h-season').value='all';refreshH2hCompetition();
+$('h2h-season').addEventListener('change',()=>{refreshH2hCompetition();renderHeadToHead()});
+for(const id of ['h2h-rival','h2h-competition'])$(id).addEventListener('change',renderHeadToHead);
 $('stats-season').value=String(calendarData.season);
 function refreshStatsPositions(){
  const select=$('stats-position'),archive=historicalRosterFor($('stats-season').value),labels=archive?historicalGroups:positionNames;

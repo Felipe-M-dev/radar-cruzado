@@ -357,3 +357,11 @@ Cada métrica se suma desde partidos verificados, sin duplicar jugadores por enc
 - La evolución individual abre en el encuentro más reciente con valor verificado para la métrica seleccionada (un cero acreditado también es válido); si no existe ninguna medición, usa el encuentro más reciente con resultado oficial, sin inventar un valor. Al cambiar de métrica mantiene el partido seleccionado si hay dato; en caso contrario selecciona el último valor conocido, o conserva la selección si toda la métrica está ausente.
 - Las flechas permiten recorrer los encuentros cronológicamente, incluidos los que no tienen medición. Se informa el número de partido dentro del filtro. Al seleccionar un encuentro o desplegar el gráfico, se centra su marca en el área horizontal sin desplazar verticalmente la ficha; el detalle y la selección se mantienen sincronizados. La navegación manual por desplazamiento horizontal permanece disponible.
 - Las etiquetas se simplifican a Local y Visitante; se conserva la aclaración de localía nominal en el balance colectivo. No se cambian datos, criterios deportivos ni cálculos.
+
+### Historial de enfrentamientos por rival (V7.7)
+
+- Los antecedentes se calculan a partir de los resultados oficiales existentes en los calendarios de cada temporada disponible (actualmente 2026 y 2027); no constituyen un historial de todas las épocas.
+- Filtros independientes de rival, temporada y competición en **Competición y rendimiento**. Se muestran el balance UC, goles, diferencia, victorias porcentuales, localía y los últimos cinco encuentros, con acceso a los anteriores y fuentes oficiales por partido.
+- El próximo partido incluye un resumen ante su rival y un acceso directo al historial correspondiente, sin modificar el calendario ni el mercado.
+- Identidad por ID de equipo, sin mezclar homónimos. Los partidos programados, cancelados o sin resultado validado no cuentan. Los penales se registran aparte; local/visitante es nominal y la cobertura pendiente o parcial se advierte. Sin partidos verificados la tasa de victoria es desconocida.
+- `head-to-head.mjs` deriva estos datos sin escribir en los módulos de datos puros; `head-to-head-ui.mjs` presenta los resultados. No requiere dependencias, servicios externos, cambios de infraestructura ni nuevas tareas programadas.

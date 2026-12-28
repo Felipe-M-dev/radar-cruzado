@@ -6,6 +6,7 @@ import {sportingData} from '../public/sports-data.mjs';
 import {fixtureDateLabel,coverageNote} from '../public/calendar.mjs';
 import {calendarData} from '../public/calendar-data.mjs';
 import {resultsFor,standingsFor} from '../public/competition.mjs';
+import {availableCalendars,opponentId,rivalHistory} from '../public/head-to-head.mjs';
 
 const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
 const seed=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
@@ -63,6 +64,32 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.ok(ids['next-match'].textContent.includes('Calendario revisado:'));
     if(fixturesFor().length>1)assert.equal(byClass(ids['next-match'],'calendar-details').length,1);
     assert.equal(byClass(ids['competition-results'],'result-metric').length,4);
+    if(next)assert.equal(ids['h2h-rival'].value,opponentId(next));
+    assert.equal(ids['h2h-season'].value,'all');
+    ids['h2h-rival'].value='la-serena';ids['h2h-rival'].listeners.change();
+    ids['h2h-season'].value='2026';ids['h2h-season'].listeners.change();
+    assert.equal(byClass(ids['h2h-results'],'h2h-match').length,2);
+    assert.match(ids['h2h-results'].textContent,/GF 5 · GC 5/);
+    assert.match(ids['h2h-results'].textContent,/Temporadas consultadas: 2026/);
+    assert.equal(walk(ids['h2h-results'],n=>n.tagName==='a'&&n.href.startsWith('https://')).length,2);
+    ids['h2h-season'].value='2027';ids['h2h-season'].listeners.change();
+    assert.match(ids['h2h-results'].textContent,/Sin enfrentamientos con resultado oficial verificado/);
+    ids['h2h-competition'].value='sudamericana';ids['h2h-competition'].listeners.change();
+    ids['h2h-rival'].value='colo-colo';ids['h2h-rival'].listeners.change();
+    assert.match(ids['h2h-results'].textContent,/Colo-Colo/i);
+    ids['h2h-season'].value='2026';ids['h2h-season'].listeners.change();
+    assert.equal(ids['h2h-competition'].value,'all');
+    if(next){
+      const preview=byClass(ids['next-match'],'h2h-preview')[0];
+      const totals=rivalHistory(availableCalendars(),opponentId(next)).total;
+      if(totals.played)assert.ok(preview.textContent.includes(totals.played+' PJ · V '+totals.wins+' · E '+totals.draws+' · D '+totals.losses));
+      else assert.match(preview.textContent,/Sin antecedentes verificados/);
+      byClass(preview,'h2h-open')[0].onclick();
+      assert.equal(globalThis.location.hash,'enfrentamientos');
+      assert.equal(ids['h2h-rival'].value,opponentId(next));
+      assert.equal(ids['h2h-season'].value,'all');
+    }
+
     assert.match(ids['player-stats-comparison'].textContent,/Temporada aún no iniciada/);
     assert.match(ids['player-stats-comparison'].textContent,/Fernando Zampedri/);
     ids['stats-position'].value='POR';ids['stats-position'].listeners.change();

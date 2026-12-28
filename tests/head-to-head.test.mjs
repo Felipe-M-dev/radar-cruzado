@@ -1,0 +1,51 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {historyData} from '../public/history-data.mjs';
+import {availableCalendars,opponentId,rivalsFor,competitionsForRivalHistory,rivalHistory} from '../public/head-to-head.mjs';
+const now=Date.parse('2026-12-27T12:00:00Z');
+const baseline=JSON.parse(readFileSync(new URL('./fixtures/calendar_baseline.json',import.meta.url),'utf8'));
+const calendars=[historyData.calendar,baseline];
+test('La Serena history reconciles with both verified 2026 results and excludes future fixtures',()=>{
+ assert.ok(availableCalendars().some(c=>c.season===2026));
+ assert.ok(availableCalendars().some(c=>c.season===2027));
+ const h=rivalHistory(calendars,'la-serena',{now});
+ assert.deepEqual(h.matches.map(m=>[m.id,m.gf,m.ga]),[['2026-liga-primera-f16',3,3],['2026-liga-primera-f01',2,2]]);
+ assert.deepEqual(h.total,{played:2,wins:0,draws:2,losses:0,goalsFor:5,goalsAgainst:5,recent:['E','E'],goalDifference:0,winRate:0});
+ assert.equal(h.home.played,1);assert.equal(h.away.played,1);
+ assert.deepEqual(h.coverage,[{year:'2027',played:0,missing:0,status:'partial'},{year:'2026',played:2,missing:0,status:'complete'}]);
+ assert.equal(rivalHistory(calendars,'la-serena',{season:'2026',competition:'liga-primera',now}).total.played,2);
+ assert.equal(rivalHistory(calendars,'la-serena',{season:'2027',now}).total.winRate,null);
+ assert.equal(rivalHistory(calendars,'la-serena',{competition:'sudamericana',now}).matches.length,0);
+});
+test('rival options use exact IDs, include future rivals and show only documented competitions',()=>{
+ const live=structuredClone(calendars.find(c=>c.season===2027));
+ live.teams['new-rival']={name:live.teams['la-serena'].name,short:'NEW'};
+ live.fixtures.push({...live.fixtures[0],id:'future-rival',away:'new-rival'});
+ const rivals=rivalsFor([...calendars.filter(c=>c.season!==2027),live]);
+ assert.ok(rivals.some(r=>r.id==='new-rival'));assert.ok(rivals.some(r=>r.id==='la-serena'));
+ assert.ok(!rivals.some(r=>r.id==='uc'));assert.equal(new Set(rivals.map(r=>r.id)).size,rivals.length);
+ assert.equal(rivalHistory([live],'new-rival',{now}).total.played,0);
+ assert.equal(opponentId({home:'x',away:'y'}),null);
+ assert.equal(opponentId({home:'uc',away:'uc'}),null);
+ assert.ok(competitionsForRivalHistory(calendars,'2026').some(([id])=>id==='libertadores'));
+ assert.ok(!competitionsForRivalHistory(calendars,'2027').some(([id])=>id==='libertadores'));
+});
+test('cross-season results retain exact identities, dates, nominal venue and separate penalty shootouts',()=>{
+ const live=structuredClone(calendars.find(c=>c.season===2027)),archive=calendars.find(c=>c.season===2026);
+ live.checkedOn='2027-04-06';
+ const source='https://www.campeonatochileno.cl/match/example/';
+ const game={id:'2027-test',home:'la-serena',away:'uc',competitionId:'copa-chile',competition:'Copa Chile',status:'played',
+  kickoff:null,date:'2027-03-03',venue:null,source,result:{homeGoals:1,awayGoals:1,homePenalties:3,awayPenalties:4,confirmedOn:'2027-03-03',source}};
+ const victory={...game,id:'2027-win',home:'uc',away:'la-serena',date:'2027-03-02',result:{...game.result,homeGoals:4,awayGoals:1,homePenalties:null,awayPenalties:null}};
+ const other={...game,id:'2027-other',home:'uc',away:'other',result:{...game.result,source:'https://example.com/no'}};
+ live.teams.other={name:'Otro',short:'OT'};
+ live.fixtures=[game,game,victory,other,{...game,id:'unverified',result:null},{...game,id:'cancel',status:'cancelled'}, {...game,id:'future',date:'2027-05-01'}];
+ const h=rivalHistory([archive,live,archive],'la-serena',{now:Date.parse('2027-04-06T15:00:00Z')});
+ assert.deepEqual(h.matches.map(m=>m.id),['2027-test','2027-win','2026-liga-primera-f16','2026-liga-primera-f01']);
+ assert.equal(h.total.played,4);assert.equal(h.total.wins,1);assert.equal(h.total.draws,3);assert.equal(h.total.goalDifference,3);
+ assert.equal(h.home.wins,1);assert.equal(h.away.draws,2);assert.equal(h.total.winRate,25);
+ assert.equal(h.missing,1);assert.equal(h.matches[0].result.awayPenalties,4);
+ assert.equal(h.coverage.find(c=>c.year==='2027').status,'partial');
+ assert.equal(rivalHistory([live],'other',{now:Date.parse('2027-04-06T15:00:00Z')}).missing,1);
+});

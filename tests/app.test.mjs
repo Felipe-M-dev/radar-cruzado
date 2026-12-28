@@ -49,7 +49,7 @@ test('frontend renders seed and responds to formation, market, news and details 
   globalThis.window={RADAR_SEED:seed,addEventListener:(type,handler)=>{windowEvents[type]=handler}};
   globalThis.location={hash:''};
   globalThis.fetch=async()=>({ok:false});
-  const timer=globalThis.setInterval;globalThis.setInterval=()=>0;
+  const timer=globalThis.setInterval,intervals={};globalThis.setInterval=(fn,ms)=>{intervals[ms]=fn;return 0};
   const realNow=Date.now;Date.now=()=>Date.parse('2026-12-27T12:00:00Z');
   try{
     await import('../public/app.mjs');
@@ -321,6 +321,30 @@ test('frontend renders seed and responds to formation, market, news and details 
     const refreshedHome=ids['home-news'].children[0];
     location.hash='#mercado';windowEvents.hashchange();assertPage('mercado');
     location.hash='#inicio';windowEvents.hashchange();assert.equal(ids['home-news'].children[0],refreshedHome);
+    // Local countdown changes only on the visible home, preserving expanded controls.
+    const first=fixturesFor()[0];
+    if(first?.status==='scheduled'){
+      const clock=byClass(ids['next-match'],'match-countdown')[0];
+      const insights=byClass(ids['next-match'],'match-insights')[0];insights.open=true;
+      const oldClock=clock.textContent;
+      const originalNow=Date.now();
+      Date.now=()=>originalNow+60000;intervals[30000]();
+      assert.notEqual(clock.textContent,oldClock);
+      assert.equal(byClass(ids['next-match'],'match-insights')[0],insights);assert.equal(insights.open,true);
+      globalThis.document.hidden=true;
+      const paused=clock.textContent;Date.now=()=>originalNow+120000;intervals[30000]();
+      assert.equal(clock.textContent,paused);
+      globalThis.document.hidden=false;
+      Date.now=()=>Date.parse(first.kickoff)-20000;intervals[30000]();
+      assert.match(ids['next-match'].textContent,/Falta menos de un minuto/);
+      Date.now=()=>Date.parse(first.kickoff);intervals[30000]();
+      const following=fixturesFor()[0];
+      if(following){
+        assert.ok(ids['next-match'].textContent.includes(fixtureDateLabel(following)));
+        assert.ok(!ids['next-match'].textContent.includes('Falta menos de un minuto'));
+      }else assert.match(ids['next-match'].textContent,/Fecha y hora por confirmar/);
+      assert.equal(ids['home-news'].children[0],refreshedHome);
+    }
   }finally{globalThis.setInterval=timer;Date.now=realNow}
 });
 

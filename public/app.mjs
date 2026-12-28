@@ -1,3 +1,5 @@
+import {verifiedLeagueArchive} from './league-analysis.mjs';
+import {leagueTeamOptions,renderLeagueHistory} from './league-history-ui.mjs';
 import {buildMatchPreview} from './match-preview.mjs';
 import {renderMatchPreview,createMatchPreviewLink} from './match-preview-ui.mjs';
 import {availableCalendars,opponentId,rivalsFor,competitionsForRivalHistory,rivalHistory} from './head-to-head.mjs';
@@ -35,7 +37,7 @@ function render(){
   $('count-roster').textContent=p.filter(official).length;
   $('updated').textContent=date(state.editorial_at);
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
-  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderHeadToHead();renderPlayerComparison();
+  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderHeadToHead();renderLeagueArchive();renderPlayerComparison();
 }
 const h2hCalendars=availableCalendars(),h2hRivals=rivalsFor(h2hCalendars);
 function refreshH2hCompetition(){
@@ -52,6 +54,9 @@ function renderHeadToHead(){
 function openRivalHistory(rivalId){
   $('h2h-rival').value=rivalId;$('h2h-season').value='all';refreshH2hCompetition();$('h2h-competition').value='all';
   renderHeadToHead();location.hash='enfrentamientos';
+}
+function renderLeagueArchive(){
+ renderLeagueHistory($('league-history-results'),verifiedLeagueArchive(),$('league-team').value,$('league-venue').value||'all');
 }
 const peerSelection={};
 function renderCompetition(){
@@ -420,6 +425,10 @@ for(const year of h2hCalendars.map(c=>String(c.season)).sort((a,b)=>Number(b)-Nu
 $('h2h-season').value='all';refreshH2hCompetition();
 $('h2h-season').addEventListener('change',()=>{refreshH2hCompetition();renderHeadToHead()});
 for(const id of ['h2h-rival','h2h-competition'])$(id).addEventListener('change',renderHeadToHead);
+for(const [id,name] of leagueTeamOptions(verifiedLeagueArchive()))addOption($('league-team'),id,name);
+$('league-team').value='uc';$('league-venue').value='all';
+for(const id of ['league-team','league-venue'])$(id).addEventListener('change',renderLeagueArchive);
+
 $('stats-season').value=String(calendarData.season);
 function refreshStatsPositions(){
  const select=$('stats-position'),archive=historicalRosterFor($('stats-season').value),labels=archive?historicalGroups:positionNames;

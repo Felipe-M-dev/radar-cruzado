@@ -97,10 +97,18 @@ test('frontend renders seed and responds to formation, market, news and details 
       const mini=byClass(ids['next-match'],'fixture-analysis-link')[0];
       assert.equal(byClass(mini,'preview-link')[0].href,'#analisis-previo');
       if(expected.forecast?.available){
-        assert.equal(byClass(analysis,'preview-probability').length,3);
-        assert.deepEqual(byClass(analysis,'preview-probability').map(n=>n.children[0].textContent),Object.values(expected.forecast.rounded).map(n=>n+'%'));
-        assert.match(analysis.textContent,/no validada mediante pruebas retrospectivas/);
-        assert.match(analysis.textContent,/Sin serie reciente independiente/);
+        const reference=byClass(analysis,'preview-probabilities').find(n=>n.className.split(' ').includes('reference'));
+        assert.deepEqual(byClass(reference,'preview-probability').map(n=>n.children[0].textContent),Object.values(expected.forecast.rounded).map(n=>n+'%'));
+        assert.match(analysis.textContent,/Referencia experimental V7.8/);
+        if(expected.league){
+          assert.equal(byClass(analysis,'league-form-row').length,2);
+          assert.equal(byClass(analysis,'preview-team-venue').length,4);
+        }else assert.match(analysis.textContent,/Sin serie reciente independiente/);
+        if(expected.alternative){
+          const alternative=byClass(analysis,'preview-probabilities').find(n=>n.className.split(' ').includes('alternative'));
+          assert.deepEqual(byClass(alternative,'preview-probability').map(n=>n.children[0].textContent),Object.values(expected.alternative.rounded).map(n=>n+'%'));
+          assert.match(analysis.textContent,/Escenario alternativo V7.9/);
+        }
         assert.match(analysis.textContent,/Fernando Zampedri/);
       }else assert.match(analysis.textContent,/Estimación no disponible/);
       ids['formation-system'].value='4-3-3';ids['formation-system'].listeners.change();
@@ -109,6 +117,19 @@ test('frontend renders seed and responds to formation, market, news and details 
       ids['formation-system'].value='4-2-3-1';ids['formation-system'].listeners.change();
     }
 
+    assert.ok(html.includes('href="#analisis-previo"'));
+    assert.equal(ids['league-team'].children.length,16);
+    assert.equal(byClass(ids['league-history-results'],'league-match').length,30);
+    assert.match(ids['league-history-results'].textContent,/GF 61 · GC 41/);
+    ids['league-team'].value='la-serena';ids['league-team'].listeners.change();
+    assert.match(ids['league-history-results'].textContent,/GF 44 · GC 45/);
+    ids['league-venue'].value='away';ids['league-venue'].listeners.change();
+    assert.equal(byClass(ids['league-history-results'],'league-match').length,15);
+    assert.match(ids['league-history-results'].textContent,/GF 21 · GC 26/);
+    assert.equal(byClass(ids['match-preview'],'evaluation-row').length,3);
+    assert.match(ids['match-preview'].textContent,/75 de 240 partidos comparables/);
+    assert.match(ids['match-preview'].textContent,/Se conserva V7.8 como referencia/);
+    assert.equal(byClass(ids['match-preview'],'evaluation-result').length,10);
     assert.match(ids['player-stats-comparison'].textContent,/Temporada aún no iniciada/);
     assert.match(ids['player-stats-comparison'].textContent,/Fernando Zampedri/);
     ids['stats-position'].value='POR';ids['stats-position'].listeners.change();

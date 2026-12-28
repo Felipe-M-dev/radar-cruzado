@@ -20,6 +20,7 @@
       <nav aria-label="Secciones">
         <a href="#plantilla">Plantilla</a>
         <a href="#mercado">Mercado</a>
+        <a href="#analisis-previo">Previa</a>
         <a href="#competicion">Competición</a>
         <a href="#estadisticas">Estadísticas</a>
         <a href="#noticias">Noticias</a>
@@ -114,6 +115,14 @@
         </div>
         <div id="h2h-results" aria-live="polite"></div>
       </section>
+      <details id="historial-liga" class="league-history">
+        <summary>Historial de todos los equipos · Liga 2026</summary>
+        <div class="league-history-filters">
+          <select id="league-team" aria-label="Equipo del historial de liga"></select>
+          <select id="league-venue" aria-label="Localía del historial de liga"><option value="all">Todas las localías</option><option value="home">Local</option><option value="away">Visitante</option></select>
+        </div>
+        <div id="league-history-results" aria-live="polite"></div>
+      </details>
     </section>
     <section class="panel player-stats-panel" id="estadisticas" aria-labelledby="player-stats-heading">
       <div class="panel-title"><div><h2 id="player-stats-heading">Estadísticas de jugadores</h2><p>Planteles y rendimiento por temporada</p></div></div>

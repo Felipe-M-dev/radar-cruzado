@@ -3,10 +3,12 @@ import {playedDay,resultsFor,resultSummary,standingsFor,officialSportSource} fro
 import {opponentId} from './head-to-head.mjs';
 import {buildPlayerScope,playerStatsFor} from './player-stats.mjs';
 import {official} from './engine.mjs';
+import {poissonOutcomes,roundedProbabilities} from './poisson.mjs';
+import {verifiedLeagueArchive,leagueSnapshot,teamProfile,forecastWithLeague,ucOrientation,backtestLeague} from './league-analysis.mjs';
+export {poissonOutcomes,roundedProbabilities} from './poisson.mjs';
 
 export const previewPolicy=Object.freeze({minLeagueTeams:10,minLeagueMatches:10,minVenueMatches:10,maxLambda:20});
 const count=n=>Number.isSafeInteger(n)&&n>=0;
-const near=(a,b)=>Math.abs(a-b)<1e-9;
 
 // Use only the scheduled match, never a played/cancelled or elapsed fixture.
 export function previewDay(match,now=Date.now()){
@@ -53,33 +55,6 @@ export function leagueReference(calendars,match,now=Date.now()){
  }
  return null;
 }
-function poissonMass(lambda){
- let p=Math.exp(-lambda),sum=p;
- const values=[p];
- // At the allowed range the discarded probability is negligible; explicitly bound the tail.
- for(let k=1;k<=160&&1-sum>1e-13;k++){p*=lambda/k;values.push(p);sum+=p}
- return values;
-}
-export function poissonOutcomes(uc,rival){
- if(![uc,rival].every(n=>Number.isFinite(n)&&n>=0&&n<=previewPolicy.maxLambda))return null;
- const a=poissonMass(uc),b=poissonMass(rival);let win=0,draw=0,loss=0;
- for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++){
-  const p=a[i]*b[j];if(i>j)win+=p;else if(i===j)draw+=p;else loss+=p;
- }
- const total=win+draw+loss;
- if(!near(total,1))return null;
- return {win:win/total,draw:draw/total,loss:loss/total};
-}
-export function roundedProbabilities(prob){
- if(!prob)return null;
- const keys=['win','draw','loss'];
- if(!keys.every(k=>Number.isFinite(prob[k])&&prob[k]>=0&&prob[k]<=1)||!near(keys.reduce((n,k)=>n+prob[k],0),1))return null;
- const raw=keys.map(k=>prob[k]*100),rounded=raw.map(Math.floor);
- const order=raw.map((v,i)=>({i,fraction:v-rounded[i]})).sort((a,b)=>b.fraction-a.fraction||a.i-b.i);
- const remaining=100-rounded.reduce((n,v)=>n+v,0);
- for(let i=0;i<remaining;i++)rounded[order[i].i]++;
- return Object.fromEntries(keys.map((k,i)=>[k,rounded[i]]));
-}
 export function forecastFor(reference,match){
  if(!reference||reference.rival.team!==opponentId(match))return {available:false,reason:'No existe una tabla de liga comparable y reconciliada para ambos equipos.'};
  const venue=match.home==='uc'?'home':'away';
@@ -117,9 +92,18 @@ export function playerHighlights(starters,reference,scope){
  return out;
 }
 export function buildMatchPreview(calendars,match,{now=Date.now(),starters=[],scopeFor=buildPlayerScope}={}){
+ const historicalCalendar=calendars.find(c=>c.season===2026);
+ const archive=historicalCalendar?verifiedLeagueArchive(now,historicalCalendar):null;
+ const evaluation=backtestLeague(archive);
  const day=previewDay(match,now);
- if(!day)return {match:null,reference:null,forecast:null,recent:[],highlights:[]};
+ if(!day)return {match:null,reference:null,forecast:null,recent:[],highlights:[],league:null,evaluation};
  const reference=leagueReference(calendars,match,now),forecast=forecastFor(reference,match);
  const scope=reference?scopeFor({year:reference.year,competition:'liga-primera',now}):null;
- return {match,reference,forecast,recent:recentUC(calendars,day,now),highlights:playerHighlights(starters,reference,scope)};
+ const prefix=archive&&reference?.year===String(archive.season)?leagueSnapshot(archive,day):null;
+ const rival=opponentId(match);
+ const league=prefix&&archive.teams.includes(rival)?{year:String(archive.season),source:archive.source,trainingMatches:prefix.length,
+  total:archive.fixtures.length,uc:teamProfile(prefix,'uc'),rival:teamProfile(prefix,rival)}:null;
+ const models=league&&forecast.available?forecastWithLeague(archive,match,day):null;
+ const alternative=models?{...ucOrientation(models.enhanced,match),trainingMatches:models.trainingMatches}:null;
+ return {match,reference,forecast,recent:recentUC(calendars,day,now),highlights:playerHighlights(starters,reference,scope),league,alternative,evaluation};
 }

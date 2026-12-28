@@ -602,3 +602,32 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .fixture-analysis-link .preview-link{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:9px 5px;text-decoration:none;font-size:11px;margin-top:8px}
 @media(max-width:980px){.preview-grid{grid-template-columns:1fr}}
 @media(max-width:460px){.preview-block{padding:10px}.preview-team{padding:8px}.preview-probability strong{font-size:22px}.preview-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V7.9 · Reconciled league archive and out-of-time model evaluation. */
+.preview-team-venues{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.preview-team-venue{display:grid;gap:3px;min-width:0}
+.preview-team-venue strong{font-size:11px}.preview-team-venue small{font-size:10px;line-height:1.45}
+.league-form-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:4px 0}
+.league-form-row strong{font-size:12px}
+.league-form-row .preview-form{margin:0}
+.preview-alternative{border-top:1px solid var(--line);padding-top:8px;margin-top:13px}
+.preview-alternative .preview-probability{background:#fff}
+.preview-alternative .preview-probability strong{font-size:22px}
+.model-evaluation{margin-top:12px}
+.model-evaluation-scroll{overflow-x:auto}
+.model-evaluation-table{width:100%;min-width:325px;font-size:12px;border-collapse:collapse}
+.model-evaluation-table th,.model-evaluation-table td{padding:8px;text-align:right;border-bottom:1px solid var(--line)}
+.model-evaluation-table th:first-child,.model-evaluation-table td:first-child{text-align:left}
+.model-evaluation-table .frequencies{background:#f4f7fc}
+.evaluation-results{display:grid;gap:6px;margin:8px 0}
+.evaluation-result{display:grid;gap:4px;background:#f7f9fd;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:12px}
+.league-history{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.league-history>summary{font-size:14px;font-weight:700;color:var(--brand);cursor:pointer}
+.league-history-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:8px;margin:12px 0}
+.league-history-filters select{width:100%;min-width:0}
+.league-match-list{display:grid;gap:6px;margin:10px 0}
+.league-match{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px 12px;align-items:center;padding:8px 10px;background:#f7f9fd;border:1px solid var(--line);border-radius:8px}
+.league-match>small{grid-column:1/-1;font-size:10px}
+.league-match>strong{font-size:12px;overflow-wrap:anywhere}
+.league-match>a{font-size:11px}
+@media(max-width:460px){.league-match{grid-template-columns:minmax(0,1fr) auto}.league-match>a{grid-column:1/-1}.model-evaluation-table th,.model-evaluation-table td{padding:6px}.league-history-filters{grid-template-columns:1fr}}

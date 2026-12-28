@@ -1,3 +1,5 @@
+import {buildMatchPreview} from './match-preview.mjs';
+import {renderMatchPreview,createMatchPreviewLink} from './match-preview-ui.mjs';
 import {availableCalendars,opponentId,rivalsFor,competitionsForRivalHistory,rivalHistory} from './head-to-head.mjs';
 import {renderRivalHistory,createRivalPreview} from './head-to-head-ui.mjs';
 import {renderVenuePerformance,renderPeerComparison} from './performance-ui.mjs';
@@ -92,6 +94,7 @@ function playerButton(p,role,type='main'){
 }
 function renderFormation(){
   const l=lineup(state.players,mode,slotsFor(system));
+  currentStarters=l.starters;
   const pitch=$('pitch'),nodes=$('pitch-players'),list=$('position-list');
   pitch.hidden=view==='list';list.hidden=view!=='list';pitch.classList.toggle('compact',view==='once');
   clear(nodes);clear(list);
@@ -290,10 +293,16 @@ function renderNews(){
   }
   if(!list.length)n.append(el('p','empty-state',f==='review'?'No hay posibles novedades detectadas para revisar.':'No hay noticias en esta categoría.'));
 }
-let fixtureSignature='';
+let fixtureSignature='', previewSignature='', currentStarters=[];
 function renderFixture(){
   const future=fixturesFor(),pending=undatedFixtures(sportingData),match=future[0];
-  const signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage]);
+  const preview=buildMatchPreview(h2hCalendars,match,{starters:currentStarters});
+  const analysisSignature=JSON.stringify([preview,currentStarters,system,mode]);
+  if(analysisSignature!==previewSignature){
+    previewSignature=analysisSignature;
+    renderMatchPreview($('match-preview'),preview,{starters:currentStarters,system,mode,onPlayer:p=>detail(p)});
+  }
+  const signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage,preview.forecast?.rounded,preview.reference?.year]);
   if(signature===fixtureSignature)return;
   fixtureSignature=signature;
   const n=$('next-match');clear(n);
@@ -328,6 +337,7 @@ function renderFixture(){
   if(match){
     const rival=h2hRivals.find(r=>r.id===opponentId(match));
     if(rival)n.append(createRivalPreview(rivalHistory(h2hCalendars,rival.id),rival,()=>openRivalHistory(rival.id)));
+    n.append(createMatchPreviewLink(preview));
   }
   n.append(el('p','muted calendar-coverage',coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
   if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
@@ -423,8 +433,8 @@ $('stats-season').addEventListener('change',()=>{competitionOptions($('stats-com
 for(const id of ['stats-competition','stats-position','stats-order'])$(id).addEventListener('change',renderPlayerComparison);
 $('competition-season').addEventListener('change',()=>{refreshCompetitionFilters();renderCompetition()});
 for(const id of ['results-competition','standings-competition'])$(id).addEventListener('change',renderCompetition);
-$('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds()}});
-document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation();renderNeeds()}});
+$('formation-system').addEventListener('change',()=>{const chosen=$('formation-system').value;if(Object.hasOwn(tacticalRows,chosen)){system=chosen;renderFormation();renderNeeds();renderFixture()}});
+document.querySelectorAll('[data-mode]').forEach(b=>{b.onclick=()=>{mode=b.dataset.mode;activateGroup('[data-mode]',b);renderFormation();renderNeeds();renderFixture()}});
 document.querySelectorAll('[data-view]').forEach(b=>{b.onclick=()=>{view=b.dataset.view;activateGroup('[data-view]',b);renderFormation()}});
 function resetPlayerPage(){playerLimit=12;renderTable()}
 ['player-search','status-filter','role-filter'].forEach(id=>$(id).addEventListener(id==='player-search'?'input':'change',resetPlayerPage));

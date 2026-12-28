@@ -7,6 +7,7 @@ import {fixtureDateLabel,coverageNote} from '../public/calendar.mjs';
 import {calendarData} from '../public/calendar-data.mjs';
 import {resultsFor,standingsFor} from '../public/competition.mjs';
 import {availableCalendars,opponentId,rivalHistory} from '../public/head-to-head.mjs';
+import {buildMatchPreview} from '../public/match-preview.mjs';
 
 const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
 const seed=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
@@ -88,6 +89,24 @@ test('frontend renders seed and responds to formation, market, news and details 
       assert.equal(globalThis.location.hash,'enfrentamientos');
       assert.equal(ids['h2h-rival'].value,opponentId(next));
       assert.equal(ids['h2h-season'].value,'all');
+      const analysis=ids['match-preview'];
+      assert.match(analysis.textContent,/Forma reciente/);
+      assert.match(analysis.textContent,/Once de referencia/);
+      assert.equal(byClass(analysis,'preview-player').length,11);
+      const expected=buildMatchPreview(availableCalendars(),next);
+      const mini=byClass(ids['next-match'],'fixture-analysis-link')[0];
+      assert.equal(byClass(mini,'preview-link')[0].href,'#analisis-previo');
+      if(expected.forecast?.available){
+        assert.equal(byClass(analysis,'preview-probability').length,3);
+        assert.deepEqual(byClass(analysis,'preview-probability').map(n=>n.children[0].textContent),Object.values(expected.forecast.rounded).map(n=>n+'%'));
+        assert.match(analysis.textContent,/no validada mediante pruebas retrospectivas/);
+        assert.match(analysis.textContent,/Sin serie reciente independiente/);
+        assert.match(analysis.textContent,/Fernando Zampedri/);
+      }else assert.match(analysis.textContent,/Estimación no disponible/);
+      ids['formation-system'].value='4-3-3';ids['formation-system'].listeners.change();
+      assert.match(analysis.textContent,/4-3-3 · Proyección/);
+      assert.equal(byClass(analysis,'preview-player').length,11);
+      ids['formation-system'].value='4-2-3-1';ids['formation-system'].listeners.change();
     }
 
     assert.match(ids['player-stats-comparison'].textContent,/Temporada aún no iniciada/);

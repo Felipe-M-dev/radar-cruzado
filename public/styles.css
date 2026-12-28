@@ -551,3 +551,54 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .h2h-preview .h2h-open{width:100%;margin-top:9px;font-size:11px}
 @media(max-width:980px){.h2h-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.h2h-filters{grid-template-columns:1fr 1fr}.h2h-filters select:first-child{grid-column:1/-1}.h2h-metrics .result-metric small{font-size:10px}.h2h-metrics .result-metric strong{font-size:19px}.h2h-grid{gap:10px}}
+
+/* V7.8 · Analysis of the next documented match. */
+.preview-panel{margin-top:16px;scroll-margin-top:88px}
+.preview-header{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;margin-bottom:14px}
+.preview-header h3{margin:0;color:var(--brand);font-size:16px}
+.preview-header p{margin:0;font-size:12px}
+.preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.preview-block{min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px}
+.preview-block h3{margin:0 0 8px;color:var(--brand);font-size:14px}
+.preview-block p{font-size:12px;line-height:1.5;margin:6px 0}
+.preview-block .preview-block{border:0;border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px;border-radius:0}
+.preview-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.preview-team{background:#f7f9fd;border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+.preview-team h4{font-size:13px;margin:0}
+.preview-team p{font-size:11px}
+.preview-team-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:8px 0}
+.preview-metric{display:grid;gap:4px}
+.preview-metric strong{font-size:19px;color:var(--brand)}
+.preview-metric small{font-size:10px}
+.preview-comparisons{display:grid;gap:4px}
+.preview-comparison{font-size:11px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.preview-comparison.positive{color:#08764d}.preview-comparison.caution{color:#9a3c24}
+.preview-probabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+.preview-probability{border:1px solid var(--line);background:#f4f7fc;border-radius:8px;display:grid;text-align:center;align-content:center;gap:4px;padding:10px 3px;min-width:0}
+.preview-probability strong{font-size:26px;color:var(--brand);line-height:1.15}
+.preview-probability.draw strong{color:#805300}.preview-probability.loss strong{color:#b21e35}
+.preview-probability small{font-size:11px;font-weight:650}
+.preview-emphasis{color:var(--brand);font-weight:650}
+.preview-venue{background:#f4f7fc;border:1px solid var(--line);padding:10px;border-radius:8px;margin:10px 0}
+.preview-method{margin:10px 0;font-size:12px}
+.preview-method summary{font-weight:650;color:var(--brand);cursor:pointer}
+.preview-form{display:flex;gap:5px;align-items:center;margin:9px 0}
+.preview-form a{text-decoration:none}
+.preview-lineup{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin:10px 0}
+.preview-player{display:grid;text-align:left;gap:3px;background:#f4f7fc;border:1px solid var(--line);border-radius:7px;padding:8px;color:var(--white);font-size:12px;min-width:0}
+.preview-player small{color:var(--brand);font-size:10px;font-weight:700}
+.preview-player strong{overflow-wrap:anywhere}
+.preview-player:hover:not(:disabled){background:#eaf1fc}
+.preview-player.vacant{color:var(--muted)}
+.preview-pending{font-size:10px;color:#805300}
+.preview-subhead{color:var(--brand);font-size:13px;margin:14px 0 6px}
+.preview-highlights{display:grid;gap:6px}
+.preview-highlight{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px;background:#f4f7fc;border-radius:7px;font-size:12px}
+.preview-highlight button{background:none;border:0;padding:0;color:var(--brand);font-weight:700;text-decoration:underline}
+.fixture-analysis-link{border-top:1px solid var(--line);margin:12px 0 0;padding:12px 0 0;text-align:center}
+.fixture-analysis-link h4{color:var(--brand);margin:0;font-size:12px}
+.fixture-analysis-link .preview-probability strong{font-size:20px}
+.fixture-analysis-link p{font-size:11px;margin:7px 0}
+.fixture-analysis-link .preview-link{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:9px 5px;text-decoration:none;font-size:11px;margin-top:8px}
+@media(max-width:980px){.preview-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.preview-block{padding:10px}.preview-team{padding:8px}.preview-probability strong{font-size:22px}.preview-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}

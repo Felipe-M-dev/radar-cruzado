@@ -631,3 +631,69 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .league-match>strong{font-size:12px;overflow-wrap:anywhere}
 .league-match>a{font-size:11px}
 @media(max-width:460px){.league-match{grid-template-columns:minmax(0,1fr) auto}.league-match>a{grid-column:1/-1}.model-evaluation-table th,.model-evaluation-table td{padding:6px}.league-history-filters{grid-template-columns:1fr}}
+
+/* V8.0 — navigation routes share the existing UI state, not separate copies. */
+html{scroll-padding-top:96px}
+.nav-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px}
+.logo{border-radius:0;width:44px;height:44px}
+.nav nav{display:flex;flex-wrap:nowrap;justify-content:center;gap:3px;min-width:0}
+.nav nav a{font-size:13px;padding:9px 8px;white-space:nowrap;text-align:center;flex:0 1 auto}
+.nav nav a[aria-current="page"]{background:#eaf1fc;color:var(--brand);box-shadow:inset 0 -2px var(--brand)}
+.page-view[hidden]{display:none!important}
+.page-view{min-height:calc(100vh - 190px)}
+.page-view h1:focus-visible{outline:2px solid var(--brand);outline-offset:5px}
+.page-heading{margin:0 0 20px}
+.page-heading h1{margin:0;font-size:clamp(29px,3.3vw,43px);line-height:1.12;letter-spacing:-.04em;color:var(--white)}
+.page-heading p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.page-columns{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);align-items:start;gap:20px}
+.home-columns{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.view-stack{display:grid;gap:18px;min-width:0;align-items:start}
+.page-view .market,.page-view .news,.page-view .preview-panel,.page-view .player-stats-panel{margin-top:0}
+.page-view #analisis-previo,.page-view #enfrentamientos,.page-view #historial-liga,.page-view #calendario,.page-view #recomendaciones{scroll-margin-top:8px}
+.view-link{font-size:12px;font-weight:700;color:var(--brand)}
+.view-link-button{display:block;text-align:center}
+.home-overview .panel-title{margin-bottom:13px}
+.home-result-meta,.home-form,.home-result-actions,.home-news-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.home-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center;padding:20px 9px;margin:11px 0;background:#f4f7fc;border:1px solid var(--line);border-radius:10px}
+.home-team{font-size:14px;overflow-wrap:anywhere}
+.home-score-number{font-size:30px;letter-spacing:-.05em;color:var(--brand);font-variant-numeric:tabular-nums}
+.home-result-actions{margin-top:14px}
+.home-result-actions a,.home-news-row a,.competition-calendar-panel a{color:var(--brand);font-weight:700;font-size:12px}
+.home-news-row{padding:12px 0;border-top:1px solid var(--line)}
+.home-news-row:first-child{border-top:0;padding-top:0}
+.home-news-row:last-child{padding-bottom:0}
+.home-news-row h3{font-size:15px;line-height:1.35;margin:7px 0}
+.home-quicklinks{padding:4px 18px;display:grid}
+.home-quicklinks a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.home-quicklinks a:last-child{border:0}
+.home-quicklinks a span{color:var(--brand);font-size:12px}
+.competition-calendar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.competition-calendar-grid .calendar-match{padding:14px;border:1px solid var(--line);font-size:14px}
+.competition-calendar-panel .calendar-coverage,.competition-calendar-panel .calendar-checked{text-align:left}
+.history-season-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;background:#f4f7fc;padding:12px}
+.history-season-row+ .history-season-row{margin-top:8px}
+.history-season-row>strong{color:var(--brand);font-size:23px}
+.history-season-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:1180px){
+  html{scroll-padding-top:134px}
+  .nav-inner{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;min-height:0}
+  .nav nav{grid-column:1/-1;grid-row:2;justify-content:center;border-top:1px solid var(--line);padding-top:4px}
+  .sync{grid-column:2;grid-row:1}
+  .brand{grid-column:1;grid-row:1}
+}
+@media(max-width:1000px){.page-columns,.home-columns{grid-template-columns:1fr}}
+@media(max-width:680px){
+  html{scroll-padding-top:154px}
+  .nav-inner{padding:7px 10px 6px;gap:5px 8px}
+  .nav nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  .nav nav a{padding:8px 2px;min-height:34px;font-size:12px}
+  .logo{width:36px;height:36px}
+  .page-heading{margin-bottom:14px}
+  .page-heading p{font-size:13px}
+  .page-columns,.view-stack{gap:13px}
+  .home-score{padding:14px 8px}
+  .home-score-number{font-size:26px}
+  .home-team{font-size:12px}
+  .home-quicklinks{padding:5px 13px}
+}
+@media(max-width:360px){.nav nav a{font-size:11px}.brand{font-size:12px}.brand small{font-size:9px}.sync{font-size:10px}}

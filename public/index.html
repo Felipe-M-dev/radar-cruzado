@@ -7,33 +7,38 @@
   <meta name="description" content="Datos Cruzados: fichajes, plantel, estadísticas y análisis deportivo de Universidad Católica.">
   <title>Datos Cruzados | Fútbol UC 2027</title>
   <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#plantilla">Ir a la plantilla</a>
+  <a class="skip" id="skip-link" href="#contenido">Ir al contenido</a>
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#inicio" aria-label="Datos Cruzados, inicio">
-        <img class="logo" src="favicon.png" alt="" width="40" height="40">
+        <img class="logo" src="logo.svg" alt="" width="40" height="40">
         <span>DATOS <span class="blue">CRUZADOS</span><small>Fútbol UC · Datos y análisis</small></span>
       </a>
       <nav aria-label="Secciones">
+        <a href="#inicio" aria-current="page">Inicio</a>
         <a href="#plantilla">Plantilla</a>
         <a href="#mercado">Mercado</a>
-        <a href="#analisis-previo">Previa</a>
         <a href="#competicion">Competición</a>
         <a href="#estadisticas">Estadísticas</a>
+        <a href="#analisis">Análisis</a>
+        <a href="#historico">Histórico</a>
         <a href="#noticias">Noticias</a>
       </nav>
       <span id="sync" class="sync" role="status" aria-live="polite"><i></i> Cargando</span>
     </div>
   </header>
-  <main id="inicio">
-    <section class="hero" aria-labelledby="headline">
+  <main id="contenido">
+    <section class="page-view" id="view-inicio" aria-labelledby="headline">
+    <section class="hero" id="inicio" aria-labelledby="headline">
       <div>
         <p class="eyebrow">UNIVERSIDAD CATÓLICA · TEMPORADA 2027</p>
-        <h1 id="headline">El futuro de <em>La Franja.</em></h1>
-        <p>El mercado cruzado, jugador por jugador.</p>
+        <h1 id="headline" tabindex="-1">El futuro de <em>La Franja.</em></h1>
+        <p>Plantel, mercado, resultados y análisis de la UC.</p>
       </div>
       <div class="season">
         <span>Corte editorial</span>
@@ -47,7 +52,28 @@
       <button type="button" data-stat-filter="group-rumors"><span class="stat-icon rumor">◎</span><span class="stat-copy"><small>Negociaciones y rumores</small><strong id="count-rumor">—</strong></span><span class="stat-arrow" aria-hidden="true">↗</span></button>
       <button type="button" data-stat-filter="group-confirmed"><span class="stat-icon squad">▦</span><span class="stat-copy"><small>Plantel vigente + altas</small><strong id="count-roster">—</strong></span><span class="stat-arrow" aria-hidden="true">↗</span></button>
     </section>
-    <div class="content">
+      <div class="page-columns home-columns">
+        <section class="panel match-panel" aria-labelledby="match-heading"><div class="panel-title"><h2 id="match-heading">Próximo partido</h2></div><div id="next-match"></div></section>
+        <div class="view-stack">
+          <section class="panel home-overview" aria-labelledby="home-result-heading">
+            <div class="panel-title"><h2 id="home-result-heading">Último resultado oficial</h2><a class="view-link" href="#competicion">Ver competición ↗</a></div>
+            <div id="home-result" aria-live="polite"></div>
+          </section>
+          <section class="panel home-overview" aria-labelledby="home-news-heading">
+            <div class="panel-title"><h2 id="home-news-heading">Noticias revisadas</h2><a class="view-link" href="#noticias">Ver todas ↗</a></div>
+            <div id="home-news" aria-live="polite"></div>
+          </section>
+          <section class="panel home-quicklinks" aria-label="Accesos al análisis">
+            <a href="#plantilla"><strong>Once ideal y profundidad</strong><span>Ver plantilla ↗</span></a>
+            <a href="#analisis-previo"><strong>Previa y modelo estadístico</strong><span>Ver análisis ↗</span></a>
+            <a href="#historico"><strong>Temporadas y rivales</strong><span>Ver histórico ↗</span></a>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="page-view" id="view-plantilla" aria-labelledby="page-plantilla" hidden>
+      <div class="page-heading"><h1 id="page-plantilla" tabindex="-1">Plantilla</h1><p>Once ideal, alternativas y cobertura por posición.</p></div>
+<div class="page-columns plantilla-columns">
       <section class="panel formation" id="plantilla" aria-labelledby="formation-heading">
         <div class="panel-title">
           <div><h2 id="formation-heading">Once ideal</h2><p>Cristián Pellerano · proyección editorial</p></div>
@@ -82,19 +108,39 @@
         <div class="subsection" id="pending-section"><h3>Alternativas no oficializadas <span id="pending-count" class="count"></span></h3><p class="muted">Incluye todos los acuerdos, negociaciones y renovaciones pendientes, incluso los del once proyectado.</p><div id="pending" class="chips"></div></div>
         <div class="subsection"><h3>Cantera · por definir <span id="academy-count" class="count"></span></h3><div id="academy" class="chips"></div></div>
       </section>
-      <aside class="right">
-        <section class="panel match-panel" aria-labelledby="match-heading"><div class="panel-title"><h2 id="match-heading">Próximo partido</h2></div><div id="next-match"></div></section>
-        <section class="panel focus" aria-labelledby="radar-heading"><div class="panel-title"><h2 id="radar-heading">Radar de fichajes</h2><span id="focus-count" class="count"></span></div><div id="focus"></div></section>
-        <section class="panel needs-panel"><div class="panel-title"><h2>Se recomienda reforzar</h2></div><div id="needs" aria-live="polite"></div></section>
-        <section class="panel reality"><h3>Estados verificables</h3><p>Las noticias detectadas son indicios. Una incorporación solo pasa al plantel oficial después de revisar la fuente y publicar el cambio editorial.</p><a href="#noticias">Ver noticias y fuentes</a></section>
+      <aside class="view-stack">
+        <section class="panel needs-panel" id="recomendaciones"><div class="panel-title"><h2>Se recomienda reforzar</h2></div><div id="needs" aria-live="polite"></div></section>
       </aside>
-    </div>
-    <section class="panel preview-panel" id="analisis-previo" aria-labelledby="preview-heading">
-      <div class="panel-title"><div><h2 id="preview-heading">Análisis previo al partido</h2><p>Rendimiento, once de referencia y estimación estadística</p></div></div>
-      <div id="match-preview" aria-live="polite"></div>
+      </div>
     </section>
+    <section class="page-view" id="view-mercado" aria-labelledby="page-mercado" hidden>
+      <div class="page-heading"><h1 id="page-mercado" tabindex="-1">Mercado</h1><p>Seguimiento de altas, salidas, acuerdos y negociaciones.</p></div>
+<div class="page-columns market-columns">
+    <section class="panel market" id="mercado" aria-labelledby="market-heading">
+      <div class="panel-title"><div><h2 id="market-heading">Jugadores y estados</h2><p>Jugadores, posiciones y evidencia del estado.</p></div><span id="player-count" class="count" aria-live="polite">—</span></div>
+      <div class="filters">
+        <input type="search" id="player-search" placeholder="Buscar jugador…" aria-label="Buscar jugador">
+        <select id="status-filter" aria-label="Filtrar estado"><option value="all">Todos los estados</option><option value="group-confirmed">Plantel vigente + altas</option><option value="group-rumors">Negociaciones y rumores</option></select>
+        <select id="role-filter" aria-label="Filtrar posición"><option value="all">Todas las posiciones</option></select>
+        <button id="reset-players" type="button" class="secondary">Limpiar filtros</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th scope="col">Jugador</th><th scope="col">Posición</th><th scope="col">Estado</th><th scope="col">Fuente</th></tr></thead><tbody id="player-table"></tbody></table>
+      </div>
+      <div class="show-more"><span id="player-progress" class="muted"></span><button id="more-players" type="button" class="secondary" hidden>Mostrar más jugadores</button></div>
+    </section>
+      <aside class="view-stack">
+        <section class="panel focus" aria-labelledby="radar-heading"><div class="panel-title"><h2 id="radar-heading">Radar de fichajes</h2><span id="focus-count" class="count"></span></div><div id="focus"></div></section>
+        <section class="panel reality"><h3>Estados verificables</h3><p>Las noticias detectadas son indicios. Una incorporación solo pasa al plantel oficial después de revisar la fuente y publicar el cambio editorial.</p><a href="#noticias">Ver noticias y fuentes</a></section>
+      <a class="secondary view-link-button" href="#recomendaciones">Ver recomendaciones tácticas ↗</a>
+      </aside>
+      </div>
+    </section>
+    <section class="page-view" id="view-competicion" aria-labelledby="page-competicion" hidden>
+      <div class="page-heading"><h1 id="page-competicion" tabindex="-1">Competición</h1><p>Programación, resultados y clasificación oficial.</p></div>
+      <section class="panel competition-calendar-panel" id="calendario" aria-labelledby="calendar-heading"><div class="panel-title"><h2 id="calendar-heading">Calendario de próximos encuentros</h2></div><div id="competition-calendar" aria-live="polite"></div></section>
     <section class="panel competition-panel" id="competicion" aria-labelledby="competition-heading">
-      <div class="panel-title"><div><h2 id="competition-heading">Competición y rendimiento</h2><p>Resultados y clasificación oficial por temporada</p></div><select id="competition-season" aria-label="Temporada de competición"></select></div>
+      <div class="panel-title"><div><h2 id="competition-heading">Resultados y clasificación</h2><p>Resultados y clasificación oficial por temporada</p></div><select id="competition-season" aria-label="Temporada de competición"></select></div>
       <div class="competition-grid">
         <div class="competition-block">
           <div class="competition-heading"><h3>Resultados UC</h3><select id="results-competition" aria-label="Filtrar resultados por competición"><option value="all">Todas las competiciones</option><option value="liga-primera">Liga de Primera</option><option value="copa-chile">Copa Chile</option><option value="copa-liga">Copa de la Liga</option><option value="sudamericana">CONMEBOL Sudamericana</option></select></div>
@@ -106,6 +152,32 @@
           <div id="competition-standings" aria-live="polite"></div>
         </div>
       </div>
+    </section>
+    </section>
+    <section class="page-view" id="view-estadisticas" aria-labelledby="page-estadisticas" hidden>
+      <div class="page-heading"><h1 id="page-estadisticas" tabindex="-1">Estadísticas</h1><p>Rendimiento individual, evolución y comparación por posición.</p></div>
+    <section class="panel player-stats-panel" id="estadisticas" aria-labelledby="player-stats-heading">
+      <div class="panel-title"><div><h2 id="player-stats-heading">Comparador de jugadores</h2><p>Planteles y rendimiento por temporada</p></div></div>
+      <div class="stats-filters">
+        <select id="stats-season" aria-label="Temporada de estadísticas"></select>
+        <select id="stats-competition" aria-label="Competición de estadísticas"><option value="all">Todas las competiciones</option><option value="liga-primera">Liga de Primera</option><option value="copa-chile">Copa Chile</option><option value="copa-liga">Copa de la Liga</option><option value="sudamericana">CONMEBOL Sudamericana</option></select>
+        <select id="stats-position" aria-label="Posición de comparación"><option value="all">Todas las posiciones</option></select>
+        <select id="stats-order" aria-label="Orden de estadísticas"><option value="name">Orden: nombre</option><option value="matches">Orden: partidos</option><option value="starts">Orden: titularidades</option><option value="minutes">Orden: minutos</option><option value="goals">Orden: goles</option><option value="assists">Orden: asistencias</option></select>
+      </div>
+      <div id="performance-compare" class="peer-comparison" aria-live="polite"></div>
+      <div id="player-stats-comparison" aria-live="polite"></div>
+    </section>
+    </section>
+    <section class="page-view" id="view-analisis" aria-labelledby="page-analisis" hidden>
+      <div class="page-heading"><h1 id="page-analisis" tabindex="-1">Análisis</h1><p>Previa del próximo partido y evaluación de los modelos.</p></div>
+    <section class="panel preview-panel" id="analisis-previo" aria-labelledby="preview-heading">
+      <div class="panel-title"><div><h2 id="preview-heading">Análisis previo al partido</h2><p>Rendimiento, once de referencia y estimación estadística</p></div></div>
+      <div id="match-preview" aria-live="polite"></div>
+    </section>
+    </section>
+    <section class="page-view" id="view-historico" aria-labelledby="page-historico" hidden>
+      <div class="page-heading"><h1 id="page-historico" tabindex="-1">Histórico</h1><p>Temporadas anteriores y antecedentes por rival.</p></div>
+      <section class="panel history-panel" aria-labelledby="history-heading"><div class="panel-title"><h2 id="history-heading">Temporadas disponibles</h2></div><div id="history-seasons"></div>
       <section id="enfrentamientos" class="head-to-head" aria-labelledby="h2h-heading">
         <h3 id="h2h-heading">Historial de enfrentamientos</h3>
         <div class="h2h-filters">
@@ -123,31 +195,10 @@
         </div>
         <div id="league-history-results" aria-live="polite"></div>
       </details>
+      </section>
     </section>
-    <section class="panel player-stats-panel" id="estadisticas" aria-labelledby="player-stats-heading">
-      <div class="panel-title"><div><h2 id="player-stats-heading">Estadísticas de jugadores</h2><p>Planteles y rendimiento por temporada</p></div></div>
-      <div class="stats-filters">
-        <select id="stats-season" aria-label="Temporada de estadísticas"></select>
-        <select id="stats-competition" aria-label="Competición de estadísticas"><option value="all">Todas las competiciones</option><option value="liga-primera">Liga de Primera</option><option value="copa-chile">Copa Chile</option><option value="copa-liga">Copa de la Liga</option><option value="sudamericana">CONMEBOL Sudamericana</option></select>
-        <select id="stats-position" aria-label="Posición de comparación"><option value="all">Todas las posiciones</option></select>
-        <select id="stats-order" aria-label="Orden de estadísticas"><option value="name">Orden: nombre</option><option value="matches">Orden: partidos</option><option value="starts">Orden: titularidades</option><option value="minutes">Orden: minutos</option><option value="goals">Orden: goles</option><option value="assists">Orden: asistencias</option></select>
-      </div>
-      <div id="performance-compare" class="peer-comparison" aria-live="polite"></div>
-      <div id="player-stats-comparison" aria-live="polite"></div>
-    </section>
-    <section class="panel market" id="mercado" aria-labelledby="market-heading">
-      <div class="panel-title"><div><h2 id="market-heading">Plantel y mercado</h2><p>Jugadores, posiciones y evidencia del estado.</p></div><span id="player-count" class="count" aria-live="polite">—</span></div>
-      <div class="filters">
-        <input type="search" id="player-search" placeholder="Buscar jugador…" aria-label="Buscar jugador">
-        <select id="status-filter" aria-label="Filtrar estado"><option value="all">Todos los estados</option><option value="group-confirmed">Plantel vigente + altas</option><option value="group-rumors">Negociaciones y rumores</option></select>
-        <select id="role-filter" aria-label="Filtrar posición"><option value="all">Todas las posiciones</option></select>
-        <button id="reset-players" type="button" class="secondary">Limpiar filtros</button>
-      </div>
-      <div class="table-wrap">
-        <table><thead><tr><th scope="col">Jugador</th><th scope="col">Posición</th><th scope="col">Estado</th><th scope="col">Fuente</th></tr></thead><tbody id="player-table"></tbody></table>
-      </div>
-      <div class="show-more"><span id="player-progress" class="muted"></span><button id="more-players" type="button" class="secondary" hidden>Mostrar más jugadores</button></div>
-    </section>
+    <section class="page-view" id="view-noticias" aria-labelledby="page-noticias" hidden>
+      <div class="page-heading"><h1 id="page-noticias" tabindex="-1">Noticias</h1><p>Publicaciones revisadas y novedades detectadas.</p></div>
     <section class="panel news" id="noticias" aria-labelledby="news-heading">
       <div class="panel-title"><div><h2 id="news-heading">Últimas noticias</h2><p>Revisión editorial y detección automática.</p></div><span id="news-count" class="count" aria-live="polite">—</span></div>
       <div class="news-controls">
@@ -162,6 +213,7 @@
       </div>
       <div id="news-list" class="news-grid"></div>
       <div class="show-more"><span id="news-progress" class="muted"></span><button id="more-news" type="button" class="secondary" hidden>Mostrar más noticias</button></div>
+    </section>
     </section>
   </main>
   <footer><strong>DATOS CRUZADOS</strong><span>Proyecto independiente de portafolio. No afiliado a Cruzados SADP.</span><span id="footer-date"></span><a href="https://github.com/Felipe-M-dev/radar-cruzado" target="_blank" rel="noopener noreferrer">Código en GitHub ↗</a></footer>

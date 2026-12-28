@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Datos Cruzados, DC">
+  <defs>
+    <path id="shape" d="M256 10C387 10 431 12 466 46C500 80 502 125 502 256C502 387 500 432 466 466C431 500 387 502 256 502C125 502 80 500 46 466C12 432 10 387 10 256C10 125 12 80 46 46C80 12 125 10 256 10Z"/>
+    <clipPath id="clip"><use href="#shape"/></clipPath>
+  </defs>
+  <use href="#shape" fill="#fff"/>
+  <g clip-path="url(#clip)">
+    <path d="M0 194H512V318H0Z" fill="#003da5"/>
+  </g>
+  <g fill="#d71920" stroke="#fff" stroke-width="12" stroke-linejoin="miter" paint-order="stroke fill">
+    <path fill-rule="evenodd" d="M83 112H202L247 157V355L202 400H83ZM143 174V338H177L187 328V184L177 174Z"/>
+    <path d="M306 112H388L429 153V216H369V181L358 170H335L323 182V330L335 342H358L369 331V296H429V359L388 400H306L263 357V155Z"/>
+  </g>
+  <use href="#shape" fill="none" stroke="#c6d3e4" stroke-width="3"/>
+</svg>

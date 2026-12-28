@@ -1,3 +1,5 @@
+import {applyRoute,routeForHash} from './navigation.mjs';
+import {resultsFor,playedDay,competitions} from './competition.mjs';
 import {verifiedLeagueArchive} from './league-analysis.mjs';
 import {leagueTeamOptions,renderLeagueHistory} from './league-history-ui.mjs';
 import {buildMatchPreview} from './match-preview.mjs';
@@ -16,7 +18,7 @@ import {renderResults,renderStandings} from './competition-ui.mjs';
 import {buildPlayerScope,seasonsFor,seasonCalendar} from './player-stats.mjs';
 import {addOption,competitionOptions,renderComparison,createProfileStatistics} from './player-stats-ui.mjs';
 import {pendingOverview,profileFor,fixturesFor} from './sports.mjs';
-import {fixtureDateLabel,undatedFixtures,coverageNote} from './calendar.mjs';
+import {fixtureDateLabel,undatedFixtures,coverageNote,localDayLabel} from './calendar.mjs';
 import {positionNames,filterPlayers,pageInfo,projectedSummary,connectionLabel} from './ui.mjs';
 let state={...window.RADAR_SEED,players:enrichPlayers(window.RADAR_SEED.players)}, system='4-2-3-1', mode='projected', view='depth', playerLimit=12, newsLimit=9, hadLiveData=false, lastSignature='', loading=false;
 const $=id=>document.getElementById(id);
@@ -37,7 +39,60 @@ function render(){
   $('count-roster').textContent=p.filter(official).length;
   $('updated').textContent=date(state.editorial_at);
   $('footer-date').textContent='Corte editorial: '+date(state.editorial_at);
-  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderHeadToHead();renderLeagueArchive();renderPlayerComparison();
+  renderFormation();renderFocus();renderTable();renderNews();renderFixture();renderCompetition();renderHeadToHead();renderLeagueArchive();renderPlayerComparison();renderHome();
+}
+function internalLink(route,label,cls='view-link'){
+  const a=el('a',cls,label);a.href='#'+route;return a;
+}
+function showCompetitionYear(year){
+  $('competition-season').value=String(year);refreshCompetitionFilters();
+  $('results-competition').value='all';renderCompetition();navigate('competicion');
+}
+function showStatsYear(year){
+  $('stats-season').value=String(year);competitionOptions($('stats-competition'),year);
+  $('stats-competition').value='all';refreshStatsPositions();renderPlayerComparison();navigate('estadisticas');
+}
+function renderHome(){
+  const results=$('home-result'),news=$('home-news');clear(results);clear(news);
+  const matches=h2hCalendars.flatMap(cal=>resultsFor(cal).map(m=>({...m,season:cal.season})))
+    .sort((a,b)=>playedDay(b).localeCompare(playedDay(a))||String(b.kickoff||'').localeCompare(String(a.kickoff||''))||a.id.localeCompare(b.id));
+  const latest=matches[0];
+  if(latest){
+    const top=el('div','home-result-meta'),score=el('div','home-score'),form=el('div','result-form-badges');
+    top.append(el('span','muted',localDayLabel(playedDay(latest))+' · '+(competitions[latest.competitionId]||latest.competitionId)),el('span','result-outcome outcome-'+latest.outcome,latest.outcome));
+    score.append(el('strong','home-team',latest.homeTeam.name),el('strong','home-score-number',latest.result.homeGoals+' – '+latest.result.awayGoals),el('strong','home-team',latest.awayTeam.name));
+    for(const m of matches.slice(0,5)){
+      const chip=el('span','result-outcome outcome-'+m.outcome,m.outcome);
+      chip.title=localDayLabel(playedDay(m))+' · '+m.homeTeam.name+' '+m.result.homeGoals+' – '+m.result.awayGoals+' '+m.awayTeam.name;
+      form.append(chip);
+    }
+    const line=el('div','home-form');line.append(el('span','muted','Forma reciente · más reciente primero'),form);
+    const button=el('button','secondary','Resultados '+latest.season);button.type='button';button.onclick=()=>showCompetitionYear(latest.season);
+    const actions=el('div','home-result-actions');actions.append(link(latest.result.source,'Resultado oficial ↗'),button);
+    results.append(top,score);
+    if(latest.result.homePenalties!==null)results.append(el('p','muted','Penales: '+latest.result.homePenalties+' – '+latest.result.awayPenalties));
+    results.append(line,actions);
+  }else results.append(el('p','empty-state','Sin resultados oficiales incorporados.'));
+  const stories=state.news.filter(s=>s.origin==='editorial').sort((a,b)=>b.published_at.localeCompare(a.published_at)).slice(0,3);
+  for(const s of stories){
+    const row=el('article','home-news-row'),meta=el('div','home-news-meta');
+    meta.append(el('span','muted',s.source+' · '+date(s.published_at)));
+    if(s.signal)meta.append(badge(s.signal));
+    row.append(meta,el('h3','',s.title),link(s.url,'Leer fuente ↗'));news.append(row);
+  }
+  if(!stories.length)news.append(el('p','empty-state','Sin noticias revisadas.'));
+}
+function renderHistorySeasons(){
+  const n=$('history-seasons');clear(n);
+  for(const year of seasonsFor().filter(y=>Number(y)<Number(calendarData.season))){
+    const row=el('div','history-season-row'),actions=el('div','history-season-actions');
+    row.append(el('strong','',String(year)));
+    for(const [label,action] of [['Resultados y clasificación',()=>showCompetitionYear(year)],['Plantel y estadísticas',()=>showStatsYear(year)]]){
+      const b=el('button','secondary',label);b.type='button';b.onclick=action;actions.append(b);
+    }
+    row.append(actions);n.append(row);
+  }
+  if(!n.children.length)n.append(el('p','muted','Sin temporadas anteriores incorporadas.'));
 }
 const h2hCalendars=availableCalendars(),h2hRivals=rivalsFor(h2hCalendars);
 function refreshH2hCompetition(){
@@ -53,7 +108,7 @@ function renderHeadToHead(){
 }
 function openRivalHistory(rivalId){
   $('h2h-rival').value=rivalId;$('h2h-season').value='all';refreshH2hCompetition();$('h2h-competition').value='all';
-  renderHeadToHead();location.hash='enfrentamientos';
+  renderHeadToHead();navigate('enfrentamientos');
 }
 function renderLeagueArchive(){
  renderLeagueHistory($('league-history-results'),verifiedLeagueArchive(),$('league-team').value,$('league-venue').value||'all');
@@ -299,6 +354,20 @@ function renderNews(){
   if(!list.length)n.append(el('p','empty-state',f==='review'?'No hay posibles novedades detectadas para revisar.':'No hay noticias en esta categoría.'));
 }
 let fixtureSignature='', previewSignature='', currentStarters=[];
+function renderCompetitionCalendar(future,pending){
+  const n=$('competition-calendar');clear(n);
+  const list=el('div','competition-calendar-grid');
+  for(const m of [...future,...pending]){
+    const card=el('article','calendar-match');
+    card.append(el('strong','',m.homeTeam.name+' vs '+m.awayTeam.name),el('span','',fixtureDateLabel(m)),
+      el('small','',[m.competition,m.phase,m.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')),link(m.source,'Programación oficial ↗'));
+    list.append(card);
+  }
+  if(list.children.length)n.append(list);
+  else n.append(el('p','empty-state','Sin próximos encuentros con programación incorporada.'));
+  n.append(el('p','muted calendar-coverage',coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
+  if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
+}
 function renderFixture(){
   const future=fixturesFor(),pending=undatedFixtures(sportingData),match=future[0];
   const preview=buildMatchPreview(h2hCalendars,match,{starters:currentStarters});
@@ -310,6 +379,7 @@ function renderFixture(){
   const signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage,preview.forecast?.rounded,preview.reference?.year]);
   if(signature===fixtureSignature)return;
   fixtureSignature=signature;
+  renderCompetitionCalendar(future,pending);
   const n=$('next-match');clear(n);
   const team=(t)=>{
     const box=el('div','match-team'),name=el('strong','',t?.name||'Rival por confirmar');
@@ -449,7 +519,7 @@ function resetPlayerPage(){playerLimit=12;renderTable()}
 ['player-search','status-filter','role-filter'].forEach(id=>$(id).addEventListener(id==='player-search'?'input':'change',resetPlayerPage));
 $('reset-players').onclick=()=>{$('player-search').value='';$('role-filter').value='all';$('status-filter').value='all';resetPlayerPage()};
 document.querySelectorAll('[data-stat-filter]').forEach(b=>{b.onclick=()=>{
-  $('player-search').value='';$('role-filter').value='all';$('status-filter').value=b.dataset.statFilter;resetPlayerPage();location.hash='mercado';
+  $('player-search').value='';$('role-filter').value='all';$('status-filter').value=b.dataset.statFilter;resetPlayerPage();navigate('mercado');
 }});
 $('more-players').onclick=()=>{playerLimit+=12;renderTable()};
 function resetNewsPage(){newsLimit=9;renderNews()}
@@ -458,17 +528,44 @@ document.querySelectorAll('[data-news]').forEach(b=>{b.onclick=()=>{$('news-filt
 $('more-news').onclick=()=>{newsLimit+=9;renderNews()};
 $('close-dialog').onclick=()=>$('details').close();
 $('details').addEventListener('click',e=>{if(e.target===$('details'))$('details').close()});
-function highlightNav(){
-  const hash=location.hash;document.querySelectorAll('.nav nav a').forEach(a=>{if(a.getAttribute('href')===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+let activeRoute=null;
+function headingFor(route){return $(route.page==='inicio'?'headline':'page-'+route.page)}
+function applyNavigation({scroll=true,focus=true}={}){
+  const before=activeRoute;
+  const route=applyRoute(location.hash,$,document.querySelectorAll('.nav nav a'));
+  activeRoute=route;
+  if(focus&&(!before||before.page!==route.page||before.target!==route.target)){
+    const target=route.target?$(route.target):headingFor(route);
+    if(route.target)target.setAttribute('tabindex','-1');
+    target.focus?.({preventScroll:true});
+  }
+  if(scroll){
+    if(route.target)$(route.target).scrollIntoView?.({block:'start',behavior:'instant'});
+    else window.scrollTo?.({top:0,behavior:'instant'});
+  }
 }
-window.addEventListener('hashchange',highlightNav);highlightNav();
+function navigate(target){
+  const already=String(location.hash).replace(/^#/,'')===target;
+  // The browser dispatches hashchange asynchronously; expose the destination now.
+  if(!already)location.hash=target;
+  applyNavigation();
+}
+window.addEventListener('hashchange',()=>applyNavigation());
+$('skip-link').onclick=e=>{
+  e.preventDefault();headingFor(activeRoute||routeForHash(location.hash)).focus?.();
+};
+document.querySelectorAll('.nav nav a').forEach(a=>a.addEventListener('click',e=>{
+  if(e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&a.getAttribute('href')===location.hash){
+    e.preventDefault();applyNavigation();
+  }
+}));
 function showConnection(connected){
   const info=connectionLabel(state.ingestion,connected,hadLiveData);
   $('sync').className='sync '+info.className;
   $('sync').replaceChildren(el('i'),document.createTextNode(' '+info.label));
   $('ingestion-date').textContent=connected&&state.ingestion?.last_checked_at?info.detail+': '+date(state.ingestion.last_checked_at):!connected&&hadLiveData?info.detail+' · '+date(state.ingestion?.last_checked_at||state.editorial_at):info.detail;
 }
-render();
+render();renderHistorySeasons();applyNavigation({focus:false});
 async function load(){
   if(loading)return;loading=true;
   try{

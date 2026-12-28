@@ -8,6 +8,7 @@ import {calendarData} from '../public/calendar-data.mjs';
 import {resultsFor,standingsFor} from '../public/competition.mjs';
 import {availableCalendars,opponentId,rivalHistory} from '../public/head-to-head.mjs';
 import {buildMatchPreview} from '../public/match-preview.mjs';
+import {routes} from '../public/navigation.mjs';
 
 const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
 const seed=JSON.parse(readFileSync(new URL('./fixtures/editorial_baseline.json',import.meta.url),'utf8'));
@@ -38,9 +39,14 @@ test('frontend renders seed and responds to formation, market, news and details 
       const b=new Element('button');b.dataset[key==='stat-filter'?'statFilter':key]=m[1];return b;
     });
   }
-  groups['.nav nav a']=[];
+  groups['.nav nav a']=[...html.match(/<nav aria-label="Secciones">([\s\S]*?)<\/nav>/)[1].matchAll(/href="([^"]+)"/g)].map(m=>{const a=new Element('a');a.setAttribute('href',m[1]);return a});
+  const assertPage=page=>{
+    assert.deepEqual(routes.filter(r=>!ids['view-'+r].hidden),[page]);
+    assert.deepEqual(groups['.nav nav a'].filter(a=>a.getAttribute('aria-current')==='page').map(a=>a.getAttribute('href')),['#'+page]);
+  };
+  const windowEvents={};
   globalThis.document={getElementById:id=>ids[id],createElement:tag=>new Element(tag),createTextNode:s=>{const n=new Element('#text');n.textContent=s;return n},querySelectorAll:s=>groups[s]||[]};
-  globalThis.window={RADAR_SEED:seed,addEventListener:()=>{}};
+  globalThis.window={RADAR_SEED:seed,addEventListener:(type,handler)=>{windowEvents[type]=handler}};
   globalThis.location={hash:''};
   globalThis.fetch=async()=>({ok:false});
   const timer=globalThis.setInterval;globalThis.setInterval=()=>0;
@@ -48,6 +54,17 @@ test('frontend renders seed and responds to formation, market, news and details 
   try{
     await import('../public/app.mjs');
     await Promise.resolve();
+    assertPage('inicio');
+    assert.equal(byClass(ids['home-news'],'home-news-row').length,3);
+    assert.match(ids['home-result'].textContent,/Resultado oficial/);
+    assert.match(ids['home-result'].textContent,/2026/);
+    for(const page of routes){location.hash='#'+page;windowEvents.hashchange();assertPage(page)}
+    location.hash='#historial-liga';windowEvents.hashchange();assertPage('historico');assert.equal(ids['historial-liga'].open,true);
+    location.hash='#analisis-previo';windowEvents.hashchange();assertPage('analisis');
+    location.hash='#recomendaciones';windowEvents.hashchange();assertPage('plantilla');
+    location.hash='#calendario';windowEvents.hashchange();assertPage('competicion');
+    location.hash='#no-existe';windowEvents.hashchange();assertPage('inicio');
+    location.hash='';windowEvents.hashchange();assertPage('inicio');
     assert.equal(ids['count-official'].textContent,'2');
     assert.equal(byClass(ids['pitch-players'],'marker').length,11);
     assert.equal(ids['pending-count'].textContent,'6');
@@ -64,6 +81,15 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.ok(ids['next-match'].textContent.includes(coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
     assert.ok(ids['next-match'].textContent.includes('Calendario revisado:'));
     if(fixturesFor().length>1)assert.equal(byClass(ids['next-match'],'calendar-details').length,1);
+    assert.ok(byClass(ids['competition-calendar'],'calendar-match').length>=fixturesFor().length);
+    assert.ok(ids['competition-calendar'].textContent.includes(coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
+    const historyButtons=walk(ids['history-seasons'],n=>n.tagName==='button');
+    historyButtons.find(b=>b.textContent==='Resultados y clasificación').onclick();assertPage('competicion');
+    assert.equal(ids['competition-season'].value,'2026');
+    ids['competition-season'].value='2027';ids['competition-season'].listeners.change();
+    historyButtons.find(b=>b.textContent==='Plantel y estadísticas').onclick();assertPage('estadisticas');
+    assert.equal(ids['stats-season'].value,'2026');
+    ids['stats-season'].value='2027';ids['stats-season'].listeners.change();
     assert.equal(byClass(ids['competition-results'],'result-metric').length,4);
     if(next)assert.equal(ids['h2h-rival'].value,opponentId(next));
     assert.equal(ids['h2h-season'].value,'all');
@@ -86,7 +112,7 @@ test('frontend renders seed and responds to formation, market, news and details 
       if(totals.played)assert.ok(preview.textContent.includes(totals.played+' PJ · V '+totals.wins+' · E '+totals.draws+' · D '+totals.losses));
       else assert.match(preview.textContent,/Sin antecedentes verificados/);
       byClass(preview,'h2h-open')[0].onclick();
-      assert.equal(globalThis.location.hash,'enfrentamientos');
+      assert.equal(globalThis.location.hash,'enfrentamientos');assertPage('historico');
       assert.equal(ids['h2h-rival'].value,opponentId(next));
       assert.equal(ids['h2h-season'].value,'all');
       const analysis=ids['match-preview'];
@@ -255,11 +281,15 @@ test('frontend renders seed and responds to formation, market, news and details 
     groups['[data-view]'].find(b=>b.dataset.view==='once').onclick();
     assert.match(ids.pitch.className,/compact/);assert.equal(ids.pitch.hidden,false);
     groups['[data-stat-filter]'].find(b=>b.dataset.statFilter==='oficial').onclick();
-    assert.equal(ids['player-table'].children.length,2);assert.equal(location.hash,'mercado');
+    assert.equal(ids['player-table'].children.length,2);assert.equal(location.hash,'mercado');assertPage('mercado');
     ids['reset-players'].onclick();assert.equal(ids['player-table'].children.length,12);
     ids['more-players'].onclick();assert.equal(ids['player-table'].children.length,24);
     ids['player-search'].value='pablo';ids['player-search'].listeners.input();
     assert.equal(ids['player-table'].children.length,1);
+    location.hash='#plantilla';windowEvents.hashchange();assertPage('plantilla');
+    assert.equal(ids['formation-system'].value,'4-2-3-1');assert.match(ids.pitch.className,/compact/);
+    location.hash='#mercado';windowEvents.hashchange();assertPage('mercado');
+    assert.equal(ids['player-search'].value,'pablo');assert.equal(ids['player-table'].children.length,1);
     byClass(ids['player-table'],'player-link')[0].onclick();assert.equal(ids.details.open,true);
     assert.match(ids['detail-body'].textContent,/Pablo Ruiz/);
     assert.match(ids['detail-body'].textContent,/Ficha del jugador/);

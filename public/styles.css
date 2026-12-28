@@ -507,3 +507,15 @@ select.formation-label{min-height:36px;width:auto;max-width:115px;background:#ea
 .timeline-scale{font-size:11px;margin:5px 0}.timeline-match-detail{background:#fff;border:1px solid var(--line);padding:9px;border-radius:7px;display:grid;gap:4px;font-size:12px}.timeline-match-detail a{margin:0;overflow-wrap:anywhere}
 .recommendation-history{margin:4px 0 7px}.recommendation-history summary{font-size:11px;color:#52647a}.recommendation-history p{font-size:11px;margin:4px 0}.history-player-evidence{color:var(--muted)}
 @media(max-width:460px){.venue-card{padding:8px}.venue-rate{font-size:20px}.peer-comparison{padding:10px}.peer-filters select{flex-basis:100%}}
+
+
+/* V7.6.1 — keep the selected match visible and navigate with accessible arrows. */
+.timeline-navigation{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 3px}
+.timeline-arrow{display:grid;place-items:center;flex:none;width:40px;height:36px;padding:0;border:1px solid #b9cce7;border-radius:7px;background:#fff;color:#003da5;font-size:25px;font-weight:700;line-height:1}
+.timeline-arrow:not(:disabled):hover{background:#eaf1fc;border-color:#003da5}
+.timeline-arrow:focus-visible{outline:2px solid #003da5;outline-offset:2px}
+.timeline-arrow:disabled{color:#8392a6;background:#edf1f5;border-color:#dce3ec;cursor:default}
+.timeline-position{font-size:12px;font-weight:650;color:var(--brand);font-variant-numeric:tabular-nums}
+.timeline-point.selected{background:#eaf1fc;border-color:#003da5;box-shadow:inset 0 0 0 1px #003da5}
+.timeline-point.selected .timeline-date{font-weight:700;color:#003da5}
+@media(max-width:460px){.timeline-arrow{width:44px;height:44px}}

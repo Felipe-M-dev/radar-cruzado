@@ -84,7 +84,8 @@ test('frontend renders seed and responds to formation, market, news and details 
     ids['competition-season'].value='2026';ids['competition-season'].listeners.change();
     assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,'54');
     assert.equal(byClass(ids['venue-performance'],'venue-card').length,2);
-    assert.match(ids['venue-performance'].textContent,/Local nominal/);
+    assert.deepEqual(byClass(ids['venue-performance'],'venue-card-top').map(n=>n.children[0].textContent),['Local','Visitante']);
+    assert.match(ids['venue-performance'].textContent,/sedes neutrales/);
     assert.match(ids['venue-performance'].textContent,/26 PJ/);
     ids['results-competition'].value='liga-primera';ids['results-competition'].listeners.change();
     assert.match(ids['venue-performance'].textContent,/60%/);
@@ -125,12 +126,35 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/zampedri.webp');
     const timeline=byClass(ids['detail-body'],'player-timeline')[0];
     assert.ok(timeline);assert.equal(byClass(timeline,'timeline-point').length,30);
+    let points=byClass(timeline,'timeline-point');
+    const latestMinutes=points.findLastIndex(b=>!b.title.includes('Sin dato'));
+    assert.ok(latestMinutes>=0);
+    assert.equal(points.findIndex(b=>b.attrs['aria-pressed']==='true'),latestMinutes);
     const measure=byClass(timeline,'performance-select')[0];measure.value='goals';measure.listeners.change();
+    points=byClass(timeline,'timeline-point');
+    const expectedIndex=points[latestMinutes].title.includes('Sin dato')?points.findLastIndex(b=>!b.title.includes('Sin dato')):latestMinutes;
+    assert.equal(points.findIndex(b=>b.attrs['aria-pressed']==='true'),expectedIndex);
     assert.match(timeline.textContent,/15 de 30 partidos conocidos con dato/);
     assert.ok(byClass(timeline,'timeline-value').some(b=>b.textContent==='—'));
-    const choice=byClass(timeline,'timeline-point').find(b=>b.title.includes('Goles: Sin dato'));
+    const choice=points.find(b=>b.title.includes('Goles: Sin dato')),choiceIndex=points.indexOf(choice);
     choice.onclick();assert.equal(choice.attrs['aria-pressed'],'true');
     assert.match(byClass(timeline,'timeline-match-detail')[0].textContent,/Goles: —/);
+    assert.equal(byClass(timeline,'timeline-position')[0].textContent,'Partido '+(choiceIndex+1)+' de 30');
+    const [prevArrow,nextArrow]=byClass(timeline,'timeline-arrow');
+    assert.equal(prevArrow.attrs['aria-label'],'Partido anterior');assert.equal(nextArrow.attrs['aria-label'],'Partido siguiente');
+    points[0].onclick();assert.equal(prevArrow.disabled,true);prevArrow.onclick();
+    assert.equal(points[0].attrs['aria-pressed'],'true');
+    nextArrow.onclick();assert.equal(points[1].attrs['aria-pressed'],'true');assert.equal(prevArrow.disabled,false);
+    points.at(-1).onclick();assert.equal(nextArrow.disabled,true);nextArrow.onclick();
+    assert.equal(points.at(-1).attrs['aria-pressed'],'true');
+    prevArrow.onclick();assert.equal(points.at(-2).attrs['aria-pressed'],'true');
+    const scroll=byClass(timeline,'timeline-scroll')[0],selected=points.at(-2);
+    scroll.clientWidth=200;scroll.scrollWidth=1800;scroll.scrollLeft=0;scroll.scrollTop=12;
+    scroll.getBoundingClientRect=()=>({left:20});
+    selected.getBoundingClientRect=()=>({left:1530-scroll.scrollLeft,width:56});
+    timeline.open=true;timeline.listeners.toggle();
+    assert.equal(scroll.scrollLeft,1438);assert.equal(scroll.scrollTop,12);
+
     assert.match(ids['detail-body'].textContent,/2027 · No iniciada/);
     ids['close-dialog'].onclick();
     ids['stats-season'].value='2027';ids['stats-season'].listeners.change();
@@ -204,4 +228,35 @@ test('individual statistics UI shows verified metrics, partial totals, filters a
     renderComparison(comparison,[player],buildPlayerScope({calendar,data,now,competition:'liga-primera'}),'DC',p=>{selected=p});
     assert.match(comparison.textContent,/2,00/);byClass(comparison,'stats-player')[0].onclick();assert.equal(selected,player);
   }finally{globalThis.document=previous}
+});
+
+
+test('timeline reveals its selected point horizontally and clamps both ends without vertical scrolling',async()=>{
+ const {revealTimelinePoint,createPlayerTimeline}=await import('../public/performance-ui.mjs');
+ const scroll={clientWidth:200,clientLeft:2,scrollWidth:800,scrollLeft:0,scrollTop:25,getBoundingClientRect:()=>({left:10})};
+ const point={getBoundingClientRect:()=>({left:500-scroll.scrollLeft,width:56})};
+ revealTimelinePoint(scroll,point);assert.equal(scroll.scrollLeft,416);assert.equal(scroll.scrollTop,25);
+ revealTimelinePoint(scroll,{getBoundingClientRect:()=>({left:1000,width:56})});assert.equal(scroll.scrollLeft,600);
+ revealTimelinePoint(scroll,{getBoundingClientRect:()=>({left:-1000,width:56})});assert.equal(scroll.scrollLeft,0);
+ scroll.clientWidth=0;scroll.scrollLeft=12;revealTimelinePoint(scroll,point);assert.equal(scroll.scrollLeft,12);
+
+ const {buildPlayerScope}=await import('../public/player-stats.mjs');
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const player={id:'zampedri',name:'Fernando Zampedri',roles:['DC'],status:'vigente'};
+  const source='https://www.campeonatochileno.cl/match/example/';
+  const fixtures=[1,2,3].map(i=>({id:'sample-'+i,home:'uc',away:'la-serena',competitionId:'liga-primera',competition:'Liga de Primera',phase:'Prueba',status:'played',kickoff:'2027-03-0'+i+'T22:00:00Z',date:null,venue:null,source,result:{homeGoals:2,awayGoals:1,homePenalties:null,awayPenalties:null,confirmedOn:'2027-03-0'+i,source}}));
+  const calendar={...structuredClone(calendarData),fixtures,checkedOn:'2027-03-04'};
+  const records=[{playerId:'zampedri',matches:1,starts:1,minutes:90,goals:1,assists:null,yellow:0,red:0,cleanSheets:null,saves:null,goalsConceded:null},{playerId:'zampedri',matches:1,starts:0,minutes:0,goals:null,assists:null,yellow:0,red:0,cleanSheets:null,saves:null,goalsConceded:null}].map((p,i)=>({fixtureId:'sample-'+(i+1),checkedOn:'2027-03-04',sources:[source],appearanceCoverage:'partial',disciplineComplete:false,players:[p]}));
+  const data={schemaVersion:1,checkedOn:'2027-03-04',seasons:{2027:{matches:records}}};
+  const scope=buildPlayerScope({calendar,data,now:Date.parse('2027-03-05T15:00:00Z'),competition:'liga-primera'});
+  const graph=createPlayerTimeline(player,scope),metric=byClass(graph,'performance-select')[0],selected=()=>byClass(graph,'timeline-point').findIndex(b=>b.attrs['aria-pressed']==='true');
+  assert.equal(selected(),1); // zero minutes is an accredited value; the latest result without a row is unknown
+  metric.value='goals';metric.listeners.change();assert.equal(selected(),0);
+  metric.value='assists';metric.listeners.change();assert.equal(selected(),0); // no verified assists; retain selection
+  assert.match(graph.textContent,/No hay valores por partido verificados/);
+  const unknownGraph=createPlayerTimeline(player,{...scope,records:new Map()});
+  assert.equal(byClass(unknownGraph,'timeline-point').findIndex(b=>b.attrs['aria-pressed']==='true'),2);
+  assert.match(byClass(unknownGraph,'timeline-match-detail')[0].textContent,/Minutos: —/);
+ }finally{globalThis.document=previous}
 });

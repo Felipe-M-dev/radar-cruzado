@@ -1243,3 +1243,14 @@ html{scroll-padding-top:96px}
 .tournament-schedule h4{margin:0 0 10px;color:var(--brand)}
 .tournament-schedule .calendar-match{display:grid;gap:8px}
 .tournament-schedule .calendar-match>strong{color:var(--brand);font-size:13px}
+
+/* V9.4: read-only editorial triage, grouped by player. */
+.editorial-inbox{border:1px solid var(--line);border-radius:10px;background:#f4f7fc;padding:12px;margin:12px 0 16px}
+.editorial-inbox>summary{font-weight:800;color:var(--brand);cursor:pointer}
+.editorial-inbox p{font-size:12px;margin:8px 0}
+.editorial-groups{display:grid;gap:8px}
+.editorial-group{min-width:0;background:white;border:1px solid var(--line);border-radius:8px;padding:10px}
+.editorial-group>summary{cursor:pointer;color:var(--brand);font-size:13px;overflow-wrap:anywhere}
+.editorial-group-count{margin-left:8px;font-size:11px;color:var(--muted);font-weight:500}
+.editorial-evidence{display:grid;gap:5px;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:12px}
+.editorial-evidence a{color:var(--brand);font-weight:650}

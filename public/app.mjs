@@ -1,3 +1,4 @@
+import {marketQueue,sourceEvidence} from './market-monitor.mjs';
 import {photoLicenseUrl} from './players-data.mjs';
 import {competitionLabel} from './competition-extras.mjs';
 import {broadcastLabel} from './broadcast.mjs';
@@ -346,11 +347,37 @@ function renderMarketMonitor(){
   const queue=state.news.filter(reviewQueue), names=queue.filter(s=>s.assessment?.possible_names?.length);
   const controls=el('div','monitor-actions');
   for(const [filter,label] of [['review',queue.length+' por revisar'],['names',names.length+' con nombres por verificar']]){
-    const b=el('button','secondary',label);b.type='button';b.onclick=()=>{$('news-filter').value=filter;newsLimit=9;dirtyPages.add('noticias');navigate('noticias')};controls.append(b);
+    const b=el('button','secondary',label);b.type='button';b.onclick=()=>{$('news-filter').value=filter;newsLimit=9;if(filter==='review')$('editorial-inbox').open=true;dirtyPages.add('noticias');navigate('noticias')};controls.append(b);
   }
   n.append(controls);
 }
+let editorialQueueRevision=-1;
+function renderEditorialQueue(){
+  if(editorialQueueRevision===stateRevision)return;
+  editorialQueueRevision=stateRevision;
+  const root=$('editorial-queue');clear(root);
+  const groups=marketQueue(state);
+  $('editorial-queue-count').textContent=groups.length+' grupos';
+  root.append(el('p','muted',groups.length+' grupos de revisión · '+groups.reduce((n,g)=>n+g.headlineCount,0)+' detecciones. Los medios pueden repetir la misma fuente; no equivalen a confirmaciones independientes.'));
+  if(!groups.length){root.append(el('p','empty-state','Sin novedades pendientes posteriores al corte editorial.'));return}
+  const list=el('div','editorial-groups');
+  for(const g of groups){
+    const card=el('details','editorial-group'), header=el('summary','');
+    header.append(el('strong','',g.name==='Identidad por verificar'?g.items[0].story.title:g.name),el('span','editorial-group-count',g.items.length+' reportes'+(g.duplicates?' · '+g.duplicates+' coincidencias':'')));
+    card.append(header,el('p','muted','Estado actual: '+(statuses[g.currentStatus]||'Sin ficha vinculada')+' · '+g.publisherCount+' medios / autores visibles'));
+    if(g.conflicting)card.append(el('p','status review-possible_conflict','Versiones cruzadas · revisar'));
+    else if(g.suggestedStatus)card.append(el('p','status claim','Posible cambio a '+(statuses[g.suggestedStatus]||g.suggestedStatus)+' · por comprobar'));
+    for(const i of g.items){
+      const row=el('div','editorial-evidence');
+      row.append(el('small','muted',i.story.source+' · '+date(i.story.published_at)),el('strong','',i.story.title),el('small','muted',i.source.label+' · '+(priorities[i.priority]||'Por revisar')),link(i.story.url,'Abrir fuente ↗'),el('code','review-reference',i.story.id));
+      card.append(row);
+    }
+    list.append(card);
+  }
+  root.append(list);
+}
 function renderNews(){
+  renderEditorialQueue();
   const n=$('news-list'), f=$('news-filter').value;
   clear(n);
   const list=state.news.filter(s=>f==='all'||(f==='editorial'&&isReviewed(s))||(f==='feed'&&s.origin==='feed')||(f==='current'&&currentStory(s))||
@@ -380,7 +407,7 @@ function renderNews(){
       const tags=el('div','news-tags');
       tags.append(el('span','status review-'+k,priorities[k]||'Por revisar'));
       if(a.claim!=='unclear'&&k!=='out_of_scope')tags.append(el('span','status claim',claims[a.claim]||'Por revisar'));
-      if(a.source_type==='club_direct')tags.append(el('span','status source-direct','Cruzados · fuente directa'));
+      const sourceInfo=sourceEvidence(s);if(sourceInfo.kind!=='press')tags.append(el('span','status source-direct',sourceInfo.label));
       if(a.metadata_fields?.length)tags.append(el('span','status source-direct','Metadatos: '+a.metadata_fields.map(x=>x==='excerpt'?'extracto':'slug').join(' + ')));
       if(a.scope==='staff')tags.append(el('span','status claim','Cuerpo técnico'));
       if(a.scope==='other_team')tags.append(el('span','status claim','Otro club / exjugador'));

@@ -21,3 +21,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/ingest.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate read-only editorial queue
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 "${RADAR_URL%/}/api/state?review=${GITHUB_RUN_ID}" -o "$RUNNER_TEMP/market-state.json"
+          node scripts/market-report.mjs "$RUNNER_TEMP/market-state.json" >> "$GITHUB_STEP_SUMMARY"

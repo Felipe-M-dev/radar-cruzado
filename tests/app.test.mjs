@@ -348,9 +348,17 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.doesNotMatch(ids['news-list'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
     assert.match(ids['news-list'].textContent,/Noticia revisada sin cambio/);
     assert.match(ids['news-list'].textContent,/Comprobada sin cambio del plantel/);
+    assert.equal(byClass(ids['editorial-queue'],'editorial-group').length,1);
+    assert.match(ids['editorial-queue'].textContent,/Novedad detectada de mercado/);
+    assert.doesNotMatch(ids['editorial-queue'].textContent,/Noticia revisada sin cambio|Noticia ajena al mercado|Noticia anterior al corte/);
+    const editorialGroup=byClass(ids['editorial-queue'],'editorial-group')[0];
+    editorialGroup.open=true;
+
     groups['[data-news]'].find(b=>b.dataset.news==='review').onclick();
     assert.match(ids['news-list'].textContent,/Novedad detectada de mercado/);
     assert.doesNotMatch(ids['news-list'].textContent,/Noticia revisada sin cambio/);
+    assert.equal(byClass(ids['editorial-queue'],'editorial-group')[0],editorialGroup);
+    assert.equal(editorialGroup.open,true);
     groups['[data-news]'].find(b=>b.dataset.news==='editorial').onclick();
     assert.match(ids['news-list'].textContent,/Noticia revisada sin cambio/);
     assert.doesNotMatch(ids['news-list'].textContent,/Novedad detectada de mercado/);

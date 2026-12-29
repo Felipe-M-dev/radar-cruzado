@@ -709,3 +709,22 @@ curl -fsS "$(gh variable get RADAR_URL)/api/state" -o "$HOME/Downloads/dc-news-s
 ### V9.3.1 — Supercopa 2027 y estados de plantilla
 
 La programación del organizador (29-12-2026) incorpora las semifinales Coquimbo Unido–Universidad de Chile (19 de enero, 18:30) y Colo-Colo–Universidad Católica (20 de enero, 18:30), y la final del 24 de enero sin hora ni participantes confirmados. Sede: Estadio Municipal Francisco Sánchez Rumoroso. Se muestra la competición por separado con su logo de 2027; únicamente el encuentro confirmado de la UC entra en su calendario, próximos partidos y estadísticas. La final queda condicionada a la clasificación; la transmisión no se presupone. Los estados de titulares y alternativas comparten colores y la etiqueta queda debajo del nombre.
+
+### V9.4 — Radar editorial agrupado
+
+- En Noticias, el radar agrupa detecciones recientes pendientes por ID de jugador. Los nombres nuevos y los titulares ambiguos se mantienen separados, sin crear perfiles. Identifica coincidencias de URL o título, prioriza confirmaciones institucionales para revisión, reportes atribuidos a @CLMerlo y @M_EscobarAlvear, y secundariamente @BSampieri. Una mención en un titular no es un tuit leído ni una fuente independiente. Un recuento de medios tampoco demuestra corroboración: varios pueden citar el mismo periodista.
+- Las sugerencias son orientativas, no cambios. Si hay versiones cruzadas, asociación por metadatos o identidad ambigua, se requiere revisión humana; un titular de prensa que dice “oficial” no puede sugerir un estado oficial. Los registros ya revisados, fuera de alcance y anteriores al corte no integran esta bandeja. El listado de noticias original sigue disponible, incluidas las coincidencias.
+- El workflow existente **Ingest RSS**, que se ejecuta a los 17 minutos de cada hora (UTC, sujeto a disponibilidad de Actions), genera un resumen de solo lectura en la pestaña Summary de cada ejecución satisfactoria, sin nuevos secretos ni cambios en D1. Las búsquedas de las tres cuentas siguen siendo referencias indexadas por Google News RSS, no lectura directa de sus timelines en X; las publicaciones directas se identifican solo por enlaces específicos. No se implementa scraping de X ni se contrata una API. El monitor externo horario sigue siendo independiente.
+- Para descargar el estado y ver la misma bandeja en terminal (Git Bash):
+  ```bash
+  curl -fsS "$(gh variable get RADAR_URL)/api/state" -o "$HOME/Downloads/dc-market-state.json" && node scripts/market-report.mjs "$HOME/Downloads/dc-market-state.json"
+  ```
+- Si una detección puede cambiar un jugador registrado, se puede generar un borrador incompleto local tras elegir su ID y estado. El comando no modifica el repositorio ni producción. Reemplazar los valores de ejemplo por datos reales:
+  ```bash
+  python scripts/draft_market_proposal.py --state "$HOME/Downloads/dc-market-state.json" --id ID_DETECCION --player ID_JUGADOR --status acuerdo --reviewer Felipe > "$HOME/Downloads/dc-market-proposal.json"
+  ```
+- Abrir el archivo y rellenar la evidencia original (URL específica, fuente, autor, fecha UTC, titular, resumen y nota) solo después de verificarla. Actualizar la fecha de revisión si corresponde. El borrador incompleto no pasa el validador. Para previsualizar:
+  ```bash
+  python scripts/apply_editorial.py --proposal "$HOME/Downloads/dc-market-proposal.json"
+  ```
+- Utilizar el workflow **Editorial review** existente (modo propose, JSON completado) o la bandeja editorial existente para preparar una rama/PR; solo la aprobación y fusión manual a main despliega el cambio con su evento histórico. Revisar el titular por separado mediante **Review detected news** si corresponde. Los jugadores nuevos requieren una ficha editorial con evidencia de identidad y posiciones; este borrador no la inventa. No se modifican las restricciones de este workflow ni los tokens.

@@ -1108,3 +1108,26 @@ html{scroll-padding-top:96px}
 .api-reference .api-reference-table td::before{display:none}
 .api-reference .api-reference-table tr.api-reference-uc td{background:#e3eefc;color:#003da5;font-weight:750}
 @media(max-width:560px){.api-reference{padding:12px}.api-reference-filters{grid-template-columns:1fr}.api-reference select{min-height:44px;font-size:16px}}
+
+/* V9.1: clearly distinguish API references from the verified player card. */
+.api-profile-evidence{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;background:#f7f9fc}
+.api-profile-evidence>summary{cursor:pointer;color:var(--brand);font-weight:700}
+.api-profile-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.api-profile-reference-grid>div{border-bottom:1px solid var(--line);padding:4px;min-width:0}
+.api-profile-reference-grid dt{font-size:11px;color:var(--muted)}
+.api-profile-reference-grid dd{margin:1px 0;font-weight:650;overflow-wrap:anywhere}
+.api-profile-conflict{border-left:3px solid #bc8a23;padding-left:8px;font-size:12px}
+/* Match results use the same local visual identifiers as the official view. */
+.api-reference-matches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.api-reference-match{display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+.api-reference-match .result-card-top{margin:0}
+.api-reference-score .club-score{font-size:clamp(17px,2vw,23px)}
+.api-reference-score .club-stack{font-size:12px}
+.api-reference-match .competition-label{justify-content:center;font-size:11px}
+.api-reference .api-reference-table th:not(:first-child),.api-reference .api-reference-table td:not(:first-child){vertical-align:middle}
+.api-reference-player{display:flex;align-items:center;gap:7px;min-width:140px}
+.api-reference-player-photo{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;object-fit:cover;flex:none;background:#eaf1fc}
+@media(max-width:680px){.api-reference-matches{grid-template-columns:1fr}.api-reference-match{padding:10px}}
+
+.api-reference-table[aria-label^="Tabla de referencia"] th,.api-reference-table[aria-label^="Tabla de referencia"] td{text-align:center;white-space:nowrap}
+.api-reference-table[aria-label^="Tabla de referencia"] th:nth-child(2),.api-reference-table[aria-label^="Tabla de referencia"] td:nth-child(2){text-align:left;white-space:normal;min-width:145px}

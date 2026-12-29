@@ -232,6 +232,8 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids['detail-body'].textContent,/2027 · Sin registro en plantel/);
     assert.doesNotMatch(ids['detail-body'].textContent,/Mercado de fichajes/);
     assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/medel.webp');
+    assert.match(ids['detail-body'].textContent,/Datos de referencia · API-Football/);
+    assert.match(ids['detail-body'].textContent,/03\/08\/1987/);
     ids['close-dialog'].onclick();
     byClass(ids['player-stats-comparison'],'stats-player').find(x=>x.textContent==='Fernando Zampedri').onclick();
     assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/zampedri.webp');

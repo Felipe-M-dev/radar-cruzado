@@ -6,6 +6,7 @@ import {applyRoute,routeForHash,routes} from './navigation.mjs';
 import {countdownFor} from './home.mjs';
 import {resultsFor,playedDay,competitions} from './competition.mjs';
 import {verifiedLeagueArchive} from './league-analysis.mjs';
+import {referenceProfileFields,renderApiProfileEvidence} from './api-profile-ui.mjs';
 import {renderApiFootballArchive} from './api-football-ui.mjs';
 import {leagueTeamOptions,renderLeagueHistory} from './league-history-ui.mjs';
 import {buildMatchPreview,buildMatchPreviewSummary} from './match-preview.mjs';
@@ -476,21 +477,24 @@ function renderFixture(){
   if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
 }
 function renderProfile(n,p,statsOptions={}){
-  const bio=profileFor(p);
+  const bio=profileFor(p),reference=referenceProfileFields(p,bio);
   const fields=el('dl','profile-grid');
   const field=(label,value)=>{const item=el('div','profile-field');item.append(el('dt','',label),el('dd','',value??'Por verificar'));fields.append(item)};
   field('Dorsal 2027',bio.dorsalStatus==='confirmed'?String(bio.dorsal):'Por confirmar');
   field('Dorsal 2026',bio.previousNumber==null?'Sin registro':String(bio.previousNumber)+' · referencia');
   field('Posición',p.roles.map(r=>positionNames[r]||r).join(' / '));
   field('Nacionalidad',nationalityLabel(p.nationality));
-  field('Nacimiento',bio.birthDate?bio.birthDate.split('-').reverse().join('/'):'Por verificar');
-  field('Edad',bio.age==null?'Por verificar':bio.age+' años');
-  field('Altura',bio.heightCm==null?'Por verificar':bio.heightCm+' cm');
-  field('Peso',bio.weightKg==null?'Por verificar':bio.weightKg+' kg');
+  field('Nacimiento',reference.fields.birthDate);
+  field('Edad',reference.fields.age);
+  field('Altura',reference.fields.heightCm);
+  field('Peso',reference.fields.weightKg);
+  if(reference.fields.birthCountry)field('País de nacimiento',reference.fields.birthCountry+' · ref. API');
+  if(reference.fields.birthPlace)field('Ciudad de nacimiento',reference.fields.birthPlace+' · ref. API');
   field('Pie hábil',bio.preferredFoot);
   field('Contrato',bio.contract);
   n.append(el('h3','detail-section-title','Ficha del jugador'),fields);
   if(bio.source)n.append(link(bio.source,'Datos físicos y dorsal de referencia ↗'));
+  renderApiProfileEvidence(n,p,bio,reference.ref);
   const evidence=Object.hasOwn(positionEvidence,p.id)?positionEvidence[p.id]:null;
   if(evidence){n.append(el('p','muted','Posición principal según fuente: '+positionNames[evidence.primary]+'. Secundarias: '+evidence.secondary.map(r=>positionNames[r]||r).join(' / ')+'.'),link(evidence.source,'Fuente de posiciones ↗'));}
   n.append(createProfileStatistics(p,{livePlayers:state.players,...statsOptions}));
@@ -504,18 +508,23 @@ function detailHistorical(p,scope){
   const title=el('h2','',p.name);title.id='detail-title';
   const meta=el('div','detail-meta');meta.append(el('span','status','Plantel '+scope.year),el('span','status',p.roles.map(r=>historicalGroups[r]||r).join(' / ')));
   renderPortrait(n,p,title,meta);
-  const grid=el('dl','profile-grid'),bio=profileFor(p);
+  const grid=el('dl','profile-grid'),bio=profileFor(p),reference=referenceProfileFields(p,bio);
   const fields=[['Posición registrada',p.roles.map(r=>historicalGroups[r]||r).join(' / ')],['Dorsal de referencia',p.number===null?'Sin dato':p.number+' · '+p.numberContext]];
+  if(reference.fields.birthDate)fields.push(['Nacimiento',reference.fields.birthDate]);
+  if(reference.fields.birthCountry)fields.push(['País de nacimiento',reference.fields.birthCountry+' · ref. API']);
+  if(reference.fields.birthPlace)fields.push(['Ciudad de nacimiento',reference.fields.birthPlace+' · ref. API']);
   if(bio.source&&bio.previousSeason===Number(scope.year)){
-   if(bio.birthDate)fields.push(['Nacimiento',bio.birthDate.split('-').reverse().join('/')]);
    if(bio.heightCm!=null)fields.push(['Altura de referencia',bio.heightCm+' cm']);
    if(bio.weightKg!=null)fields.push(['Peso de referencia',bio.weightKg+' kg']);
   }
+  // Reference measurements from the later API snapshot are not attributed
+  // to the historical season and are shown only in the source detail.
   for(const [label,value] of fields){
    const field=el('div','profile-field');field.append(el('dt','',label),el('dd','',value));grid.append(field);
   }
   n.append(el('h3','detail-section-title','Ficha histórica · '+scope.year),grid);
   if(bio.source&&bio.previousSeason===Number(scope.year))n.append(link(bio.source,'Datos biográficos de referencia ↗'));
+  renderApiProfileEvidence(n,p,bio,reference.ref);
   const sources=el('details','stats-sources');sources.append(el('summary','','Fuentes de la nómina'));
   for(const [i,url] of p.sources.entries())sources.append(link(url,'Fuente '+(i+1)+' ↗'));
   n.append(sources);

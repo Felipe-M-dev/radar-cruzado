@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {apiFootballArchive as a} from '../public/api-football-data.mjs';
-import {referenceMatches,referenceSummary,referencePlayers,renderApiFootballArchive} from '../public/api-football-ui.mjs';
+import {referenceMatches,referenceSummary,referencePlayers,renderApiFootballArchive,referenceClub,referencePhase,referenceOutcome} from '../public/api-football-ui.mjs';
 import {seasonsFor} from '../public/player-stats.mjs';
 import {availableCalendars} from '../public/head-to-head.mjs';
 
@@ -23,6 +23,11 @@ test('API reference archive is separate, has unique identities and reconciles th
  assert.equal(referenceMatches(a,'267').length,3);
  assert.equal(referenceMatches(a,'11').length,1);
  assert.equal(referenceMatches(a,'all').length,34);
+ assert.equal(referenceClub(2994).id,'uc');
+ assert.equal(referenceClub(2319).id,null);
+ assert.equal(referencePhase('Regular Season - 30'),'Fecha 30');
+ assert.equal(referencePhase('Regional 8th finals'),'Octavos de final regionales');
+ assert.equal(referenceOutcome(referenceMatches(a,'all')[0],2994),'D');
  assert.ok(!seasonsFor().map(String).includes('2024'));
  assert.ok(!availableCalendars().some(c=>Number(c.season)===2024));
 });
@@ -57,6 +62,12 @@ test('reference UI switches scopes, preserves unknowns and never labels referenc
   assert.match(root.textContent,/Temporada 2024/);assert.match(root.textContent,/60 registros recibidos/);
   assert.match(root.textContent,/bloqueó la página 4/);assert.match(root.textContent,/— = sin dato/);
   assert.match(root.textContent,/Zampedri/);
+  assert.match(root.textContent,/Fecha 30/);
+  assert.doesNotMatch(root.textContent,/Regular Season/);
+  assert.ok(walk(root,n=>n.tag==='img'&&n.src==='crests/uc.png').length>0);
+  assert.ok(walk(root,n=>n.tag==='img'&&n.src==='competitions/liga-primera.png').length>0);
+  assert.ok(walk(root,n=>n.tag==='img'&&n.src==='players/zampedri.webp').length>0);
+  assert.ok(walk(root,n=>n.tag==='img'&&n.src==='players/default.svg').length>0);
   const [comp,team,order]=walk(root,n=>n.tag==='select');
   assert.equal(team.disabled,true);
   comp.value='265';comp.listeners.change();assert.equal(team.disabled,false);

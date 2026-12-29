@@ -582,3 +582,48 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
   `python scripts/import_api_football.py "$HOME/Downloads/datos-cruzados-api-2024.zip" --season 2024 --output public/api-football-data.mjs`
 - Pruebas: `tests/api-football.test.mjs`, `tests/test_api_football.py` e
   integración en `tests/app.test.mjs`.
+
+### V9.1 — Identidades y perfiles de referencia / presentación histórica
+
+- Extracción de 38 fichas individuales del endpoint de perfiles, aportada el
+  29-12-2026. Los datos se guardan en un módulo independiente con huellas SHA-256
+  del JSON original. Se asocian 26 registros a 25 identidades locales mediante
+  revisión explícita de ID y nombre completo (dos IDs de Vicente Bernedo,
+  201905 y 309608, con fecha de nacimiento coincidente). Las otras fichas se
+  mantienen separadas: tres asociaciones por revisar y nueve registros con
+  nombre abreviado o datos insuficientes. No se enlazan Contreras ni otros
+  juveniles por inicial y apellido.
+- Ignacio Pérez y Matías Palavecino tienen fechas de nacimiento distintas
+  del registro local; Martín Gómez requiere contraste adicional. No se
+  rellenan sus fichas con valores de la API. El enlace se vuelve a comprobar
+  contra el nombre y fecha local al renderizar la ficha, y queda en revisión
+  ante discrepancias de nacimiento.
+- La nacionalidad editorial no se reemplaza por la del proveedor. Nacimiento,
+  ciudad y país de nacimiento, y nacionalidad declarada por API-Football se
+  distinguen. Una diferencia de nacionalidad puede reflejar doble nacionalidad,
+  naturalización o desactualización; no se presume ninguna ni se descarta una
+  identidad solo por esto. Por ejemplo, en Zampedri se conserva Chile en la
+  ficha local y se documenta Argentina según la API.
+- Datos físicos locales prevalecen. Los faltantes de identidades enlazadas se
+  muestran con la etiqueta «ref. API» en la ficha actual, y las diferencias
+  quedan en un desplegable con fecha y procedencia. Edad actual derivada de
+  la fecha de nacimiento y fecha de Chile; no se usa la edad reportada.
+  La ficha histórica no retrotrae medidas obtenidas después de la temporada.
+  No se modifican dorsales, posiciones, estados, datos de mercado, estadísticas
+  o predicciones. Ni las fotos ni los datos físicos de perfiles sin enlace
+  se incorporan automáticamente. Las imágenes de la API no se publican:
+  falta autorización de reutilización (https://api-sports.io/terms).
+- Histórico 2024: tarjetas de partido compactas con marcador centrado,
+  resultados V/E/D relativos al equipo seleccionado, fase en español,
+  escudos locales reutilizados por ID exacto para 12 de 18 clubes registrados,
+  logo de competición de referencia y tabla con identidad visual de club.
+  Los seis clubes sin escudo usan iniciales. Los logos locales son de
+  referencia visual, no se atribuyen a la edición 2024. Se reutilizan
+  retratos locales autorizados cuando coinciden la vinculación histórica y
+  la revisión de perfil, con créditos al pie. Se preservan marcadores y
+  totales del archivo V9.0.
+- Importación reproducible, sin red ni API key. Mantener el ZIP fuera de Git:
+  `python scripts/import_api_profiles.py "$HOME/Downloads/datos-cruzados-api-perfiles.zip" --checked-on 2026-12-29 --output public/api-profile-data.mjs`
+- Pruebas específicas: `tests/api-profiles.test.mjs`,
+  `tests/test_api_profiles.py`, `tests/api-football.test.mjs` y
+  `tests/app.test.mjs`.

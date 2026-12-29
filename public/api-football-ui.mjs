@@ -1,8 +1,31 @@
 import {apiFootballArchive as archive} from './api-football-data.mjs';
+import {teamIdentity,matchIdentity} from './team-identity.mjs';
+import {competitionLabel} from './competition-extras.mjs';
+import {playerPhotos,photoLicenseUrl} from './players-data.mjs';
+import {reviewedLocalId} from './api-profiles.mjs';
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
 const add=(select,value,label)=>{const o=el('option','',label);o.value=String(value);select.append(o)};
 const display=v=>v==null?'—':String(v);
-const teamName=id=>Number(id)===archive.team?'Universidad Católica':archive.teams[id]||String(id);
+// Exact API IDs reviewed against the existing local club assets. Missing
+// clubs use initials; never reuse a similarly named team's crest.
+const clubIds={2994:'uc',2315:'colo-colo',2318:'palestino',2320:'ohiggins',2323:'universidad-de-chile',2325:'everton',2326:'union-la-calera',2328:'huachipato',2329:'audax-italiano',2330:'coquimbo-unido',2331:'cobresal',2337:'nublense'};
+const displayNames={2994:'Universidad Católica',2315:'Colo-Colo',2321:'Unión Española',2325:'Everton',2326:'Unión La Calera',2329:'Audax Italiano',2337:'Ñublense',2343:'Deportes Copiapó'};
+const competitionIds={265:'liga-primera',267:'copa-chile',11:'sudamericana'};
+const teamName=id=>displayNames[id]||archive.teams[id]||String(id);
+export function referenceClub(id){
+ const name=teamName(id);
+ return {id:clubIds[id]||null,team:{name,short:name.split(/\s+/).slice(0,3).map(w=>w[0]).join('').toUpperCase()}};
+}
+export function referencePhase(value){
+ const regular=/^Regular Season - (\d+)$/.exec(value);
+ if(regular)return 'Fecha '+regular[1];
+ return ({'Regional Quarter-finals':'Cuartos de final regionales','Regional 8th finals':'Octavos de final regionales','1st Round':'Primera fase'})[value]||value;
+}
+export function referenceOutcome(m,team){
+ const id=Number(team);if(id!==m.home&&id!==m.away)return null;
+ const [gf,ga]=id===m.home?[m.hg,m.ag]:[m.ag,m.hg];
+ return gf>ga?'V':gf<ga?'D':'E';
+}
 const dateLabel=iso=>new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeZone:'America/Santiago'}).format(new Date(iso));
 const metricLabels={played:'PJ',starts:'Tit.',minutes:'Min.',goals:'G',assists:'A',yellow:'TA',red:'TR'};
 const positionLabels={Goalkeeper:'Arquero',Defender:'Defensa',Midfielder:'Volante',Attacker:'Delantero'};
@@ -36,7 +59,7 @@ function table(headers,rows,label){
   for(const h of headers){const cell=el('th','',h);cell.setAttribute('scope','col');r.append(cell)}head.append(r);
   for(const {values,highlight=false} of rows){
     const tr=el('tr',highlight?'api-reference-uc':'');
-    for(const v of values)tr.append(el('td','',display(v)));body.append(tr);
+    for(const v of values){const td=el('td','');if(v&&typeof v==='object')td.append(v);else td.textContent=display(v);tr.append(td)}body.append(tr);
   }t.append(head,body);wrap.append(t);return wrap;
 }
 function renderMatchList(root,competition,team){
@@ -49,18 +72,43 @@ function renderMatchList(root,competition,team){
   root.append(metrics,el('p','result-goals','GF '+s.gf+' · GC '+s.ga));
   const list=el('div','api-reference-matches');
   const render=m=>{
-    const row=el('div','api-reference-match');
-    row.append(el('small','muted',dateLabel(m.date)+' · '+archive.competitions[m.competition]+' · '+m.round),
-      el('span','',teamName(m.home)+' — '+teamName(m.away)),
-      el('strong','',m.hg+' – '+m.ag+(m.penalties?' (pen. '+m.penalties.join('–')+')':'')));
+    const row=el('article','api-reference-match'),head=el('div','result-card-top'),outcome=referenceOutcome(m,team);
+    const badge=el('span','result-outcome outcome-'+outcome,outcome);
+    badge.setAttribute('aria-label',({V:'Victoria',E:'Empate',D:'Derrota'})[outcome]);head.append(el('small','muted',dateLabel(m.date)),badge);
+    const h=referenceClub(m.home),a=referenceClub(m.away);
+    row.append(head,matchIdentity({home:h.id,away:a.id,homeTeam:h.team,awayTeam:a.team},m.hg+' – '+m.ag,'club-match api-reference-score'),
+      competitionLabel({competitionId:competitionIds[m.competition],competition:archive.competitions[m.competition]},[referencePhase(m.round)]));
+    if(m.penalties)row.append(el('p','result-penalties','Penales: '+m.penalties.join(' – ')));
     return row;
   };
   for(const m of matches.slice(0,5))list.append(render(m));root.append(list);
-  if(matches.length>5){const details=el('details','results-history');details.append(el('summary','','Ver los '+(matches.length-5)+' partidos anteriores'));for(const m of matches.slice(5))details.append(render(m));root.append(details)}
+  if(matches.length>5){const details=el('details','results-history');details.append(el('summary','','Ver los '+(matches.length-5)+' partidos anteriores'));const older=el('div','api-reference-matches');for(const m of matches.slice(5))older.append(render(m));details.append(older);root.append(details)}
   if(!matches.length)root.append(el('p','muted','No hay partidos en este alcance del archivo de referencia.'));
 }
+function portraitFor(p){
+ const id=reviewedLocalId(p.id);
+ const photo=id&&id===p.localCandidate?playerPhotos[id]:null;
+ return photo||null;
+}
+function playerLabel(p){
+ const box=el('span','api-reference-player'),img=el('img','api-reference-player-photo'),photo=portraitFor(p);
+ img.src=photo?.photo||'players/default.svg';img.alt='';img.loading='lazy';img.decoding='async';
+ img.onerror=()=>{img.onerror=null;img.src='players/default.svg'};
+ box.append(img,el('span','',p.name));return box;
+}
 function playerTable(rows,label){
-  return table(['Jugador','Posición',...Object.values(metricLabels),'ID API'],rows.map(p=>({values:[p.name,positionLabels[p.position]||'—',...Object.keys(metricLabels).map(k=>p.metrics[k]),p.id]})),label);
+  return table(['Jugador','Posición',...Object.values(metricLabels),'ID API'],rows.map(p=>({values:[playerLabel(p),positionLabels[p.position]||'—',...Object.keys(metricLabels).map(k=>p.metrics[k]),p.id]})),label);
+}
+function photoCredits(){
+ const used=archive.players.filter(p=>portraitFor(p)),box=el('details','stats-sources');
+ box.append(el('summary','','Créditos de fotografías de referencia'));
+ for(const p of used){
+   const photo=portraitFor(p),row=el('p','muted'),a=el('a','',p.name+' · '+photo.photoAuthor);
+   a.href=photo.photoSource;a.target='_blank';a.rel='noopener noreferrer';row.append(a);
+   const url=photoLicenseUrl(photo.photoLicense);
+   if(url){const l=el('a','',' · '+photo.photoLicense);l.href=url;l.target='_blank';l.rel='noopener noreferrer';row.append(l)}
+   if(photo.photoChanges)row.append(el('span','',' · '+photo.photoChanges));box.append(row);
+ }return box;
 }
 export function renderApiFootballArchive(root){
   if(!root||root.children.length)return;
@@ -87,7 +135,7 @@ export function renderApiFootballArchive(root){
   const standings=el('details','api-reference-group');
   standings.append(el('summary','','Tabla Primera División '+archive.season),
     table(['Pos.','Equipo','PJ','PG','PE','PP','GF','GC','DG','Pts'],archive.standings.map(r=>({
-      values:[r.rank,teamName(r.team),r.played,r.wins,r.draws,r.losses,r.gf,r.ga,r.gd,r.points],highlight:r.team===archive.team
+      values:[r.rank,teamIdentity(referenceClub(r.team).team,{id:referenceClub(r.team).id}),r.played,r.wins,r.draws,r.losses,r.gf,r.ga,r.gd,r.points],highlight:r.team===archive.team
     })),'Tabla de referencia Primera División '+archive.season));
   root.append(standings);
   const players=el('details','api-reference-group'),sort=el('select'),playerContent=el('div');
@@ -104,6 +152,6 @@ export function renderApiFootballArchive(root){
       playerTable(other,'Registros con cero o sin dato de apariciones'));playerContent.append(details);
   };
   sort.addEventListener('change',renderPlayers);players.append(sort,playerContent,el('p','muted','— = sin dato. Los ceros son valores explícitos del proveedor. Los registros sin PJ positivos se mantienen separados; no se calculan tasas ni se completa la lista con supuestos.'));
-  renderPlayers();root.append(players);
-  const source=el('a','competition-source','Fuente: API-Football ↗');source.href=archive.source;source.target='_blank';source.rel='noopener noreferrer';root.append(source);
+  renderPlayers();players.append(photoCredits());root.append(players);
+  const source=el('a','competition-source','Fuente: API-Football ↗');source.href=archive.source;source.target='_blank';source.rel='noopener noreferrer';root.append(source,el('p','muted','Escudos y logos locales de referencia visual; no necesariamente corresponden a la edición 2024. Los equipos sin escudo reutilizable mantienen sus iniciales.'));
 }

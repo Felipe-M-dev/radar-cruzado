@@ -179,8 +179,13 @@ test('frontend renders seed and responds to formation, market, news and details 
     ids['standings-competition'].value='sudamericana';ids['standings-competition'].listeners.change();
     const continental=standingsFor(calendarData,'sudamericana');
     if(continental.status==='not_applicable')assert.match(ids['competition-standings'].textContent,/Sin tabla en esta fase/);
+    assert.equal(ids['cup-progress-panel'].hidden,false);
+    assert.equal(byClass(ids['cup-progress'],'cup-stage').length,7);
+    assert.match(ids['cup-progress'].textContent,/Playoff de octavos/);
+    assert.match(ids['cup-progress'].textContent,/Definición pendiente/);
     ids['standings-competition'].value='liga-primera';ids['standings-competition'].listeners.change();
     if(standingsFor(calendarData,'liga-primera').status==='pending')assert.match(ids['competition-standings'].textContent,/Clasificación pendiente de publicación/);
+    assert.equal(ids['cup-progress-panel'].hidden,true);
     ids['competition-season'].value='2026';ids['competition-season'].listeners.change();
     assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,'54');
     assert.equal(byClass(ids['venue-performance'],'venue-card').length,2);

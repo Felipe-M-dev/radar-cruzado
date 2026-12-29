@@ -4,11 +4,19 @@
     "url": "https://cruzados.cl/wp-json/wp/v2/posts?per_page=30&orderby=date&order=desc&_fields=id,date_gmt,link,title,excerpt,slug",
     "kind": "wordpress",
     "source": "Cruzados",
-    "allowed_hosts": ["cruzados.cl", "www.cruzados.cl"]
+    "allowed_hosts": [
+      "cruzados.cl",
+      "www.cruzados.cl"
+    ]
   },
   {
     "name": "Google News RSS · búsqueda de mercado UC",
     "url": "https://news.google.com/rss/search?q=%22Universidad+Cat%C3%B3lica%22+%28refuerzo+OR+fichaje+OR+mercado+OR+renovaci%C3%B3n%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419",
+    "kind": "aggregator"
+  },
+  {
+    "name": "Google News RSS · reportes sobre César Luis Merlo",
+    "url": "https://news.google.com/rss/search?q=%22Universidad+Cat%C3%B3lica%22+%28%22C%C3%A9sar+Luis+Merlo%22+OR+%22CLMerlo%22%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419",
     "kind": "aggregator"
   }
 ]

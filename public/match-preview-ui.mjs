@@ -1,3 +1,6 @@
+import {competitionLabel} from './competition-extras.mjs';
+import {broadcastLabel} from './broadcast.mjs';
+import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {playedDay} from './competition.mjs';
 import {localDayLabel,fixtureDateLabel} from './calendar.mjs';
 import {roundedProbabilities} from './poisson.mjs';
@@ -26,9 +29,10 @@ export function createMatchPreviewLink(preview){
  const a=el('a','secondary preview-link','Ver análisis del partido');a.href='#analisis-previo';box.append(a);
  return box;
 }
-function compareTeam(name,row,mean,profile){
+function compareTeam(team,id,row,mean,profile){
  const card=el('div','preview-team'),metrics=el('div','preview-team-metrics');
- card.append(el('h4','',name),el('p','muted',row.rank+'° · '+row.played+' PJ · V '+row.wins+' · E '+row.draws+' · D '+row.losses));
+ const heading=el('h4','');heading.append(teamIdentity(team,{id}));
+ card.append(heading,el('p','muted',row.rank+'° · '+row.played+' PJ · V '+row.wins+' · E '+row.draws+' · D '+row.losses));
  metrics.append(metric('GF / partido',rate(row.attack)),metric('GC / partido',rate(row.conceded)));card.append(metrics);
  const comparisons=el('div','preview-comparisons');
  comparisons.append(el('span','preview-comparison '+(row.attack>mean?'positive':row.attack<mean?'caution':''),
@@ -143,13 +147,13 @@ export function renderMatchPreview(root,preview,{starters=[],system='4-2-3-1',mo
  if(!preview.match){root.append(el('p','competition-empty','Sin encuentro próximo con fecha y rival verificados para analizar.'),evaluationPanel(preview.evaluation));return}
  const m=preview.match,rival=m.home==='uc'?m.awayTeam:m.homeTeam,ref=preview.reference,f=preview.forecast;
  const header=el('div','preview-header');
- header.append(el('h3','',m.homeTeam.name+' vs '+m.awayTeam.name),el('p','muted',fixtureDateLabel(m)+' · '+m.competition),source(m.source,'Programación oficial ↗'));root.append(header);
+ header.append(matchIdentity(m),competitionLabel(m,[fixtureDateLabel(m)]),broadcastLabel(m,{showRights:true}),source(m.source,'Programación oficial ↗'));root.append(header);
  const grid=el('div','preview-grid'),comparison=el('div','preview-block'),forecast=el('div','preview-block');
  comparison.append(el('h3','','Comparación de rendimiento'));
  if(ref){
   comparison.append(el('p','muted','Liga de Primera '+ref.year+' · '+ref.table.phase+' · al '+localDayLabel(ref.table.asOf)));
   const teams=el('div','preview-team-grid');
-  teams.append(compareTeam('Universidad Católica',ref.uc,ref.leagueMean,preview.league?.uc),compareTeam(rival.name,ref.rival,ref.leagueMean,preview.league?.rival));
+  teams.append(compareTeam(m.home==='uc'?m.homeTeam:m.awayTeam,'uc',ref.uc,ref.leagueMean,preview.league?.uc),compareTeam(rival,m.home==='uc'?m.away:m.home,ref.rival,ref.leagueMean,preview.league?.rival));
   comparison.append(teams,el('p','muted','Promedio de liga: '+rate(ref.leagueMean)+' goles por equipo y partido.'),source(ref.table.source,'Tabla oficial ↗'));
   if(ref.derivedGA)comparison.append(el('p','muted','GC no publicado directamente: calculado como GF − diferencia de gol cuando corresponde.'));
  }else comparison.append(el('p','competition-empty','No hay una clasificación de liga comparable y reconciliada de ambos equipos en la temporada del partido o la anterior.'));

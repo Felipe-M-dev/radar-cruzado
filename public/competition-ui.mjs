@@ -1,3 +1,7 @@
+import {groupOutcome,cupFormat,cupZoneLabels} from './cup.mjs';
+import {competitionLabel,tableZones,zoneLabels,qualificationSources} from './competition-extras.mjs';
+import {broadcastLabel} from './broadcast.mjs';
+import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {resultsFor,resultSummary,unverifiedResultCount,standingsFor,competitions} from './competition.mjs';
 import {fixtureDateLabel,localDayLabel} from './calendar.mjs';
 
@@ -10,11 +14,10 @@ const outcomeBadge=code=>{const n=el('span','result-outcome outcome-'+code,code)
 function matchCard(match){
  const box=el('article','result-card'),header=el('div','result-card-top');
  header.append(el('span','muted',fixtureDateLabel(match)),outcomeBadge(match.outcome));
- const score=el('div','result-score');
- score.append(el('strong','result-team',match.homeTeam.name),el('strong','result-score-number',match.result.homeGoals+' – '+match.result.awayGoals),el('strong','result-team',match.awayTeam.name));
+ const score=matchIdentity(match,match.result.homeGoals+' – '+match.result.awayGoals,'result-score');
  box.append(header,score);
  if(match.result.homePenalties!==null)box.append(el('p','result-penalties','Penales: '+match.result.homePenalties+' – '+match.result.awayPenalties));
- box.append(el('p','muted',[match.competition,match.phase,match.venue].filter(Boolean).join(' · ')),sourceLink(match.result.source,'Resultado oficial ↗'));
+ box.append(competitionLabel(match,[match.phase,match.venue]),broadcastLabel(match,{historical:true}),sourceLink(match.result.source,'Resultado oficial ↗'));
  return box;
 }
 export function renderResults(root,data,competitionId='all',now=Date.now()){
@@ -44,8 +47,9 @@ export function renderResults(root,data,competitionId='all',now=Date.now()){
  if(missing)root.append(el('p','muted result-pending',missing+' encuentro'+(missing===1?' con fecha transcurrida o jugado sin resultado validado.':'s con fecha transcurrida o jugados sin resultado validado.')));
 }
 const cellValue=x=>x===null||x===undefined?'—':String(x);
-function renderTable(root,table,data){
- const heading=el('div','standings-meta');heading.append(el('strong','',table.phase),el('span','muted','Al '+localDayLabel(table.asOf)+(table.coverage==='partial'?' · extracto oficial':'')));
+function renderTable(root,table,data,competitionId){
+ const zones=tableZones(data,table,competitionId),groupZones=groupOutcome(data,competitionId,table);
+ const heading=el('div','standings-meta');heading.append(competitionLabel({competitionId,competition:competitions[competitionId]},[table.phase]),el('span','muted','Al '+localDayLabel(table.asOf)+(table.coverage==='partial'?' · extracto oficial':'')));
  const wrap=el('div','standings-scroll');wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Tabla de posiciones, desplazable horizontalmente');wrap.tabIndex=0;
  const t=el('table','standings-table'),head=el('thead'),body=el('tbody'),row=el('tr');
  t.setAttribute('aria-label',table.phase+' · clasificación oficial');
@@ -53,13 +57,25 @@ function renderTable(root,table,data){
  for(const [label,full] of cols){const th=el('th','',label);th.scope='col';th.title=full;th.setAttribute('aria-label',full);row.append(th)}
  head.append(row);
  for(const r of table.rows){
-  const tr=el('tr',r.team==='uc'?'standing-uc':'');
-  const team=el('th','standing-team',data.teams[r.team].name);team.scope='row';
+  const group=groupZones?.[r.team],zone=zones?.[r.team]||group?.zone;
+  const tr=el('tr',[r.team==='uc'?'standing-uc':'',zone?'standing-zone zone-'+zone:''].filter(Boolean).join(' '));
+  const team=el('th','standing-team');team.scope='row';team.append(teamIdentity(data.teams[r.team],{id:r.team}));
+  if(zone)team.append(el('small','standing-zone-label',group?.label||zoneLabels[zone]));
   tr.append(el('td','',r.rank),team);
   for(const key of ['played','wins','draws','losses','goalsFor','goalsAgainst','goalDifference','points'])tr.append(el('td',key==='points'?'standing-points':'',cellValue(r[key])));
   body.append(tr);
  }
  t.append(head,body);wrap.append(t);root.append(heading,wrap,sourceLink(table.source,'Clasificación oficial ↗'));
+ if(groupZones){
+  const legend=el('div','standings-legend');
+  for(const zone of new Set(Object.values(groupZones).map(g=>g.zone)))legend.append(el('span','legend-zone zone-'+zone,cupZoneLabels[zone]));
+  root.append(legend,sourceLink(cupFormat(data,competitionId).source,'Formato oficial del grupo ↗'));
+ }
+ if(zones){
+  const legend=el('div','standings-legend');
+  for(const [zone,label] of Object.entries(zoneLabels))legend.append(el('span','legend-zone zone-'+zone,label));
+  root.append(legend,el('p','muted','Destinos internacionales 2027 confirmados, incluidos los cupos por copas y reasignaciones.'),sourceLink(qualificationSources.international,'Cupos internacionales ↗'),sourceLink(qualificationSources.descent,'Descensos ↗'));
+ }
 }
 export function renderStandings(root,data,competitionId='liga-primera',now=Date.now()){
  const current=standingsFor(data,competitionId,now);
@@ -69,6 +85,6 @@ export function renderStandings(root,data,competitionId='liga-primera',now=Date.
  }else if(!current.tables.length){
   const empty=el('div','competition-empty');empty.append(el('strong','','Clasificación pendiente de publicación'),el('p','muted','Todavía no hay una tabla oficial incorporada para '+(competitions[competitionId]||'esta competición')+'.'));root.append(empty);
  }
- for(const table of current.tables)renderTable(root,table,data);
+ for(const table of current.tables)renderTable(root,table,data,competitionId);
  if(current.tables.length)root.append(el('p','muted result-count-note','Posiciones y puntos según el organizador; no se calculan a partir de los partidos de la UC.'));
 }

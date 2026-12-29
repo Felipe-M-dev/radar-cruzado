@@ -1,3 +1,6 @@
+import {competitionLabel} from './competition-extras.mjs';
+import {broadcastLabel} from './broadcast.mjs';
+import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {applyRoute,routeForHash,routes} from './navigation.mjs';
 import {countdownFor} from './home.mjs';
 import {resultsFor,playedDay,competitions} from './competition.mjs';
@@ -16,6 +19,7 @@ import {lineup,statuses,official,slots} from './engine.mjs';
 import {sportingData} from './sports-data.mjs';
 import {calendarData} from './calendar-data.mjs';
 import {renderResults,renderStandings} from './competition-ui.mjs';
+import {renderCup} from './cup-ui.mjs';
 import {buildPlayerScope,seasonsFor,seasonCalendar} from './player-stats.mjs';
 import {addOption,competitionOptions,renderComparison,createProfileStatistics} from './player-stats-ui.mjs';
 import {pendingOverview,profileFor,fixturesFor} from './sports.mjs';
@@ -62,8 +66,9 @@ function renderHome(){
   const latest=matches[0];
   if(latest){
     const top=el('div','home-result-meta'),score=el('div','home-score'),form=el('div','result-form-badges');
-    top.append(el('span','muted',localDayLabel(playedDay(latest))+' · '+(competitions[latest.competitionId]||latest.competitionId)),el('span','result-outcome outcome-'+latest.outcome,latest.outcome));
-    const scoreTeam=t=>{
+    top.append(competitionLabel(latest,[localDayLabel(playedDay(latest))]),el('span','result-outcome outcome-'+latest.outcome,latest.outcome));
+    const scoreTeam=(t,id)=>{
+      if(!t.crest)return teamIdentity(t,{id,layout:'stack'});
       const box=el('div','home-team'),fallback=()=>el('span','score-crest score-placeholder',t.short||'?');
       if(t.crest){
         const img=el('img','score-crest');img.src=t.crest;img.alt='';img.decoding='async';
@@ -71,7 +76,7 @@ function renderHome(){
       }else box.append(fallback());
       box.append(el('strong','',t.name));return box;
     };
-    score.append(scoreTeam(latest.homeTeam),el('strong','home-score-number',latest.result.homeGoals+' – '+latest.result.awayGoals),scoreTeam(latest.awayTeam));
+    score.append(scoreTeam(latest.homeTeam,latest.home),el('strong','home-score-number',latest.result.homeGoals+' – '+latest.result.awayGoals),scoreTeam(latest.awayTeam,latest.away));
     for(const m of matches.slice(0,5)){
       const chip=el('span','result-outcome outcome-'+m.outcome,m.outcome);
       chip.title=localDayLabel(playedDay(m))+' · '+m.homeTeam.name+' '+m.result.homeGoals+' – '+m.result.awayGoals+' '+m.awayTeam.name;
@@ -82,7 +87,7 @@ function renderHome(){
     const actions=el('div','home-result-actions');actions.append(link(latest.result.source,'Resultado oficial ↗'),button);
     results.append(top,score);
     if(latest.result.homePenalties!==null)results.append(el('p','muted','Penales: '+latest.result.homePenalties+' – '+latest.result.awayPenalties));
-    results.append(line,actions);
+    results.append(broadcastLabel(latest,{historical:true}),line,actions);
   }else results.append(el('p','empty-state','Sin resultados oficiales incorporados.'));
   const stories=state.news.filter(s=>s.origin==='editorial').sort((a,b)=>b.published_at.localeCompare(a.published_at)).slice(0,3);
   for(const s of stories){
@@ -134,7 +139,10 @@ function renderCompetition(){
   const competition=$('results-competition').value||'all';
   renderResults($('competition-results'),cal,competition);
   renderVenuePerformance($('venue-performance'),cal,competition);
-  renderStandings($('competition-standings'),cal,$('standings-competition').value||'liga-primera');
+  const standingsCompetition=$('standings-competition').value||'liga-primera';
+  renderStandings($('competition-standings'),cal,standingsCompetition);
+  const cup=$('cup-progress');renderCup(cup,cal,standingsCompetition);
+  $('cup-progress-panel').hidden=cup.hidden;
 }
 function renderPlayerComparison(){
   const scope=buildPlayerScope({year:$('stats-season').value,competition:$('stats-competition').value||'all'});
@@ -389,8 +397,8 @@ function renderCompetitionCalendar(future,pending){
   const list=el('div','competition-calendar-grid');
   for(const m of [...future,...pending]){
     const card=el('article','calendar-match');
-    card.append(el('strong','',m.homeTeam.name+' vs '+m.awayTeam.name),el('span','',fixtureDateLabel(m)),
-      el('small','',[m.competition,m.phase,m.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')),link(m.source,'Programación oficial ↗'));
+    card.append(matchIdentity(m),el('span','',fixtureDateLabel(m)),
+      competitionLabel(m,[m.phase,m.venue||'Estadio por confirmar']),broadcastLabel(m),link(m.source,'Programación oficial ↗'));
     list.append(card);
   }
   if(list.children.length)n.append(list);
@@ -423,7 +431,8 @@ function renderFixture(){
   const insightsWereOpen=matchInsightsNode?.open===true&&countdownMatch?.id===match?.id;
   countdownMatch=match;countdownNode=null;countdownSignature='';calendarDetailsNode=null;matchInsightsNode=null;
   const n=$('next-match');clear(n);
-  const team=(t)=>{
+  const team=(t,id)=>{
+    if(t&&!t.crest)return teamIdentity(t,{id,layout:'stack'});
     const box=el('div','match-team'),name=el('strong','',t?.name||'Rival por confirmar');
     const placeholder=()=>el('span','crest-placeholder',t?.short||'?');
     if(t?.crest){
@@ -434,10 +443,10 @@ function renderFixture(){
     box.append(name);return box;
   };
   const row=el('div','match-teams');
-  row.append(team(match?.homeTeam||sportingData.teams.uc),el('span','match-vs','VS'),team(match?.awayTeam));
+  row.append(team(match?.homeTeam||sportingData.teams.uc,match?.home||'uc'),el('span','match-vs','VS'),team(match?.awayTeam,match?.away));
   n.append(row);
   if(match){
-    n.append(el('strong','match-date',fixtureDateLabel(match)),el('p','match-competition',[match.competition,match.phase,match.venue||'Estadio por confirmar'].filter(Boolean).join(' · ')));
+    n.append(el('strong','match-date',fixtureDateLabel(match)),competitionLabel(match,[match.phase,match.venue||'Estadio por confirmar'],'competition-label match-competition'),broadcastLabel(match,{showRights:true}));
     countdownNode=el('div','match-countdown');countdownNode.setAttribute('role','timer');countdownNode.setAttribute('aria-label','Tiempo hasta el próximo partido');
     n.append(countdownNode);renderCountdown(now);
     n.append(link(match.source,'Programación oficial ↗'));
@@ -449,7 +458,7 @@ function renderFixture(){
     details.append(el('summary','', 'Ver calendario · '+(future.length+pending.length)+' encuentros'));
     for(const m of [...future,...pending]){
       const card=el('div','calendar-match');
-      card.append(el('strong','',m.homeTeam.name+' vs '+m.awayTeam.name),el('span','',fixtureDateLabel(m)),el('small','',[m.competition,m.phase,m.venue].filter(Boolean).join(' · ')),link(m.source,'Fuente oficial ↗'));
+      card.append(matchIdentity(m),el('span','',fixtureDateLabel(m)),competitionLabel(m,[m.phase,m.venue]),broadcastLabel(m),link(m.source,'Fuente oficial ↗'));
       list.append(card);
     }
     details.append(list);details.open=calendarWasOpen;calendarDetailsNode=details;n.append(details);

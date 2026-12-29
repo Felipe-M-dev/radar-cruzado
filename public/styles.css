@@ -921,7 +921,7 @@ html{scroll-padding-top:96px}
 #view-mercado .table-wrap,#view-estadisticas .table-wrap,#view-competicion .standings-scroll{border:1px solid var(--interior-line);border-radius:10px;overflow:auto}
 .page-view:not(#view-inicio) th{background:#edf3fb;color:#234875;font-weight:750}
 .page-view:not(#view-inicio) td{font-variant-numeric:tabular-nums}
-.page-view:not(#view-inicio) tbody tr:nth-child(even):not(.standing-uc){background:#f8fafd}
+.page-view:not(#view-inicio) tbody tr:nth-child(even):not(.standing-uc):not(.standing-zone){background:#f8fafd}
 #view-competicion .calendar-match{border-radius:12px;background:var(--interior-soft);border-left:3px solid #003da5;padding:16px}
 #view-competicion .result-card{border-radius:12px;padding:14px;background:#fff}
 #view-competicion .result-score-number{font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums;color:var(--brand)}
@@ -954,3 +954,91 @@ html{scroll-padding-top:96px}
  #view-noticias .news-card{padding:14px}
  #view-competicion .result-card{padding:10px}
 }
+
+/* V8.4 — shared club identity across fixtures, results and analysis */
+.club-identity{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;font-weight:650;color:var(--ink, #18304d)}
+.club-name{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.club-mark{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px}
+.club-crest{width:100%;height:100%;object-fit:contain;display:block}
+.club-placeholder{display:grid;place-items:center;width:100%;height:100%;border:1px solid var(--line);border-radius:7px;background:#eef3fa;color:var(--brand);font-size:9px;font-weight:750}
+.club-stack{flex-direction:column;justify-content:center;text-align:center;gap:5px;font-size:12px}
+.club-stack .club-mark{width:38px;height:38px;flex-basis:38px}
+.club-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;text-align:center;min-width:0}
+.club-score{color:var(--brand);white-space:nowrap;font-size:17px;font-variant-numeric:tabular-nums}
+.calendar-match .club-match{margin-bottom:6px}
+.calendar-match .club-match .club-name{color:var(--ink,#18304d)}
+.result-score .club-score{font-size:25px}
+.h2h-rival-name{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.standing-team .club-mark{width:25px;height:25px;flex-basis:25px}
+.league-score .club-stack{font-size:11px}
+.league-score .club-mark{width:30px;height:30px;flex-basis:30px}
+.preview-header>.club-match{flex:1 0 100%;max-width:520px;padding:12px;background:#f5f8fc;border-radius:12px}
+.preview-header>.club-match .club-mark{width:54px;height:54px;flex-basis:54px}
+.market-sources{margin:0 0 16px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#f7f9fd}
+.market-sources summary{font-weight:650;cursor:pointer;color:var(--brand)}
+.market-source-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.market-source-list a{display:grid;gap:4px;padding:10px;border-radius:8px;background:#fff;border:1px solid var(--line);text-decoration:none}
+.market-source-list small{color:var(--muted);font-size:11px}
+@media(max-width:460px){.club-match{gap:6px}.club-stack{font-size:11px}.club-stack .club-mark{width:32px;height:32px;flex-basis:32px}.standing-team .club-identity{gap:5px}.league-score .club-stack{font-size:10px}.league-score .club-mark{width:25px;height:25px;flex-basis:25px}}
+
+/* V8.4.1: constrain replaced elements independently of intrinsic crest size. */
+.club-mark{position:relative;display:block;overflow:hidden;min-width:0;min-height:0}
+.club-mark>.club-crest{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.club-mark>.club-placeholder{position:absolute;inset:0}
+.competition-label{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:12px;line-height:1.4;min-width:0;margin:5px 0}
+.competition-label-text{min-width:0;overflow-wrap:anywhere}
+.competition-logo{display:block;width:30px;height:30px;max-width:76px;object-fit:contain;flex:none}
+.competition-logo-liga-primera{width:68px;height:30px;background:#123668;border-radius:5px;padding:4px;box-sizing:border-box}
+.competition-calendar-grid .competition-label,.calendar-list .competition-label,.preview-header .competition-label,.home-result-meta .competition-label{justify-content:flex-start}
+.competition-logo[hidden],.broadcast-empty{display:none}
+.broadcast-info{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;justify-content:center;font-size:11px;color:var(--muted);padding:8px;background:#f3f6fa;border-radius:7px;margin:6px 0}
+.broadcast-info strong{color:#24486b;font-size:11px}
+.broadcast-info small{font-size:11px;line-height:1.35}
+.broadcast-source{font-size:10px;white-space:normal}
+.calendar-match .broadcast-info,.preview-header .broadcast-info{justify-content:flex-start}
+.standing-zone,.legend-zone{--zone-color:#64748b;--zone-bg:#f1f5f9}
+.zone-champion{--zone-color:#986600;--zone-bg:#fff3ce}
+.zone-libertadores{--zone-color:#1354ac;--zone-bg:#e7f0ff}
+.zone-sudamericana{--zone-color:#087b68;--zone-bg:#e1f5ee}
+.zone-relegation{--zone-color:#b72132;--zone-bg:#ffe5e7}
+/* V8.4.2: paint the cells, including the team row header, not just the row. */
+.page-view:not(#view-inicio) .standings-table tbody tr > .standing-team{background:inherit}
+.standings-table tbody tr.standing-zone,.standings-table tbody tr.standing-zone:hover{background:var(--zone-bg)}
+.page-view:not(#view-inicio) .standings-table tbody tr.standing-zone > th,.page-view:not(#view-inicio) .standings-table tbody tr.standing-zone > td{background:var(--zone-bg)}
+.standings-table tbody tr.standing-zone td:first-child{box-shadow:inset 4px 0 var(--zone-color);color:var(--zone-color);font-weight:800}
+.standing-zone-label{display:block;color:var(--zone-color);font-size:10px;font-weight:600;margin:3px 0 0 33px}
+.standings-table .standing-uc .standing-team{font-weight:800;box-shadow:inset 0 -2px #003da5}
+.standings-legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.legend-zone{display:inline-flex;padding:5px 8px;border-left:3px solid var(--zone-color);border-radius:5px;background:var(--zone-bg);color:var(--zone-color);font-size:11px;font-weight:700}
+
+/* V8.5: competition-specific group outcomes and the UC knockout journey. */
+.zone-advance{--zone-color:#087b68;--zone-bg:#e1f5ee}
+.zone-playoff{--zone-color:#986600;--zone-bg:#fff3ce}
+.zone-transfer{--zone-color:#1354ac;--zone-bg:#e7f0ff}
+.zone-eliminated{--zone-color:#b72132;--zone-bg:#ffe5e7}
+.cup-progress-panel[hidden],#cup-progress[hidden]{display:none}
+.cup-progress-panel{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.cup-progress-panel h3{color:var(--brand);margin:0 0 8px}
+.cup-journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px;margin:12px 0}
+.cup-stage{min-width:0;padding:14px;border:1px solid var(--line);border-left:4px solid #aab8ca;border-radius:10px;background:#f8fafd}
+.cup-stage-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center}
+.cup-stage-head h4{margin:0;color:#132b4f;font-size:15px}
+.cup-stage-status{font-size:11px;font-weight:700;color:#53657d}
+.cup-stage.cup-status-advanced,.cup-stage.cup-status-bypassed{border-left-color:#087b68;background:#effaf5}
+.cup-status-advanced .cup-stage-status,.cup-status-bypassed .cup-stage-status{color:#087b68}
+.cup-stage.cup-status-eliminated{border-left-color:#b72132;background:#fff3f4}
+.cup-status-eliminated .cup-stage-status{color:#b72132}
+.cup-stage.cup-status-champion{border-left-color:#986600;background:#fff8e1}
+.cup-stage.cup-status-runner_up{border-left-color:#1354ac;background:#edf4ff}
+.cup-stage.cup-status-registered{border-left-color:#003da5;background:#f0f5ff}
+.cup-series{margin-top:12px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;text-align:center}
+.cup-series-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.cup-series-teams .club-mark{width:34px;height:34px;flex-basis:34px}
+.cup-aggregate{font-size:23px;color:var(--brand);white-space:nowrap}
+.cup-winner,.cup-penalties,.cup-group-result{font-weight:650;font-size:12px}
+.cup-leg{display:grid;text-align:left;gap:4px;padding-top:8px;margin-top:8px;border-top:1px solid var(--line);font-size:12px}
+.cup-leg small{font-size:11px}
+.cup-stage.cup-status-transferred{border-left-color:#1354ac;background:#edf4ff}
+.cup-status-transferred .cup-stage-status{color:#1354ac}
+.cup-stage.cup-status-qualified_pending{border-left-color:#087b68;background:#effaf5}
+.cup-status-qualified_pending .cup-stage-status{color:#087b68}

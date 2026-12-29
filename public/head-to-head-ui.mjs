@@ -1,3 +1,5 @@
+import {competitionLabel} from './competition-extras.mjs';
+import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {competitions,playedDay} from './competition.mjs';
 import {localDayLabel} from './calendar.mjs';
 
@@ -12,10 +14,9 @@ const outcome=code=>{const n=el('span','result-outcome outcome-'+code,code);n.ti
 const record=s=>'V '+s.wins+' · E '+s.draws+' · D '+s.losses;
 const coverageLabels={complete:'Calendario completo',partial:'Calendario parcial',pending:'Calendario pendiente',unavailable:'Competición sin cobertura'};
 function matchRow(m){
- const row=el('article','h2h-match'),top=el('div','h2h-match-top'),score=el('div','h2h-score');
+ const row=el('article','h2h-match'),top=el('div','h2h-match-top'),score=matchIdentity(m,m.result.homeGoals+' – '+m.result.awayGoals,'h2h-score');
  top.append(el('small','muted',localDayLabel(playedDay(m))),outcome(m.outcome));
- score.append(el('strong','',m.homeTeam.name),el('strong','h2h-score-number',m.result.homeGoals+' – '+m.result.awayGoals),el('strong','',m.awayTeam.name));
- row.append(top,score,el('p','muted',[competitions[m.competitionId]||m.competition,m.phase,m.home==='uc'?'Local':'Visitante'].filter(Boolean).join(' · ')));
+ row.append(top,score,competitionLabel(m,[m.phase,m.home==='uc'?'Local':'Visitante']));
  if(m.result.homePenalties!==null)row.append(el('p','muted','Penales: '+m.result.homePenalties+' – '+m.result.awayPenalties));
  row.append(source(m));return row;
 }
@@ -30,7 +31,8 @@ export function renderRivalHistory(root,history,rival){
  root.replaceChildren();
  if(!rival){root.append(el('p','empty-state','Sin rivales registrados en los calendarios disponibles.'));return}
  const h=history,s=h.total;
- root.append(el('h4','h2h-rival-name','UC vs '+rival.name),el('p','muted h2h-period','Temporadas consultadas: '+(scope(h)||'Sin cobertura')+coverageHint(h)));
+ const heading=el('h4','h2h-rival-name');heading.append(teamIdentity({name:'Universidad Católica',short:'UC'},{id:'uc'}),el('span','','vs'),teamIdentity(rival,{id:rival.id}));
+ root.append(heading,el('p','muted h2h-period','Temporadas consultadas: '+(scope(h)||'Sin cobertura')+coverageHint(h)));
  if(!s.played)root.append(el('p','competition-empty','Sin enfrentamientos con resultado oficial verificado para esta selección.'));
  else{
   const metrics=el('div','h2h-metrics');

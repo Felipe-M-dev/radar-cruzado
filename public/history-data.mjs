@@ -25,86 +25,86 @@ export const historyData = {
       "deportes-concepcion": {
         "name": "Deportes Concepción",
         "short": "DCO",
-        "crest": null,
-        "source": null
+        "crest": "crests/deportes-concepcion.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/D.-Concepcion.svg"
       },
       "cobresal": {
         "name": "Cobresal",
         "short": "CSL",
-        "crest": null,
-        "source": null
+        "crest": "crests/cobresal.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/cobresal.png"
       },
       "coquimbo-unido": {
         "name": "Coquimbo Unido",
         "short": "COQ",
-        "crest": null,
-        "source": null
+        "crest": "crests/coquimbo-unido.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/coquimbo.png"
       },
       "nublense": {
         "name": "Ñublense",
         "short": "ÑUB",
-        "crest": null,
-        "source": null
+        "crest": "crests/nublense.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/nublense.png"
       },
       "ohiggins": {
         "name": "O'Higgins",
         "short": "OHI",
-        "crest": null,
-        "source": null
+        "crest": "crests/ohiggins.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/ohiggins.png"
       },
       "everton": {
         "name": "Everton",
         "short": "EVE",
-        "crest": null,
-        "source": null
+        "crest": "crests/everton.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/02/EVE25_Escudo.png"
       },
       "palestino": {
         "name": "Palestino",
         "short": "PAL",
-        "crest": null,
-        "source": null
+        "crest": "crests/palestino.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/palestino.png"
       },
       "audax-italiano": {
         "name": "Audax Italiano",
         "short": "AUD",
-        "crest": null,
-        "source": null
+        "crest": "crests/audax-italiano.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/Audax.png"
       },
       "union-la-calera": {
         "name": "Unión La Calera",
         "short": "ULC",
-        "crest": null,
-        "source": null
+        "crest": "crests/union-la-calera.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2026/02/LOGO-ULC-ORIGINAL-1-scaled-e1770910118442.png"
       },
       "universidad-de-chile": {
         "name": "Universidad de Chile",
         "short": "UCH",
-        "crest": null,
-        "source": null
+        "crest": "crests/universidad-de-chile.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/UChile.png"
       },
       "deportes-limache": {
         "name": "Deportes Limache",
         "short": "LIM",
-        "crest": null,
-        "source": null
+        "crest": "crests/deportes-limache.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/D.-Limache.svg"
       },
       "colo-colo": {
         "name": "Colo-Colo",
         "short": "CC",
-        "crest": null,
-        "source": null
+        "crest": "crests/colo-colo.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/colocolo.png"
       },
       "huachipato": {
         "name": "Huachipato",
         "short": "HUA",
-        "crest": null,
-        "source": null
+        "crest": "crests/huachipato.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/huachipato.png"
       },
       "universidad-de-concepcion": {
         "name": "Universidad de Concepción",
         "short": "UDEC",
-        "crest": null,
-        "source": null
+        "crest": "crests/universidad-de-concepcion.png",
+        "source": "https://www.campeonatochileno.cl/wp-content/uploads/2025/01/Ude-Concepcion.svg"
       },
       "deportes-copiapo": {
         "name": "Deportes Copiapó",

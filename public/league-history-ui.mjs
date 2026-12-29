@@ -1,3 +1,4 @@
+import {matchIdentity} from './team-identity.mjs';
 import {localDayLabel} from './calendar.mjs';
 import {teamResults,summarizeTeam} from './league-analysis.mjs';
 import {historyData} from './history-data.mjs';
@@ -6,7 +7,7 @@ const teamName=id=>historyData.calendar.teams[id]?.name||id;
 const officialLink=url=>{const a=el('a','competition-source','Fuente oficial ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a};
 function matchRow(m,url){
  const row=el('div','league-match');row.append(el('small','muted','Fecha '+m.round+' · '+localDayLabel(m.date)+' · '+(m.venue==='home'?'Local':'Visitante')),
-  el('strong','',teamName(m.home)+' '+m.homeGoals+'–'+m.awayGoals+' '+teamName(m.away)),
+  matchIdentity({...m,homeTeam:historyData.calendar.teams[m.home],awayTeam:historyData.calendar.teams[m.away]},m.homeGoals+' – '+m.awayGoals,'club-match league-score'),
   el('span','result-outcome outcome-'+m.outcome,m.outcome),officialLink(url));return row;
 }
 export function leagueTeamOptions(data){

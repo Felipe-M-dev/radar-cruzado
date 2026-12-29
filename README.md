@@ -414,3 +414,50 @@ Cada métrica se suma desde partidos verificados, sin duplicar jugadores por enc
 
 ### V8.3 — interfaz interior
 Sistema visual de las siete vistas interiores: encabezados, paneles, cancha, tarjetas, tablas, probabilidades y controles móviles. Conserva la portada V8.2.1, los identificadores DOM, los retratos con créditos y toda la lógica deportiva. Sin dependencias nuevas.
+
+### V8.4 — Identidad de clubes y fuentes de mercado
+
+- 16 escudos locales del archivo Liga 2026 (14 nuevos, máximo 192 px por lado, sin deformación). Procedencia y alcance del uso identificativo en `public/crests/README.md`. El módulo histórico conserva sus registros originales, solo cambia la información de escudos de los equipos. No se presume que esos 16 clubes integren la Liga 2027.
+- `team-identity.mjs` unifica los escudos y nombres en calendario, resultados, clasificación, historial de liga, enfrentamientos y previa. Si un equipo del calendario futuro carece de escudo, puede reutilizar el del histórico solo por ID exacto. Si no hay imagen o falla la carga, aparecen las siglas. Las imágenes son locales y no se modifica la CSP.
+- César Luis Merlo (https://x.com/CLMerlo) está incluido como fuente de mercado no oficial en Noticias. La tarea horaria Mercado UC 2027 ya contempla revisar prioritariamente sus publicaciones originales y artículos. Si X no permite leer la publicación, no se presupone su contenido. Se añade una búsqueda RSS de descubrimiento de artículos relacionados con Merlo en medios reconocidos: mantiene la misma clasificación de prensa y deduplicación existentes, no atribuye automáticamente autoría al periodista y no constituye un feed directo de X. No hay API de X, scraping, ni servicios de pago añadidos. Ningún reporte cambia estados automáticamente; las oficializaciones requieren evidencia original de Cruzados y revisión editorial.
+
+### V8.4.1 — Escudos, competiciones, transmisiones y tabla
+
+- Los escudos de resultados quedan confinados a una caja de tamaño fijo, con imagen contenida y sin cambiar la proporción. Los seis logos de competición son locales; procedencia en `public/competitions/README.md`. El nombre sigue visible aunque falle una imagen.
+- La tabla final verificada de Primera 2026 distingue campeón, clasificados a Libertadores o Sudamericana y descendidos. Los destinos confirmados (incluidas reasignaciones y copas) provienen del organizador; no son bandas de posiciones genéricas. Las tablas de otros años o torneos no adoptan los colores sin evidencia de sus propios reglamentos/cupos. Las etiquetas y enlaces explican el color, y la fila UC conserva su énfasis.
+- `public/broadcast-data.mjs` es un módulo de datos puro: prefijo exacto `export const broadcastData = `, objeto JSON, punto y coma final. `matches` es un objeto indexado por ID exacto del calendario o histórico. Cada registro incluye `home, away, competitionId, kickoff` (UTC exacta que coincide con el fixture), `tv, stream` (listas de cadenas no vacías, al menos un medio), `source` (URL HTTPS de la programación concreta en Chile). Si se reprograma, el anuncio antiguo no se muestra hasta verificar la nueva programación. No inferir un canal de los derechos generales. `rights` contiene el contexto por torneo y ciclo, nunca confirma la emisión de un encuentro. Si no hay programación específica, se muestra «Transmisión por confirmar (Chile)». La fuente del último encuentro 2026 es una nota informativa de La Tercera, no un acta deportiva.
+- La actualización programada puede proponer únicamente datos de transmisiones 2027 cuando el módulo y `tests/competition-extras.test.mjs` estén desplegados; conservar los límites y aprobación manual del monitor de calendario. Para nuevas transmisiones usar fuentes originales de operadores/organizador/club que identifiquen ambos equipos, fecha/hora, competencia y canal/plataforma para Chile. Mantener el histórico y los derechos previos; no inventar, no copiar información de otros territorios. No alterar horarios ni resultados sobre la base de una parrilla televisiva.
+
+### V8.5 — Recorrido de copas y eliminatorias
+
+En Competición, el selector de la tabla también controla «Fases y eliminatorias».
+El módulo puro `public/cup-data.mjs` contiene formatos documentados, por temporada,
+con sus fuentes reglamentarias. No se heredan reglas entre temporadas. Históricos
+2026: Copa Chile, Copa de la Liga, Libertadores y Supercopa. 2027: Sudamericana
+(primera fase, grupos, playoff, octavos, cuartos, semifinal y final) y Libertadores
+(fases 1–3, grupos y eliminación directa, si se incorpora al calendario UC).
+Los formatos nacionales 2027 no se muestran hasta verificación. El recorrido es de
+la UC, no una llave completa de todos los clubes de la competición.
+
+`public/cup.mjs` deriva los cruces desde IDs estables y partidos del calendario.
+La fase del fixture debe coincidir con el nombre de la fase del formato (ej. Primera
+fase, Fase de grupos, Playoff de octavos de final, Octavos de final, Cuartos de final,
+Semifinal, Final; para Libertadores Fase 1, Fase 2, Fase 3), con sufijos
+` · Ida` / ` · Vuelta` para eliminatorias a dos partidos. Los encuentros de grupos
+usan `Fase de grupos · Fecha N`. Solo se presentan ganadores cuando todas las partes
+de una llave válida tienen resultado oficial, con localías recíprocas en ida/vuelta,
+orden temporal consistente y penales exclusivamente ante empate global. Un marcador
+parcial no determina clasificación; no se crean fechas, rivales ni partidos ficticios.
+La clasificación por grupos se deriva de la tabla oficial completa, cuatro equipos,
+seis partidos por equipo y fase `Grupo X · Clasificación final`. Una tabla parcial
+o sin confirmación de cierre conserva colores neutros. Mantener las tablas previas
+al avanzar de ronda. Los colores indican destinos de grupo, no predicciones.
+Si se confirma una fase o formato no compatible aún, proponer datos solo cuando
+el contrato permita representarlos sin ambigüedad; para ampliar reglas, revisión
+manual previa del módulo y pruebas. No se modifica automáticamente cup-data.mjs.
+Las automatizaciones continúan proponiendo cambios de datos únicamente, usando los
+mismos controles de fuentes, PR y aprobación humana. No se modifica el modelo de
+predicción, D1, mercado, estadísticas ni los resultados históricos.
+
+Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
+`tests/app.test.mjs`.

@@ -1,0 +1,48 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {historyData} from '../public/history-data.mjs';
+import {leagueHistoryData} from '../public/league-history-data.mjs';
+import {teamIdentity,matchIdentity} from '../public/team-identity.mjs';
+test('all sixteen historical league clubs have local PNGs and provenance',()=>{
+ assert.equal(leagueHistoryData.teams.length,16);
+ for(const id of leagueHistoryData.teams){
+  const t=historyData.calendar.teams[id];
+  assert.equal(t.crest,'crests/'+id+'.png');
+  assert.equal(new URL(t.source).hostname,'www.campeonatochileno.cl');
+  const bytes=readFileSync(new URL('../public/'+t.crest,import.meta.url));
+  assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a');
+  if(!['uc','la-serena'].includes(id)){
+   assert.ok(bytes.readUInt32BE(16)<=192&&bytes.readUInt32BE(20)<=192);
+   assert.ok(bytes.length<40000);
+  }
+ }
+});
+class Element{
+ constructor(tag){this.tag=tag;this.children=[];this.textContent=''}
+ append(...nodes){this.children.push(...nodes)}
+ replaceChildren(...nodes){this.children=nodes}
+}
+test('crest reuse uses exact IDs; absent and broken images retain readable names',()=>{
+ const old=globalThis.document;
+ globalThis.document={createElement:tag=>new Element(tag)};
+ try{
+  const team={name:'Colo-Colo',short:'CC',crest:null};
+  let node=teamIdentity(team,{id:'colo-colo'});
+  const mark=node.children[0],img=mark.children[0];
+  assert.equal(img.src,'crests/colo-colo.png');assert.equal(img.alt,'');
+  img.onerror();assert.equal(mark.children[0].textContent,'CC');assert.equal(node.children[1].textContent,'Colo-Colo');
+  node=teamIdentity(team,{id:'unknown'});assert.equal(node.children[0].children[0].textContent,'CC');
+  node=teamIdentity({...team,crest:'https://example.org/crest.png'});assert.equal(node.children[0].children[0].textContent,'CC');
+  const m=matchIdentity({home:'uc',away:'colo-colo',homeTeam:{name:'Universidad Católica'},awayTeam:team},'2 – 1');
+  assert.equal(m.children[1].textContent,'2 – 1');assert.equal(m.children[0].children[0].children[0].src,'crests/uc.png');
+ }finally{globalThis.document=old}
+});
+test('Merlo is linked as a non-official source and RSS remains an aggregator',()=>{
+ const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+ assert.match(html,/href="https:\/\/x\.com\/CLMerlo"[^>]*><strong>César Luis Merlo · @CLMerlo<\/strong><small>Periodista especializado · reportes no oficiales/);
+ const feeds=JSON.parse(readFileSync(new URL('../data/feeds.json',import.meta.url),'utf8'));
+ const merlo=feeds.find(f=>f.name.includes('Merlo'));
+ assert.equal(merlo.kind,'aggregator');assert.equal(new URL(merlo.url).hostname,'news.google.com');
+ assert.match(new URL(merlo.url).searchParams.get('q'),/CLMerlo/);
+});

@@ -684,3 +684,8 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
 - Inicio, Mercado y el filtro predeterminado Recientes de Noticias muestran publicaciones revisadas y detecciones posteriores al corte, excluyendo los indicios clasificados fuera de alcance o anteriores al corte. Los filtros existentes permiten consultar todos los registros. Las detecciones se identifican como pendientes de revisión.
 - No se añade una API de X, no se almacenan credenciales nuevas ni se altera la frecuencia del job. Las búsquedas RSS cubren reportes de prensa que citan a Merlo, no garantizan recuperar todos sus posts. El flujo editorial sigue separado: ninguna detección modifica jugadores, eventos o estados oficiales.
 - Tras desplegar, lanzar opcionalmente `gh workflow run ingest.yml --ref main` para solicitar una ingesta inmediata y comprobar la ejecución. El portal consulta el API cuando está activo y conectado.
+
+### V9.2.3 — Fuentes prioritarias de mercado
+
+- Se agregan [@M_EscobarAlvear](https://x.com/M_EscobarAlvear) (prioritaria junto con [@CLMerlo](https://x.com/CLMerlo)) y [@BSampieri](https://x.com/BSampieri) (complementaria) a las fuentes visibles en Noticias y a las búsquedas de reportes en medios mediante RSS. El monitoreo horario externo también contempla las tres cuentas.
+- RSS descubre artículos que mencionan las cuentas; no lee directamente X ni garantiza cobertura completa. Se conserva el filtro de medios, la revisión editorial y la confirmación oficial exclusiva de Cruzados.

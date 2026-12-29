@@ -23,5 +23,15 @@
     "name": "Google News RSS · movimientos y negociaciones UC",
     "url": "https://news.google.com/rss/search?q=%28%22Universidad+Cat%C3%B3lica%22+OR+%22la+UC%22+OR+Cruzados%29+%28abrocha+OR+sondea+OR+descarta+OR+%22se+va%22+OR+%22no+sigue%22+OR+%22no+llegar%C3%A1%22+OR+%22pretende%22+OR+%22va+por%22+OR+%22cierra%22%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419",
     "kind": "aggregator"
+  },
+  {
+    "name": "Google News RSS · reportes sobre M_EscobarAlvear",
+    "url": "https://news.google.com/rss/search?q=%28%22Universidad+Cat%C3%B3lica%22+OR+%22la+UC%22+OR+Cruzados%29+%28M_EscobarAlvear+OR+%22Escobar+Alvear%22%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419",
+    "kind": "aggregator"
+  },
+  {
+    "name": "Google News RSS · reportes sobre BSampieri",
+    "url": "https://news.google.com/rss/search?q=%28%22Universidad+Cat%C3%B3lica%22+OR+%22la+UC%22+OR+Cruzados%29+%28BSampieri+OR+Sampieri%29+Chile+when%3A7d&hl=es-419&gl=CL&ceid=CL%3Aes-419",
+    "kind": "aggregator"
   }
 ]

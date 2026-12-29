@@ -38,13 +38,23 @@ test('crest reuse uses exact IDs; absent and broken images retain readable names
   assert.equal(m.children[1].textContent,'2 – 1');assert.equal(m.children[0].children[0].children[0].src,'crests/uc.png');
  }finally{globalThis.document=old}
 });
-test('Merlo is linked as a non-official source and RSS remains an aggregator',()=>{
+test('Three market sources are linked with separate priorities and RSS remains an aggregator',()=>{
  const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
- assert.match(html,/href="https:\/\/x\.com\/CLMerlo"[^>]*><strong>César Luis Merlo · @CLMerlo<\/strong><small>Periodista especializado · reportes no oficiales/);
+ assert.match(html,/href="https:\/\/x\.com\/CLMerlo"[^>]*><strong>César Luis Merlo · @CLMerlo<\/strong><small>Fuente prioritaria · reportes no oficiales/);
  const feeds=JSON.parse(readFileSync(new URL('../data/feeds.json',import.meta.url),'utf8'));
  const merlo=feeds.find(f=>f.name.includes('Merlo'));
  assert.equal(merlo.kind,'aggregator');assert.equal(new URL(merlo.url).hostname,'news.google.com');
  assert.match(new URL(merlo.url).searchParams.get('q'),/CLMerlo/);
+ assert.match(html,/href="https:\/\/x\.com\/M_EscobarAlvear"[^>]*><strong>@M_EscobarAlvear<\/strong><small>Fuente prioritaria · reportes no oficiales/);
+ assert.match(html,/href="https:\/\/x\.com\/BSampieri"[^>]*><strong>@BSampieri<\/strong><small>Fuente complementaria · reportes no oficiales/);
+ for(const handle of ['CLMerlo','M_EscobarAlvear','BSampieri']){
+   const feed=feeds.find(f=>new URL(f.url).searchParams.get('q')?.includes(handle));
+   assert.ok(feed,handle);
+   assert.equal(feed.kind,'aggregator');
+   assert.equal(new URL(feed.url).hostname,'news.google.com');
+   assert.match(new URL(feed.url).searchParams.get('q'),/Universidad Católica/);
+ }
+
 });
 
 test('all four international Libertadores 2026 rivals have local official-source crests and reuse them by ID',()=>{

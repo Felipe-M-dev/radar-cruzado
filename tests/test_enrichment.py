@@ -3,6 +3,8 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import tempfile
+import copy
 import unittest
 from unittest.mock import patch
 import contextlib
@@ -117,6 +119,25 @@ class TestEnrichment(unittest.TestCase):
 
 
     def test_main_collects_and_reclassifies_without_republishing_old_rows(self):
+        self.check_main_with_snapshot(self.editorial, "metadata_review")
+
+    def test_main_after_editorial_cut_advances_classifies_same_article_as_historical(self):
+        newer = copy.deepcopy(self.editorial)
+        newer["editorial_at"] = "2026-12-29T20:44:49Z"
+        self.check_main_with_snapshot(newer, "before_cutoff")
+
+    def check_main_with_snapshot(self, snapshot, expected_new_priority):
+        # Ingest.main reads data/editorial.json from ROOT; isolate it from the
+        # real repository so future approved proposals cannot alter the fixture.
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        isolated = pathlib.Path(temp.name)
+        (isolated / "data").mkdir()
+        (isolated / "data/editorial.json").write_text(json.dumps(snapshot), encoding="utf-8")
+        (isolated / "data/feeds.json").write_text(json.dumps([
+            {"name": "Synthetic WordPress", "url": "https://cruzados.cl/wp-json/wp/v2/posts", **WP},
+            {"name": "Synthetic RSS", "url": "https://example.test/rss", "kind": "aggregator"}
+        ]), encoding="utf-8")
         wp_post = {
             "date_gmt": DATE[:-1], "link": "https://cruzados.cl/prueba",
             "title": {"rendered": "Cruzados anuncia un refuerzo"},
@@ -133,7 +154,8 @@ class TestEnrichment(unittest.TestCase):
             if "wp-json" in url:
                 return json.dumps([wp_post]).encode()
             return b"<rss><channel></channel></rss>"
-        with patch.object(ingest, "request", side_effect=mock_request), \
+        with patch.object(ingest, "ROOT", isolated), \
+             patch.object(ingest, "request", side_effect=mock_request), \
              patch.object(ingest, "now", return_value=dt.datetime.fromisoformat(DATE.replace("Z", "+00:00"))), \
              patch.object(sys, "argv", ["ingest.py"]), \
              patch.dict("os.environ", {"RADAR_URL":"https://example.test", "INGEST_TOKEN":"test-only"}), \
@@ -142,7 +164,11 @@ class TestEnrichment(unittest.TestCase):
         self.assertTrue(all(u.endswith("/api/ingest") for u,_ in writes))
         rows = [row for _, payload in writes for row in payload["news"]]
         self.assertEqual(len(rows), 2)
-        self.assertEqual({r["assessment"]["priority"] for r in rows}, {"metadata_review","before_cutoff"})
+        old = next(r for r in rows if r["id"] == "feed-old")
+        fresh = next(r for r in rows if r["id"] != "feed-old")
+        self.assertEqual(old["assessment"]["priority"], "before_cutoff")
+        self.assertEqual(fresh["assessment"]["priority"], expected_new_priority)
+        self.assertEqual(fresh["assessment"]["metadata_fields"], ["excerpt"])
         meta = writes[-1][1]["ingestion"]
         self.assertEqual({k:meta[k] for k in ("count","enriched","reclassified","backlog_status","assessment_version")},
                          {"count":1,"enriched":1,"reclassified":1,"backlog_status":"ok","assessment_version":VERSION})

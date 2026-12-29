@@ -1,4 +1,5 @@
 import copy
+import datetime as dt
 import json
 import pathlib
 import sys
@@ -11,7 +12,7 @@ from apply_editorial import apply_proposal
 
 class DraftMarketProposalTests(unittest.TestCase):
     def setUp(self):
-        self.snapshot = json.loads((ROOT / "data/editorial.json").read_text(encoding="utf-8"))
+        self.snapshot = json.loads((ROOT / "tests/fixtures/editorial_baseline.json").read_text(encoding="utf-8"))
         self.player = next(p for p in self.snapshot["players"] if p["status"] == "acuerdo")
         self.state = copy.deepcopy(self.snapshot)
         self.state["news"] = [{"id": "feed-test", "origin": "feed", "player_ids": [self.player["id"]],
@@ -28,8 +29,8 @@ class DraftMarketProposalTests(unittest.TestCase):
         self.assertEqual(result["changes"][0]["expected_status"], "acuerdo")
         self.assertEqual(result["changes"][0]["evidence"]["url"], "")
         self.assertEqual(before, self.snapshot)
-        with self.assertRaises(ValueError):
-            apply_proposal(self.snapshot, result)
+        with self.assertRaisesRegex(ValueError, "Reviewed note and contradiction flag required"):
+            apply_proposal(self.snapshot, result, reference=dt.datetime(2026, 12, 30, 12, tzinfo=dt.timezone.utc))
 
     def test_rejects_stale_state_unknown_identity_and_same_status(self):
         for kw in [{"status": "acuerdo"}, {"player_id": "not-found"}, {"story_id": "wrong"}]:

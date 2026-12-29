@@ -7,5 +7,14 @@ export const playerPhotos = {
   cuevas: {"photo": "players/cuevas.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Cristi%C3%A1n_Cuevas_Universidad_Cat%C3%B3lica_v_Coquimbo_Unido_20230723_01.jpg", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."},
   ruiz: {"photo": "players/ruiz.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Pablo_Ru%C3%ADz.jpg", "photoAuthor": "Keiteay", "photoLicense": "CC BY 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."},
   palavecino: {"photo": "players/palavecino.webp", "photoSource": "https://commons.wikimedia.org/wiki/Special:Redirect/page/77409807", "photoAuthor": "Carlos Figueroa Rojas", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."},
-  salinas: {"photo": "players/salinas.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Francisco_Salinas_Everton_v_Uni%C3%B3n_La_Calera_20230716_02.jpg", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."}
+  salinas: {"photo": "players/salinas.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Francisco_Salinas_Everton_v_Uni%C3%B3n_La_Calera_20230716_02.jpg", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."},
+  medel: {"photo": "players/medel.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Gary_Medel_Chile.JPG", "photoAuthor": "jikatu (Jimmy Baikovicius)", "photoLicense": "CC BY-SA 2.0", "photoChanges": "Fotografía de 2011; recortada, redimensionada y comprimida a WebP."},
+  zuqui: {"photo": "players/zuqui.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:InddelVal-Boca_(5).jpg", "photoAuthor": "Agencia de Noticias ANDES", "photoLicense": "CC BY-SA 2.0", "photoChanges": "Fotografía de 2016; recortada, redimensionada y comprimida a WebP."},
+  mena: {"photo": "players/mena.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Eugenio_Mena_Footballteam_of_Chile_-_Spain_vs._Chile,_10th_September_2013_(cropped).jpg", "photoAuthor": "Fanny Schertzer", "photoLicense": "CC BY-SA 3.0", "photoChanges": "Fotografía de 2013; recortada, redimensionada y comprimida a WebP."},
+  farias: {"photo": "players/farias.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Far%C3%ADas_Palestino_v_Deportes_Copiap%C3%B3_20230730_01.jpg", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Fotografía de 2023; recortada, redimensionada y comprimida a WebP."},
 };
+
+export function photoLicenseUrl(license){
+ const match=typeof license==="string"&&license.match(/^CC (BY(?:-SA)?) (2\.0|3\.0|4\.0)$/);
+ return match?"https://creativecommons.org/licenses/"+match[1].toLowerCase()+"/"+match[2]+"/":null;
+}

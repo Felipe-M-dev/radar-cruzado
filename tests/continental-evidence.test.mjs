@@ -25,11 +25,11 @@ test('inconsistent, incomplete, or non-official substitution evidence fails atom
   const e=structuredClone(evidence);mutate(e);assert.equal(deriveRegulatoryMinutes(scope,e),null);
  }
 });
-test('documented assists remain partial across competition; no invented values or ranking',()=>{
+test('documented assists remain partial across competition and only enter provisional cumulative rankings',()=>{
  const scope=getScope(),chosen=seasonPlayers(2026,[]).map(player=>({player,stats:playerStatsFor(player,scope)}));
  const r=buildRankings(chosen,scope);
  const assists=r.find(x=>x.key==='assists');
- assert.equal(assists.rows.length,0);assert.deepEqual(assists.partialRows.map(x=>[x.player.id,x.value]),[['montes',2],['zuqui',1],['valencia',1],['giani',1]]);
+ assert.equal(assists.provisional,true);assert.deepEqual(assists.rows.map(x=>[x.player.id,x.value,x.rank,x.partial]),[['montes',2,1,true],['zuqui',1,2,true],['valencia',1,2,true],['giani',1,2,true]]);
  assert.equal(r.find(x=>x.key==='minutes').calculated,true);
  assert.equal(r.find(x=>x.key==='goals90').rows[0].player.id,'zampedri');
  assert.equal(r.find(x=>x.key==='goals90').rows[0].value,0.6);

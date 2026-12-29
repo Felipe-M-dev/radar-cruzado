@@ -1,3 +1,4 @@
+import {referenceTotal} from './historical-crosscheck.mjs';
 import {augmentContinentalAssists} from './continental-evidence.mjs';
 import {continentalEvidenceData} from './continental-evidence-data.mjs';
 import {calendarData} from './calendar-data.mjs';
@@ -52,7 +53,7 @@ export function validPlayerMatch(record,fixture,data,calendar,now=Date.now()){
  const teamGoals=fixture.home==='uc'?fixture.result.homeGoals:fixture.result.awayGoals;
  return goals<=teamGoals;
 }
-export function buildPlayerScope({year=calendarData.season,competition='all',data=combinedPlayerStatsData,calendar=calendarData,now=Date.now()}={}){
+export function buildPlayerScope({year=calendarData.season,competition='all',data=combinedPlayerStatsData,calendar=calendarData,now=Date.now(),reference=false}={}){
  const cal=seasonCalendar(year,data,calendar),season=data.seasons?.[String(year)];
  if(!cal||!season||!(competition==='all'||competitionsForSeason(year,data,calendar).some(([id])=>id===competition)))return {year,competition,fixtures:[],records:new Map(),expected:0,preseason:false,available:false};
  const fixtures=resultsFor(cal,competition,now),byId=new Map(fixtures.map(m=>[m.id,m])),records=new Map();
@@ -70,7 +71,7 @@ export function buildPlayerScope({year=calendarData.season,competition='all',dat
  const missing=unverifiedResultCount(cal,competition,now);
  const expected=fixtures.length+missing;
  const preseason=expected===0&&chileDay(now).slice(0,4)<String(year);
- return {year,competition,fixtures,records,expected,missing,preseason,available:true,checkedOn:[data.checkedOn,...[...records.values()].map(r=>r.checkedOn)].sort().at(-1),calendar:cal,totals:season.officialTotals||[],rosterIds:historicalRosterFor(year)?new Set(historicalRosterFor(year).players.map(p=>p.id)):null,now};
+ return {year,competition,fixtures,records,expected,missing,preseason,available:true,checkedOn:[data.checkedOn,...[...records.values()].map(r=>r.checkedOn)].sort().at(-1),calendar:cal,reference:reference&&data===combinedPlayerStatsData,totals:season.officialTotals||[],rosterIds:historicalRosterFor(year)?new Set(historicalRosterFor(year).players.map(p=>p.id)):null,now};
 }
 function matchValue(record,id,key){
  if(!record)return null;
@@ -98,7 +99,7 @@ export function playerMatchMetrics(player,scope,fixtureId){
 function metric(scope,id,key){
  if(scope.rosterIds&&!scope.rosterIds.has(id)||!scope.available)return {key,value:null,known:0,expected:scope.expected,status:'unknown'};
  if(scope.preseason)return {key,value:0,known:0,expected:scope.expected,status:'preseason'};
- let sum=0,known=0;const officialTotals=[];
+ let sum=0,known=0;const officialTotals=[],referenceTotals=[];
  const competitionsInScope=new Set(scope.fixtures.map(f=>f.competitionId));
  for(const comp of competitionsInScope){
   const fixtures=scope.fixtures.filter(f=>f.competitionId===comp);
@@ -111,11 +112,15 @@ function metric(scope,id,key){
   const totals=(scope.totals||[]).filter(t=>t.playerId===id&&t.competitionId===comp&&t.metric===key);
   const t=totals.length===1?totals[0]:null;
   const goalLimit=fixtures.reduce((n,f)=>n+f.gf,0);
-  const authoritative=t&&validCount(t.value)&&t.value>=subtotal&&officialSportSource(t.source)&&validDay(t.checkedOn)&&t.checkedOn<=scope.checkedOn&&t.checkedOn<=chileDay(scope.now)&&t.checkedOn>=fixtures.map(playedDay).sort().at(-1)&&scope.calendar?.coverage?.[comp]==='complete'&&!unverifiedResultCount(scope.calendar,comp,scope.now)&&(!(key==='matches'||key==='starts')||t.value<=fixtures.length)&&(key!=='goals'||t.value<=goalLimit);
+  const authoritative=t&&validCount(t.value)&&t.value>=subtotal&&officialSportSource(t.source)&&(!t.sources||Array.isArray(t.sources)&&t.sources.includes(t.source)&&t.sources.every(officialSportSource))&&validDay(t.checkedOn)&&t.checkedOn<=scope.checkedOn&&t.checkedOn<=chileDay(scope.now)&&t.checkedOn>=fixtures.map(playedDay).sort().at(-1)&&scope.calendar?.coverage?.[comp]==='complete'&&!unverifiedResultCount(scope.calendar,comp,scope.now)&&(!(key==='matches'||key==='starts')||t.value<=fixtures.length)&&(key!=='goals'||t.value<=goalLimit);
   if(authoritative){sum+=t.value;known+=fixtures.length;officialTotals.push(t)}
-  else{sum+=subtotal;known+=matched}
+  else{
+   const supplemental=referenceTotal(scope,id,key,comp,subtotal,matched,fixtures);
+   if(supplemental){sum+=supplemental.value;known+=fixtures.length;referenceTotals.push(supplemental)}
+   else{sum+=subtotal;known+=matched}
+  }
  }
- return {key,value:known?sum:null,known,expected:scope.expected,status:!known?'unknown':known===scope.expected?'complete':'partial',officialTotals};
+ return {key,value:known?sum:null,known,expected:scope.expected,status:!known?'unknown':known===scope.expected?'complete':'partial',officialTotals,referenceTotals};
 }
 function per90(metric,minutes){
  if(metric.status!=='complete'||minutes.status!=='complete'||!minutes.value)return null;
@@ -132,10 +137,14 @@ export function playerStatsFor(player,scope){
   const involved=!!row||record.appearanceCoverage==='complete';
   return involved?[{fixture:f,sources:row?.sources||record.sources,checkedOn:record.checkedOn}]:[];
  });
- return {metrics,totalSources:Object.values(metrics).flatMap(m=>m.officialTotals||[]),rates:{goals90:per90(metrics.goals,metrics.minutes),assists90:per90(metrics.assists,metrics.minutes)},sources,expected:scope.expected,preseason:scope.preseason};
+ return {metrics,referenceSources:Object.values(metrics).flatMap(m=>m.referenceTotals||[]),totalSources:Object.values(metrics).flatMap(m=>m.officialTotals||[]),rates:{goals90:per90(metrics.goals,metrics.minutes),assists90:per90(metrics.assists,metrics.minutes)},sources,expected:scope.expected,preseason:scope.preseason};
 }
 export function metricText(item){
- return item?.value===null||item?.value===undefined?'—':String(item.value)+(item.status==='partial'?'*':'');
+ return item?.value===null||item?.value===undefined?'—':String(item.value)+(item.status==='partial'?'*':'')+(item.referenceTotals?.length?'†':'');
+}
+export function rateMetricText(stats,key){
+ const value=stats.rates[key],m=key==='goals90'?'goals':'assists';
+ return rateText(value)+(value!==null&&value!==undefined&&(stats.metrics[m]?.referenceTotals?.length||stats.metrics.minutes?.referenceTotals?.length)?'†':'');
 }
 export function rateText(value){return value===null||value===undefined?'—':value.toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2})}
 export function samePosition(players,role){

@@ -8,15 +8,15 @@ import {calendarData} from '../public/calendar-data.mjs';
 import {playerStatsData} from '../public/player-stats-data.mjs';
 import {resultsFor,resultSummary,standingsFor,validResult,officialSportSource,playedDay} from '../public/competition.mjs';
 import {buildPlayerScope,playerStatsFor,validPlayerMatch,combinedPlayerStatsData,competitionsForSeason,seasonsFor,seasonCalendar,metricText} from '../public/player-stats.mjs';
-const now=Date.parse('2026-12-27T23:00:00-03:00'),calendar=historyData.calendar;
+const now=Date.parse('2026-12-29T23:00:00-03:00'),calendar=historyData.calendar;
 const player={id:'zampedri',roles:['DC']};
 const scope=(competition,data=combinedPlayerStatsData)=>buildPlayerScope({year:2026,competition,data,now});
 test('2026 archive is pure JSON, independent of the live calendar, and has stable official fixtures',()=>{
  const raw=readFileSync(new URL('../public/history-data.mjs',import.meta.url),'utf8').trim();
  assert.ok(raw.startsWith('export const historyData = ')&&raw.endsWith(';'));
  assert.deepEqual(JSON.parse(raw.slice('export const historyData = '.length,-1)),historyData);
- assert.equal(calendar.season,2026);assert.equal(calendar.fixtures.length,54);
- assert.equal(new Set(calendar.fixtures.map(f=>f.id)).size,54);
+ assert.equal(calendar.season,2026);assert.equal(calendar.fixtures.length,55);
+ assert.equal(new Set(calendar.fixtures.map(f=>f.id)).size,55);
  for(const m of calendar.fixtures){assert.ok(m.id.startsWith('2026-'));assert.ok(validResult(m,calendar,now),m.id);assert.ok(officialSportSource(m.source))}
  assert.deepEqual(seasonsFor(),['2027','2026']);assert.equal(seasonCalendar(2027),calendarData);
  assert.ok(!Object.hasOwn(playerStatsData.seasons,'2026'));
@@ -25,12 +25,12 @@ test('2026 archive is pure JSON, independent of the live calendar, and has stabl
  assert.equal(buildPlayerScope({year:2026,competition:'sudamericana',now}).available,false);
 });
 test('all historical competition results reconcile with the published league and group tables',()=>{
- const expected={'liga-primera':[30,17,4,9,61,41],'copa-liga':[6,3,2,1,13,7],'copa-chile':[8,5,2,1,15,10],libertadores:[8,4,2,2,9,8],supercopa:[2,1,1,0,4,2]};
+ const expected={'liga-primera':[30,17,4,9,61,41],'copa-liga':[6,3,2,1,13,7],'copa-chile':[8,5,2,1,15,10],libertadores:[8,4,2,2,9,8],supercopa:[2,1,1,0,4,2],'chile-4':[1,0,0,1,1,3]};
  for(const [id,values] of Object.entries(expected)){
   const matches=resultsFor(calendar,id,now),r=resultSummary(matches);
   assert.deepEqual([r.played,r.wins,r.draws,r.losses,r.goalsFor,r.goalsAgainst],values,id);
   const standings=standingsFor(calendar,id,now);
-  if(id==='supercopa'){assert.equal(standings.status,'not_applicable');continue}
+  if(['supercopa','chile-4'].includes(id)){assert.equal(standings.status,'not_applicable');continue}
   assert.equal(standings.status,'published');
   const group=id==='liga-primera'?matches:matches.filter(m=>m.phase.startsWith('Fase de grupos'));
   const summary=resultSummary(group),uc=standings.tables[0].rows.find(r=>r.team==='uc');
@@ -42,7 +42,7 @@ test('all historical competition results reconcile with the published league and
  }
  assert.equal(standingsFor(calendar,'liga-primera',now).tables[0].rows.find(r=>r.team==='uc').rank,3);
  const all=resultsFor(calendar,'all',now);
- assert.equal(playedDay(all[0]),'2026-12-06');
+ assert.equal(playedDay(all[0]),'2026-12-14');
  assert.ok(resultsFor(calendar,'libertadores',now).every(f=>f.kickoff===null&&['boca-juniors','cruzeiro','barcelona-sc','estudiantes'].includes(f.home==='uc'?f.away:f.home)));
  assert.deepEqual(all.filter(m=>m.result.homePenalties!==null).map(m=>[m.result.homePenalties,m.result.awayPenalties]),[[2,4],[8,7]]);
 });
@@ -52,7 +52,7 @@ test('historical individual records use explicit measurements and player-specifi
  assert.ok(historyData.matches.length>30);
  for(const r of historyData.matches){
   assert.ok(validPlayerMatch(r,fixtures.get(r.fixtureId),combinedPlayerStatsData,calendar,now),r.fixtureId);
-  assert.equal(r.appearanceCoverage,r.fixtureId.includes('libertadores')?'complete':'partial');
+  assert.equal(r.appearanceCoverage,r.fixtureId.includes('libertadores')||['2026-copa-chile-ida','2026-chile-4'].includes(r.fixtureId)?'complete':'partial');
   if(r.appearanceCoverage==='complete'){assert.equal(r.players.reduce((n,p)=>n+(p.starts||0),0),11);assert.equal(r.disciplineComplete,true);}
   for(const p of r.players){assert.ok(ids.has(p.playerId));assert.ok(p.sources.every(officialSportSource));assert.ok(p.sources.every(s=>r.sources.includes(s)))}
  }
@@ -89,8 +89,8 @@ test('independent historical roster contains documented departures, separate fro
  assert.ok(seasonPlayers(2026,[],'DEF').some(p=>p.id==='medel'));
  assert.ok(!seasonPlayers(2027,live).some(p=>p.id==='medel'));
  assert.ok(!seasonPlayers(2026,live).some(p=>p.id==='reyes'));
- assert.equal(historyData.matches.filter(r=>r.appearanceCoverage==='complete').length,8);
- assert.equal(historyData.matches.length,50);
+ assert.equal(historyData.matches.filter(r=>r.appearanceCoverage==='complete').length,10);
+ assert.equal(historyData.matches.length,53);
  const zuqui=playerStatsFor({id:'zuqui',roles:['MED']},scope('libertadores'));
  assert.equal(metricText(zuqui.metrics.matches),'8');assert.equal(metricText(zuqui.metrics.starts),'7');
  const mena=playerStatsFor({id:'mena',roles:['DEF']},scope('liga-primera'));

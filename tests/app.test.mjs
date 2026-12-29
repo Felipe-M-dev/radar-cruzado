@@ -187,11 +187,11 @@ test('frontend renders seed and responds to formation, market, news and details 
     if(standingsFor(calendarData,'liga-primera').status==='pending')assert.match(ids['competition-standings'].textContent,/Clasificación pendiente de publicación/);
     assert.equal(ids['cup-progress-panel'].hidden,true);
     ids['competition-season'].value='2026';ids['competition-season'].listeners.change();
-    assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,'54');
+    assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,'55');
     assert.equal(byClass(ids['venue-performance'],'venue-card').length,2);
     assert.deepEqual(byClass(ids['venue-performance'],'venue-card-top').map(n=>n.children[0].textContent),['Local','Visitante']);
     assert.match(ids['venue-performance'].textContent,/sedes neutrales/);
-    assert.match(ids['venue-performance'].textContent,/26 PJ/);
+    assert.match(ids['venue-performance'].textContent,/27 PJ/);
     ids['results-competition'].value='liga-primera';ids['results-competition'].listeners.change();
     assert.match(ids['venue-performance'].textContent,/60%/);
     assert.ok(ids['results-competition'].children.some(n=>n.value==='libertadores'));
@@ -229,7 +229,7 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids['detail-body'].textContent,/Comparar temporadas/);
     assert.match(ids['detail-body'].textContent,/2027 · Sin registro en plantel/);
     assert.doesNotMatch(ids['detail-body'].textContent,/Mercado de fichajes/);
-    assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/default.svg');
+    assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/medel.webp');
     ids['close-dialog'].onclick();
     byClass(ids['player-stats-comparison'],'stats-player').find(x=>x.textContent==='Fernando Zampedri').onclick();
     assert.equal(byClass(ids['detail-body'],'profile-portrait')[0].src,'players/zampedri.webp');
@@ -379,13 +379,54 @@ test('individual statistics UI shows verified metrics, partial totals, filters a
     renderComparison(comparison,[player],buildPlayerScope({calendar,data,now,competition:'liga-primera'}),'DC',p=>{selected=p});
     assert.match(comparison.textContent,/2,00/);byClass(comparison,'stats-player')[0].onclick();assert.equal(selected,player);
     assert.equal(byClass(comparison,'ranking-card').length,6);
-    assert.match(comparison.textContent,/450 minutos verificados/);
+    assert.match(comparison.textContent,/450 minutos documentados/);
     assert.ok(byClass(comparison,'ranking-avatar').some(img=>img.src==='players/zampedri.webp'));
     assert.ok(byClass(comparison,'podium-1').length>0);
     selected=null;byClass(comparison,'ranking-player')[0].onclick();assert.equal(selected,player);
   }finally{globalThis.document=previous}
 });
 
+
+test('rankings hide reference markers while the detailed table and footer preserve provenance',async()=>{
+  const {renderComparison}=await import('../public/player-stats-ui.mjs');
+  const {buildPlayerScope}=await import('../public/player-stats.mjs');
+  const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+  try{
+    const scope=buildPlayerScope({year:2026,competition:'liga-primera',reference:true,now:Date.parse('2026-12-29T22:00:00Z')});
+    const root=new Element();
+    renderComparison(root,[],scope,'all',()=>{});
+    const rankings=byClass(root,'player-rankings')[0],values=byClass(rankings,'ranking-value');
+    assert.ok(values.some(v=>v.textContent==='2405'));
+    assert.ok(values.every(v=>!v.textContent.includes('†')));
+    assert.ok(values.some(v=>v.title?.includes('referencia no oficial')));
+    assert.match(byClass(root,'player-stats-table')[0].textContent,/2405†/);
+    assert.match(byClass(root,'stats-legend')[0].textContent,/† Fuente estadística de referencia/);
+    assert.match(root.children.at(-1).textContent,/Datos estadísticos de referencia · metodología y fuentes/);
+  }finally{globalThis.document=previous}
+});
+
+test('historical cumulative cards display partial leaders without reference symbols, and reveal more rows',async()=>{
+ const {renderComparison}=await import('../public/player-stats-ui.mjs');
+ const {buildPlayerScope}=await import('../public/player-stats.mjs');
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const scope=buildPlayerScope({year:2026,competition:'all',reference:true,now:Date.parse('2026-12-29T22:00:00Z')});
+  const root=new Element();let selected;
+  renderComparison(root,[],scope,'all',p=>{selected=p});
+  const cards=byClass(root,'ranking-card'),assists=cards[1],minutes=cards[2],starts=cards[3];
+  assert.match(byClass(assists,'ranking-row')[0].textContent,/Justo Giani≥ 13/);
+  assert.match(assists.textContent,/Matías Palavecino≥ 12/);
+  assert.match(byClass(assists,'ranking-provisional')[0].textContent,/Clasificación provisional/);
+  assert.match(byClass(minutes,'ranking-row')[0].textContent,/Fernando Zampedri≥ 2450/);
+  assert.match(byClass(starts,'ranking-row')[0].textContent,/Jhojan Valencia≥ 35/);
+  const more=byClass(assists,'ranking-partial')[0];
+  assert.match(more.textContent,/Ver 12 más/);
+  assert.ok(byClass(more,'ranking-player').some(x=>x.textContent==='Eugenio Mena'));
+  byClass(more,'ranking-player').find(x=>x.textContent==='Eugenio Mena').onclick();assert.equal(selected.id,'mena');
+  assert.ok(byClass(root,'ranking-value').every(v=>!v.textContent.includes('†')));
+  assert.ok(cards.slice(4).every(c=>byClass(c,'ranking-row').length===0));
+ }finally{globalThis.document=previous}
+});
 
 test('timeline reveals its selected point horizontally and clamps both ends without vertical scrolling',async()=>{
  const {revealTimelinePoint,createPlayerTimeline}=await import('../public/performance-ui.mjs');

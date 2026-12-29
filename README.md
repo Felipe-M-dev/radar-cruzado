@@ -511,3 +511,37 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
   alcance estadístico solo después de la fecha real de revisión.
 - Las tablas de comparación y la evolución conservan las definiciones de minutos
   oficiales. La cobertura de Primera y las copas nacionales continúa incompleta.
+
+### V8.9 — Perfiles y distribución posicional
+
+- Cuatro fotografías históricas adicionales (Gary Medel, Fernando Zuqui,
+  Eugenio Mena y Agustín Farías), con autor, fecha de la imagen, fuente,
+  licencia y modificaciones en los créditos. No son retratos de la temporada
+  actual. Sin una fotografía reutilizable se conserva la silueta.
+- El mapa de posiciones iniciales usa los diagramas de las ocho alineaciones
+  oficiales CONMEBOL Libertadores 2026 (88 titulares documentados). Se
+  normaliza el sentido de ataque en local/visita y se agrupan las coordenadas
+  en cinco líneas y tres zonas laterales. Cada marcador cuenta titularidades
+  en la zona, no minutos, contactos, desplazamientos ni coordenadas de tracking.
+- El filtro «Todas las competiciones» conserva la etiqueta y cobertura
+  exclusivamente continental de esta muestra. No se infieren posiciones de
+  suplentes ni se muestran datos para otros torneos. Se verifican la fuente,
+  identidad y conjunto de once titulares por partido. No altera el modelo
+  táctico ni los totales estadísticos.
+
+### V8.9.1 — Cruce estadístico 2026
+
+- Archivo de 55 partidos: la definición Chile 4 (UC 1–3 Everton, 14/12/2026) se presenta por separado de las 30 fechas de Liga de Primera.
+- Se agregan actas oficiales de la definición y de la ida ante Unión La Calera por Copa Chile; se reconcilian los 15 goles de Copa Chile y los cuatro de Supercopa con las crónicas oficiales y resultados sin goles.
+- Las cifras de referencia (†) están separadas de la evidencia oficial: FotMob para Liga de Primera; Excel aportado contrastado con el archivo de temporada para Copa de la Liga y asistencias de Libertadores, más apariciones/asistencias de las copas nacionales cerradas antes del corte de Soccerway. Se conserva el criterio de una fuente y no se sustituye un total oficial ni se reduce un subtotal verificado.
+- La cobertura completa de una métrica en una competición no equivale a una nómina histórica completa. Los valores de referencia no se distribuyen por encuentro ni alimentan las recomendaciones tácticas o el modelo. El Excel de Copa Chile, Supercopa y resumen general presenta discrepancias; no se importa sin comprobación. Los datos aún no acreditados siguen como parciales o sin dato.
+
+### V8.9.2 — Limpieza visual de rankings
+
+- El indicador de fuente de referencia (†) se conserva en la tabla detallada, con la metodología y fuentes al pie. Los rankings muestran las cifras sin ese símbolo; la procedencia sigue disponible al consultar el valor. No cambia ningún dato ni cálculo.
+
+### V8.9.3 — Rankings de acumulados disponibles
+
+- Goles, asistencias, minutos y titularidades ordenan todos los acumulados positivos documentados (completos o parciales) sin confundir ausencia de dato con cero. Los parciales conservan ≥; las posiciones son provisionales cuando existe cobertura incompleta en la población filtrada.
+- Los empates se mantienen, y un detalle desplegable muestra el resto de los acumulados positivos sin duplicados. Los indicadores de referencia (†) permanecen en la tabla y metodología al pie, no en las tarjetas.
+- Las tasas por 90 minutos conservan el requisito de numerador y denominador completos y mínimo de 450 minutos. Para no mezclar convenciones, los minutos reglamentarios aproximados siguen limitados a la vista de Libertadores 2026. No se alteran datos, fuentes ni el motor de análisis táctico.

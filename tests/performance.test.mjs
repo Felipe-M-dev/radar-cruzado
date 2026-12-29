@@ -15,9 +15,9 @@ const rossel={id:'rossel',name:'Juan Francisco Rossel',roles:['DEL'],status:'vig
 const reyes={id:'reyes',name:'Vicente Reyes',roles:['POR'],status:'acuerdo'};
 test('historical venue splits reconcile with official results and distinguish nominal home/away',()=>{
  const all=venuePerformance(historyData.calendar,'all',now);
- assert.deepEqual([all.local.played,all.local.wins,all.local.draws,all.local.losses,all.local.goalsFor,all.local.goalsAgainst],[26,15,6,5,55,30]);
+ assert.deepEqual([all.local.played,all.local.wins,all.local.draws,all.local.losses,all.local.goalsFor,all.local.goalsAgainst],[27,15,6,6,56,33]);
  assert.deepEqual([all.away.played,all.away.wins,all.away.draws,all.away.losses,all.away.goalsFor,all.away.goalsAgainst],[28,15,5,8,47,38]);
- assert.equal(all.total,54);assert.equal(all.coverageComplete,true);
+ assert.equal(all.total,55);assert.equal(all.coverageComplete,true);
  const league=venuePerformance(historyData.calendar,'liga-primera',now);
  assert.equal(league.local.winRate,60);assert.equal(league.away.winRate,53.3);
  assert.equal(league.local.goalsForRate,2.4);assert.equal(league.away.goalsAgainstRate,1.53);

@@ -1,3 +1,4 @@
+import {photoLicenseUrl} from './players-data.mjs';
 import {competitionLabel} from './competition-extras.mjs';
 import {broadcastLabel} from './broadcast.mjs';
 import {teamIdentity,matchIdentity} from './team-identity.mjs';
@@ -145,7 +146,7 @@ function renderCompetition(){
   $('cup-progress-panel').hidden=cup.hidden;
 }
 function renderPlayerComparison(){
-  const scope=buildPlayerScope({year:$('stats-season').value,competition:$('stats-competition').value||'all'});
+  const scope=buildPlayerScope({year:$('stats-season').value,competition:$('stats-competition').value||'all',reference:true});
   const role=$('stats-position').value||'all';
   const onPlayer=p=>historicalRosterFor(scope.year)?detailHistorical(p,scope):detail(p,{initialYear:scope.year,initialCompetition:scope.competition});
   renderComparison($('player-stats-comparison'),state.players,scope,role,onPlayer,{order:$('stats-order').value||'name'});
@@ -495,7 +496,7 @@ function renderProfile(n,p,statsOptions={}){
   if(!official(p))n.append(el('p','muted','La ficha de seguimiento no acredita inscripción en el equipo.'));
 }
 function renderPortrait(n,p,title,meta){
-  const header=el('div','profile-header'), portrait=el('img','profile-portrait'), identity=el('div','profile-identity'); const bio=profileFor(p); portrait.alt=bio.photo?'Fotografía de '+p.name:'Silueta de jugador sin fotografía'; portrait.decoding='async';portrait.src=bio.photo||'players/default.svg'; portrait.onerror=()=>{portrait.onerror=null;portrait.src='players/default.svg';portrait.alt='Silueta de jugador sin fotografía'}; const photoBox=el('div','profile-photo-box');photoBox.append(portrait);identity.append(title,meta);header.append(photoBox,identity);n.append(header);if(bio.photo&&bio.photoSource){const credits=el('details','photo-credits'), toggle=el('summary','photo-credit-toggle','ⓘ'), content=el('div','photo-credit-content');toggle.setAttribute('aria-label','Créditos de fotografía');toggle.title='Créditos de fotografía';content.append(el('strong','','Créditos de fotografía'),link(bio.photoSource,'Fotografía: '+(bio.photoAuthor||'Fuente original')+' ↗'));if(bio.photoLicense==='CC BY-SA 4.0')content.append(link('https://creativecommons.org/licenses/by-sa/4.0/','Licencia CC BY-SA 4.0 ↗'));if(bio.photoLicense==='CC BY 4.0')content.append(link('https://creativecommons.org/licenses/by/4.0/','Licencia CC BY 4.0 ↗'));if(bio.photoChanges)content.append(el('span','',bio.photoChanges));credits.append(toggle,content);photoBox.append(credits);const fallback=portrait.onerror;portrait.onerror=()=>{fallback();credits.hidden=true};}
+  const header=el('div','profile-header'), portrait=el('img','profile-portrait'), identity=el('div','profile-identity'); const bio=profileFor(p); portrait.alt=bio.photo?'Fotografía de '+p.name:'Silueta de jugador sin fotografía'; portrait.decoding='async';portrait.src=bio.photo||'players/default.svg'; portrait.onerror=()=>{portrait.onerror=null;portrait.src='players/default.svg';portrait.alt='Silueta de jugador sin fotografía'}; const photoBox=el('div','profile-photo-box');photoBox.append(portrait);identity.append(title,meta);header.append(photoBox,identity);n.append(header);if(bio.photo&&bio.photoSource){const credits=el('details','photo-credits'), toggle=el('summary','photo-credit-toggle','ⓘ'), content=el('div','photo-credit-content');toggle.setAttribute('aria-label','Créditos de fotografía');toggle.title='Créditos de fotografía';content.append(el('strong','','Créditos de fotografía'),link(bio.photoSource,'Fotografía: '+(bio.photoAuthor||'Fuente original')+' ↗'));const licenseUrl=photoLicenseUrl(bio.photoLicense);if(licenseUrl)content.append(link(licenseUrl,'Licencia '+bio.photoLicense+' ↗'));if(bio.photoChanges)content.append(el('span','',bio.photoChanges));credits.append(toggle,content);photoBox.append(credits);const fallback=portrait.onerror;portrait.onerror=()=>{fallback();credits.hidden=true};}
 }
 function detailHistorical(p,scope){
   const n=$('detail-body');clear(n);

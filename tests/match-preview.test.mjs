@@ -75,7 +75,7 @@ test('recent form is limited to verified UC results before the match; individual
  const partial={id:'giani',name:'Justo Giani',roles:['EI'],status:'vigente'};
  const starters=[{role:'DC',player:p},{role:'EI',player:partial}];
  const preview=buildMatchPreview(calendars,match,{now,starters});
- assert.equal(preview.recent.length,5);assert.deepEqual(preview.recent.map(m=>m.outcome),['V','V','D','V','V']);
+ assert.equal(preview.recent.length,5);assert.deepEqual(preview.recent.map(m=>m.outcome),['D','V','V','D','V']);
  assert.deepEqual(preview.highlights.map(h=>[h.player.id,h.key,h.value]),[['zampedri','goals',30]]);
  assert.ok(preview.highlights[0].sources[0].startsWith('https://www.campeonatochileno.cl/'));
  const scope=buildPlayerScope({year:2026,competition:'liga-primera',now});

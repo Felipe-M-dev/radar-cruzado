@@ -119,7 +119,7 @@ export function renderPeerComparison(root,players,scope,role,onPlayer,selection=
    else{const bar=el('div','peer-bar'+(item.status==='partial'?' partial':''));bar.style.width=100*item.value/max+'%';track.append(bar)}
    track.setAttribute('aria-hidden','true');
    const note=item?.status==='complete'?'Total completo en partidos conocidos':item?.status==='partial'?'Total parcial · '+item.known+'/'+item.expected+' partidos conocidos con dato':'Sin dato verificado';
-   line.append(top,track,el('small','muted',note));chart.append(line);
+   line.append(top,track,el('small','muted',note+(item?.referenceTotals?.length?' · † Fuente de referencia no oficial':'')));chart.append(line);
   }
   body.append(chart,el('p','muted stats-legend',comparison.bothComplete?'Misma temporada, competición y grupo posicional. La comparación de volumen no equivale a una evaluación de calidad.':'* Barra rayada: total parcial. Los valores incompletos no son comparables directamente; no indican superioridad.'));
  }

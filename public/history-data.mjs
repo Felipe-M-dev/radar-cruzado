@@ -1,13 +1,14 @@
 export const historyData = {
   "calendar": {
     "season": 2026,
-    "checkedOn": "2026-12-27",
+    "checkedOn": "2026-12-29",
     "coverage": {
       "liga-primera": "complete",
       "copa-liga": "complete",
       "copa-chile": "complete",
       "libertadores": "complete",
-      "supercopa": "complete"
+      "supercopa": "complete",
+      "chile-4": "complete"
     },
     "teams": {
       "uc": {
@@ -1277,6 +1278,27 @@ export const historyData = {
           "confirmedOn": "2026-12-27",
           "source": "https://gol.conmebol.com/libertadores/es/partidos/lib-2026-0034-univ-catolica-estudiantes"
         }
+      },
+      {
+        "id": "2026-chile-4",
+        "home": "uc",
+        "away": "everton",
+        "competitionId": "chile-4",
+        "competition": "Definición Chile 4",
+        "phase": "Definición del cupo Chile 4",
+        "status": "played",
+        "kickoff": "2026-12-14T23:00:00Z",
+        "date": null,
+        "venue": "Claro Arena",
+        "source": "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-everton-2026-12-14/",
+        "result": {
+          "homeGoals": 1,
+          "awayGoals": 3,
+          "homePenalties": null,
+          "awayPenalties": null,
+          "confirmedOn": "2026-12-14",
+          "source": "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-everton-2026-12-14/"
+        }
       }
     ],
     "standings": {
@@ -1676,6 +1698,12 @@ export const historyData = {
         "status": "not_applicable",
         "phase": "Semifinal y final",
         "source": "https://www.campeonatochileno.cl/noticias/todo-listo-para-la-supercopa-2026/",
+        "tables": []
+      },
+      "chile-4": {
+        "status": "not_applicable",
+        "phase": "Partido único de definición",
+        "source": "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-everton-2026-12-14/",
         "tables": []
       }
     }
@@ -9971,7 +9999,7 @@ export const historyData = {
     },
     {
       "fixtureId": "2026-copa-chile-f04",
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "sources": [
         "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
       ],
@@ -10025,12 +10053,28 @@ export const historyData = {
           "sources": [
             "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
           ]
+        },
+        {
+          "playerId": "cerezo",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
         }
       ]
     },
     {
       "fixtureId": "2026-copa-chile-f05",
-      "checkedOn": "2026-12-27",
+      "checkedOn": "2026-12-29",
       "sources": [
         "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
       ],
@@ -10039,6 +10083,22 @@ export const historyData = {
       "players": [
         {
           "playerId": "valencia",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
           "matches": 1,
           "starts": null,
           "minutes": null,
@@ -14855,6 +14915,583 @@ export const historyData = {
           ]
         }
       ]
+    },
+    {
+      "fixtureId": "2026-chile-4",
+      "checkedOn": "2026-12-22",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+      ],
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
+      "players": [
+        {
+          "playerId": "melo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 0,
+          "saves": null,
+          "goalsConceded": 3,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "martinez",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "asta-buruaga",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "diaz-ji",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/12/Informe-Arbitro-Definicion-Cupo-UNIVERSIDAD-CATOLICA-EVERTON.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-copa-chile-ida",
+      "checkedOn": "2026-09-24",
+      "sources": [
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+      ],
+      "appearanceCoverage": "complete",
+      "disciplineComplete": true,
+      "players": [
+        {
+          "playerId": "bernedo",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": 0,
+          "saves": null,
+          "goalsConceded": 1,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "farias",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "arancibia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zuqui",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 1,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "cuevas",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "valencia",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "garcia-basso",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gomez-m",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "corral",
+          "matches": 1,
+          "starts": 1,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "leon",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "canales",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        },
+        {
+          "playerId": "gonzalez-d",
+          "matches": 1,
+          "starts": 0,
+          "minutes": null,
+          "goals": 0,
+          "assists": null,
+          "yellow": 0,
+          "red": 0,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "fixtureId": "2026-supercopa-semi",
+      "checkedOn": "2026-12-29",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/"
+      ],
+      "appearanceCoverage": "partial",
+      "disciplineComplete": false,
+      "players": [
+        {
+          "playerId": "zampedri",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 2,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/"
+          ]
+        },
+        {
+          "playerId": "montes",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/"
+          ]
+        },
+        {
+          "playerId": "giani",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": 1,
+          "assists": null,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/"
+          ]
+        },
+        {
+          "playerId": "palavecino",
+          "matches": 1,
+          "starts": null,
+          "minutes": null,
+          "goals": null,
+          "assists": 1,
+          "yellow": null,
+          "red": null,
+          "cleanSheets": null,
+          "saves": null,
+          "goalsConceded": null,
+          "sources": [
+            "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/"
+          ]
+        }
+      ]
     }
   ],
   "officialTotals": [
@@ -14881,6 +15518,1176 @@ export const historyData = {
       "value": 4,
       "source": "https://gol.conmebol.com/libertadores/es/estadisticas",
       "checkedOn": "2026-12-27"
+    },
+    {
+      "playerId": "bernedo",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "valdes",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "contreras-m",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "melo",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "meza-m",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "gonzalez-d",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "mena",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "perez-i",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "arancibia",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "cuevas",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "medel",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "ampuero",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "diaz-ji",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "cerezo",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "daza",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "lhuillier",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "pino",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "salas-j",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "vega-r",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "farias",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "zuqui",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "palavecino",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "canales",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "martinez",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "valencia",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "gomez-m",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 2,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "gonzalez-b",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "carcamo",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "leon",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "olivares-v",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "barraza-l",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "giani",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 2,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "zampedri",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 3,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "montes",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "rossel",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "corral",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 2,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "valencia-d",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "meneses-j",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "giron",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "perez-a",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "moreno-m",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "asta-buruaga",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "garcia-basso",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "sekgotta",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "contreras-mathias",
+      "competitionId": "copa-chile",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+      "sources": [
+        "https://cruzados.cl/news/detail/regresa-la-accion-de-la-copa-chile-para-la-franja/",
+        "https://www.campeonatochileno.cl/wp-content/uploads/2026/09/Informe-Arbitro-COPA-CHILE-UNION-LA-CALERA-UNIVERSIDAD-CATOLICA.pdf",
+        "https://www.campeonatochileno.cl/ligas/copa-chile-coca-cola-zero-azucar/",
+        "https://www.campeonatochileno.cl/match/universidad-cat%C3%B3lica-uni%C3%B3n-la-calera-2026-09-26/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "bernedo",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "valdes",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "contreras-m",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "melo",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "meza-m",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "gonzalez-d",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "mena",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "perez-i",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "arancibia",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "cuevas",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "medel",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "ampuero",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "diaz-ji",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "cerezo",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "daza",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "lhuillier",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "pino",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "salas-j",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "vega-r",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "farias",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "zuqui",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "palavecino",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "canales",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "martinez",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "valencia",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "gomez-m",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "gonzalez-b",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "carcamo",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "leon",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "olivares-v",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "barraza-l",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "giani",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "zampedri",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 2,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "montes",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 1,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "rossel",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "corral",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "valencia-d",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "meneses-j",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "giron",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "perez-a",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "moreno-m",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "asta-buruaga",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "garcia-basso",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "sekgotta",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "playerId": "contreras-mathias",
+      "competitionId": "supercopa",
+      "metric": "goals",
+      "value": 0,
+      "source": "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+      "sources": [
+        "https://cruzados.cl/news/detail/universidad-catolica-derroto-4-2-a-huachipato-y-va-por-la-final-de-la-supercopa-2026/",
+        "https://cruzados.cl/news/detail/final-supercopa-2026-universidad-catolica-vs-coquimbo-unido/"
+      ],
+      "checkedOn": "2026-12-29"
     }
   ]
 };

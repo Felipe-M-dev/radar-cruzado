@@ -2,6 +2,7 @@ import {apiFootballArchive as archive} from './api-football-data.mjs';
 import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {competitionLabel} from './competition-extras.mjs';
 import {playerPhotos,photoLicenseUrl} from './players-data.mjs';
+import {renderMatchDetailSection} from './api-match-details-ui.mjs';
 import {reviewedLocalId} from './api-profiles.mjs';
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
 const add=(select,value,label)=>{const o=el('option','',label);o.value=String(value);select.append(o)};
@@ -62,7 +63,7 @@ function table(headers,rows,label){
     for(const v of values){const td=el('td','');if(v&&typeof v==='object')td.append(v);else td.textContent=display(v);tr.append(td)}body.append(tr);
   }t.append(head,body);wrap.append(t);return wrap;
 }
-function renderMatchList(root,competition,team){
+function renderMatchList(root,competition,team,openDetail){
   root.replaceChildren();
   const matches=referenceMatches(archive,competition,team),s=referenceSummary(matches,team);
   const metrics=el('div','result-metrics');
@@ -79,6 +80,10 @@ function renderMatchList(root,competition,team){
     row.append(head,matchIdentity({home:h.id,away:a.id,homeTeam:h.team,awayTeam:a.team},m.hg+' – '+m.ag,'club-match api-reference-score'),
       competitionLabel({competitionId:competitionIds[m.competition],competition:archive.competitions[m.competition]},[referencePhase(m.round)]));
     if(m.penalties)row.append(el('p','result-penalties','Penales: '+m.penalties.join(' – ')));
+    if(m.home===archive.team||m.away===archive.team){
+      const button=el('button','api-detail-link','Ver ficha del partido');button.type='button';
+      button.addEventListener('click',()=>openDetail(m.id));row.append(button);
+    }
     return row;
   };
   for(const m of matches.slice(0,5))list.append(render(m));root.append(list);
@@ -125,10 +130,11 @@ export function renderApiFootballArchive(root){
   for(const [id,name] of Object.entries(archive.competitions))add(competition,id,name);
   for(const t of archive.standings.slice().sort((a,b)=>teamName(a.team).localeCompare(teamName(b.team),'es')))add(team,t.team,teamName(t.team));
   competition.value='all';team.value=String(archive.team);
+  let matchBrowser;
   const update=()=>{
     const isLeague=competition.value==='265';
     team.disabled=!isLeague;if(!isLeague)team.value=String(archive.team);
-    renderMatchList(scores,competition.value,team.value);
+    renderMatchList(scores,competition.value,team.value,id=>matchBrowser?.selectFixture(id));
   };
   competition.addEventListener('change',update);team.addEventListener('change',update);
   selectors.append(competition,team);root.append(el('h3','','Resultados'),selectors,scores);update();
@@ -139,7 +145,7 @@ export function renderApiFootballArchive(root){
     })),'Tabla de referencia Primera División '+archive.season));
   root.append(standings);
   const players=el('details','api-reference-group'),sort=el('select'),playerContent=el('div');
-  players.append(el('summary','','Estadísticas individuales · Liga '+archive.season),
+  players.append(el('summary','','Totales originales del proveedor · Liga '+archive.season),
     el('p','muted',c.records+' registros recibidos · '+c.pages.length+'/'+c.expectedPages+' páginas · '+c.positiveAppearances+' con PJ positivos · '+c.zeroAppearances+' con PJ cero informado · '+c.unknownAppearances+' sin PJ informado. La nómina es parcial; no acredita inscripción ni participación de todos los nombres.'));
   if(c.blockedPages.length)players.append(el('p','muted','El plan gratuito bloqueó la página '+c.blockedPages.join(', ')+'. Las cifras son de referencia, no totales oficiales de temporada.'));
   sort.setAttribute('aria-label','Ordenar estadísticas de referencia');
@@ -153,5 +159,8 @@ export function renderApiFootballArchive(root){
   };
   sort.addEventListener('change',renderPlayers);players.append(sort,playerContent,el('p','muted','— = sin dato. Los ceros son valores explícitos del proveedor. Los registros sin PJ positivos se mantienen separados; no se calculan tasas ni se completa la lista con supuestos.'));
   renderPlayers();players.append(photoCredits());root.append(players);
+  matchBrowser=renderMatchDetailSection(root,{table,teamName,phase:referencePhase,
+    scoreCard:m=>{const h=referenceClub(m.home),a=referenceClub(m.away);return matchIdentity({home:h.id,away:a.id,homeTeam:h.team,awayTeam:a.team},m.hg+' – '+m.ag,'club-match api-reference-score')},
+    playerLabel:p=>playerLabel({...p,localCandidate:archive.players.find(x=>x.id===p.id)?.localCandidate})});
   const source=el('a','competition-source','Fuente: API-Football ↗');source.href=archive.source;source.target='_blank';source.rel='noopener noreferrer';root.append(source,el('p','muted','Escudos y logos locales de referencia visual; no necesariamente corresponden a la edición 2024. Los equipos sin escudo reutilizable mantienen sus iniciales.'));
 }

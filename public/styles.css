@@ -1131,3 +1131,24 @@ html{scroll-padding-top:96px}
 
 .api-reference-table[aria-label^="Tabla de referencia"] th,.api-reference-table[aria-label^="Tabla de referencia"] td{text-align:center;white-space:nowrap}
 .api-reference-table[aria-label^="Tabla de referencia"] th:nth-child(2),.api-reference-table[aria-label^="Tabla de referencia"] td:nth-child(2){text-align:left;white-space:normal;min-width:145px}
+
+/* V9.2 — independent 2024 fixture evidence */
+.api-detail-link{align-self:center;border:0;background:transparent;color:var(--brand);font-weight:700;font-size:12px;padding:5px 9px;cursor:pointer;border-radius:6px}
+.api-detail-link:hover,.api-detail-link:focus-visible{background:#eaf1fc;text-decoration:underline}
+.api-detail-collective{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:10px 0 16px}
+.api-detail-metric{display:flex;flex-direction:column;align-items:center;gap:4px;background:#f4f7fc;border:1px solid var(--line);border-radius:8px;padding:9px;text-align:center}
+.api-detail-metric strong{color:var(--brand);font-variant-numeric:tabular-nums;font-size:18px}
+.api-match-detail-section .api-reference-table td{white-space:nowrap}
+.api-match-detail-section .api-reference-table td:first-child{white-space:normal}
+.api-match-detail-content{scroll-margin-top:80px;margin-top:12px}
+.api-detail-match-info{padding:12px;background:#f4f7fc;border:1px solid var(--line);border-radius:10px;text-align:center}
+.api-detail-lineups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.api-detail-lineup{border:1px solid var(--line);border-radius:9px;padding:10px}
+.api-detail-lineup h4{margin:0 0 8px;color:var(--brand)}
+.api-detail-lineup-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+.api-detail-lineup-row strong{color:var(--brand);text-align:center}
+.api-detail-event{display:grid;grid-template-columns:48px minmax(100px,1fr) minmax(0,2fr);gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12px}
+.api-detail-event strong{font-variant-numeric:tabular-nums}.api-detail-event-uc{background:#f1f6ff}
+.api-match-detail-section details{scroll-margin-top:85px}
+@media(max-width:600px){.api-detail-lineups{grid-template-columns:1fr}.api-detail-event{grid-template-columns:42px 1fr}.api-detail-event span{grid-column:2}.api-detail-link{min-height:40px}.api-match-detail-section .api-reference-table{min-width:760px}}
+.api-detail-value{display:inline-flex;flex-direction:column;gap:2px}.api-detail-value small{font-size:10px;white-space:nowrap}

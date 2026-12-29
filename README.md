@@ -627,3 +627,32 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
 - Pruebas específicas: `tests/api-profiles.test.mjs`,
   `tests/test_api_profiles.py`, `tests/api-football.test.mjs` y
   `tests/app.test.mjs`.
+
+### V9.2 — Evidencia por partido de la UC 2024 (referencia)
+
+- Importación independiente de los 34 partidos del archivo V9.0: 30 Liga,
+  3 Copa Chile y 1 Sudamericana. Verifica IDs, fechas, competición, equipos,
+  marcador, penales, XI, sustituciones y goles antes de generar el módulo.
+  35 jugadores convocados, 31 utilizados, 528 participaciones, 48 goles
+  conciliados con resultados y 32 asistencias documentadas (no oficiales).
+- Estadísticas de jugadores y colectivas en 31 encuentros. Copa Chile carece
+  de estos bloques; las alineaciones, cambios y goles sí están presentes.
+  Minutos reportados sin redistribución; 482/528 participaciones con dato.
+  No se interpretan nulos como cero; las asistencias de eventos dan mínimos
+  cuando no existe valor explícito. Tasas solo con minutos completos y 450
+  como mínimo. Las tarjetas de eventos se mantienen separadas de las métricas.
+- Thomas Gillier: ID de alineación 311291 e ID de estadísticas 352295,
+  reconciliados solo con coincidencia de nombre, dorsal 13 único y puesto G
+  por partido. Se conserva el ID fuente. Un registro ID 0 sin minutos
+  positivos permanece sin vincular. No se transfieren datos al plantel actual.
+- Histórico 2024 incluye promedios con denominadores, estadísticas filtrables
+  por competición, fichas accesibles desde tarjetas UC (XI, suplentes,
+  formación informada, datos colectivos, individuales y cronología de
+  eventos). Los 18 jugadores con diferencias entre los endpoints de liga
+  se documentan en un desplegable; no se mezclan los totales originales.
+  Ejemplo: Zampedri 18 goles en endpoint de temporada vs 19 en eventos
+  reconciliados. Requiere contraste independiente con fuente oficial.
+- Reproducible sin red ni credenciales; conservar el ZIP fuente fuera de Git:
+  `python scripts/import_api_match_details.py "$HOME/Downloads/datos-cruzados-api-partidos-2024.zip"`.
+  Se publican solo campos seleccionados y hash SHA-256 de cada respuesta.
+  Sin cambios en D1, histórico oficial 2026, calendario 2027 ni modelo.

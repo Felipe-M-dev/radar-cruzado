@@ -545,3 +545,40 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
 - Goles, asistencias, minutos y titularidades ordenan todos los acumulados positivos documentados (completos o parciales) sin confundir ausencia de dato con cero. Los parciales conservan ≥; las posiciones son provisionales cuando existe cobertura incompleta en la población filtrada.
 - Los empates se mantienen, y un detalle desplegable muestra el resto de los acumulados positivos sin duplicados. Los indicadores de referencia (†) permanecen en la tabla y metodología al pie, no en las tarjetas.
 - Las tasas por 90 minutos conservan el requisito de numerador y denominador completos y mínimo de 450 minutos. Para no mezclar convenciones, los minutos reglamentarios aproximados siguen limitados a la vista de Libertadores 2026. No se alteran datos, fuentes ni el motor de análisis táctico.
+
+### V9.0 — API-Football: archivo histórico de referencia 2024
+
+- Nuevo archivo independiente en **Histórico → Temporada 2024 (Referencia ·
+  API-Football)**. Los 240 resultados de liga se reconcilian internamente con
+  las 16 filas de la clasificación (30 partidos por equipo), no constituyen
+  una verificación independiente del organizador. Se presentan además tres
+  encuentros UC de Copa Chile y uno de Sudamericana. La tabla preserva los
+  puntos/rangos publicados por el proveedor; no se infieren cupos.
+- La fuente es una extracción aportada el 29-12-2026. La API devolvió 116
+  encuentros de Copa Chile, incluidos encuentros ajenos a la UC; solo se
+  publican los tres correspondientes al club. No se copia el JSON bruto,
+  fotografías, claves ni URLs de retratos al sitio. Se registran hashes de
+  los archivos recibidos; enlace general a la fuente del proveedor.
+- 60 registros de jugadores procedentes de 3 de 4 páginas; página 4 bloqueada
+  por el plan gratuito. 18 tienen PJ positivos, 18 PJ cero explícito y 24 PJ
+  desconocidos. No se considera una nómina completa ni se supone que todos
+  pertenecieron a la UC ese año. Por ejemplo, aparecen asistencias con PJ
+  desconocidos; estos registros no compiten con los de participación positiva.
+  Se conservan los nulos y no se calculan tasas a partir de esta muestra.
+- Los nueve candidatos de vinculación local están revisados por ID y nombre
+  completo del proveedor. No se fusionan con los perfiles oficiales. Vicente
+  Bernedo aparece como 201905 en 2024 y 309608 en el listado de plantel
+  consultado el 29-12-2026; no se asigna automáticamente ninguno a la ficha
+  local. Las fotos existentes no cambian. El uso de retratos de terceros
+  requiere comprobar autorización (https://api-sports.io/terms).
+- El importador local no requiere API key ni realiza llamadas de red. Valida
+  errores HTTP-200 de la API, paginación, ámbito de competición/temporada,
+  duplicados, marcadores y reconciliación de resultados y tabla. El archivo
+  generado se usa únicamente en el módulo de referencia, no en historial
+  oficial, rankings oficiales, recomendaciones, modelo predictivo, mercado,
+  calendario ni D1. Las temporadas 2022/2023 pueden procesarse con sus propios
+  archivos de entrada y revisión, no se incorporan automáticamente.
+- Para reproducir la importación 2024 (mantener ZIP original fuera de Git):
+  `python scripts/import_api_football.py "$HOME/Downloads/datos-cruzados-api-2024.zip" --season 2024 --output public/api-football-data.mjs`
+- Pruebas: `tests/api-football.test.mjs`, `tests/test_api_football.py` e
+  integración en `tests/app.test.mjs`.

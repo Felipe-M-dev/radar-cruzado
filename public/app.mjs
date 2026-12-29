@@ -6,6 +6,7 @@ import {applyRoute,routeForHash,routes} from './navigation.mjs';
 import {countdownFor} from './home.mjs';
 import {resultsFor,playedDay,competitions} from './competition.mjs';
 import {verifiedLeagueArchive} from './league-analysis.mjs';
+import {renderApiFootballArchive} from './api-football-ui.mjs';
 import {leagueTeamOptions,renderLeagueHistory} from './league-history-ui.mjs';
 import {buildMatchPreview,buildMatchPreviewSummary} from './match-preview.mjs';
 import {renderMatchPreview,createMatchPreviewLink} from './match-preview-ui.mjs';
@@ -591,7 +592,7 @@ const pageRenderers={
   competicion:()=>{renderUpcomingCalendar();renderCompetition()},
   estadisticas:renderPlayerComparison,
   analisis:renderAnalysis,
-  historico:()=>{renderHistorySeasons();renderHeadToHead();renderLeagueArchive()},
+  historico:()=>{renderHistorySeasons();renderHeadToHead();renderLeagueArchive();renderApiFootballArchive($('api-football-reference'))},
   noticias:renderNews
 };
 function renderActivePage(){

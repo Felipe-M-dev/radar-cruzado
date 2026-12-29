@@ -1085,3 +1085,26 @@ html{scroll-padding-top:96px}
 .initial-position-list li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid var(--border,#dbe3eb);font-size:.88rem}
 .initial-position-list strong{white-space:nowrap}
 @media(max-width:420px){.initial-position-layout{grid-template-columns:1fr}.initial-position-pitch{justify-self:center}.initial-position-card{padding:.75rem}}
+
+/* V9.0: independent reference archive, without changing official screens */
+.api-reference{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+.api-reference-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--brand);font-size:19px}
+.api-reference-tag{font-size:11px;font-weight:700;color:#79530d;background:#fff1ce;border-radius:5px;padding:4px 8px}
+.api-reference-summary{font-weight:750;color:var(--brand)}
+.api-reference h3{margin-top:18px}
+.api-reference-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.api-reference select{min-width:0;max-width:100%}
+.api-reference-match{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.api-reference-match small{grid-column:1/-1}
+.api-reference-match strong{color:var(--brand);white-space:nowrap}
+.api-reference-group{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.api-reference-group>summary{cursor:pointer;color:var(--brand);font-weight:700;margin-bottom:10px}
+.api-reference-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:10px 0}
+.api-reference .api-reference-table{display:table;width:100%;min-width:650px;border-collapse:collapse}
+.api-reference .api-reference-table thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.api-reference .api-reference-table tbody{display:table-row-group}
+.api-reference .api-reference-table tr{display:table-row;margin:0;padding:0;border:0;border-radius:0}
+.api-reference .api-reference-table th,.api-reference .api-reference-table td{display:table-cell;text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:normal;font-variant-numeric:tabular-nums}
+.api-reference .api-reference-table td::before{display:none}
+.api-reference .api-reference-table tr.api-reference-uc td{background:#e3eefc;color:#003da5;font-weight:750}
+@media(max-width:560px){.api-reference{padding:12px}.api-reference-filters{grid-template-columns:1fr}.api-reference select{min-height:44px;font-size:16px}}

@@ -1,0 +1,40 @@
+{
+  "proposal_id": "market-20261229-ruiz-cuevas",
+  "expected_editorial_at": "2026-12-26T23:00:00Z",
+  "reviewed_at": "2026-12-29T20:44:49Z",
+  "reviewed_by": "Revisión documental asistida; pendiente de aprobación de Felipe",
+  "changes": [
+    {
+      "player_id": "ruiz",
+      "expected_status": "negociacion",
+      "status": "acuerdo",
+      "contradiction": false,
+      "note": "Cooperativa Deportes informó el 29 de diciembre que la incorporación está acordada y proyecta un contrato por dos temporadas. La información posterior supera el sondeo preliminar informado el 26 de diciembre; todavía falta anuncio institucional.",
+      "evidence": {
+        "kind": "reported_agreement",
+        "source": "Cooperativa Deportes",
+        "reporter": "Cooperativa.cl",
+        "url": "https://www.cooperativa.cl/noticias/deportes/futbol/universidad-catolica/universidad-catolica-abrocho-el-fichaje-del-volante-pablo-ruiz/2026-12-29/161047.html",
+        "published_at": "2026-12-29T19:22:00Z",
+        "title": "Universidad Católica abrochó el fichaje del volante Pablo Ruiz",
+        "summary": "El medio informa que la llegada del volante libre desde la MLS está acordada y que se prevé un vínculo de dos temporadas; no es todavía una incorporación oficial."
+      }
+    },
+    {
+      "player_id": "cuevas",
+      "expected_status": "salida_reportada",
+      "status": "salida_oficial",
+      "contradiction": false,
+      "note": "Cruzados comunicó que Cristián Cuevas no continuará en el plantel 2027. Publicación institucional del 28 de diciembre reproducida con enlace directo en Cooperativa y por TVN. El destino Liga de Quito se mantiene como reporte de prensa.",
+      "evidence": {
+        "kind": "official_announcement",
+        "source": "Cruzados",
+        "reporter": "@Cruzados",
+        "url": "https://x.com/Cruzados/status/2137632465212907912",
+        "published_at": "2026-12-28T19:31:09Z",
+        "title": "Cruzados comunica la salida de Cristián Cuevas",
+        "summary": "El club informó la no continuidad del jugador para 2027 y agradeció su aporte. Texto y enlace del comunicado comprobados en https://www.cooperativa.cl/noticias/deportes/futbol/universidad-catolica/sorpresa-para-la-uc-liga-de-quito-arremetio-y-sumara-a-cristian-cuevas/2026-12-28/160459.html; acceso directo a X no disponible durante la revisión."
+      }
+    }
+  ]
+}

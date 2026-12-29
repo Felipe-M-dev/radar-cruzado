@@ -1,5 +1,5 @@
 {
-  "editorial_at": "2026-12-26T23:00:00Z",
+  "editorial_at": "2026-12-29T20:44:49Z",
   "players": [
     {
       "id": "bernedo",
@@ -382,16 +382,16 @@
         "MCD": 80,
         "LI": 70
       },
-      "status": "negociacion",
-      "source_url": "https://redgol.cl/ucatolica/mercado-universidad-catolica-avanza-por-fichaje-del-volante-pablo-ruiz-y-presenta-importante-oferta",
-      "note": "Versiones contradictorias: oferta de dos años frente a un sondeo preliminar. Nacionalizado chileno.",
+      "status": "acuerdo",
+      "source_url": "https://www.cooperativa.cl/noticias/deportes/futbol/universidad-catolica/universidad-catolica-abrocho-el-fichaje-del-volante-pablo-ruiz/2026-12-29/161047.html",
+      "note": "Cooperativa Deportes informó el 29 de diciembre que la incorporación está acordada y proyecta un contrato por dos temporadas. La información posterior supera el sondeo preliminar informado el 26 de diciembre; todavía falta anuncio institucional.",
       "age_group": "",
       "nationality": "CL",
       "aliases": [
         "Pablo Ruiz"
       ],
-      "contradiction": true,
-      "updated_at": "2026-12-26T23:00:00Z"
+      "contradiction": false,
+      "updated_at": "2026-12-29T20:44:49Z"
     },
     {
       "id": "palavecino",
@@ -681,16 +681,16 @@
         "MI": 75,
         "LI": 70
       },
-      "status": "salida_reportada",
-      "source_url": "https://redgol.cl/ucatolica/tras-164-partidos-oficiales-cristian-cuevas-deja-la-uc-para-emigrar-a-la-liga-de-quito",
-      "note": "Salida hacia Liga de Quito reportada; falta comunicación oficial.",
+      "status": "salida_oficial",
+      "source_url": "https://x.com/Cruzados/status/2137632465212907912",
+      "note": "Cruzados comunicó que Cristián Cuevas no continuará en el plantel 2027. Publicación institucional del 28 de diciembre reproducida con enlace directo en Cooperativa y por TVN. El destino Liga de Quito se mantiene como reporte de prensa.",
       "age_group": "",
       "nationality": "CL",
       "aliases": [
         "Cristián Cuevas"
       ],
       "contradiction": false,
-      "updated_at": "2026-12-26T23:00:00Z"
+      "updated_at": "2026-12-29T20:44:49Z"
     },
     {
       "id": "del-rio",
@@ -870,6 +870,32 @@
         "salinas"
       ],
       "signal": "acuerdo",
+      "origin": "editorial"
+    },
+    {
+      "id": "editorial-e847070c2818c9f275ec392248c0ecec",
+      "title": "Universidad Católica abrochó el fichaje del volante Pablo Ruiz",
+      "source": "Cooperativa Deportes",
+      "url": "https://www.cooperativa.cl/noticias/deportes/futbol/universidad-catolica/universidad-catolica-abrocho-el-fichaje-del-volante-pablo-ruiz/2026-12-29/161047.html",
+      "published_at": "2026-12-29T19:22:00Z",
+      "summary": "El medio informa que la llegada del volante libre desde la MLS está acordada y que se prevé un vínculo de dos temporadas; no es todavía una incorporación oficial.",
+      "player_ids": [
+        "ruiz"
+      ],
+      "signal": "acuerdo",
+      "origin": "editorial"
+    },
+    {
+      "id": "editorial-8a4bec1aca1c5ce5e1545e8900f768d1",
+      "title": "Cruzados comunica la salida de Cristián Cuevas",
+      "source": "Cruzados",
+      "url": "https://x.com/Cruzados/status/2137632465212907912",
+      "published_at": "2026-12-28T19:31:09Z",
+      "summary": "El club informó la no continuidad del jugador para 2027 y agradeció su aporte. Texto y enlace del comunicado comprobados en https://www.cooperativa.cl/noticias/deportes/futbol/universidad-catolica/sorpresa-para-la-uc-liga-de-quito-arremetio-y-sumara-a-cristian-cuevas/2026-12-28/160459.html; acceso directo a X no disponible durante la revisión.",
+      "player_ids": [
+        "cuevas"
+      ],
+      "signal": "salida_oficial",
       "origin": "editorial"
     }
   ],
@@ -1185,6 +1211,22 @@
       "note": "Renovación en evaluación.",
       "source_url": "https://www.adnradio.cl/2026/12/15/poda-en-la-uc-los-11-jugadores-que-fueron-despedidos-en-la-uc-y-los-tres-que-negocian-por-su-continuidad/",
       "occurred_at": "2026-12-15T18:00:00Z"
+    },
+    {
+      "id": "edit-6ca27433573d5df54b5885615d61d8b7",
+      "player_id": "ruiz",
+      "status": "acuerdo",
+      "note": "Cooperativa Deportes informó el 29 de diciembre que la incorporación está acordada y proyecta un contrato por dos temporadas. La información posterior supera el sondeo preliminar informado el 26 de diciembre; todavía falta anuncio institucional.",
+      "source_url": "https://www.cooperativa.cl/noticias/deportes/futbol/universidad-catolica/universidad-catolica-abrocho-el-fichaje-del-volante-pablo-ruiz/2026-12-29/161047.html",
+      "occurred_at": "2026-12-29T20:44:49Z"
+    },
+    {
+      "id": "edit-70c8e006a512244e4a87a4029409ca33",
+      "player_id": "cuevas",
+      "status": "salida_oficial",
+      "note": "Cruzados comunicó que Cristián Cuevas no continuará en el plantel 2027. Publicación institucional del 28 de diciembre reproducida con enlace directo en Cooperativa y por TVN. El destino Liga de Quito se mantiene como reporte de prensa.",
+      "source_url": "https://x.com/Cruzados/status/2137632465212907912",
+      "occurred_at": "2026-12-29T20:44:49Z"
     }
   ],
   "ingestion": {

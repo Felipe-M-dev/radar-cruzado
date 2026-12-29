@@ -41,6 +41,20 @@ const nationalities={CL:'Chile',AR:'Argentina',PY:'Paraguay',CO:'Colombia',UY:'U
 const nationalityLabel=code=>nationalities[code]?flag(code).split(" ")[0]+" "+nationalities[code]:flag(code);
 const badge=s=>el('span','status '+s,statuses[s]||'Por revisar');
 function link(url,label='Ver fuente ↗'){const a=el('a','',label);try{let u=new URL(url);if(u.protocol!=='https:'&&u.protocol!=='http:')return el('span','','Sin fuente');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer'}catch{return el('span','','Sin fuente')}return a}
+// Keep evidence URLs accessible without displaying a long, unbreakable address.
+function evidenceParagraph(cls,value){
+  const node=el('p',cls),text=String(value??'');let start=0;
+  for(const match of text.matchAll(/https?:\/\/[^\s<>"']+/g)){
+    const raw=match[0],url=raw.replace(/[.,;:!?\])]+$/,'');
+    node.append(document.createTextNode(text.slice(start,match.index)));
+    try{const u=new URL(url);if(u.username||u.password)throw new Error('invalid evidence URL');
+      const a=link(u.href,u.hostname.replace(/^www\./,'')+' ↗');a.className='inline-evidence';
+      a.title=url;node.append(a,document.createTextNode(raw.slice(url.length)));
+    }catch{node.append(document.createTextNode(raw))}
+    start=match.index+raw.length;
+  }
+  node.append(document.createTextNode(text.slice(start)));return node;
+}
 function short(name){const parts=name.split(' ');if(parts.length<=2)return name;return parts[0][0]+'. '+parts.slice(1).join(' ')}
 function render(){
   const p=state.players;
@@ -103,8 +117,8 @@ function renderNewsSummary(root,limit){
     meta.append(el('span','muted',s.source+' · '+date(s.published_at)));
     meta.append(el('span','status '+(isReviewed(s)?'source-direct':'claim'),isReviewed(s)?'Revisada':'Detectada · por revisar'));
     row.append(meta,el('h3','',s.title));
-    if(storyReview(s))row.append(el('p','home-news-summary',storyReview(s).note));
-    else if(s.summary&&s.origin==='editorial')row.append(el('p','home-news-summary',s.summary));
+    if(storyReview(s))row.append(evidenceParagraph('home-news-summary',storyReview(s).note));
+    else if(s.summary&&s.origin==='editorial')row.append(evidenceParagraph('home-news-summary',s.summary));
     row.append(link(storyReview(s)?.url||s.url,'Leer fuente ↗'));root.append(row);
   }
   if(!stories.length)root.append(el('p','empty-state','Sin novedades de mercado.'));
@@ -395,12 +409,12 @@ function renderNews(){
   for(const s of info.visible){
     const card=el('article','news-card'), meta=el('div','meta');
     meta.append(el('span','source',s.source),el('span','',date(s.published_at)));
-    card.append(meta,el('h3','',s.title),el('p','',s.summary||'Noticia detectada automáticamente; requiere revisión editorial.'));
+    card.append(meta,el('h3','',s.title),evidenceParagraph('news-summary',s.summary||'Noticia detectada automáticamente; requiere revisión editorial.'));
     if(isReviewed(s))card.append(el('span','status source-direct','Revisada'));
     else card.append(el('span','status claim','Detectada · por revisar'));
     const review=storyReview(s);
     if(review){
-      const r=el('div','review-result');r.append(el('strong','',reviewLabels[review.decision]||'Revisada'),el('p','',review.note),el('small','muted','Revisada: '+date(review.reviewed_at)),link(review.url,'Fuente revisada ↗'));card.append(r);
+      const r=el('div','review-result');r.append(el('strong','',reviewLabels[review.decision]||'Revisada'),evidenceParagraph('news-summary',review.note),el('small','muted','Revisada: '+date(review.reviewed_at)),link(review.url,'Fuente revisada ↗'));card.append(r);
     }
     if(s.origin==='feed'&&s.assessment&&!review){
       const a=s.assessment,k=reviewPriority(s);

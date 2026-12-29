@@ -728,3 +728,39 @@ La programación del organizador (29-12-2026) incorpora las semifinales Coquimbo
   python scripts/apply_editorial.py --proposal "$HOME/Downloads/dc-market-proposal.json"
   ```
 - Utilizar el workflow **Editorial review** existente (modo propose, JSON completado) o la bandeja editorial existente para preparar una rama/PR; solo la aprobación y fusión manual a main despliega el cambio con su evento histórico. Revisar el titular por separado mediante **Review detected news** si corresponde. Los jugadores nuevos requieren una ficha editorial con evidencia de identidad y posiciones; este borrador no la inventa. No se modifican las restricciones de este workflow ni los tokens.
+
+### V9.5 — Propuestas editoriales automáticas y noticias móviles
+
+- El job horario **Ingest RSS** conserva su frecuencia y permisos. Un segundo
+  job, tras una ingesta satisfactoria, lee el estado público y compara corte
+  y plantel completo con main. Requiere una ingesta completa y reciente
+  (máximo 30 minutos); si no coincide, no prepara cambios. No usa el token
+  editorial ni realiza escrituras en D1.
+- Se prepara como máximo un lote automático por corte editorial. Solo
+  transiciones hacia adelante de jugadores ya registrados, con nombre completo,
+  titular inequívoco y fuente original que se pueda volver a consultar. Para
+  estados oficiales se contrasta el permalink, título y fecha con la API
+  WordPress de Cruzados. Para acuerdos y salidas reportadas de prensa se
+  exige una URL directa de un medio admitido y coincidencia de título, URL y
+  fecha con los metadatos de la página original. No se deducen destinos ni
+  contratos. Los enlaces de Google News, publicaciones X sin lectura directa,
+  versiones cruzadas y nombres nuevos siguen en la bandeja manual. Las tres
+  cuentas priorizadas se mantienen en las búsquedas RSS; no se añade una API X.
+- El job prepara el snapshot en un checkout aislado, ejecuta las pruebas y
+  abre un PR de revisión humana (sin fusionar ni aprobar automáticamente).
+  No crea otro mientras exista un PR editorial abierto; la rama determinista
+  evita repetir un lote incluso si el anterior fue cerrado. Una rama preparada
+  cuyo PR no pudo abrirse se enlaza en Summary para recuperación manual. Si
+  se rechaza un lote, se puede continuar por el flujo Editorial review manual.
+  Revisar fuentes y también las demás detecciones antes de fusionar: el corte
+  editorial avanzará y las anteriores quedarán en los filtros históricos.
+- Para probar: `gh workflow run ingest.yml --ref main`. Consultar Summary
+  del último Ingest RSS y `gh pr list --state open`. Si no existen titulares
+  elegibles o no se puede verificar la fuente, que no aparezca un PR es
+  comportamiento esperado. Se mantienen los permisos de lectura generales y
+  el permiso de crear PR habilitado para Actions. Si GitHub requiere aprobación
+  de los checks de un PR creado por Actions, iniciarlos desde el propio PR.
+- Las tarjetas de Inicio, Mercado y Noticias ajustan texto y metadatos al
+  ancho disponible. Las URLs de respaldo dentro de resúmenes y notas se
+  muestran como enlaces con el dominio y conservan su dirección completa.
+  No se altera el texto de origen guardado ni se corta la evidencia.

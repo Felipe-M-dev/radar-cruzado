@@ -335,6 +335,7 @@ test('frontend renders seed and responds to formation, market, news and details 
     location.hash='#noticias';windowEvents.hashchange();assertPage('noticias');
     const oldHome=ids['home-news'].children[0],fresh=JSON.parse(JSON.stringify(seed));
     const news=fresh.news.find(s=>s.origin==='editorial');news.title='Noticia de validación de actualización';news.published_at='2026-12-27T11:59:00Z';
+    const longEvidence='https://www.cooperativa.cl/noticias/'+ 'ruta-muy-larga-'.repeat(15)+'articulo.html';news.summary='Comprobada en '+longEvidence+'; acceso directo pendiente.';
     const detected={...news,id:'feed-new',origin:'feed',title:'Novedad detectada de mercado',published_at:'2026-12-27T12:00:00Z',signal:'',assessment:null,player_ids:[]};
     fresh.news.unshift(detected,{...detected,id:'feed-out',title:'Noticia ajena al mercado',published_at:'2026-12-27T12:01:00Z',assessment:{priority:'out_of_scope',claim:'unclear',source_type:'press',version:3}},{...detected,id:'feed-old',title:'Noticia anterior al corte',published_at:'2026-12-25T12:00:00Z'});
     const reviewed={...detected,id:'feed-'+ 'a'.repeat(32),title:'Noticia revisada sin cambio',published_at:'2026-12-27T11:58:00Z'};
@@ -344,6 +345,9 @@ test('frontend renders seed and responds to formation, market, news and details 
     globalThis.fetch=async()=>({ok:true,json:async()=>fresh});
     await windowEvents.online();
     assert.match(ids['news-list'].textContent,/Noticia de validación de actualización/);
+    assert.ok(byClass(ids['news-list'],'inline-evidence').some(a=>a.href===longEvidence&&a.textContent==='cooperativa.cl ↗'));
+    assert.ok(!ids['news-list'].textContent.includes(longEvidence));
+    assert.match(ids['news-list'].textContent,/; acceso directo pendiente/);
     assert.match(ids['news-list'].textContent,/Novedad detectada de mercado/);
     assert.doesNotMatch(ids['news-list'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
     assert.match(ids['news-list'].textContent,/Noticia revisada sin cambio/);
@@ -367,6 +371,8 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.equal(ids['home-news'].children[0],oldHome);
     location.hash='#inicio';windowEvents.hashchange();assertPage('inicio');
     assert.match(ids['home-news'].textContent,/Noticia de validación de actualización/);
+    assert.ok(byClass(ids['home-news'],'inline-evidence').some(a=>a.href===longEvidence));
+    assert.ok(!ids['home-news'].textContent.includes(longEvidence));
     assert.match(ids['home-news'].textContent,/Novedad detectada de mercado/);
     assert.match(ids['home-news'].textContent,/Detectada · por revisar/);
     assert.doesNotMatch(ids['home-news'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
@@ -374,6 +380,7 @@ test('frontend renders seed and responds to formation, market, news and details 
     const refreshedHome=ids['home-news'].children[0];
     location.hash='#mercado';windowEvents.hashchange();assertPage('mercado');
     assert.match(ids['market-updates'].textContent,/Novedad detectada de mercado/);
+    assert.ok(byClass(ids['market-updates'],'inline-evidence').some(a=>a.href===longEvidence));
     assert.match(ids['market-updates'].textContent,/Detectada · por revisar/);
     assert.doesNotMatch(ids['market-updates'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
     location.hash='#inicio';windowEvents.hashchange();assert.equal(ids['home-news'].children[0],refreshedHome);

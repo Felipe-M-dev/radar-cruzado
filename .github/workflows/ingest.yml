@@ -28,3 +28,92 @@ jobs:
         run: |
           curl --fail --silent --show-error --retry 2 --max-time 30 "${RADAR_URL%/}/api/state?review=${GITHUB_RUN_ID}" -o "$RUNNER_TEMP/market-state.json"
           node scripts/market-report.mjs "$RUNNER_TEMP/market-state.json" >> "$GITHUB_STEP_SUMMARY"
+  prepare-editorial:
+    if: github.ref == 'refs/heads/main'
+    needs: ingest
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: radar-editorial
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      RADAR_URL: ${{ vars.RADAR_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare single automatic batch (no production writes)
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          open=$(gh pr list --base main --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("editorial/"))] | length')
+          if [ "$open" != 0 ]; then
+            echo 'Ya existe una propuesta editorial abierta; no se crea otra.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 2 --max-time 30 "${RADAR_URL%/}/api/state?auto_editorial=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -o "$RUNNER_TEMP/auto-state.json"
+          python scripts/auto_market_proposal.py --state "$RUNNER_TEMP/auto-state.json" --output "$RUNNER_TEMP/auto-proposal.json" --summary "$RUNNER_TEMP/auto-review.md"
+          cat "$RUNNER_TEMP/auto-review.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ ! -f "$RUNNER_TEMP/auto-proposal.json" ]; then exit 0; fi
+          id=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["proposal_id"])' "$RUNNER_TEMP/auto-proposal.json")
+          branch="editorial/$id"
+          prior=$(gh pr list --base main --state all --head "$branch" --limit 1 --json number --jq 'length')
+          if [ "$prior" != 0 ]; then
+            echo 'Este corte editorial ya tuvo una propuesta automática. No se repite.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          existing=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -n "$existing" ]; then
+            echo "Rama ya preparada; revisar manualmente: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.plan.outputs.ready == 'true'
+        with:
+          node-version: '22'
+      - name: Validate proposed snapshot in isolated checkout
+        if: steps.plan.outputs.ready == 'true'
+        env:
+          PROPOSAL_ID: ${{ steps.plan.outputs.id }}
+        run: |
+          python scripts/apply_editorial.py --proposal "$RUNNER_TEMP/auto-proposal.json" --apply
+          python scripts/apply_editorial.py --check
+          node --test tests/*.test.mjs
+          python -m unittest discover -s tests -p 'test_*.py'
+          git add -- data/editorial.json public/snapshot.js "data/editorial_proposals/$PROPOSAL_ID.json"
+          python scripts/generate_seed.py
+          git diff --exit-code public/snapshot.js
+          git diff --cached --check
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+      - name: Open pull request for human review (never merge)
+        if: steps.plan.outputs.ready == 'true'
+        env:
+          PROPOSAL_ID: ${{ steps.plan.outputs.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          open=$(gh pr list --base main --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("editorial/"))] | length')
+          if [ "$open" != 0 ]; then
+            echo 'Se abrió otra propuesta editorial durante la revisión; se omite esta.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="editorial/$PROPOSAL_ID"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(editorial): automatic candidate $PROPOSAL_ID"
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+          echo "Revisión: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1" >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --base main --head "$branch" --title "Editorial automático: revisión requerida ($PROPOSAL_ID)" --body-file "$RUNNER_TEMP/auto-review.md"

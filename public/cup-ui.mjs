@@ -1,6 +1,8 @@
 import {cupJourney} from './cup.mjs';
-import {teamIdentity} from './team-identity.mjs';
+import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {fixtureDateLabel} from './calendar.mjs';
+import {broadcastLabel} from './broadcast.mjs';
+import {competitionLabel} from './competition-extras.mjs';
 import {validResult} from './competition.mjs';
 
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(text);return n};
@@ -21,12 +23,31 @@ function seriesCard(series,phase,data,now){
  }
  return card;
 }
+// The complete tournament is separate from UC-only fixtures and statistics.
+export function renderTournamentSchedule(data,id){
+ const tournament=data.tournaments?.[id];
+ if(!tournament)return null;
+ const section=el('section','tournament-schedule'),grid=el('div','competition-calendar-grid');
+ section.append(el('h4','','Programación del torneo'));
+ for(const entry of tournament.fixtures){
+  const m=entry.fixtureId?data.fixtures.find(f=>f.id===entry.fixtureId):entry;
+  if(!m)continue;
+  const card=el('article','calendar-match');
+  const homeTeam=data.teams[m.home]||{name:'Ganador semifinal 1',short:'?'};
+  const awayTeam=data.teams[m.away]||{name:'Ganador semifinal 2',short:'?'};
+  card.append(el('strong','',m.phase),matchIdentity({...m,homeTeam,awayTeam}),
+   el('span','',fixtureDateLabel(m)),competitionLabel(m,[m.venue]),broadcastLabel(m),link(m.source,'Programación oficial ↗'));
+  grid.append(card);
+ }
+ section.append(grid);return section;
+}
 export function renderCup(root,data,id,now=Date.now()){
  root.replaceChildren();
  if(id==='liga-primera'){root.hidden=true;return}
  root.hidden=false;
  const journey=cupJourney(data,id);
  if(!journey){root.append(el('p','muted','Formato de fases pendiente de verificación para esta temporada.'));return}
+ const schedule=renderTournamentSchedule(data,id);if(schedule)root.append(schedule);
  const list=el('div','cup-journey');
  root.append(el('p','muted','Recorrido de la UC en esta competición. Las fases futuras no implican clasificación confirmada.'));
  for(const p of journey.phases){
@@ -39,5 +60,5 @@ export function renderCup(root,data,id,now=Date.now()){
   for(const series of p.series)item.append(seriesCard(series,p,data,now));
   list.append(item);
  }
- root.append(list,link(journey.source,'Reglamento / formato oficial ↗'));
+ root.append(list,link(journey.source,'Formato oficial ↗'));
 }

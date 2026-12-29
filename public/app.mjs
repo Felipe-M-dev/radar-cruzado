@@ -54,9 +54,9 @@ function render(){
 function internalLink(route,label,cls='view-link'){
   const a=el('a',cls,label);a.href='#'+route;return a;
 }
-function showCompetitionYear(year){
+function showCompetitionYear(year,competition='all'){
   $('competition-season').value=String(year);refreshCompetitionFilters();
-  $('results-competition').value='all';dirtyPages.add('competicion');navigate('competicion');
+  $('results-competition').value=competition;if(competition!=='all')$('standings-competition').value=competition;dirtyPages.add('competicion');navigate('competicion');
 }
 function showStatsYear(year){
   $('stats-season').value=String(year);competitionOptions($('stats-competition'),year);
@@ -435,6 +435,7 @@ function renderCompetitionCalendar(future,pending){
     const card=el('article','calendar-match');
     card.append(matchIdentity(m),el('span','',fixtureDateLabel(m)),
       competitionLabel(m,[m.phase,m.venue||'Estadio por confirmar']),broadcastLabel(m),link(m.source,'Programación oficial ↗'));
+    if(calendarData.tournaments?.[m.competitionId]){const b=el('button','secondary','Ver fases y programación del torneo');b.type='button';b.onclick=()=>showCompetitionYear(calendarData.season,m.competitionId);card.append(b)}
     list.append(card);
   }
   if(list.children.length)n.append(list);

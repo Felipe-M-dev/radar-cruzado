@@ -7,8 +7,8 @@ import {competitionLogos,competitionLabel,tableZones,zoneLabels} from '../public
 import {broadcastData} from '../public/broadcast-data.mjs';
 import {broadcastFor,broadcastLabel} from '../public/broadcast.mjs';
 const cal=historyData.calendar,table=cal.standings['liga-primera'].tables[0],last=cal.fixtures.find(m=>m.id==='2026-liga-primera-f30');
-test('all six competition logos are local PNGs with traceable source',()=>{
- assert.equal(Object.keys(competitionLogos).length,6);
+test('all competition logos including the separate 2027 edition are local PNGs with traceable source',()=>{
+ assert.equal(Object.keys(competitionLogos).length,7);
  for(const [id,logo] of Object.entries(competitionLogos)){
   assert.equal(logo.path,'competitions/'+id+'.png');assert.match(logo.source,/^https:\/\//);
   const b=readFileSync(new URL('../public/'+logo.path,import.meta.url));
@@ -35,13 +35,15 @@ test('broadcast metadata is pure JSON; fixture identity and Chile-specific sched
  assert.equal(broadcastFor({...last,kickoff:'2026-12-06T16:00:00Z'}).status,'pending');
  assert.equal(broadcastFor({...last,away:'la-serena'}).status,'pending');
  assert.equal(broadcastFor({...last,status:'cancelled'}).status,'pending');
- for(const f of calendarData.fixtures){const b=broadcastFor(f);assert.equal(b.status,'pending');assert.match(b.rights.label,/ESPN/);assert.equal(b.tv,undefined)}
+ for(const f of calendarData.fixtures){const b=broadcastFor(f);assert.equal(b.status,'pending');if(f.competitionId==='sudamericana')assert.match(b.rights.label,/ESPN/);else assert.equal(b.rights,null);assert.equal(b.tv,undefined)}
 });
 test('competition label keeps its text without images, programme rights are not presented as confirmed',()=>{
  const old=globalThis.document;class E{constructor(tag){this.tag=tag;this.children=[];this.textContent=''}append(...n){this.children.push(...n)}}
  globalThis.document={createElement:tag=>new E(tag)};
  try{
   const e=competitionLabel(last,[last.phase]);assert.equal(e.children[0].src,'competitions/liga-primera.png');e.children[0].onerror();assert.equal(e.children[0].hidden,true);assert.match(e.children[1].textContent,/Liga de Primera · Fecha 30/);
+  const current=competitionLabel(calendarData.fixtures.find(f=>f.competitionId==='supercopa'));assert.equal(current.children[0].src,'competitions/supercopa-2027.png');
+  const historical=competitionLabel(cal.fixtures.find(f=>f.competitionId==='supercopa'));assert.equal(historical.children[0].src,'competitions/supercopa.png');
   const unknown=competitionLabel({competitionId:'unknown',competition:'Otro'});assert.equal(unknown.children.length,1);
   const b=broadcastLabel(calendarData.fixtures[0],{showRights:true});assert.match(b.children[0].textContent,/por confirmar/);assert.match(b.children[1].textContent,/aún no verificado/);
   const h=broadcastLabel(last,{historical:true});assert.match(h.children[1].textContent,/TNT Sports Premium/);

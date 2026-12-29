@@ -20,7 +20,8 @@ test('2026 archive is pure JSON, independent of the live calendar, and has stabl
  for(const m of calendar.fixtures){assert.ok(m.id.startsWith('2026-'));assert.ok(validResult(m,calendar,now),m.id);assert.ok(officialSportSource(m.source))}
  assert.deepEqual(seasonsFor(),['2027','2026']);assert.equal(seasonCalendar(2027),calendarData);
  assert.ok(!Object.hasOwn(playerStatsData.seasons,'2026'));
- assert.ok(!competitionsForSeason(2027).some(([id])=>['supercopa','libertadores'].includes(id)));
+ assert.ok(!competitionsForSeason(2027).some(([id])=>id==='libertadores'));
+ assert.deepEqual(competitionsForSeason(2027).find(([id])=>id==='supercopa'),['supercopa','Supercopa 2027']);
  assert.ok(!competitionsForSeason(2026).some(([id])=>id==='sudamericana'));
  assert.equal(buildPlayerScope({year:2026,competition:'sudamericana',now}).available,false);
 });

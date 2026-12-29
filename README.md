@@ -705,3 +705,7 @@ curl -fsS "$(gh variable get RADAR_URL)/api/state" -o "$HOME/Downloads/dc-news-s
 ```
 
   El script tiene modo de previsualización por defecto; con `--id`, `--decision`, `--url`, `--note` y `--apply` escribe únicamente el registro local. No se deben registrar noticias sin leer su fuente. El portal permanece de lectura pública, sin botones que permitan editar D1.
+
+### V9.3.1 — Supercopa 2027 y estados de plantilla
+
+La programación del organizador (29-12-2026) incorpora las semifinales Coquimbo Unido–Universidad de Chile (19 de enero, 18:30) y Colo-Colo–Universidad Católica (20 de enero, 18:30), y la final del 24 de enero sin hora ni participantes confirmados. Sede: Estadio Municipal Francisco Sánchez Rumoroso. Se muestra la competición por separado con su logo de 2027; únicamente el encuentro confirmado de la UC entra en su calendario, próximos partidos y estadísticas. La final queda condicionada a la clasificación; la transmisión no se presupone. Los estados de titulares y alternativas comparten colores y la etiqueta queda debajo del nombre.

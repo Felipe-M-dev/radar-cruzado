@@ -9,7 +9,7 @@ const officialSource=s=>{
  try{const u=new URL(s);return u.protocol==='https:'&&officialHosts.includes(u.hostname)&&!u.port&&!u.username&&!u.password&&u.pathname.length>1}catch{return false}
 };
 const keyPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const coverageIds=['liga-primera','copa-chile','copa-liga','sudamericana'];
+const coverageIds=['liga-primera','copa-chile','copa-liga','sudamericana','supercopa'];
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/calendar_baseline.json',import.meta.url),'utf8'));
 test('calendar data is a pure JSON literal with official sources and stable identities',()=>{
  const raw=readFileSync(new URL('../public/calendar-data.mjs',import.meta.url),'utf8').trim();
@@ -87,4 +87,22 @@ test('local UC crest has its correct non-distorted width-to-height ratio',()=>{
  assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a');
  const ratio=bytes.readUInt32BE(16)/bytes.readUInt32BE(20);
  assert.ok(ratio>.70&&ratio<.86);
+});
+
+test('Supercopa 2027 has two programmed semifinals and a conditional date-only final, but only UC counts in its calendar',()=>{
+ const d=calendarData,t=d.tournaments.supercopa;
+ const [first,reference,final]=t.fixtures;
+ const second=d.fixtures.find(f=>f.id===reference.fixtureId);
+ assert.ok(officialSource(t.source));
+ assert.deepEqual([first.home,first.away,second.home,second.away],['coquimbo-unido','universidad-de-chile','colo-colo','uc']);
+ assert.equal(first.kickoff,'2027-01-19T21:30:00Z');
+ assert.equal(second.kickoff,'2027-01-20T21:30:00Z');
+ assert.match(fixtureDateLabel(first),/18:30/);assert.match(fixtureDateLabel(second),/18:30/);
+ assert.equal(final.date,'2027-01-24');assert.equal(final.kickoff,null);
+ assert.equal(final.home,null);assert.equal(final.away,null);assert.match(fixtureDateLabel(final),/hora por confirmar/);
+ const upcoming=futureFixtures(d,Date.parse('2026-12-29T00:00:00Z'));
+ assert.equal(upcoming[0].id,second.id);
+ assert.equal(upcoming.filter(m=>m.competitionId==='supercopa').length,1);
+ assert.equal(d.standings.supercopa.status,'not_applicable');
+ assert.match(coverageNote(d.coverage),/Calendario parcial/);
 });

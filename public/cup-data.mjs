@@ -22,6 +22,10 @@ export const cupData = {
     }
   },
   "2027": {
+    "supercopa": {
+      "source":"https://www.campeonatochileno.cl/ligas/supercopa-2027/",
+      "phases":[{"id":"semi","label":"Semifinal","legs":1},{"id":"final","label":"Final","legs":1}]
+    },
     "libertadores": {
       "source":"https://cdn.conmebol.com/wp-content/uploads/2026/12/CL-ES-Manual-de-Clubes-2027-Version-Digital.pdf#page=35",
       "phases":[{"id":"preliminary","label":"Fase 1","legs":2},{"id":"phase2","label":"Fase 2","legs":2},{"id":"phase3","label":"Fase 3","legs":2},{"id":"groups","label":"Fase de grupos","legs":0},{"id":"round16","label":"Octavos de final","legs":2},{"id":"quarter","label":"Cuartos de final","legs":2},{"id":"semi","label":"Semifinal","legs":2},{"id":"final","label":"Final","legs":1}],

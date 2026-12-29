@@ -73,6 +73,8 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.equal(byClass(ids['pitch-players'],'marker').length,11);
     assert.ok(byClass(ids['pitch-players'],'formation-tone-agreement').length>0);
     for(const b of byClass(ids['pitch-players'],'alternative'))assert.equal(b.className.split(' ').filter(c=>c.startsWith('formation-tone-')).length,1);
+    assert.match(readFileSync(new URL('../public/styles.css',import.meta.url),'utf8'),/#view-plantilla \.marker-main \.starter-status\{flex:0 0 100%/);
+    assert.doesNotMatch(readFileSync(new URL('../public/styles.css',import.meta.url),'utf8'),/#view-plantilla \.alternative\{[^}]*background:#fff/);
     assert.equal(ids['pending-count'].textContent,'6');
     assert.match(ids.pending.textContent,/Vicente Reyes/);
     assert.match(ids.pending.textContent,/González Metilli/);
@@ -180,6 +182,13 @@ test('frontend renders seed and responds to formation, market, news and details 
     if(!results.length)assert.match(ids['competition-results'].textContent,/Sin resultados oficiales incorporados/);
     ids['results-competition'].value='sudamericana';ids['results-competition'].listeners.change();
     assert.equal(byClass(ids['competition-results'],'result-metric')[0].children[0].textContent,String(resultsFor(calendarData,'sudamericana').length));
+    ids['standings-competition'].value='supercopa';ids['standings-competition'].listeners.change();
+    assert.equal(byClass(ids['cup-progress'],'cup-stage').length,2);
+    const tournament=byClass(ids['cup-progress'],'tournament-schedule')[0];
+    assert.equal(byClass(tournament,'calendar-match').length,3);
+    assert.match(tournament.textContent,/Coquimbo Unido/);
+    assert.match(tournament.textContent,/Ganador semifinal 1/);
+    assert.match(tournament.textContent,/hora por confirmar/);
     ids['standings-competition'].value='sudamericana';ids['standings-competition'].listeners.change();
     const continental=standingsFor(calendarData,'sudamericana');
     if(continental.status==='not_applicable')assert.match(ids['competition-standings'].textContent,/Sin tabla en esta fase/);

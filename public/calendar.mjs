@@ -51,7 +51,7 @@ export function undatedFixtures(data){
  .map(m=>({...m,homeTeam:teams[m.home],awayTeam:teams[m.away]}));
 }
 export function coverageNote(coverage={},year=2027){
- const national=['liga-primera','copa-chile','copa-liga'];
+ const national=['liga-primera','copa-chile','copa-liga',...(Object.hasOwn(coverage,'supercopa')?['supercopa']:[])];
  if(national.every(id=>coverage[id]==='pending'))return 'Próximo encuentro conocido. La programación nacional '+year+' aún no está incorporada y puede incluir partidos anteriores.';
  if(national.some(id=>coverage[id]!=='complete')||coverage.sudamericana!=='complete')return 'Calendario parcial: podrían faltar partidos o programaciones definitivas.';
  return 'Calendario publicado hasta la última revisión de fuentes; sujeto a reprogramaciones.';

@@ -30,7 +30,7 @@ export function seasonCalendar(year,data=combinedPlayerStatsData,calendar=calend
 }
 export function competitionsForSeason(year,data=combinedPlayerStatsData,calendar=calendarData){
  const cal=seasonCalendar(year,data,calendar);
- return Object.entries(competitions).filter(([id])=>Object.hasOwn(cal?.coverage||{},id));
+ return Object.entries(competitions).filter(([id])=>Object.hasOwn(cal?.coverage||{},id)).map(([id,label])=>[id,id==='supercopa'?'Supercopa '+cal.season:label]);
 }
 export function validPlayerMatch(record,fixture,data,calendar,now=Date.now()){
  if(!record||!fixture||record.fixtureId!==fixture.id||!validResult(fixture,calendar,now))return false;

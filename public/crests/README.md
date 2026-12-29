@@ -28,3 +28,12 @@ Identidades extraídas del HTML de https://www.campeonatochileno.cl/pagina-2026/
 - `union-la-calera.png`: https://www.campeonatochileno.cl/wp-content/uploads/2026/02/LOGO-ULC-ORIGINAL-1-scaled-e1770910118442.png
 - `universidad-de-chile.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/UChile.png
 - `universidad-de-concepcion.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/Ude-Concepcion.svg
+
+## CONMEBOL Libertadores 2026 — V8.7
+
+Escudos de los cuatro rivales internacionales registrados en el historial UC de Libertadores 2026, obtenidos de la ficha oficial de cada equipo en CONMEBOL (consulta: 29 de diciembre de 2026). Convertidos a PNG, recorte únicamente del margen transparente y redimensionados sin deformación a máximo 192 px. Uso identificativo; no se ha verificado licencia independiente de redistribución ni se afirma afiliación.
+
+- `boca-juniors.png`: https://gol.conmebol.com/assets/teams/ef14e369-a887-4aa3-a8c2-1b0ef42e1f20.webp (ficha: https://gol.conmebol.com/libertadores/es/equipos/boca-juniors).
+- `cruzeiro.png`: https://gol.conmebol.com/assets/teams/e8636319-5d7b-441f-bcd6-0feba7ddf3ed.webp (ficha: https://gol.conmebol.com/libertadores/es/equipos/cruzeiro).
+- `barcelona-sc.png`: https://gol.conmebol.com/assets/teams/4f4e20c2-a575-4f6d-b480-07c81edac06f.webp (ficha: https://gol.conmebol.com/libertadores/es/equipos/barcelona-sc).
+- `estudiantes.png`: https://gol.conmebol.com/assets/teams/8062e974-6abd-4994-823a-6486d8ac5a54.webp (ficha: https://gol.conmebol.com/libertadores/es/equipos/estudiantes).

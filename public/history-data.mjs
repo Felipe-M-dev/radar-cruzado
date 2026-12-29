@@ -121,26 +121,26 @@ export const historyData = {
       "boca-juniors": {
         "name": "Boca Juniors",
         "short": "BOC",
-        "crest": null,
-        "source": null
+        "crest": "crests/boca-juniors.png",
+        "source": "https://gol.conmebol.com/assets/teams/ef14e369-a887-4aa3-a8c2-1b0ef42e1f20.webp"
       },
       "cruzeiro": {
         "name": "Cruzeiro",
         "short": "CRU",
-        "crest": null,
-        "source": null
+        "crest": "crests/cruzeiro.png",
+        "source": "https://gol.conmebol.com/assets/teams/e8636319-5d7b-441f-bcd6-0feba7ddf3ed.webp"
       },
       "barcelona-sc": {
         "name": "Barcelona SC",
         "short": "BSC",
-        "crest": null,
-        "source": null
+        "crest": "crests/barcelona-sc.png",
+        "source": "https://gol.conmebol.com/assets/teams/4f4e20c2-a575-4f6d-b480-07c81edac06f.webp"
       },
       "estudiantes": {
         "name": "Estudiantes de La Plata",
         "short": "EDLP",
-        "crest": null,
-        "source": null
+        "crest": "crests/estudiantes.png",
+        "source": "https://gol.conmebol.com/assets/teams/8062e974-6abd-4994-823a-6486d8ac5a54.webp"
       }
     },
     "fixtures": [

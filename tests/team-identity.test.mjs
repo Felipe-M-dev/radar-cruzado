@@ -46,3 +46,24 @@ test('Merlo is linked as a non-official source and RSS remains an aggregator',()
  assert.equal(merlo.kind,'aggregator');assert.equal(new URL(merlo.url).hostname,'news.google.com');
  assert.match(new URL(merlo.url).searchParams.get('q'),/CLMerlo/);
 });
+
+test('all four international Libertadores 2026 rivals have local official-source crests and reuse them by ID',()=>{
+ const data=historyData.calendar;
+ const rivals=new Set(data.fixtures.filter(m=>m.competitionId==='libertadores').flatMap(m=>[m.home,m.away]).filter(id=>id!=='uc'));
+ assert.deepEqual([...rivals].sort(),['barcelona-sc','boca-juniors','cruzeiro','estudiantes']);
+ const old=globalThis.document;
+ globalThis.document={createElement:tag=>new Element(tag)};
+ try{
+  for(const id of rivals){
+   const t=data.teams[id];
+   assert.equal(t.crest,'crests/'+id+'.png');
+   const src=new URL(t.source);
+   assert.equal(src.hostname,'gol.conmebol.com');assert.match(src.pathname,/^\/assets\/teams\/[0-9a-f-]+\.webp$/);
+   const bytes=readFileSync(new URL('../public/'+t.crest,import.meta.url));
+   assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a');
+   assert.ok(bytes.readUInt32BE(16)<=192&&bytes.readUInt32BE(20)<=192);
+   assert.ok(bytes.length<75000);
+   assert.equal(teamIdentity({...t,crest:null},{id,layout:'stack'}).children[0].children[0].src,t.crest);
+  }
+ }finally{globalThis.document=old}
+});

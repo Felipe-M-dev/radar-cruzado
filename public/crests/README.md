@@ -37,3 +37,15 @@ Escudos de los cuatro rivales internacionales registrados en el historial UC de 
 - `cruzeiro.png`: https://gol.conmebol.com/assets/teams/e8636319-5d7b-441f-bcd6-0feba7ddf3ed.webp (ficha: https://gol.conmebol.com/libertadores/es/equipos/cruzeiro).
 - `barcelona-sc.png`: https://gol.conmebol.com/assets/teams/4f4e20c2-a575-4f6d-b480-07c81edac06f.webp (ficha: https://gol.conmebol.com/libertadores/es/equipos/barcelona-sc).
 - `estudiantes.png`: https://gol.conmebol.com/assets/teams/8062e974-6abd-4994-823a-6486d8ac5a54.webp (ficha: https://gol.conmebol.com/libertadores/es/equipos/estudiantes).
+
+## Archivo de referencia 2024 — V9.2.2
+
+Seis escudos faltantes, vinculados por ID exacto de API-Football. Referencias visuales actuales, no necesariamente la edición 2024. Consulta 29-12-2026. Uso identificativo; licencia independiente de redistribución no verificada. Conversión/recorte de margen y reducción proporcional hasta 192 px, sin ampliar imágenes pequeñas.
+
+Fuentes del portal Campeonato Chileno:
+- `deportes-iquique.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/deportesiqui.png
+- `union-espanola.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/union-espanola.png
+- `cobreloa.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/cobreloa.png
+- `deportes-copiapo.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/Club_de_Deportes_Copiap_-_Chile.png
+- `santiago-wanderers.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/Santiago-Wanderers-2.svg
+- `glorias-navales.png`: https://cf3.cl/assets/img/escudos/cf3-logo-glorias-navales-s@b_bco.png (CF3, fuente secundaria; resolución original pequeña).

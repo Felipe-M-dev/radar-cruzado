@@ -87,7 +87,7 @@
         </div>
       </div>
       <section class="panel home-overview home-news-panel" aria-labelledby="home-news-heading">
-        <div class="panel-title"><h2 id="home-news-heading">Noticias revisadas</h2><a class="view-link" href="#noticias">Ver todas →</a></div>
+        <div class="panel-title"><h2 id="home-news-heading">Últimas noticias</h2><a class="view-link" href="#noticias">Ver todas →</a></div>
         <div id="home-news" aria-live="polite"></div>
       </section>
       <section class="home-discovery" aria-labelledby="home-discovery-heading">
@@ -170,6 +170,7 @@
     </section>
       <aside class="view-stack">
         <section class="panel focus" aria-labelledby="radar-heading"><div class="panel-title"><h2 id="radar-heading">Radar de fichajes</h2><span id="focus-count" class="count"></span></div><div id="focus"></div></section>
+        <section class="panel" aria-labelledby="market-updates-heading"><div class="panel-title"><h2 id="market-updates-heading">Últimas novedades</h2><a class="view-link" href="#noticias">Ver noticias →</a></div><div id="market-updates" aria-live="polite"></div></section>
         <section class="panel reality"><h3>Estados verificables</h3><p>Las noticias detectadas son indicios. Una incorporación solo pasa al plantel oficial después de revisar la fuente y publicar el cambio editorial.</p><a href="#noticias">Ver noticias y fuentes</a></section>
       <a class="secondary view-link-button" href="#recomendaciones">Ver recomendaciones tácticas ↗</a>
       </aside>
@@ -248,12 +249,13 @@
       <details class="market-sources"><summary>Fuentes de mercado</summary><div class="market-source-list"><a href="https://cruzados.cl/" target="_blank" rel="noopener noreferrer"><strong>Cruzados</strong><small>Fuente oficial</small></a><a href="https://x.com/CLMerlo" target="_blank" rel="noopener noreferrer"><strong>César Luis Merlo · @CLMerlo</strong><small>Periodista especializado · reportes no oficiales</small></a></div></details>
       <div class="news-controls">
         <div class="seg news-tabs" role="group" aria-label="Tipo de noticias">
-          <button type="button" data-news="editorial" class="active" aria-pressed="true">Revisadas</button>
+          <button type="button" data-news="current" class="active" aria-pressed="true">Recientes</button>
+          <button type="button" data-news="editorial" aria-pressed="false">Revisadas</button>
           <button type="button" data-news="review" aria-pressed="false">Por revisar <span id="review-count"></span></button>
           <button type="button" data-news="all" aria-pressed="false">Todas</button>
         </div>
         <select id="news-filter" aria-label="Filtrar noticias">
-          <option value="all">Todas las noticias</option><option value="editorial" selected>Revisadas</option><option value="feed">Detectadas</option><option value="review">Posibles novedades</option><option value="unresolved">Sin resolver</option><option value="names">Nombres por revisar</option><option value="historical">Anteriores al corte</option><option value="outside">Fuera de alcance</option>
+          <option value="current" selected>Recientes</option><option value="all">Todas las noticias</option><option value="editorial">Revisadas</option><option value="feed">Detectadas</option><option value="review">Posibles novedades</option><option value="unresolved">Sin resolver</option><option value="names">Nombres por revisar</option><option value="historical">Anteriores al corte</option><option value="outside">Fuera de alcance</option>
         </select>
       </div>
       <div id="news-list" class="news-grid"></div>

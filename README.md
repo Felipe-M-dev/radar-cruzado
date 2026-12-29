@@ -676,3 +676,11 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
   independientes de estas alineaciones. No se agregan fotos o URLs nuevas
   ni se requieren llamadas a la API. La estadística individual sigue siendo
   UC; los datos de jugadores rivales no se incorporan al ranking.
+
+### V9.2.2 — Identidad del histórico y novedades de mercado
+
+- Los 18 clubes del archivo de referencia **2024** tienen un escudo local identificado por ID de API-Football. Las temporadas 2023 y 2025 no se incorporan con este cambio.
+- El job horario existente de ingesta amplía las búsquedas RSS de mercado, negociaciones, salidas y menciones a César Luis Merlo/CLMerlo. Conserva la API oficial de Cruzados, filtro de medios, deduplicación y clasificación preliminar.
+- Inicio, Mercado y el filtro predeterminado Recientes de Noticias muestran publicaciones revisadas y detecciones posteriores al corte, excluyendo los indicios clasificados fuera de alcance o anteriores al corte. Los filtros existentes permiten consultar todos los registros. Las detecciones se identifican como pendientes de revisión.
+- No se añade una API de X, no se almacenan credenciales nuevas ni se altera la frecuencia del job. Las búsquedas RSS cubren reportes de prensa que citan a Merlo, no garantizan recuperar todos sus posts. El flujo editorial sigue separado: ninguna detección modifica jugadores, eventos o estados oficiales.
+- Tras desplegar, lanzar opcionalmente `gh workflow run ingest.yml --ref main` para solicitar una ingesta inmediata y comprobar la ejecución. El portal consulta el API cuando está activo y conectado.

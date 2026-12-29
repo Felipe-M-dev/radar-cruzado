@@ -47,6 +47,18 @@ class TestData(unittest.TestCase):
         self.assertEqual(out[0]["origin"], "feed")
         self.assertEqual(out[0]["signal"], "acuerdo")
 
+    def test_rss_market_phrasing_and_source_filter(self):
+        def item(title, source="RedGol"):
+            return f"<item><title>{title}</title><link>https://news.google.com/rss/articles/test</link><pubDate>Sat, 26 Dec 2026 19:09:00 GMT</pubDate><source>{source}</source></item>"
+        titles = ["La UC abrocha a Vicente Reyes", "César Luis Merlo: Pablo Ruiz no llegará a la UC", "Cruzados sondea a un delantero"]
+        xml = ("<rss><channel>" + "".join(item(t) for t in titles) +
+               item(titles[0], "Fake Blog") + item("Otro club abrocha un delantero") +
+               "</channel></rss>").encode()
+        rows = parse_rss(xml, {"kind": "aggregator"}, self.data["players"], REFERENCE)
+        self.assertEqual({r["title"] for r in rows}, set(titles))
+        self.assertTrue(all(r["origin"] == "feed" for r in rows))
+        self.assertTrue(all(r["signal"] != "oficial" for r in rows))
+
     def test_rss_does_not_confirm(self):
         self.assertNotEqual(signal("La UC oficializa a un jugador"), "oficial")
         self.assertEqual(signal("La UC oficializa a un jugador"), "")

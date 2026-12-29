@@ -24,7 +24,16 @@ test('API reference archive is separate, has unique identities and reconciles th
  assert.equal(referenceMatches(a,'11').length,1);
  assert.equal(referenceMatches(a,'all').length,34);
  assert.equal(referenceClub(2994).id,'uc');
- assert.equal(referenceClub(2319).id,null);
+ assert.equal(referenceClub(2319).id,'deportes-iquique');
+ for(const id of Object.keys(a.teams)){
+   const club=referenceClub(id);assert.ok(club.id,id);
+   assert.equal(club.team.crest,'crests/'+club.id+'.png');
+   const png=readFileSync(new URL('../public/'+club.team.crest,import.meta.url));
+   assert.equal(png.subarray(1,4).toString(),'PNG');
+   assert.ok(png.readUInt32BE(16)>0&&png.readUInt32BE(20)>0);
+ }
+ assert.equal(referenceClub(999999).id,null);
+ assert.equal(referenceClub(999999).team.crest,undefined);
  assert.equal(referencePhase('Regular Season - 30'),'Fecha 30');
  assert.equal(referencePhase('Regional 8th finals'),'Octavos de final regionales');
  assert.equal(referenceOutcome(referenceMatches(a,'all')[0],2994),'D');

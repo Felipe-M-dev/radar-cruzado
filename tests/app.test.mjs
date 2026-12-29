@@ -32,7 +32,7 @@ const byClass=(node,c)=>walk(node,n=>n.className.split(/\s+/).includes(c));
 test('frontend renders seed and responds to formation, market, news and details controls',async()=>{
   const ids=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m=>[m[1],new Element()]));
   assert.equal(Object.keys(ids).length,[...html.matchAll(/id="([^"]+)"/g)].length);
-  for(const id of ['player-search','status-filter','role-filter','news-filter'])ids[id].value=id==='player-search'?'':id==='news-filter'?'editorial':'all';
+  for(const id of ['player-search','status-filter','role-filter','news-filter'])ids[id].value=id==='player-search'?'':id==='news-filter'?'current':'all';
   const groups={};
   for(const key of ['mode','view','news','stat-filter']){
     groups['[data-'+key+']']=[...html.matchAll(new RegExp('data-'+key+'="([^"]+)"','g'))].map(m=>{
@@ -324,15 +324,26 @@ test('frontend renders seed and responds to formation, market, news and details 
     location.hash='#noticias';windowEvents.hashchange();assertPage('noticias');
     const oldHome=ids['home-news'].children[0],fresh=JSON.parse(JSON.stringify(seed));
     const news=fresh.news.find(s=>s.origin==='editorial');news.title='Noticia de validación de actualización';news.published_at='2026-12-27T11:59:00Z';
+    const detected={...news,id:'feed-new',origin:'feed',title:'Novedad detectada de mercado',published_at:'2026-12-27T12:00:00Z',signal:'',assessment:null,player_ids:[]};
+    fresh.news.unshift(detected,{...detected,id:'feed-out',title:'Noticia ajena al mercado',published_at:'2026-12-27T12:01:00Z',assessment:{priority:'out_of_scope',claim:'unclear',source_type:'press',version:3}},{...detected,id:'feed-old',title:'Noticia anterior al corte',published_at:'2026-12-25T12:00:00Z'});
+    groups['[data-news]'].find(b=>b.dataset.news==='current').onclick();
     globalThis.fetch=async()=>({ok:true,json:async()=>fresh});
     await windowEvents.online();
     assert.match(ids['news-list'].textContent,/Noticia de validación de actualización/);
+    assert.match(ids['news-list'].textContent,/Novedad detectada de mercado/);
+    assert.doesNotMatch(ids['news-list'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
     assert.equal(ids['home-news'].children[0],oldHome);
     location.hash='#inicio';windowEvents.hashchange();assertPage('inicio');
     assert.match(ids['home-news'].textContent,/Noticia de validación de actualización/);
+    assert.match(ids['home-news'].textContent,/Novedad detectada de mercado/);
+    assert.match(ids['home-news'].textContent,/Detectada · por revisar/);
+    assert.doesNotMatch(ids['home-news'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
     assert.notEqual(ids['home-news'].children[0],oldHome);
     const refreshedHome=ids['home-news'].children[0];
     location.hash='#mercado';windowEvents.hashchange();assertPage('mercado');
+    assert.match(ids['market-updates'].textContent,/Novedad detectada de mercado/);
+    assert.match(ids['market-updates'].textContent,/Detectada · por revisar/);
+    assert.doesNotMatch(ids['market-updates'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
     location.hash='#inicio';windowEvents.hashchange();assert.equal(ids['home-news'].children[0],refreshedHome);
     // Local countdown changes only on the visible home, preserving expanded controls.
     const first=fixturesFor()[0];

@@ -1208,3 +1208,10 @@ html{scroll-padding-top:96px}
  .api-match-timeline-head,.api-match-timeline-row{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:5px;padding:7px 6px}
  .api-match-event{font-size:11px}
 }
+
+/* Novedades de mercado: compacto, con origen explícito. */
+#market-updates .home-news-row{padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#market-updates .home-news-row:first-child{border-top:0}
+#market-updates .home-news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#market-updates .home-news-row h3{font-size:14px;line-height:1.4;margin:7px 0}
+#market-updates .home-news-row>a{font-size:12px;color:var(--brand);font-weight:650}

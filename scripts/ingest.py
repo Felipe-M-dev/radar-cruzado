@@ -39,7 +39,8 @@ MARKET = re.compile(
     r"negocia|negociacion(?:es)?|tratativas|partida|incorpora|incorporacion(?:es)?|"
     r"oficializa|oficializacion|transferencia|cierre de ciclo|vinculo contractual|"
     r"nuevo jugador|se suma a|se incorpora a|no continuara|no seguira|extiende su contrato|"
-    r"descarta|desiste|despide|despedida|renovara)\b"
+    r"descarta|desiste|despide|despedida|renovara|abrocha|abrocho|sondea|sondeo|pretende|"
+    r"cierra|cerro|se va|se marcha|no sigue|no llegara|no vuelve|va por|interes|interesado|regreso|retorno)\b"
 )
 
 

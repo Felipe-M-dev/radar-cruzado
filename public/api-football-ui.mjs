@@ -9,13 +9,13 @@ const add=(select,value,label)=>{const o=el('option','',label);o.value=String(va
 const display=v=>v==null?'—':String(v);
 // Exact API IDs reviewed against the existing local club assets. Missing
 // clubs use initials; never reuse a similarly named team's crest.
-const clubIds={2994:'uc',2315:'colo-colo',2318:'palestino',2320:'ohiggins',2323:'universidad-de-chile',2325:'everton',2326:'union-la-calera',2328:'huachipato',2329:'audax-italiano',2330:'coquimbo-unido',2331:'cobresal',2337:'nublense'};
+const clubIds={2994:'uc',2315:'colo-colo',2318:'palestino',2320:'ohiggins',2323:'universidad-de-chile',2325:'everton',2326:'union-la-calera',2328:'huachipato',2329:'audax-italiano',2330:'coquimbo-unido',2331:'cobresal',2337:'nublense',2319:'deportes-iquique',2321:'union-espanola',2332:'cobreloa',2333:'santiago-wanderers',2343:'deportes-copiapo',23590:'glorias-navales'};
 const displayNames={2994:'Universidad Católica',2315:'Colo-Colo',2321:'Unión Española',2325:'Everton',2326:'Unión La Calera',2329:'Audax Italiano',2337:'Ñublense',2343:'Deportes Copiapó'};
 const competitionIds={265:'liga-primera',267:'copa-chile',11:'sudamericana'};
 const teamName=id=>displayNames[id]||archive.teams[id]||String(id);
 export function referenceClub(id){
- const name=teamName(id);
- return {id:clubIds[id]||null,team:{name,short:name.split(/\s+/).slice(0,3).map(w=>w[0]).join('').toUpperCase()}};
+ const name=teamName(id), clubId=Object.hasOwn(clubIds,id)?clubIds[id]:null;
+ return {id:clubId,team:{name,short:name.split(/\s+/).slice(0,3).map(w=>w[0]).join('').toUpperCase(),...(clubId?{crest:'crests/'+clubId+'.png'}:{})}};
 }
 export function referencePhase(value){
  const regular=/^Regular Season - (\d+)$/.exec(value);

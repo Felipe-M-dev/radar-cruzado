@@ -92,17 +92,22 @@ function renderHome(){
     if(latest.result.homePenalties!==null)results.append(el('p','muted','Penales: '+latest.result.homePenalties+' – '+latest.result.awayPenalties));
     results.append(broadcastLabel(latest,{historical:true}),line,actions);
   }else results.append(el('p','empty-state','Sin resultados oficiales incorporados.'));
-  const stories=state.news.filter(s=>s.origin==='editorial').sort((a,b)=>b.published_at.localeCompare(a.published_at)).slice(0,3);
+  renderNewsSummary(news,3);
+}
+function renderNewsSummary(root,limit){
+  clear(root);
+  const stories=state.news.filter(currentStory).sort((a,b)=>b.published_at.localeCompare(a.published_at)).slice(0,limit);
   for(const s of stories){
     const row=el('article','home-news-row'),meta=el('div','home-news-meta');
     meta.append(el('span','muted',s.source+' · '+date(s.published_at)));
-    if(s.signal)meta.append(badge(s.signal));
+    meta.append(el('span','status '+(s.origin==='editorial'?'source-direct':'claim'),s.origin==='editorial'?'Revisada':'Detectada · por revisar'));
     row.append(meta,el('h3','',s.title));
-    if(s.summary)row.append(el('p','home-news-summary',s.summary));
-    row.append(link(s.url,'Leer fuente ↗'));news.append(row);
+    if(s.summary&&s.origin==='editorial')row.append(el('p','home-news-summary',s.summary));
+    row.append(link(s.url,'Leer fuente ↗'));root.append(row);
   }
-  if(!stories.length)news.append(el('p','empty-state','Sin noticias revisadas.'));
+  if(!stories.length)root.append(el('p','empty-state','Sin novedades de mercado.'));
 }
+
 function renderHistorySeasons(){
   const n=$('history-seasons');clear(n);
   for(const year of seasonsFor().filter(y=>Number(y)<Number(calendarData.season))){
@@ -321,12 +326,15 @@ function reviewPriority(story){
   }
   return a.priority;
 }
+const currentStory=s=>s.origin==='editorial'||(s.origin==='feed'&&
+  Date.parse(s.published_at)>Date.parse(state.editorial_at)&&
+  !['before_cutoff','out_of_scope'].includes(reviewPriority(s)));
 const reviewQueue=s=>s.origin==='feed'&&['official_review','possible_change','possible_conflict','new_name_review','metadata_review'].includes(reviewPriority(s));
 const unresolved=s=>s.origin==='feed'&&(!s.assessment||['unlinked','ambiguous','unclear'].includes(reviewPriority(s)));
 function renderNews(){
   const n=$('news-list'), f=$('news-filter').value;
   clear(n);
-  const list=state.news.filter(s=>f==='all'||s.origin===f||
+  const list=state.news.filter(s=>f==='all'||s.origin===f||(f==='current'&&currentStory(s))||
     (f==='review'&&reviewQueue(s))||(f==='unresolved'&&unresolved(s))||
     (f==='names'&&s.origin==='feed'&&s.assessment?.possible_names?.length)||
     (f==='historical'&&s.origin==='feed'&&reviewPriority(s)==='before_cutoff')||
@@ -343,7 +351,7 @@ function renderNews(){
     meta.append(el('span','source',s.source),el('span','',date(s.published_at)));
     card.append(meta,el('h3','',s.title),el('p','',s.summary||'Noticia detectada automáticamente; requiere revisión editorial.'));
     if(s.origin==='editorial')card.append(el('span','status source-direct','Revisada'));
-    else if(!s.assessment)card.append(el('span','status claim','Detectada · por revisar'));
+    else card.append(el('span','status claim','Detectada · por revisar'));
     if(s.origin==='feed'&&s.assessment){
       const a=s.assessment,k=reviewPriority(s);
       const tags=el('div','news-tags');
@@ -597,7 +605,7 @@ $('details').addEventListener('click',e=>{if(e.target===$('details'))$('details'
 const pageRenderers={
   inicio:()=>{renderHome();renderFixture()},
   plantilla:()=>{renderFormation();renderNeeds()},
-  mercado:()=>{renderFocus();renderTable()},
+  mercado:()=>{renderFocus();renderTable();renderNewsSummary($('market-updates'),5)},
   competicion:()=>{renderUpcomingCalendar();renderCompetition()},
   estadisticas:renderPlayerComparison,
   analisis:renderAnalysis,

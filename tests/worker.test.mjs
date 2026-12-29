@@ -15,7 +15,7 @@ const story={
 function mock(){
   const calls=[];
   const env={INGEST_TOKEN:token,EDITOR_TOKEN:'different-editor-token',DB:{
-    prepare(query){return {bind(...args){return {query,args}}}},
+    prepare(query){return {async first(){return null},bind(...args){return {query,args}}}},
     async batch(statements){calls.push(...statements);return []}
   }};
   return {env,calls};
@@ -115,4 +115,20 @@ test('ingestion metadata stores historical classification counters compatibly',a
   assert.equal(calls.length,1);
   assert.equal(calls[0].args[0],'ingestion');
   assert.deepEqual(JSON.parse(calls[0].args[1]),ingestion);
+});
+
+test('review ledger is editor-only, independently stored and validated',async()=>{
+  const review={id:'feed-'+'a'.repeat(32),title:'Review example',source:'Test source',published_at:date,reviewed_at:date,decision:'sin_cambio',url:'https://example.test/article',note:'No player change'};
+  const body={editorial_at:date,players:[],events:[],news:[],needs:[],news_reviews:[review]};
+  const attempt=(env,auth,value)=>worker.fetch(new Request('https://example.test/api/editorial',{method:'POST',headers:{Authorization:'Bearer '+auth},body:JSON.stringify(value)}),env);
+  const {env,calls}=mock();
+  assert.equal((await attempt(env,token,body)).status,401);
+  assert.equal(calls.length,0);
+  for(const invalid of [[{...review,decision:'oficial'}],[review,review],[{...review,url:'https://news.google.com/rss/articles/abc'}],[{...review,url:'https://x.com/CLMerlo'}]]){
+    assert.equal((await attempt(env,env.EDITOR_TOKEN,{...body,news_reviews:invalid})).status,400);
+  }
+  assert.equal(calls.length,0);
+  assert.equal((await attempt(env,env.EDITOR_TOKEN,body)).status,200);
+  assert.equal(JSON.parse(calls.find(x=>x.args[0]==='news_reviews').args[1])[0].decision,'sin_cambio');
+  assert(calls.every(x=>x.query.includes('metadata')));
 });

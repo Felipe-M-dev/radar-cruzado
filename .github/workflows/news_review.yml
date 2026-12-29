@@ -1,0 +1,76 @@
+name: Review detected news
+on:
+  workflow_dispatch:
+    inputs:
+      story_id:
+        description: ID de la noticia (feed-...)
+        required: true
+        type: string
+      decision:
+        description: Resultado después de abrir y comprobar la fuente
+        required: true
+        type: choice
+        options:
+          - sin_cambio
+          - duplicada
+          - fuera_alcance
+          - propuesta_pendiente
+      source_url:
+        description: URL HTTPS directa de la fuente revisada
+        required: true
+        type: string
+      note:
+        description: Motivo de la revisión (máximo 500 caracteres)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: radar-news-review
+  cancel-in-progress: false
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      RADAR_URL: ${{ vars.RADAR_URL }}
+      STORY_ID: ${{ inputs.story_id }}
+      DECISION: ${{ inputs.decision }}
+      SOURCE_URL: ${{ inputs.source_url }}
+      REVIEW_NOTE: ${{ inputs.note }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare reviewed news only
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          curl --fail --silent --show-error --retry 2 "${RADAR_URL%/}/api/state" -o "$RUNNER_TEMP/news-state.json"
+          python scripts/review_news.py --state "$RUNNER_TEMP/news-state.json" --id "$STORY_ID" --decision "$DECISION" --url "$SOURCE_URL" --note "$REVIEW_NOTE" --apply
+          node --test tests/*.test.mjs
+          python -m unittest discover -s tests -p 'test_*.py'
+          git add data/news_reviews.json
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "data/news_reviews.json"
+      - name: Open review pull request without merging
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          branch="news-review/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(news): review detected news"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Revisión de noticia: $STORY_ID" --body "Resultado: $DECISION. Revisar fuente y nota en data/news_reviews.json antes de fusionar. No cambia jugadores ni eventos."

@@ -4,6 +4,7 @@ import os
 import pathlib
 import urllib.error
 import urllib.request
+from review_news import validate_reviews
 
 root = pathlib.Path(__file__).resolve().parents[1]
 
@@ -19,6 +20,13 @@ body = {
     key: data[key]
     for key in ("editorial_at", "players", "events", "news", "needs")
 }
+reviews_path = root / "data/news_reviews.json"
+if reviews_path.exists():
+    body["news_reviews"] = json.loads(reviews_path.read_text(encoding="utf-8"))
+    validate_reviews(body["news_reviews"])
+if len(json.dumps(body, ensure_ascii=False).encode("utf-8")) > 300000:
+    raise SystemExit("Editorial payload (including reviews) exceeds 300 KB")
+
 
 
 def execute(request, label):

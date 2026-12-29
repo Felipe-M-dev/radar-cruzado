@@ -1215,3 +1215,23 @@ html{scroll-padding-top:96px}
 #market-updates .home-news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 #market-updates .home-news-row h3{font-size:14px;line-height:1.4;margin:7px 0}
 #market-updates .home-news-row>a{font-size:12px;color:var(--brand);font-weight:650}
+
+/* V9.3: same state palette for the starting XI, depth cards and list. */
+.formation-tone-confirmed{--formation-bg:#eaf3ff;--formation-ink:#12385e;--formation-border:#afcfee}
+.formation-tone-agreement{--formation-bg:#fff2d2;--formation-ink:#805300;--formation-border:#e3b94e}
+.formation-tone-negotiation{--formation-bg:#fff0e4;--formation-ink:#934100;--formation-border:#e5a46c}
+.formation-tone-academy{--formation-bg:#edf0fc;--formation-ink:#415b99;--formation-border:#b6c2e8}
+.formation-tone-vacant{--formation-bg:#edf1f5;--formation-ink:#52647a;--formation-border:#cbd5df}
+.pitch .marker .marker-main strong,.pitch .marker .alternative,.position-list .position-main,.position-list .position-alt{background:var(--formation-bg);color:var(--formation-ink);border:1px solid var(--formation-border)}
+.pitch .marker .marker-main strong{box-shadow:0 2px 5px #07264050}
+.pitch .marker .marker-main strong .role-in-name,.pitch .marker .marker-main .starter-status,.pitch .marker .alternative .alternative-status{color:var(--formation-ink);text-shadow:none}
+.pitch .marker .marker-main .starter-status{display:block;margin-top:3px;font-size:10px}
+.pitch .marker .marker-main:hover strong,.pitch .marker .alternative:hover{filter:brightness(.98)}
+#market-monitor{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px}
+#market-monitor p{margin:4px 0;font-size:12px}
+.monitor-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.monitor-actions button{font-size:12px}
+.review-reference{margin-top:5px;font-size:11px;color:var(--muted)}
+.review-reference code{display:block;overflow-wrap:anywhere;user-select:all;margin-top:6px}
+.review-result{display:grid;gap:5px;padding:10px;background:#eef4fc;border-radius:8px;border:1px solid var(--line)}
+.review-result p,.review-result small{font-size:12px}

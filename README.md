@@ -689,3 +689,19 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
 
 - Se agregan [@M_EscobarAlvear](https://x.com/M_EscobarAlvear) (prioritaria junto con [@CLMerlo](https://x.com/CLMerlo)) y [@BSampieri](https://x.com/BSampieri) (complementaria) a las fuentes visibles en Noticias y a las búsquedas de reportes en medios mediante RSS. El monitoreo horario externo también contempla las tres cuentas.
 - RSS descubre artículos que mencionan las cuentas; no lee directamente X ni garantiza cobertura completa. Se conserva el filtro de medios, la revisión editorial y la confirmación oficial exclusiva de Cruzados.
+
+### V9.3 — Radar y revisión de noticias
+
+- Titular y alternativa usan la misma paleta de estado (vigente/oficial azul, acuerdo amarillo, negociación/rumor/renovación pendiente naranja, cantera violeta). Las camisetas, asignaciones y motor táctico no cambian.
+- Mercado distingue la última comprobación RSS, el corte del plantel y la última revisión de noticias; ofrece acceso a las detecciones recientes pendientes y a nombres no vinculados. Fichas de jugadores muestran noticias vinculadas, sin asumir que varias publicaciones constituyen fuentes independientes.
+- **Revisadas** incluye las noticias editoriales y detecciones con una decisión registrada. **Por revisar** contiene las detecciones recientes no revisadas y dentro del alcance (no exclusivamente las clasificadas como posibles cambios). Las anteriores al corte o fuera de alcance siguen disponibles en sus filtros. Duplicadas y fuera de alcance revisadas no aparecen en Recientes.
+- Una detección no es un cambio de estado: revisar una noticia solo añade evidencia y una decisión a `data/news_reviews.json`. El despliegue envía el registro por la API editorial existente (token editorial), separado de jugadores, eventos y corte editorial. Ingest RSS no puede escribir ese registro. La revisión conserva el ID de la detección incluso si se reclasifica con nuevas reglas. Límite inicial: 150 revisiones; el API publica las últimas 150 noticias y no es un archivo completo.
+- **Revisión desde GitHub:** abrir Noticias, revisar la fuente original y copiar el ID desplegando «Referencia para revisión editorial». En Actions → Review detected news → Run workflow, elegir main e ingresar ID, decisión, URL original y nota. El workflow prepara PR de un único archivo, valida y no fusiona. Verificar el enlace y aprobar el PR para que el despliegue publique la revisión. No requiere API de X ni un nuevo secreto. GitHub debe permitir crear PR desde Actions (como el flujo editorial existente).
+- Decisiones: `sin_cambio`, `duplicada`, `fuera_alcance`, `propuesta_pendiente`. La última significa que todavía se requiere una propuesta editorial; **no** confirma fichaje ni ejecuta cambios de jugadores. Si el reporte es material, sigue el flujo existente de Bandeja editorial y aprueba la propuesta separada con evidencia suficiente.
+- Alternativa Git Bash (solo lectura, lista de detecciones para verificar manualmente):
+
+```bash
+curl -fsS "$(gh variable get RADAR_URL)/api/state" -o "$HOME/Downloads/dc-news-state.json" && python scripts/review_news.py --state "$HOME/Downloads/dc-news-state.json" --list
+```
+
+  El script tiene modo de previsualización por defecto; con `--id`, `--decision`, `--url`, `--note` y `--apply` escribe únicamente el registro local. No se deben registrar noticias sin leer su fuente. El portal permanece de lectura pública, sin botones que permitan editar D1.

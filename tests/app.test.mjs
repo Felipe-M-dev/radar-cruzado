@@ -71,6 +71,8 @@ test('frontend renders seed and responds to formation, market, news and details 
     location.hash='';windowEvents.hashchange();assertPage('inicio');
     assert.equal(ids['count-official'].textContent,'2');
     assert.equal(byClass(ids['pitch-players'],'marker').length,11);
+    assert.ok(byClass(ids['pitch-players'],'formation-tone-agreement').length>0);
+    for(const b of byClass(ids['pitch-players'],'alternative'))assert.equal(b.className.split(' ').filter(c=>c.startsWith('formation-tone-')).length,1);
     assert.equal(ids['pending-count'].textContent,'6');
     assert.match(ids.pending.textContent,/Vicente Reyes/);
     assert.match(ids.pending.textContent,/González Metilli/);
@@ -326,12 +328,25 @@ test('frontend renders seed and responds to formation, market, news and details 
     const news=fresh.news.find(s=>s.origin==='editorial');news.title='Noticia de validación de actualización';news.published_at='2026-12-27T11:59:00Z';
     const detected={...news,id:'feed-new',origin:'feed',title:'Novedad detectada de mercado',published_at:'2026-12-27T12:00:00Z',signal:'',assessment:null,player_ids:[]};
     fresh.news.unshift(detected,{...detected,id:'feed-out',title:'Noticia ajena al mercado',published_at:'2026-12-27T12:01:00Z',assessment:{priority:'out_of_scope',claim:'unclear',source_type:'press',version:3}},{...detected,id:'feed-old',title:'Noticia anterior al corte',published_at:'2026-12-25T12:00:00Z'});
+    const reviewed={...detected,id:'feed-'+ 'a'.repeat(32),title:'Noticia revisada sin cambio',published_at:'2026-12-27T11:58:00Z'};
+    fresh.news.unshift(reviewed);
+    fresh.news_reviews=[{id:reviewed.id,title:reviewed.title,source:reviewed.source,published_at:reviewed.published_at,reviewed_at:'2026-12-27T12:00:00Z',decision:'sin_cambio',url:'https://example.test/articulo',note:'Comprobada sin cambio del plantel'}];
     groups['[data-news]'].find(b=>b.dataset.news==='current').onclick();
     globalThis.fetch=async()=>({ok:true,json:async()=>fresh});
     await windowEvents.online();
     assert.match(ids['news-list'].textContent,/Noticia de validación de actualización/);
     assert.match(ids['news-list'].textContent,/Novedad detectada de mercado/);
     assert.doesNotMatch(ids['news-list'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
+    assert.match(ids['news-list'].textContent,/Noticia revisada sin cambio/);
+    assert.match(ids['news-list'].textContent,/Comprobada sin cambio del plantel/);
+    groups['[data-news]'].find(b=>b.dataset.news==='review').onclick();
+    assert.match(ids['news-list'].textContent,/Novedad detectada de mercado/);
+    assert.doesNotMatch(ids['news-list'].textContent,/Noticia revisada sin cambio/);
+    groups['[data-news]'].find(b=>b.dataset.news==='editorial').onclick();
+    assert.match(ids['news-list'].textContent,/Noticia revisada sin cambio/);
+    assert.doesNotMatch(ids['news-list'].textContent,/Novedad detectada de mercado/);
+    groups['[data-news]'].find(b=>b.dataset.news==='current').onclick();
+
     assert.equal(ids['home-news'].children[0],oldHome);
     location.hash='#inicio';windowEvents.hashchange();assertPage('inicio');
     assert.match(ids['home-news'].textContent,/Noticia de validación de actualización/);

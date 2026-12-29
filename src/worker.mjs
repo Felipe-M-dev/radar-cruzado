@@ -34,6 +34,10 @@ const assessment=(a,n)=>rec(a)&&CLAIM.has(a.claim)&&
   (a.source_type!=='club_direct'||(url(n.url)&&['cruzados.cl','www.cruzados.cl'].includes(new URL(n.url).hostname)))&&
   (n.player_ids.length===1?STATUS.has(a.baseline_status)&&iso(a.baseline_at):a.baseline_status===null&&a.baseline_at===null);
 const story=n=>rec(n)&&id(n.id)&&string(n.title,350)&&string(n.source,150)&&url(n.url)&&iso(n.published_at)&&typeof n.summary==='string'&&n.summary.length<=700&&arr(n.player_ids,20)&&n.player_ids.every(id)&&(!n.signal||STATUS.has(n.signal))&&['editorial','feed'].includes(n.origin)&&(n.assessment===undefined||(n.origin==='feed'&&assessment(n.assessment,n)));
+const reviewDecision=new Set(['sin_cambio','duplicada','fuera_alcance','propuesta_pendiente']);
+const directReviewUrl=value=>{try{const u=new URL(value);return string(value,1000)&&u.protocol==='https:'&&!!u.hostname&&!u.username&&!u.password&&!['news.google.com','google.com','www.google.com'].includes(u.hostname)&&u.pathname.replace(/\//g,'')!==''&&(!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname)||/^\/[^/]+\/status\/\d+\/?$/.test(u.pathname))}catch{return false}};
+const validReview=r=>rec(r)&&Object.keys(r).length===8&&/^feed-[a-f0-9]{32}$/.test(r.id)&&string(r.title,350)&&string(r.source,150)&&iso(r.published_at)&&iso(r.reviewed_at)&&Date.parse(r.reviewed_at)>=Date.parse(r.published_at)&&reviewDecision.has(r.decision)&&directReviewUrl(r.url)&&string(r.note,500);
+const validReviews=a=>arr(a,150)&&a.every(validReview)&&new Set(a.map(r=>r.id)).size===a.length;
 const nonnegative=(x,max=1000)=>Number.isInteger(x)&&x>=0&&x<=max;
 const ingestionValid=x=>rec(x)&&iso(x.last_checked_at)&&['ok','partial','error'].includes(x.status)&&nonnegative(x.count)&&
   (x.reclassified===undefined||nonnegative(x.reclassified))&&
@@ -72,10 +76,11 @@ export default {async fetch(req,env){
     if(path==='/api/editorial'&&req.method==='POST'){
       if(!await authenticated(req,env.EDITOR_TOKEN))return json({error:'unauthorized'},401);
       let b;try{b=await body(req)}catch{return json({error:'invalid body'},400)}
-      if(!rec(b)||!iso(b.editorial_at)||!arr(b.players,150)||!b.players.every(player)||!arr(b.events,500)||!b.events.every(event)||!arr(b.news,150)||!b.news.every(n=>story(n)&&n.origin==='editorial')||!arr(b.needs,11)||!b.needs.every(n=>rec(n)&&ROLES.has(n.role)&&string(n.note,150)))return json({error:'invalid editorial schema'},400);
+      if(!rec(b)||(b.news_reviews!==undefined&&!validReviews(b.news_reviews))||!iso(b.editorial_at)||!arr(b.players,150)||!b.players.every(player)||!arr(b.events,500)||!b.events.every(event)||!arr(b.news,150)||!b.news.every(n=>story(n)&&n.origin==='editorial')||!arr(b.needs,11)||!b.needs.every(n=>rec(n)&&ROLES.has(n.role)&&string(n.note,150)))return json({error:'invalid editorial schema'},400);
       const current=await env.DB.prepare("SELECT value FROM metadata WHERE key='editorial_at'").first();
       if(current&&JSON.parse(current.value)>b.editorial_at)return json({error:'stale editorial snapshot'},409);
       const stmts=[...b.players.map(p=>bind(env.DB,P,p.id,p.status,p.updated_at,JSON.stringify(p))),...b.events.map(e=>bind(env.DB,E,e.id,e.player_id,e.occurred_at,JSON.stringify(e))),...b.news.map(n=>nStatement(env.DB,n)),bind(env.DB,M,'editorial_at',JSON.stringify(b.editorial_at)),bind(env.DB,M,'needs',JSON.stringify(b.needs))];
+      if(b.news_reviews!==undefined)stmts.push(bind(env.DB,M,'news_reviews',JSON.stringify(b.news_reviews)));
       await env.DB.batch(stmts);return json({players:b.players.length,history:b.events.length,news:b.news.length});
     }
     if(path.startsWith('/api/'))return json({error:'not found'},404);

@@ -7,6 +7,8 @@ on:
       - 'public/**'
       - 'src/**'
       - 'data/editorial.json'
+      - 'data/news_reviews.json'
+      - 'scripts/review_news.py'
       - 'migrations/**'
       - 'scripts/configure.py'
       - 'scripts/generate_seed.py'

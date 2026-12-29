@@ -656,3 +656,23 @@ Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
   `python scripts/import_api_match_details.py "$HOME/Downloads/datos-cruzados-api-partidos-2024.zip"`.
   Se publican solo campos seleccionados y hash SHA-256 de cada respuesta.
   Sin cambios en D1, histórico oficial 2026, calendario 2027 ni modelo.
+
+### V9.2.1 — Ficha de partido en ventana superpuesta
+
+- Las tarjetas de resultados UC de 2024 abren un diálogo modal con marcador,
+  fecha, competición, dos formaciones tácticas y dorsales, cronología
+  comparativa por equipo, titulares y suplentes de ambos clubes, estadísticas
+  colectivas y estadísticas individuales UC. El selector de fichas sigue
+  disponible en el histórico. Cierre por botón, Escape o fondo, con retorno
+  de foco y sin alterar los filtros de la tabla de rendimiento.
+- Se amplía el archivo de referencia a schemaVersion 2: 68 onces (748
+  titularidades de ambos equipos) procedentes de los mismos 34 JSON. 62
+  formaciones con cuadrícula completa (31 encuentros). Los otros seis onces
+  (tres partidos de Copa Chile) se muestran como listas, sin inferir
+  posiciones. La cancha es un esquema, no seguimiento posicional; los
+  marcadores distinguen UC y rival, no reproducen indumentaria histórica.
+- El importador valida ambos onces, identidades y sustituciones por equipo.
+  Los agregados UC, resultados y trazabilidad de V9.2 se mantienen
+  independientes de estas alineaciones. No se agregan fotos o URLs nuevas
+  ni se requieren llamadas a la API. La estadística individual sigue siendo
+  UC; los datos de jugadores rivales no se incorporan al ranking.

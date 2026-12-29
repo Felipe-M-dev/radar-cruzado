@@ -44,6 +44,17 @@ class MatchDetailsTest(unittest.TestCase):
         self.assertEqual(len(result["matches"]),34)
         self.assertEqual(sum(p["goals"] for m in result["matches"] for p in m["players"]),48)
         self.assertTrue(all(p["metrics"]=={} for m in result["matches"] for p in m["players"]))
+        self.assertTrue(all(len(m["lineups"])==2 for m in result["matches"]))
+        self.assertTrue(all(sum(p["started"] for p in l["players"])==11
+                            for m in result["matches"] for l in m["lineups"]))
+
+    def test_reject_invalid_opponent_lineup(self):
+        def corrupt(d):
+            line = next(l for l in d["response"][0]["lineups"] if l["team"]["id"] != 2994)
+            line["startXI"].pop()
+        self.mutate(corrupt)
+        with self.assertRaisesRegex(ValueError,"Starting XI"):
+            build_archive(self.raw,self.archive)
 
     def test_reject_missing_or_error_response(self):
         raw = self.raw.copy()

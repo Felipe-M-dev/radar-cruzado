@@ -1,6 +1,6 @@
 import {apiMatchDetails as data} from './api-match-details-data.mjs';
 import {apiFootballArchive as archive} from './api-football-data.mjs';
-import {detailedFixtures,detailedPlayers,sortDetailedPlayers,metricText,collectiveSummary,detailMetrics,teamMetrics,referenceDiscrepancies} from './api-match-details.mjs';
+import {detailedFixtures,detailedPlayers,sortDetailedPlayers,metricText,collectiveSummary,detailMetrics,teamMetrics,referenceDiscrepancies,tacticalRows} from './api-match-details.mjs';
 
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
 const option=(select,value,label)=>{const o=el('option','',label);o.value=String(value);select.append(o)};
@@ -30,9 +30,19 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    el('p','muted','Liga 2024: solo coincidencias de ID exacto y métricas completas por encuentro. Las diferencias requieren revisión; los totales no se combinan.'),
    table(['Jugador','Métrica','Total del proveedor','Por partido'],discrepancies.flatMap(p=>p.differences.map(d=>({values:[p.name,detailMetrics[d.key]||d.key,d.season,d.matches]}))),'Diferencias entre endpoints API-Football'));
  wrapper.append(audit);
- const matchSelect=el('select'),matchContent=el('div','api-match-detail-content'),explorer=el('details','api-reference-group');
- explorer.append(el('summary','','Ficha de partido · alineaciones y eventos'));
- matchSelect.setAttribute('aria-label','Partido de referencia 2024');explorer.append(matchSelect,matchContent);wrapper.append(explorer);
+ const matchSelect=el('select'),matchContent=el('div','api-match-detail-content'),explorer=el('div','api-reference-group api-match-picker');
+ const openButton=el('button','api-match-open','Abrir ficha del partido');openButton.type='button';
+ explorer.append(el('h3','','Ficha de partido'));
+ matchSelect.setAttribute('aria-label','Partido de referencia 2024');explorer.append(matchSelect,openButton);wrapper.append(explorer);
+ const dialog=el('dialog','api-match-dialog'),heading=el('h2','','Ficha del partido'),close=el('button','api-match-close','×');
+ heading.id='api-match-dialog-title';dialog.setAttribute('aria-labelledby',heading.id);dialog.setAttribute('aria-modal','true');
+ close.type='button';close.setAttribute('aria-label','Cerrar ficha del partido');
+ const top=el('div','api-match-dialog-top');top.append(heading,close);dialog.append(top,matchContent);
+ let opener=null;
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+ dialog.addEventListener('close',()=>{matchContent.replaceChildren();opener?.focus?.({preventScroll:true});opener=null});
+ openButton.addEventListener('click',()=>openMatch(Number(matchSelect.value),openButton));
  function renderRanking(){
    const list=detailedFixtures(scope.value),rows=detailedPlayers(list);
    const appearances=rows.reduce((a,p)=>a+p.metrics.played.value,0);
@@ -56,43 +66,96 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    const unused=rows.filter(p=>p.metrics.played.value===0);
    if(unused.length)rank.append(el('p','muted','Convocados sin participación en este alcance: '+unused.map(p=>p.name).join(', ')+'.'));
  }
- function renderMatch(){
-   const m=detailedFixtures().find(x=>String(x.id)===matchSelect.value);
-   if(!m){matchContent.replaceChildren();return}
-   const f=m.fixture;
-   const score=scoreCard(f);
-   const info=el('div','api-detail-match-info');
-   info.append(score,el('p','muted',date(f.date)+' · '+archive.competitions[f.competition]+' · '+phase(f.round)),
-     el('p','','DT: '+(m.coach||'—')+' · Formación: '+(m.formation||'No informada')));
-   const blocks=el('div','api-detail-lineups');
-   for(const [title,rows] of [['Once inicial',m.players.filter(p=>p.started)],['Suplentes',m.players.filter(p=>!p.started)]]){
-     const block=el('div','api-detail-lineup');block.append(el('h4','',title));
-     for(const p of rows){const row=el('div','api-detail-lineup-row');row.append(el('strong','',p.number??'—'),el('span','',names.get(p.id)),el('small','muted',!p.started?(p.played?'Ingresó':'No ingresó'):(positions[p.position]||'—')));block.append(row)}
-     blocks.append(block);
+ function lineupPanel(lineup){
+   const panel=el('section','api-pitch-panel');
+   const title=el('div','api-pitch-title'),name=el('h3','',teamName(lineup.team));
+   title.append(name,el('strong','api-pitch-formation',lineup.formation||'Sin formación'));
+   panel.append(title,el('p','muted api-pitch-coach','DT: '+(lineup.coach||'—')));
+   const rows=tacticalRows(lineup),className=lineup.team===archive.team?'api-pitch-player uc':'api-pitch-player rival';
+   if(rows){
+     const pitch=el('div','api-pitch');pitch.setAttribute('aria-label','Formación '+lineup.formation+' de '+teamName(lineup.team));
+     for(const cls of ['api-pitch-box top','api-pitch-box bottom','api-pitch-midline','api-pitch-circle']){const line=el('div',cls);line.setAttribute('aria-hidden','true');pitch.append(line)}
+     const layer=el('div','api-pitch-rows');
+     for(const players of rows.slice().reverse()){
+       const row=el('div','api-pitch-row');
+       for(const p of players){
+         const marker=el('div',className);marker.setAttribute('title',p.name+' · '+(p.number??'—'));
+         marker.append(el('span','api-pitch-dorsal',p.number??'—'),el('span','api-pitch-name',p.name));row.append(marker);
+       }
+       layer.append(row);
+     }
+     pitch.append(layer);panel.append(pitch);
+   }else{
+     const list=el('div','api-pitch-unavailable');
+     list.append(el('p','muted','Once inicial · sin ubicación táctica verificable'));
+     for(const p of lineup.players.filter(p=>p.started)){const row=el('div','api-detail-lineup-row');row.append(el('strong','',p.number??'—'),el('span','',p.name));list.append(row)}
+     panel.append(list);
    }
-   const content=[info,blocks,el('h3','','Estadísticas colectivas')];
+   return panel;
+ }
+ function lineupList(lineup){
+   const block=el('section','api-detail-lineup');block.append(el('h4','',teamName(lineup.team)));
+   for(const [label,rows] of [['Once inicial',lineup.players.filter(p=>p.started)],['Suplentes',lineup.players.filter(p=>!p.started)]]){
+     block.append(el('h5','',label));
+     for(const p of rows){
+       const row=el('div','api-detail-lineup-row'),full=lineup.team===archive.team?(names.get(p.id)||p.name):p.name;
+       row.append(el('strong','',p.number??'—'),el('span','',full),el('small','muted',p.started?(positions[p.position]||'—'):(p.played?'Ingresó':'No ingresó')));block.append(row);
+     }
+   }
+   return block;
+ }
+ function eventDescription(e){
+   const label=e.type==='subst'?'Sale '+(e.player||'—')+' · Entra '+(e.other||'—'):(e.player||'—')+(e.other?' · '+e.other:'');
+   return (e.type==='subst'?'Cambio':detailsLabels[e.detail]||eventLabels[e.type]||e.type)+' · '+label;
+ }
+ function eventTimeline(m){
+   const f=m.fixture,list=el('div','api-match-timeline'),header=el('div','api-match-timeline-head');
+   header.append(el('strong','',teamName(f.home)),el('small','muted','Min.'),el('strong','',teamName(f.away)));list.append(header);
+   const ordered=m.events.slice().sort((a,b)=>(a.minute??-1)-(b.minute??-1)||(a.extra??0)-(b.extra??0));
+   for(const e of ordered){
+     const row=el('div','api-match-timeline-row'),home=el('div','api-match-event home'),away=el('div','api-match-event away');
+     const target=e.team===f.home?home:away;
+     const kind=e.type==='Goal'?' goal':e.type==='Card'?(e.detail==='Red Card'?' red':' yellow'):e.type==='subst'?' substitution':'';
+     target.className+=kind;target.textContent=eventDescription(e);
+     row.append(home,el('strong','api-match-minute',e.minute==null?'—':e.minute<0?'Previo':e.minute+(e.extra?'+'+e.extra:'')+'′'),away);list.append(row);
+   }
+   if(!ordered.length)list.append(el('p','muted','Sin eventos informados.'));
+   return list;
+ }
+ function renderMatch(id){
+   const m=detailedFixtures().find(x=>x.id===id);
+   if(!m)return false;
+   const f=m.fixture,score=scoreCard(f),info=el('div','api-detail-match-info');
+   info.append(score,el('p','muted',date(f.date)+' · '+archive.competitions[f.competition]+' · '+phase(f.round)));
+   if(f.penalties)info.append(el('p','','Penales: '+f.penalties.join(' – ')));
+   const lineups=[f.home,f.away].map(t=>m.lineups.find(l=>l.team===t));
+   const pitches=el('div','api-match-pitches'),blocks=el('div','api-detail-lineups');
+   for(const l of lineups){pitches.append(lineupPanel(l));blocks.append(lineupList(l))}
+   const content=[info,pitches,el('p','muted api-pitch-note','Posiciones esquemáticas según la cuadrícula informada por API-Football; no corresponden a seguimiento real del jugador.'),
+     el('h3','','Eventos del encuentro'),eventTimeline(m),el('h3','','Alineaciones y suplentes'),blocks,el('h3','','Estadísticas colectivas')];
    if(Object.keys(m.teamStats).length)content.push(table(['Métrica',teamName(f.home),teamName(f.away)],Object.entries(teamMetrics).map(([k,label])=>({values:[label,...[f.home,f.away].map(t=>{const v=m.teamStats[t]?.[k];return v==null?'—':v+(k==='possession'?'%':'')})]})),'Estadísticas colectivas del partido'));
    else content.push(el('p','muted','Sin bloque colectivo informado para este encuentro.'));
    content.push(el('h3','','Estadísticas individuales UC'));
    const keys=['minutes','goals','assists','shots','shotsOn','passes','keyPasses','tackles','interceptions','saves','yellow','red'];
    const rows=m.players.filter(p=>p.played).map(p=>({values:[playerLabel({id:p.id,name:names.get(p.id)}),...keys.map(k=>k==='goals'?p.goals:k==='assists'?(p.metrics.assists??(p.assistEvents?'≥ '+p.assistEvents:'—')):p.metrics[k])]}));
    content.push(table(['Jugador',...keys.map(k=>detailMetrics[k])],rows,'Estadísticas individuales del partido'));
-   content.push(el('h3','','Eventos del encuentro'));
-   const eventList=el('div','api-detail-events');
-   for(const e of m.events){const row=el('div','api-detail-event'+(e.team===archive.team?' api-detail-event-uc':''));
-     const label=e.type==='subst'?'Sale '+(e.player||'—')+' · Entra '+(e.other||'—'):(e.player||'—')+(e.other?' · '+e.other:'');
-     row.append(el('strong','',e.minute<0?'Previo':e.minute+(e.extra?'+'+e.extra:'')+'′'),el('small','muted',teamName(e.team)),el('span','', (e.type==='subst'?'Cambio':detailsLabels[e.detail]||eventLabels[e.type]||e.type)+' · '+label));eventList.append(row)}
-   content.push(eventList,el('p','muted','Los eventos incluyen tarjetas previas o de suplentes. Se conservan separados de los totales individuales. Fuente de referencia: API-Football.'));
-   matchContent.replaceChildren(...content);
+   content.push(el('p','muted','Los eventos incluyen tarjetas previas o de suplentes. Se conservan separados de los totales individuales. Fuente de referencia: API-Football.'));
+   matchContent.replaceChildren(...content);return true;
  }
+ function openMatch(id,trigger){
+   if(!renderMatch(id))return;
+   opener=trigger;
+   if(!dialog.open)dialog.showModal();
+   dialog.scrollTop=0;close.focus?.({preventScroll:true});
+ }
+
  function updateScope(preferred){
    const list=detailedFixtures(scope.value);matchSelect.replaceChildren();
    for(const m of list){const f=m.fixture;option(matchSelect,m.id,date(f.date)+' · '+teamName(f.home)+' '+f.hg+'–'+f.ag+' '+teamName(f.away))}
    matchSelect.value=String(list.find(m=>m.id===preferred)?.id??list[0]?.id??'');
-   renderRanking();if(explorer.open)renderMatch();
+   renderRanking();openButton.disabled=!list.length;
  }
  scope.addEventListener('change',()=>updateScope());sort.addEventListener('change',renderRanking);
- matchSelect.addEventListener('change',renderMatch);explorer.addEventListener('toggle',()=>{if(explorer.open)renderMatch()});
- root.append(wrapper);updateScope();
- return {selectFixture(id){scope.value='all';wrapper.open=true;explorer.open=true;updateScope(id);explorer.scrollIntoView?.({block:'start',behavior:'smooth'});matchSelect.focus?.({preventScroll:true})}};
+ root.append(wrapper,dialog);updateScope();
+ return {selectFixture(id,trigger){openMatch(id,trigger)}};
 }

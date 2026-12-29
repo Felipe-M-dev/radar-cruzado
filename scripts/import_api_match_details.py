@@ -31,6 +31,33 @@ def unique_by(items, key):
     return result
 
 
+
+def display_lineup(lineup, events, fid):
+    """Keep source-lineup names and coordinates for either side, independent of UC aggregates."""
+    team = lineup["team"]["id"]
+    starters = [x["player"] for x in lineup["startXI"]]
+    bench = [x["player"] for x in lineup["substitutes"]]
+    require(len(starters) == 11, f"Starting XI {fid}/{team}")
+    roster = unique_by(starters + bench, lambda p: p["id"])
+    require(all(type(i) is int and i > 0 for i in roster), f"Invalid lineup ID {fid}/{team}")
+    require(all(isinstance(p["name"], str) and p["name"].strip() for p in roster.values()),
+            f"Invalid lineup name {fid}/{team}")
+    start = {p["id"] for p in starters}
+    active, played = set(start), set(start)
+    for e in events:
+        if e["team"] != team or e["type"] != "subst":
+            continue
+        out, incoming = e["playerId"], e["otherId"]
+        require(out in active and incoming in roster and incoming not in played,
+                f"Invalid substitution {fid}/{team}")
+        active.remove(out)
+        active.add(incoming)
+        played.add(incoming)
+    return {"team": team, "formation": lineup["formation"], "coach": lineup["coach"]["name"],
+            "players": [{"id": p["id"], "name": p["name"], "number": p["number"],
+                         "position": p["pos"], "grid": p["grid"], "started": p["id"] in start,
+                         "played": p["id"] in played} for p in roster.values()]}
+
 def build_archive(raw, archive):
     require(archive["season"] == 2024 and archive["team"] == TEAM, "Wrong reference archive")
     expected = {m["id"]: m for m in archive["matches"] if TEAM in (m["home"], m["away"])}
@@ -141,12 +168,13 @@ def build_archive(raw, archive):
             team_stats[str(tid)] = values
         matches.append({"id": fid, "formation": lineup["formation"], "coach": lineup["coach"]["name"],
                         "players": players, "events": events, "teamStats": team_stats,
+                        "lineups": [display_lineup(lineups[tid], events, fid) for tid in (ref["home"], ref["away"])],
                         "sha256": hashlib.sha256(content).hexdigest()})
     # Prefer names from the season endpoint only for identical IDs.
     for p in archive["players"]:
         if p["id"] in names and len(p["name"]) > len(names[p["id"]]):
             names[p["id"]] = p["name"]
-    return {"schemaVersion": 1, "season": 2024, "provider": "API-Football", "team": TEAM,
+    return {"schemaVersion": 2, "season": 2024, "provider": "API-Football", "team": TEAM,
             "identityAliases": [{"lineupId": 311291, "statsId": 352295, "name": "Thomas Gillier"}],
             "issues": issues, "players": [{"id": i, "name": n} for i, n in sorted(names.items())],
             "matches": matches}

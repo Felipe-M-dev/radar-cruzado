@@ -82,7 +82,7 @@ function renderMatchList(root,competition,team,openDetail){
     if(m.penalties)row.append(el('p','result-penalties','Penales: '+m.penalties.join(' – ')));
     if(m.home===archive.team||m.away===archive.team){
       const button=el('button','api-detail-link','Ver ficha del partido');button.type='button';
-      button.addEventListener('click',()=>openDetail(m.id));row.append(button);
+      button.addEventListener('click',()=>openDetail(m.id,button));row.append(button);
     }
     return row;
   };
@@ -134,7 +134,7 @@ export function renderApiFootballArchive(root){
   const update=()=>{
     const isLeague=competition.value==='265';
     team.disabled=!isLeague;if(!isLeague)team.value=String(archive.team);
-    renderMatchList(scores,competition.value,team.value,id=>matchBrowser?.selectFixture(id));
+    renderMatchList(scores,competition.value,team.value,(id,trigger)=>matchBrowser?.selectFixture(id,trigger));
   };
   competition.addEventListener('change',update);team.addEventListener('change',update);
   selectors.append(competition,team);root.append(el('h3','','Resultados'),selectors,scores);update();

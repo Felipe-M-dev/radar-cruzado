@@ -65,3 +65,20 @@ export function referenceDiscrepancies(data=apiMatchDetails,reference=archive){
    return {id:p.id,name:p.name,differences};
  }).filter(p=>p.differences.length);
 }
+
+// Grid coordinates are reference positions, not tracked player movements.
+export function tacticalRows(lineup){
+ const starters=lineup?.players?.filter(p=>p.started)??[];
+ if(starters.length!==11||new Set(starters.map(p=>p.id)).size!==11||!/^\d+(?:-\d+)+$/.test(lineup.formation??''))return null;
+ const sizes=[1,...lineup.formation.split('-').map(Number)];
+ if(sizes.some(n=>n<1||n>5)||sizes.reduce((a,b)=>a+b,0)!==11)return null;
+ const rows=sizes.map(()=>[]);
+ for(const p of starters){
+   if(typeof p.grid!=='string'||!/^\d+:\d+$/.test(p.grid))return null;
+   const [r,c]=p.grid.split(':').map(Number);
+   if(r<1||r>sizes.length||c<1||c>sizes[r-1]||rows[r-1].some(x=>x.column===c))return null;
+   rows[r-1].push({player:p,column:c});
+ }
+ if(rows.some((row,i)=>row.length!==sizes[i]))return null;
+ return rows.map(row=>row.sort((a,b)=>a.column-b.column).map(x=>x.player));
+}

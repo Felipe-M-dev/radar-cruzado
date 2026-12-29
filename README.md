@@ -461,3 +461,53 @@ predicción, D1, mercado, estadísticas ni los resultados históricos.
 
 Pruebas: `tests/cup.test.mjs` y flujo de selección de temporada/competición en
 `tests/app.test.mjs`.
+
+### V8.8 — Tablas históricas completas y rankings verificables
+
+- La vista Competición completa los campos faltantes de Primera 2026 a partir
+  de los 240 resultados reconciliados del archivo de liga y los del Grupo D
+  de Libertadores 2026 a partir de sus 12 partidos. Los seis cruces ajenos
+  a UC están documentados con dos páginas oficiales CONMEBOL por partido en
+  `public/standings-evidence.mjs`. Copa Chile y Copa de la Liga 2026 ya tenían
+  todos los campos publicados. No se alteran las tablas fuente, posiciones,
+  puntos, resultados UC, zonas ni el modelo predictivo. El asterisco y el
+  desplegable indican valores derivados y sus enlaces de evidencia. Si falla
+  la reconciliación, permanecen los campos originales sin completar.
+- En Estadísticas, los filtros existentes determinan seis rankings: goles,
+  asistencias, minutos, titularidades, goles/90 y asistencias/90. Hasta cinco
+  posiciones con empates incluidos; los valores iguales comparten puesto.
+  Solo se ordenan valores positivos completos para los partidos conocidos.
+  Para tasas se requieren al menos 450 minutos completos (criterio editorial,
+  no reglamentario). Se informa número elegible, parcial, desconocido, cero y
+  bajo mínimo según corresponda. No se presenta un ranking de pretemporada ni
+  se atribuyen ceros a jugadores sin registro. Los enlaces de jugador abren
+  la ficha existente con la temporada y competición seleccionadas. Una
+  nómina histórica parcial no representa a todos los futbolistas del torneo.
+- Pruebas: `tests/standings-evidence.test.mjs`, `tests/player-rankings.test.mjs`
+  y pruebas de integración de la interfaz. Los datos de la fuente no se
+  sustituyen por estimaciones y no hay modificación de infraestructura.
+
+### V8.8.1 — Cobertura continental y tarjetas compactas
+
+- Rankings en tres columnas (dos y una en pantallas menores), tarjetas de altura
+  natural, podio y miniaturas locales con créditos. Los totales positivos
+  parciales se muestran sin puesto, por orden alfabético, como límites inferiores
+  (≥); no se mezclan con las clasificaciones de cobertura completa.
+- `public/continental-evidence-data.mjs` conserva los minutos de entrada/salida
+  publicados en ocho alineaciones de CONMEBOL Libertadores 2026, revisados el
+  29-12-2026, y cinco asistencias documentadas en crónicas oficiales (dos
+  encuentros con ambos pases de gol identificados, uno con un pase identificado,
+  dos sin goles). No se atribuye una asistencia sin evidencia.
+- `public/continental-evidence.mjs` comprueba identidades, titulares, cambios
+  recíprocos, 11 titulares por encuentro, ausencia de expulsiones UC y suma
+  de 990 minutos-jugador reglamentarios por partido. Calcula una aproximación
+  común con los minutos de cambio publicados, acotando el añadido a 45/90.
+  Las cifras se marcan ≈, se presentan exclusivamente como minutos reglamentarios
+  calculados en los rankings de Libertadores 2026 y en la ficha como información
+  separada. G/90 utiliza ese mismo denominador y requiere 450 minutos; A/90 no
+  se calcula si el numerador es parcial. No se mezcla con minutos oficiales
+  nacionales ni se usa en modelos deportivos. Si falla la validación se
+  conserva la vista de datos originales. Las asistencias se incorporan al
+  alcance estadístico solo después de la fecha real de revisión.
+- Las tablas de comparación y la evolución conservan las definiciones de minutos
+  oficiales. La cobertura de Primera y las copas nacionales continúa incompleta.

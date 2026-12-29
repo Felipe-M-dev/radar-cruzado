@@ -1,3 +1,6 @@
+import {deriveRegulatoryMinutes} from './continental-evidence.mjs';
+import {playerPhotos} from './players-data.mjs';
+import {buildRankings,rankingMinMinutes} from './player-rankings.mjs';
 import {createPlayerTimeline} from './performance-ui.mjs';
 import {historicalGroups,historicalRosterFor,historicalPlayerFor,seasonPlayers,compareStatRows} from './historical-roster.mjs';
 import {official} from './engine.mjs';
@@ -21,6 +24,54 @@ const legend='— Sin dato · * Total parcial. La cobertura se refiere a los par
 const metricTitle=item=>item.status==='preseason'?'Temporada aún no iniciada':item.officialTotals?.length?'Incluye total oficial de competición'+(item.status==='partial'?' · resto parcial':''):item.known+' de '+item.expected+' partidos conocidos con dato';
 const abbreviations={matches:'PJ',starts:'Tit.',minutes:'Min.',goals:'G',assists:'A',yellow:'TA',red:'TR',cleanSheets:'VI',saves:'At.',goalsConceded:'GC'};
 function cell(row,tag,text,title){const c=el(tag,'',text);if(title)c.title=title;row.append(c);return c}
+function rankingRow(row,ranking,onPlayer,partial=false){
+ const item=el('li','ranking-row'),name=el('button','ranking-player'),photo=playerPhotos[row.player.id],img=el('img','ranking-avatar');
+ img.src=photo?.photo||'players/default.svg';img.alt='';img.loading='lazy';img.decoding='async';
+ img.onerror=()=>{img.onerror=null;img.src='players/default.svg'};
+ if(photo)img.title='Foto: '+photo.photoAuthor+' · '+photo.photoLicense+' (créditos en ficha)';
+ name.type='button';name.onclick=()=>onPlayer(row.player);name.append(img,el('span','',row.player.name));
+ const place=el('span','ranking-place'+(!partial&&row.rank<=3?' podium-'+row.rank:''),partial?'':row.rank);
+ const value=el('strong','ranking-value',(partial?'≥ ':ranking.calculated?'≈ ':'')+(ranking.metric?rateText(row.value):String(row.value)));
+ item.append(place,name,value);return item;
+}
+function renderRankings(root,chosen,scope,onPlayer){
+ const section=el('section','player-rankings');section.append(el('h3','','Rankings de rendimiento'));
+ if(scope.preseason||!scope.expected||!scope.available){section.append(el('p','muted','Sin rankings hasta contar con partidos y datos verificados.'));root.append(section);return}
+ section.append(el('p','muted','Solo totales completos compiten. Las tasas requieren 450 minutos verificados o calculados con cobertura completa.'));
+ const regulation=deriveRegulatoryMinutes(scope),grid=el('div','ranking-grid'),photos=new Map();
+ if(regulation){
+  const note=el('details','stats-sources');note.append(el('summary','','≈ Minutos reglamentarios calculados · 8 de 8 partidos'));
+  note.append(el('p','muted','Aproximación a partir del minuto publicado de entrada y salida, sin tiempo añadido. Se usa una misma convención para todos los jugadores de Libertadores 2026 y solo en estos rankings. No reemplaza el total oficial.'));
+  for(const [i,url] of regulation.sources.entries()){const a=el('a','','Alineación oficial '+(i+1)+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';note.append(a)}section.append(note);
+ }
+ for(const ranking of buildRankings(chosen,scope)){
+  const box=el('article','ranking-card');box.append(el('h4','',ranking.label));
+  if(ranking.calculated)box.append(el('span','ranking-basis','≈ Reglamento · calculado'));
+  const c=ranking.counts;
+  if(!ranking.rows.length)box.append(el('p','ranking-empty muted',ranking.partialRows.length?'Sin clasificación completa.':'Sin valores positivos con cobertura completa.'));
+  else{
+   const list=el('ol','ranking-list');
+   for(const row of ranking.rows){list.append(rankingRow(row,ranking,onPlayer));if(playerPhotos[row.player.id])photos.set(row.player.id,row.player.name)}
+   box.append(list);
+  }
+  if(ranking.partialRows.length){
+   const partial=el('details','ranking-partial');partial.open=!ranking.rows.length&&ranking.partialRows.length<=8;partial.append(el('summary','',ranking.partialRows.length+' registros parciales · sin puesto'));
+   const list=el('ul','ranking-list');for(const row of ranking.partialRows){list.append(rankingRow(row,ranking,onPlayer,true));if(playerPhotos[row.player.id])photos.set(row.player.id,row.player.name)}partial.append(list);box.append(partial);
+  }
+  const coverage=el('div','ranking-coverage');
+  coverage.append(el('span','ranking-coverage-main',c.complete+'/'+ranking.total+' completos'),el('span','',c.partial+' parciales · '+c.unknown+' sin dato'));
+  if(ranking.metric)coverage.append(el('span','',c.belowMinimum+' bajo mínimo'));
+  if(c.zero)coverage.append(el('span','',c.zero+' con cero'));
+  box.append(coverage);grid.append(box);
+ }
+ section.append(grid);
+ if(photos.size){
+  const credits=el('details','stats-sources');credits.append(el('summary','','Créditos de fotografías'));
+  for(const [id,name] of photos){const photo=playerPhotos[id],a=el('a','',name+' · '+photo.photoAuthor+' · '+photo.photoLicense);a.href=photo.photoSource;a.target='_blank';a.rel='noopener noreferrer';credits.append(a)}
+  credits.append(el('p','muted','Fotografías redimensionadas y comprimidas. Licencia y fuente detalladas en la ficha individual.'));section.append(credits);
+ }
+ root.append(section);
+}
 export function renderComparison(root,players,scope,role,onPlayer,{order='name'}={}){
  root.replaceChildren();
  root.append(el('p','stats-coverage',coverageText(scope)));
@@ -34,6 +85,7 @@ export function renderComparison(root,players,scope,role,onPlayer,{order='name'}
  }
  const chosen=seasonPlayers(scope.year,players,role).map(player=>({player,stats:playerStatsFor(player,scope)})).sort((a,b)=>compareStatRows(a,b,order));
  if(!chosen.length){root.append(el('p','muted','Sin jugadores documentados en esta posición.'));return}
+ renderRankings(root,chosen,scope,onPlayer);
  if(order!=='name')root.append(el('p','muted','Orden por '+(metricLabels[order]||order)+' · Primero totales completos, después parciales y sin dato.'));
  const keys=role==='POR'?[...baseMetrics,...keeperMetrics]:baseMetrics;
  const scroll=el('div','standings-scroll'),table=el('table','standings-table player-stats-table'),thead=el('thead'),head=el('tr'),body=el('tbody');
@@ -89,6 +141,15 @@ export function createProfileStatistics(player,{data=combinedPlayerStatsData,cal
    const box=el('div','profile-stat profile-rate');box.className='profile-rate';box.append(el('strong','',rateText(stats.rates[key])),el('span','',label));rates.append(box);
   }
   content.replaceChildren(el('p','stats-coverage',coverageText(scope)),grid,rates,el('p','muted stats-legend',legend+' Las tasas requieren cobertura completa y minutos positivos.'));
+  const regulation=deriveRegulatoryMinutes(scope);
+  if(regulation&&regulation.totals.has(player.id)){
+   const mins=regulation.totals.get(player.id),note=el('details','stats-sources');
+   note.append(el('summary','','≈ '+mins+' minutos reglamentarios calculados'));
+   note.append(el('p','muted','A partir de las alineaciones y minutos de cambios publicados, sin tiempo añadido. No es un total oficial de minutos.'));
+   if(mins>=rankingMinMinutes&&stats.metrics.goals.status==='complete')note.append(el('p','','≈ '+rateText(Math.round(stats.metrics.goals.value*90/mins*100)/100)+' goles/90 min reglamentarios'));
+   for(const [i,url] of regulation.sources.entries()){const a=el('a','','Alineación oficial '+(i+1)+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';note.append(a)}
+   content.append(note);
+  }
   if(member(year.value))content.append(createPlayerTimeline(player,scope));
   if(livePlayers&&seasonsFor(data).length>1)content.append(comparison());
   if(stats.totalSources.length){

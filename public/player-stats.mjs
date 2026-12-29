@@ -1,3 +1,5 @@
+import {augmentContinentalAssists} from './continental-evidence.mjs';
+import {continentalEvidenceData} from './continental-evidence-data.mjs';
 import {calendarData} from './calendar-data.mjs';
 import {playerStatsData} from './player-stats-data.mjs';
 import {historyData} from './history-data.mjs';
@@ -56,12 +58,19 @@ export function buildPlayerScope({year=calendarData.season,competition='all',dat
  const fixtures=resultsFor(cal,competition,now),byId=new Map(fixtures.map(m=>[m.id,m])),records=new Map();
  for(const record of season.matches||[]){
   const fixture=byId.get(record.fixtureId);
-  if(!records.has(record.fixtureId)&&validPlayerMatch(record,fixture,data,cal,now))records.set(record.fixtureId,record);
+  if(!records.has(record.fixtureId)&&validPlayerMatch(record,fixture,data,cal,now)){
+   let augmented=record;
+   if(data===combinedPlayerStatsData&&String(year)==='2026'){
+    const candidate=augmentContinentalAssists(record,fixture,now);
+    if(candidate!==record&&validPlayerMatch(candidate,fixture,{...data,checkedOn:continentalEvidenceData.checkedOn},cal,now))augmented=candidate;
+   }
+   records.set(record.fixtureId,augmented);
+  }
  }
  const missing=unverifiedResultCount(cal,competition,now);
  const expected=fixtures.length+missing;
  const preseason=expected===0&&chileDay(now).slice(0,4)<String(year);
- return {year,competition,fixtures,records,expected,missing,preseason,available:true,checkedOn:data.checkedOn,calendar:cal,totals:season.officialTotals||[],rosterIds:historicalRosterFor(year)?new Set(historicalRosterFor(year).players.map(p=>p.id)):null,now};
+ return {year,competition,fixtures,records,expected,missing,preseason,available:true,checkedOn:[data.checkedOn,...[...records.values()].map(r=>r.checkedOn)].sort().at(-1),calendar:cal,totals:season.officialTotals||[],rosterIds:historicalRosterFor(year)?new Set(historicalRosterFor(year).players.map(p=>p.id)):null,now};
 }
 function matchValue(record,id,key){
  if(!record)return null;

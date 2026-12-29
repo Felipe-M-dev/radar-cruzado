@@ -196,6 +196,10 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids['venue-performance'].textContent,/60%/);
     assert.ok(ids['results-competition'].children.some(n=>n.value==='libertadores'));
     assert.match(ids['competition-standings'].textContent,/Clasificación final/);
+    assert.match(ids['competition-standings'].textContent,/240 resultados oficiales/);
+    ids['standings-competition'].value='libertadores';ids['standings-competition'].listeners.change();
+    assert.match(ids['competition-standings'].textContent,/12 resultados oficiales/);
+    ids['standings-competition'].value='liga-primera';ids['standings-competition'].listeners.change();
     ids['competition-season'].value='2027';ids['competition-season'].listeners.change();
     assert.ok(!ids['results-competition'].children.some(n=>n.value==='libertadores'));
     ids['stats-season'].value='2026';ids['stats-season'].listeners.change();
@@ -374,6 +378,11 @@ test('individual statistics UI shows verified metrics, partial totals, filters a
     const comparison=new Element();let selected;
     renderComparison(comparison,[player],buildPlayerScope({calendar,data,now,competition:'liga-primera'}),'DC',p=>{selected=p});
     assert.match(comparison.textContent,/2,00/);byClass(comparison,'stats-player')[0].onclick();assert.equal(selected,player);
+    assert.equal(byClass(comparison,'ranking-card').length,6);
+    assert.match(comparison.textContent,/450 minutos verificados/);
+    assert.ok(byClass(comparison,'ranking-avatar').some(img=>img.src==='players/zampedri.webp'));
+    assert.ok(byClass(comparison,'podium-1').length>0);
+    selected=null;byClass(comparison,'ranking-player')[0].onclick();assert.equal(selected,player);
   }finally{globalThis.document=previous}
 });
 

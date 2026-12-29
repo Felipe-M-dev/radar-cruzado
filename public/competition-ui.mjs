@@ -1,3 +1,4 @@
+import {enrichHistoricalStanding} from './standings-evidence.mjs';
 import {groupOutcome,cupFormat,cupZoneLabels} from './cup.mjs';
 import {competitionLabel,tableZones,zoneLabels,qualificationSources} from './competition-extras.mjs';
 import {broadcastLabel} from './broadcast.mjs';
@@ -62,10 +63,16 @@ function renderTable(root,table,data,competitionId){
   const team=el('th','standing-team');team.scope='row';team.append(teamIdentity(data.teams[r.team],{id:r.team}));
   if(zone)team.append(el('small','standing-zone-label',group?.label||zoneLabels[zone]));
   tr.append(el('td','',r.rank),team);
-  for(const key of ['played','wins','draws','losses','goalsFor','goalsAgainst','goalDifference','points'])tr.append(el('td',key==='points'?'standing-points':'',cellValue(r[key])));
+  for(const key of ['played','wins','draws','losses','goalsFor','goalsAgainst','goalDifference','points']){const derived=r.derivedFields?.includes(key),cell=el('td',key==='points'?'standing-points':'',cellValue(r[key])+(derived?'*':''));if(derived)cell.title='Calculado a partir de resultados oficiales verificados';tr.append(cell)}
   body.append(tr);
  }
  t.append(head,body);wrap.append(t);root.append(heading,wrap,sourceLink(table.source,'Clasificación oficial ↗'));
+ if(table.derivedSources){
+  const note=el('details','stats-sources');note.append(el('summary','','* Datos calculados a partir de '+table.derivedMatchCount+' resultados oficiales'));
+  note.append(el('p','muted','Se completan solamente campos ausentes; posiciones y puntos oficiales permanecen intactos.'));
+  for(const [i,url] of table.derivedSources.entries())note.append(sourceLink(url,'Resultados oficiales '+(i+1)+' ↗'));
+  root.append(note);
+ }
  if(groupZones){
   const legend=el('div','standings-legend');
   for(const zone of new Set(Object.values(groupZones).map(g=>g.zone)))legend.append(el('span','legend-zone zone-'+zone,cupZoneLabels[zone]));
@@ -85,6 +92,6 @@ export function renderStandings(root,data,competitionId='liga-primera',now=Date.
  }else if(!current.tables.length){
   const empty=el('div','competition-empty');empty.append(el('strong','','Clasificación pendiente de publicación'),el('p','muted','Todavía no hay una tabla oficial incorporada para '+(competitions[competitionId]||'esta competición')+'.'));root.append(empty);
  }
- for(const table of current.tables)renderTable(root,table,data,competitionId);
+ for(const table of current.tables)renderTable(root,enrichHistoricalStanding(table,data,competitionId,now),data,competitionId);
  if(current.tables.length)root.append(el('p','muted result-count-note','Posiciones y puntos según el organizador; no se calculan a partir de los partidos de la UC.'));
 }

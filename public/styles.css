@@ -1042,3 +1042,32 @@ html{scroll-padding-top:96px}
 .cup-status-transferred .cup-stage-status{color:#1354ac}
 .cup-stage.cup-status-qualified_pending{border-left-color:#087b68;background:#effaf5}
 .cup-status-qualified_pending .cup-stage-status{color:#087b68}
+
+/* V8.8 · rankings with explicit evidence coverage */
+.player-rankings{margin:1rem 0 1.25rem}
+.player-rankings h3{margin:0 0 .4rem}
+.ranking-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.8rem;margin-top:.8rem}
+.ranking-card{min-width:0;border:1px solid var(--line,#dce4ef);border-radius:12px;background:var(--panel,#fff);padding:.85rem}
+.ranking-card h4{margin:0 0 .6rem;color:var(--brand,#004d9b);font-size:.95rem}
+.ranking-list{list-style:none;margin:0;padding:0}
+.ranking-row{display:grid;grid-template-columns:1.5rem minmax(0,1fr) auto;align-items:center;gap:.45rem;padding:.4rem 0;border-bottom:1px solid var(--line,#e1e8ef)}
+.ranking-place{font-size:.78rem;color:var(--muted,#526578);font-weight:700;text-align:center}
+.ranking-player{border:0;background:none;font:inherit;font-size:.85rem;color:inherit;text-align:left;padding:.2rem 0;cursor:pointer;overflow-wrap:anywhere;display:flex;align-items:center;gap:.45rem;min-width:0}
+.ranking-player:hover{text-decoration:underline}
+.ranking-value{font-variant-numeric:tabular-nums;font-size:.95rem;color:var(--brand,#004d9b)}
+.ranking-coverage{margin:.65rem 0 0;font-size:.73rem;color:var(--muted,#526578);line-height:1.5}
+
+/* V8.8.1 · compact ranking cards, accessible podium, licensed portraits */
+.ranking-avatar{width:28px;height:28px;flex:0 0 28px;object-fit:cover;border-radius:50%;background:var(--panel-high);border:1px solid var(--line)}
+.ranking-place{width:1.5rem;height:1.5rem;display:grid;place-items:center;border-radius:50%}
+.ranking-place.podium-1{background:#fff4cf;color:#785400}
+.ranking-place.podium-2{background:#e7edf4;color:#3c5269}
+.ranking-place.podium-3{background:#f8e2d5;color:#8a4422}
+.ranking-basis{font-size:.72rem;color:var(--muted);display:block;margin-bottom:.35rem}
+.ranking-coverage{display:flex;flex-wrap:wrap;gap:.15rem .5rem;line-height:1.35}
+.ranking-coverage-main{font-weight:700;color:var(--white)}
+.ranking-empty{margin:.4rem 0;font-size:.82rem}
+.ranking-partial{margin:.55rem 0;font-size:.76rem;color:var(--muted)}
+.ranking-partial summary{cursor:pointer;font-weight:600}
+@media(max-width:900px){.ranking-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ranking-grid{grid-template-columns:minmax(0,1fr)}}

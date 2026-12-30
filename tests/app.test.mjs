@@ -72,6 +72,18 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.equal(ids['count-official'].textContent,'2');
     assert.equal(byClass(ids['pitch-players'],'marker').length,11);
     assert.ok(byClass(ids['pitch-players'],'formation-tone-agreement').length>0);
+    // A confirmed signing must retain its status when selected as a starter.
+    const starters=byClass(ids['pitch-players'],'marker-main');
+    for(const player of ['Luis Pavez','Thiago Servín']){
+      const card=starters.find(b=>b.title.startsWith(player+' · '));
+      assert.ok(card,player);
+      assert.equal(byClass(card,'starter-status')[0]?.textContent,'Refuerzo oficial');
+      assert.ok(card.className.includes('formation-tone-confirmed'));
+    }
+    const regular=starters.find(b=>b.title.startsWith('Fernando Zampedri · '));
+    assert.ok(regular);
+    assert.equal(byClass(regular,'starter-status').length,0);
+
     for(const b of byClass(ids['pitch-players'],'alternative'))assert.equal(b.className.split(' ').filter(c=>c.startsWith('formation-tone-')).length,1);
     assert.match(readFileSync(new URL('../public/styles.css',import.meta.url),'utf8'),/#view-plantilla \.marker-main \.starter-status\{flex:0 0 100%/);
     assert.doesNotMatch(readFileSync(new URL('../public/styles.css',import.meta.url),'utf8'),/#view-plantilla \.alternative\{[^}]*background:#fff/);
@@ -311,6 +323,8 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids.needs.textContent,/4-2-3-1/);
     groups['[data-view]'].find(b=>b.dataset.view==='once').onclick();
     assert.match(ids.pitch.className,/compact/);assert.equal(ids.pitch.hidden,false);
+    assert.equal(byClass(ids['pitch-players'],'starter-status').filter(n=>n.textContent==='Refuerzo oficial').length,2);
+
     groups['[data-stat-filter]'].find(b=>b.dataset.statFilter==='oficial').onclick();
     assert.equal(ids['player-table'].children.length,2);assert.equal(location.hash,'mercado');assertPage('mercado');
     ids['reset-players'].onclick();assert.equal(ids['player-table'].children.length,12);
@@ -334,6 +348,7 @@ test('frontend renders seed and responds to formation, market, news and details 
     // A new API revision updates only the visible route; the others refresh on entry.
     location.hash='#noticias';windowEvents.hashchange();assertPage('noticias');
     const oldHome=ids['home-news'].children[0],fresh=JSON.parse(JSON.stringify(seed));
+    fresh.players.find(p=>p.id==='salinas').status='oficial';
     const news=fresh.news.find(s=>s.origin==='editorial');news.title='Noticia de validación de actualización';news.published_at='2026-12-27T11:59:00Z';
     const longEvidence='https://www.cooperativa.cl/noticias/'+ 'ruta-muy-larga-'.repeat(15)+'articulo.html';news.summary='Comprobada en '+longEvidence+'; acceso directo pendiente.';
     const detected={...news,id:'feed-new',origin:'feed',title:'Novedad detectada de mercado',published_at:'2026-12-27T12:00:00Z',signal:'',assessment:null,player_ids:[]};
@@ -383,6 +398,12 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.ok(byClass(ids['market-updates'],'inline-evidence').some(a=>a.href===longEvidence));
     assert.match(ids['market-updates'].textContent,/Detectada · por revisar/);
     assert.doesNotMatch(ids['market-updates'].textContent,/Noticia ajena al mercado|Noticia anterior al corte/);
+    location.hash='#plantilla';windowEvents.hashchange();assertPage('plantilla');
+    groups['[data-view]'].find(b=>b.dataset.view==='depth').onclick();
+    const salinas=byClass(ids['pitch-players'],'alternative').find(b=>b.title.startsWith('Francisco Salinas · '));
+    assert.ok(salinas);
+    assert.equal(byClass(salinas,'alternative-status')[0]?.textContent,'Refuerzo oficial');
+    assert.ok(salinas.className.includes('formation-tone-confirmed'));
     location.hash='#inicio';windowEvents.hashchange();assert.equal(ids['home-news'].children[0],refreshedHome);
     // Local countdown changes only on the visible home, preserving expanded controls.
     const first=fixturesFor()[0];

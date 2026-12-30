@@ -194,7 +194,7 @@ function playerButton(p,role,type='main'){
     if(bio?.dorsalStatus==='reference')shirt.className+=' reference-number';
     if(bio?.dorsal==null)shirt.className+=' unknown-number';
     const name=el('strong','');name.append(el('span','role-in-name',role),el('span','',p?short(p.name):'Vacante'));
-    if(p&&!official(p))name.append(el('small','starter-status',formationStatus(p)));
+    if(p&&p.status!=='vigente')name.append(el('small','starter-status',label));
     b.append(shirt,name);
   }else b.append(el('span','alternative-name',role+' · '+short(p.name)),el('small','alternative-status',label));
   if(p)b.onclick=()=>detail(p);else b.disabled=true;

@@ -810,3 +810,8 @@ Las publicaciones públicas, fichas, eventos, necesidades y revisiones deben usa
   ```
   Abrir dicha incidencia en GitHub y pulsar **Subscribe** si no está suscrita. Configurar correo o bandeja de GitHub desde las preferencias de notificaciones. La incidencia y comentarios son visibles a quienes tienen acceso al repositorio, y la entrega efectiva depende de la configuración de notificaciones de GitHub.
 - Prueba manual: `gh workflow run editorial_alerts.yml --ref main`. Revisar el Summary de la ejecución y la incidencia; si no hay noticias o PRs elegibles no se crea comentario. Repetir sin cambios no debe generar otro comentario. Para pausar, eliminar la variable `gh variable delete EDITORIAL_ALERT_ISSUE` (no elimina comentarios ni modifica producción). No se utiliza una identidad personal en contenido de los avisos.
+
+### V9.7.1 — Compatibilidad de GitHub Actions con Node.js 24
+
+- Todos los workflows actualizan `actions/setup-node@v4` a `@v5` y `actions/setup-python@v5` a `@v6`. Ambas Actions utilizan Node.js 24 para su runtime interno. Se mantienen las versiones del proyecto (Node.js 22 y Python 3.12), el checkout existente y los permisos, programación, validaciones y pasos de despliegue. Se desactiva la detección automática de caché npm con `package-manager-cache: false` para conservar el comportamiento sin caché.
+- Las versiones seleccionadas requieren runner 2.327.1 o posterior; se usan runners hospedados por GitHub. No se modifican D1, datos editoriales, secretos ni la web. Revisar los logs de Validate, Deploy Cloudflare Free e Ingest RSS (incluido notify-editorial) después de publicar. Los avisos de obsolescencia de Node.js 20 de estas dos Actions deben desaparecer.

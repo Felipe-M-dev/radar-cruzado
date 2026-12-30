@@ -23,9 +23,10 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Read public state and notify on new editorial candidates
         run: |
           state="$RUNNER_TEMP/editorial-alert-state.json"

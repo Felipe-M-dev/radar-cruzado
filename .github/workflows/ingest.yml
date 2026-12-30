@@ -17,13 +17,14 @@ jobs:
       INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python scripts/ingest.py
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Generate read-only editorial queue
         run: |
           curl --fail --silent --show-error --retry 2 --max-time 30 "${RADAR_URL%/}/api/state?review=${GITHUB_RUN_ID}" -o "$RUNNER_TEMP/market-state.json"
@@ -45,7 +46,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Prepare single automatic batch (no production writes)
@@ -78,10 +79,11 @@ jobs:
           fi
           echo "id=$id" >> "$GITHUB_OUTPUT"
           echo "ready=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.plan.outputs.ready == 'true'
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Validate proposed snapshot in isolated checkout
         if: steps.plan.outputs.ready == 'true'
         env:

@@ -88,3 +88,23 @@ test('provider evidence UI labels conflicting values, nationality and birth sepa
    assert.match(review.textContent,/No se incorporan valores/);
  }finally{globalThis.document=old}
 });
+
+test('institutional biographies enrich seven players without introducing shirt numbers or current affiliations',()=>{
+ for(const id of ['reyes','pavez','servin','salinas','ruiz','metilli','lago']){
+   const bio=profileFor({id});
+   assert.match(bio.birthDate,/^\d{4}-\d{2}-\d{2}$/);
+   assert.match(bio.source,/^https:\/\//);
+   assert.ok(bio.sourceLabel);
+   assert.equal(bio.dorsal,null);
+   assert.equal(bio.dorsalStatus,'unknown');
+   assert.equal(bio.nationality,undefined);
+ }
+ const r=referenceProfileFields({id:'ruiz',name:'Pablo Ruiz'},profileFor({id:'ruiz'}),{now:Date.parse('2026-12-30T15:00:00Z')});
+ assert.equal(r.fields.birthPlace,'Comodoro de Rivadavia');
+ assert.equal(r.fields.birthCountry,'Argentina');
+ assert.deepEqual(r.apiFields,[]);
+ assert.equal(r.fields.age,'28 años');
+ assert.equal(r.fields.heightCm,'168 cm');
+ assert.equal(profileFor({id:'salinas'}).preferredFoot,'Derecho');
+ assert.equal(profileFor({id:'lago'}).heightCm,undefined);
+});

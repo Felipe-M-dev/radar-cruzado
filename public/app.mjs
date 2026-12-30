@@ -247,6 +247,13 @@ function renderChips(id,players,count,showStatus=false){
   });
   if(!players.length)node.append(el('span','muted','Sin jugadores'));
 }
+// Decorative thumbnail: the adjacent name provides the accessible label.
+function playerThumbnail(p){
+  const img=el('img','player-thumbnail');img.alt='';img.loading='lazy';img.decoding='async';
+  img.src=profileFor(p).photo||'players/default.svg';
+  img.onerror=()=>{img.onerror=null;img.src='players/default.svg'};
+  return img;
+}
 function renderFocus(){
   let n=$('focus');clear(n);
   const focus=state.players.filter(p=>!official(p)&&p.status!=='cantera').sort((a,b)=>({acuerdo:0,negociacion:1,rumor:2,renovacion_pendiente:3,salida_reportada:4}[a.status]??9)-({acuerdo:0,negociacion:1,rumor:2,renovacion_pendiente:3,salida_reportada:4}[b.status]??9));
@@ -254,7 +261,7 @@ function renderFocus(){
   for(const p of focus){
     const item=el('button','focus-item');item.type='button';item.setAttribute('aria-label','Detalles de '+p.name);
     let inner=el('span');inner.append(el('span','focus-name',p.name),el('span','focus-role',p.roles.join(' / ')+(p.contradiction?' · versiones cruzadas':'')));
-    item.append(el('span','avatar',p.name.split(' ').map(a=>a[0]).slice(0,2).join('')),inner,badge(p.status));item.onclick=()=>detail(p);n.append(item);
+    item.append(playerThumbnail(p),inner,badge(p.status));item.onclick=()=>detail(p);n.append(item);
   }
   if(!focus.length)n.append(el('p','muted','Sin fichajes pendientes de seguimiento.'));
 }
@@ -306,8 +313,9 @@ function renderTable(){
   const p=filterPlayers(state.players,$('player-search').value,$('status-filter').value,$('role-filter').value),info=pageInfo(p,playerLimit);
   $('player-count').textContent=info.count+' jugadores';$('player-progress').textContent=info.count?'Mostrando '+info.visible.length+' de '+info.count:'';$('more-players').hidden=!info.more;
   for(const row of info.visible){
-    const tr=el('tr'),nm=el('td'),b=el('button','player-link',row.name);b.type='button';
-    if(row.age_group)b.append(el('span','player-age',row.age_group));
+    const tr=el('tr'),nm=el('td'),b=el('button','player-link'),identity=el('span','player-list-identity',row.name);b.type='button';
+    if(row.age_group)identity.append(el('span','player-age',row.age_group));
+    b.append(playerThumbnail(row),identity);
     b.onclick=()=>detail(row);nm.append(b);
     const st=el('td');st.append(badge(row.status));const td=el('td');td.append(link(row.source_url,'Fuente ↗'));
     tr.append(nm,el('td','',row.roles.join(' / ')),st,td);t.append(tr);
@@ -563,12 +571,12 @@ function renderProfile(n,p,statsOptions={}){
   field('Edad',reference.fields.age);
   field('Altura',reference.fields.heightCm);
   field('Peso',reference.fields.weightKg);
-  if(reference.fields.birthCountry)field('País de nacimiento',reference.fields.birthCountry+' · ref. API');
-  if(reference.fields.birthPlace)field('Ciudad de nacimiento',reference.fields.birthPlace+' · ref. API');
+  if(reference.fields.birthCountry)field('País de nacimiento',reference.fields.birthCountry+(reference.apiFields.includes('birthCountry')?' · ref. API':''));
+  if(reference.fields.birthPlace)field('Ciudad de nacimiento',reference.fields.birthPlace+(reference.apiFields.includes('birthPlace')?' · ref. API':''));
   field('Pie hábil',bio.preferredFoot);
   field('Contrato',bio.contract);
   n.append(el('h3','detail-section-title','Ficha del jugador'),fields);
-  if(bio.source)n.append(link(bio.source,'Datos físicos y dorsal de referencia ↗'));
+  if(bio.source){n.append(link(bio.source,(bio.sourceLabel?'Datos biográficos de referencia · '+bio.sourceLabel:'Datos físicos y dorsal de referencia')+' ↗'));if(bio.sourceNote)n.append(el('p','muted',bio.sourceNote));}
   renderApiProfileEvidence(n,p,bio,reference.ref);
   const evidence=Object.hasOwn(positionEvidence,p.id)?positionEvidence[p.id]:null;
   if(evidence){n.append(el('p','muted','Posición principal según fuente: '+positionNames[evidence.primary]+'. Secundarias: '+evidence.secondary.map(r=>positionNames[r]||r).join(' / ')+'.'),link(evidence.source,'Fuente de posiciones ↗'));}
@@ -586,8 +594,8 @@ function detailHistorical(p,scope){
   const grid=el('dl','profile-grid'),bio=profileFor(p),reference=referenceProfileFields(p,bio);
   const fields=[['Posición registrada',p.roles.map(r=>historicalGroups[r]||r).join(' / ')],['Dorsal de referencia',p.number===null?'Sin dato':p.number+' · '+p.numberContext]];
   if(reference.fields.birthDate)fields.push(['Nacimiento',reference.fields.birthDate]);
-  if(reference.fields.birthCountry)fields.push(['País de nacimiento',reference.fields.birthCountry+' · ref. API']);
-  if(reference.fields.birthPlace)fields.push(['Ciudad de nacimiento',reference.fields.birthPlace+' · ref. API']);
+  if(reference.fields.birthCountry)fields.push(['País de nacimiento',reference.fields.birthCountry+(reference.apiFields.includes('birthCountry')?' · ref. API':'')]);
+  if(reference.fields.birthPlace)fields.push(['Ciudad de nacimiento',reference.fields.birthPlace+(reference.apiFields.includes('birthPlace')?' · ref. API':'')]);
   if(bio.source&&bio.previousSeason===Number(scope.year)){
    if(bio.heightCm!=null)fields.push(['Altura de referencia',bio.heightCm+' cm']);
    if(bio.weightKg!=null)fields.push(['Peso de referencia',bio.weightKg+' kg']);
@@ -598,7 +606,7 @@ function detailHistorical(p,scope){
    const field=el('div','profile-field');field.append(el('dt','',label),el('dd','',value));grid.append(field);
   }
   n.append(el('h3','detail-section-title','Ficha histórica · '+scope.year),grid);
-  if(bio.source&&bio.previousSeason===Number(scope.year))n.append(link(bio.source,'Datos biográficos de referencia ↗'));
+  if(bio.source&&(bio.birthDate||bio.previousSeason===Number(scope.year)))n.append(link(bio.source,'Datos biográficos de referencia'+(bio.sourceLabel?' · '+bio.sourceLabel:'')+' ↗'));
   renderApiProfileEvidence(n,p,bio,reference.ref);
   const sources=el('details','stats-sources');sources.append(el('summary','','Fuentes de la nómina'));
   for(const [i,url] of p.sources.entries())sources.append(link(url,'Fuente '+(i+1)+' ↗'));

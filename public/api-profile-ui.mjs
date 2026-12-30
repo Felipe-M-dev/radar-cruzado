@@ -16,9 +16,12 @@ export function referenceProfileFields(player,bio,{now=Date.now()}={}){
  const age=ageAt(birth.value,chileDay(now));
  fields.age=age==null?null:age+' años'+(birth.reference?' · ref. API':'');
  // Country of birth is distinct from nationality. Do not overwrite the latter.
- fields.birthPlace=ref?.fallback('birthPlace')??null;
- fields.birthCountry=ref?.fallback('birthCountry')??null;
- return {ref,fields};
+ const apiFields=[];
+ for(const k of ['birthPlace','birthCountry']){
+   const item=get(k);fields[k]=item.value;
+   if(item.reference)apiFields.push(k);
+ }
+ return {ref,fields,apiFields};
 }
 export function renderApiProfileEvidence(root,player,bio,ref=apiProfileFor(player,bio)){
  if(!ref)return;

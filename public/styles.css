@@ -1261,3 +1261,10 @@ html{scroll-padding-top:96px}
 #home-news .home-news-summary{width:100%}
 #home-news .home-news-meta{flex-wrap:wrap}
 .home-news-row .inline-evidence,.news-card .inline-evidence{font-size:inherit;line-height:inherit;overflow-wrap:anywhere;white-space:normal;text-decoration:underline;text-underline-offset:2px}
+
+
+/* V9.8 · consistent portraits in market monitoring and player list. */
+.player-thumbnail{display:block;width:38px;height:38px;flex:0 0 38px;object-fit:cover;object-position:center 35%;border:1px solid var(--line);border-radius:50%;background:#eef4fc}
+.player-link{display:inline-flex;align-items:center;gap:9px;max-width:100%;min-width:0}
+.player-list-identity{min-width:0;overflow-wrap:anywhere}
+@media(max-width:680px){.player-thumbnail{width:33px;height:33px;flex-basis:33px}.player-link{gap:7px}}

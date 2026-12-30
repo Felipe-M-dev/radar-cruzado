@@ -28,7 +28,16 @@ export const sportingData = {
     'zampedri': reference(9, '1988-02-14', 184, 82),
     'rossel': reference(18, '2005-03-17', 182, 78),
     'montes': reference(11, '2001-04-25', 177, 80),
-    'corral': reference(25, '2005-03-09', 173, 68)
+    'corral': reference(25, '2005-03-09', 173, 68),
+    // Institutional biographies, checked 2026-12-30. Measurements are reference
+    // values from the source, not medical examinations or 2027 UC roster data.
+    reyes: {birthDate:'2003-11-19',heightCm:194,source:'https://www.canaries.co.uk/player/vicente-reyes',sourceLabel:'Norwich City'},
+    pavez: {birthDate:'1995-09-17',heightCm:176,source:'https://www.ohigginsfc.cl/primerequipo/plantel.php?id=218',sourceLabel:"O’Higgins · plantel 2026"},
+    servin: {birthDate:'2003-06-05',heightCm:177,weightKg:74,source:'https://www.apf.org.py/jugadores/thiago-servin-7030',sourceLabel:'Asociación Paraguaya de Fútbol'},
+    salinas: {birthDate:'1999-12-04',heightCm:179,preferredFoot:'Derecho',source:'https://coquimbounido.cl/jugador/21/francisco-antonio',sourceLabel:'Coquimbo Unido'},
+    ruiz: {birthDate:'1998-12-20',heightCm:168,weightKg:65,birthPlace:'Comodoro de Rivadavia',birthCountry:'Argentina',preferredFoot:'Izquierdo',source:'https://www.rsl.com/monarchs/players/pablo-ruiz/',sourceLabel:'Real Salt Lake',sourceNote:'Altura y peso convertidos de pies/pulgadas y libras, redondeados.'},
+    metilli: {birthDate:'1997-03-29',heightCm:177,source:'https://belgrano.com.ar/jugador/francisco-gonzalez-metilli/',sourceLabel:'Belgrano'},
+    lago: {birthDate:'2002-08-05',source:'https://cdn.conmebol.com/wp-content/uploads/2023/04/Anuario-Conmebol-Libertadores-2022-PT.pdf#page=11',sourceLabel:'CONMEBOL · Anuario Libertadores 2022'}
   },
   teams: calendarData.teams,
   fixtures: calendarData.fixtures,

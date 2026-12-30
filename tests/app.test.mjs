@@ -335,8 +335,16 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.equal(ids['formation-system'].value,'4-2-3-1');assert.match(ids.pitch.className,/compact/);
     location.hash='#mercado';windowEvents.hashchange();assertPage('mercado');
     assert.equal(ids['player-search'].value,'pablo');assert.equal(ids['player-table'].children.length,1);
+    const thumbnails=byClass(ids['player-table'],'player-thumbnail');
+    assert.equal(thumbnails.length,1);
+    assert.equal(thumbnails[0].src,'players/ruiz.webp');
+    thumbnails[0].onerror();
+    assert.equal(thumbnails[0].src,'players/default.svg');
+    assert.equal(thumbnails[0].onerror,null);
     byClass(ids['player-table'],'player-link')[0].onclick();assert.equal(ids.details.open,true);
     assert.match(ids['detail-body'].textContent,/Pablo Ruiz/);
+    assert.match(ids['detail-body'].textContent,/Comodoro de Rivadavia/);
+    assert.match(ids['detail-body'].textContent,/Real Salt Lake/);
     assert.match(ids['detail-body'].textContent,/Ficha del jugador/);
     assert.match(ids['detail-body'].textContent,/Estadísticas UC · 2027/);
     assert.equal(byClass(ids['detail-body'],'profile-stat').length,7);

@@ -721,7 +721,7 @@ La programación del organizador (29-12-2026) incorpora las semifinales Coquimbo
   ```
 - Si una detección puede cambiar un jugador registrado, se puede generar un borrador incompleto local tras elegir su ID y estado. El comando no modifica el repositorio ni producción. Reemplazar los valores de ejemplo por datos reales:
   ```bash
-  python scripts/draft_market_proposal.py --state "$HOME/Downloads/dc-market-state.json" --id ID_DETECCION --player ID_JUGADOR --status acuerdo --reviewer Felipe > "$HOME/Downloads/dc-market-proposal.json"
+  python scripts/draft_market_proposal.py --state "$HOME/Downloads/dc-market-state.json" --id ID_DETECCION --player ID_JUGADOR --status acuerdo --reviewer "Revisión editorial" > "$HOME/Downloads/dc-market-proposal.json"
   ```
 - Abrir el archivo y rellenar la evidencia original (URL específica, fuente, autor, fecha UTC, titular, resumen y nota) solo después de verificarla. Actualizar la fecha de revisión si corresponde. El borrador incompleto no pasa el validador. Para previsualizar:
   ```bash
@@ -787,3 +787,7 @@ La programación del organizador (29-12-2026) incorpora las semifinales Coquimbo
   nuevas credenciales ni cambios en D1. El detector automático conserva
   la lista de fuentes y restricciones V9.5; no considera Instagram una
   fuente automáticamente verificable.
+
+### V9.6.2 — Privacidad editorial
+
+Las publicaciones públicas, fichas, eventos, necesidades y revisiones deben usar lenguaje impersonal y atribuir las novedades a las cuentas oficiales o fuentes periodísticas correspondientes. No incluir nombres, usuarios, correos, identificadores ni otros datos personales de responsables, revisores o personas que faciliten evidencia. Usar «Revisión editorial» para identificar la revisión; conservar la fuente original, sus datos verificables y los límites de verificación. No sustituir nombres de futbolistas, periodistas ni autores de las fuentes. Un control preventivo detecta expresiones habituales de atribución de capturas a personas, pero no sustituye la revisión humana. La redacción del anuncio de Salinas se corrige sin cambiar su estado, fecha ni identificadores; una migración puntual corrige también las copias ya persistidas en D1.

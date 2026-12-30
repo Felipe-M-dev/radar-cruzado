@@ -41,6 +41,13 @@ def text(value, limit):
     return isinstance(value, str) and bool(value.strip()) and len(value) <= limit
 
 
+def validate_public_attribution(value):
+    """Keep contributor attribution out of site content; not a general PII detector."""
+    if isinstance(value, str):
+        require(not re.search(r"\b(?:captura|evidencia visual|imagen)\s+(?:aportada|facilitada|enviada|proporcionada|compartida)\s+por\b|\b(?:seg[uú]n|facilitad[oa] por|aportad[oa] por)\s+(?:el usuario|la usuaria|el propietario|la propietaria)\b", value, re.I),
+                "Public editorial text must not identify evidence contributors")
+
+
 def keys(value, required, optional=()):
     require(isinstance(value, dict), "Expected JSON object")
     require(set(required) <= value.keys() <= set(required) | set(optional), "Missing or unexpected object fields")
@@ -134,6 +141,7 @@ def validate_needs(needs):
     for x in needs:
         keys(x, {"role", "note"})
         require(x["role"] in ROLES and text(x["note"], 150), "Invalid reinforcement need")
+        validate_public_attribution(x["note"])
     require(len({x["role"] for x in needs}) == len(needs), "Duplicate reinforcement roles")
 
 
@@ -149,13 +157,17 @@ def validate_snapshot(d):
     for p in d["players"]:
         validate_profile(p)
         require(p["status"] in STATUSES and https(p["source_url"]) and text(p["note"], 700) and type(p["contradiction"]) is bool, "Invalid player state")
+        validate_public_attribution(p["note"])
         require(timestamp(p["updated_at"]) <= timestamp(d["editorial_at"]), "Player date exceeds snapshot")
     for e in d["events"]:
         require(e["player_id"] in ids and e["status"] in STATUSES and text(e["note"], 700) and https(e["source_url"]), "Invalid event")
+        validate_public_attribution(e["note"])
         require(timestamp(e["occurred_at"]) <= timestamp(d["editorial_at"]), "Event date exceeds snapshot")
     for n in d["news"]:
         require(n["origin"] == "editorial" and text(n["title"], 350) and text(n["source"], 150) and https(n["url"]), "Invalid editorial story")
         require(isinstance(n["summary"], str) and len(n["summary"]) <= 700 and isinstance(n["player_ids"], list) and len(n["player_ids"]) <= 20 and set(n["player_ids"]) <= ids, "Invalid story association")
+        for field in ("title", "source", "summary"):
+            validate_public_attribution(n[field])
         require(not n["signal"] or n["signal"] in STATUSES, "Invalid story signal")
         require(timestamp(n["published_at"]) <= timestamp(d["editorial_at"]), "Story date exceeds snapshot")
     validate_needs(d["needs"])

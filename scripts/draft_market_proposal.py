@@ -46,7 +46,7 @@ def main():
     cli.add_argument("--id", required=True)
     cli.add_argument("--player", required=True)
     cli.add_argument("--status", choices=sorted(EVIDENCE), required=True)
-    cli.add_argument("--reviewer", required=True)
+    cli.add_argument("--reviewer", default="Revisión editorial", help="Use an impersonal editorial role, not personal information.")
     cli.add_argument("--contradiction", action="store_true")
     args = cli.parse_args()
     try:

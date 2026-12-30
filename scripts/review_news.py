@@ -7,7 +7,7 @@ import re
 import sys
 import urllib.parse
 
-from apply_editorial import atomic_write, formatted, require, text, timestamp
+from apply_editorial import atomic_write, formatted, require, text, timestamp, validate_public_attribution
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 DECISIONS = {"sin_cambio", "duplicada", "fuera_alcance", "propuesta_pendiente"}
@@ -38,6 +38,7 @@ def validate_reviews(rows):
         require(isinstance(r["id"], str) and ID.fullmatch(r["id"]) and r["id"] not in ids, "Invalid or duplicate detection ID")
         ids.add(r["id"])
         require(text(r["title"], 350) and text(r["source"], 150) and text(r["note"], 500), "Invalid review text")
+        validate_public_attribution(r["note"])
         require(r["decision"] in DECISIONS and direct_url(r["url"]), "Invalid decision or original source URL")
         require(timestamp(r["published_at"]) <= timestamp(r["reviewed_at"]), "Review precedes publication")
     return True

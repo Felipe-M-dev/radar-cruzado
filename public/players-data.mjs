@@ -1,4 +1,6 @@
 import {managedPlayerPhotos} from './player-portraits-managed.mjs';
+import {historicalPortraits2024} from './historical-portraits-2024.mjs';
+import {apiProfileData} from './api-profile-data.mjs';
 const originalPlayerPhotos = {
   zampedri: { photo: "players/zampedri.webp", photoSource: "https://commons.wikimedia.org/wiki/File:Fernando_Zampedri_Universidad_Cat%C3%B3lica_v_Coquimbo_Unido_20230723_01.jpg", photoAuthor: "Carlos yo", photoLicense: "CC BY-SA 4.0", photoChanges: "Imagen redimensionada y comprimida a WebP." },
   ampuero: {"photo": "players/ampuero.webp", "photoSource": "https://commons.wikimedia.org/wiki/Special:Redirect/page/140937771", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."},
@@ -15,8 +17,25 @@ const originalPlayerPhotos = {
   farias: {"photo": "players/farias.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Far%C3%ADas_Palestino_v_Deportes_Copiap%C3%B3_20230730_01.jpg", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Fotografía de 2023; recortada, redimensionada y comprimida a WebP."},
 };
 
-// Keep existing verified photos if a generated record ever overlaps.
-export const playerPhotos = {...managedPlayerPhotos,...originalPlayerPhotos};
+// Reuse a historical asset in any UC season only through a previously
+// accepted provider-to-local identity. Never infer from an abbreviated name.
+export function historicalPhotoAliases(historical=historicalPortraits2024,records=apiProfileData.records){
+ const links=new Map(), ambiguous=new Set();
+ for(const r of records){
+  const id=r.link?.localId;
+  if(r.link?.status!=='linked'||typeof id!=='string'||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).test(id)||!Number.isSafeInteger(r.id)||r.id<=0)continue;
+  const ref=Object.hasOwn(historical,r.id)?historical[r.id]:null;
+  if(ref?.photo!=='players/historical-2024/'+r.id+'.webp')continue;
+  if(links.has(id)&&links.get(id)!==ref){ambiguous.add(id);continue}
+  links.set(id,ref);
+ }
+ return Object.fromEntries([...links].filter(([id])=>!ambiguous.has(id)));
+}
+export function mergedPlayerPhotos(historical=historicalPortraits2024,managed=managedPlayerPhotos,original=originalPlayerPhotos,records=apiProfileData.records){
+ return {...historicalPhotoAliases(historical,records),...managed,...original};
+}
+// Existing local photographs take precedence without duplicating new files.
+export const playerPhotos = mergedPlayerPhotos();
 
 export function photoLicenseUrl(license){
  if(license==='CC0 1.0')return 'https://creativecommons.org/publicdomain/zero/1.0/';

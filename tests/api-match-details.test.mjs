@@ -100,7 +100,7 @@ test('UC match cards open a modal without changing scope; missing tactical infor
   const faces=walk(dialog,n=>n.className==='api-pitch-face');
   assert.equal(faces.length,22);
   assert.ok(faces.every(n=>n.children.some(c=>c.tag==='img')&&n.children.some(c=>c.className==='api-pitch-dorsal')));
-  assert.ok(faces.some(n=>n.children[0].src==='players/default.svg'));
+  const portrait=faces[0].children[0]; assert.equal(typeof portrait.onerror,'function'); portrait.onerror(); assert.equal(portrait.src,'players/default.svg'); assert.equal(portrait.onerror,null);
   assert.ok(faces.some(n=>n.children[0].src!=='players/default.svg'));
   assert.ok(walk(dialog,n=>n.className?.startsWith('api-lineup-badge event-')).length>0);
   assert.match(dialog.textContent,/Créditos de fotografías/);

@@ -112,6 +112,45 @@ test('UC match cards open a modal without changing scope; missing tactical infor
   assert.equal(walk(dialog,n=>n.className==='api-match-pitches api-pitches-paired').length,1);
   assert.deepEqual(walk(dialog,n=>n.className?.startsWith('api-pitch-rows ')).map(n=>n.children.length).sort(),[4,5]);
   dialog.close();
+  // Exercise all usable historical pitches, including multiple goals, own
+  // goals, assists and substitutions. Every annotation appears exactly once.
+  let goals=0,ownGoals=0,assists=0,multi=0,cards=0,changes=0;
+  for(const m of detailedFixtures()){
+   select.value=String(m.id);
+   walk(root,n=>n.textContent==='Abrir ficha del partido')[0].listeners.click();
+   const expected=m.lineups.flatMap(l=>(tacticalRows(l)||[]).slice().reverse().flat().map(p=>({team:l.team,p})));
+   const markers=walk(dialog,n=>n.className?.startsWith('api-pitch-player ')),index=lineupAnnotations(m);
+   assert.equal(markers.length,expected.length);
+   for(const [i,{team,p}] of expected.entries()){
+    const marker=markers[i],face=marker.children[0],below=marker.children[2];
+    const annotations=index.get(team+':'+p.id)||[];
+    const scoring=annotations.filter(e=>['goal','ownGoal','assist'].includes(e.kind));
+    const rest=annotations.filter(e=>!['goal','ownGoal','assist'].includes(e.kind));
+    const scoreIcons=face.children[2].children;
+    assert.equal(scoreIcons.length,scoring.length);
+    assert.equal(below.children.length,rest.length);
+    const labels=xs=>xs.map(x=>x.attrs['aria-label']).sort();
+    const name={goal:'Gol',ownGoal:'Autogol',assist:'Asistencia',yellow:'Tarjeta amarilla',red:'Tarjeta roja',out:'Sale',in:'Entra'};
+    const expectedLabels=xs=>xs.map(e=>name[e.kind]+' · '+e.minute).sort();
+    assert.deepEqual(labels(scoreIcons),expectedLabels(scoring));
+    assert.deepEqual(labels(below.children),expectedLabels(rest));
+    for(const symbol of scoreIcons){
+     assert.equal(symbol.textContent,'');
+     const src=symbol.children[0].src;
+     assert.ok(['match-icons/goal.svg','match-icons/own-goal.svg','match-icons/assist.svg'].includes(src));
+     if(src.endsWith('/goal.svg'))goals++;
+     if(src.endsWith('/own-goal.svg'))ownGoals++;
+     if(src.endsWith('/assist.svg'))assists++;
+    }
+    if(scoring.filter(e=>e.kind==='goal').length>1)multi++;
+    for(const symbol of below.children){
+     if(/event-(yellow|red) /.test(symbol.className)){assert.equal(symbol.textContent,'');cards++}
+     if(/event-(out|in) /.test(symbol.className)){assert.match(symbol.textContent,/^[↓↑](?: .+)?$/);changes++}
+    }
+   }
+   dialog.close();
+  }
+  assert.ok(goals>0&&ownGoals>0&&assists>0&&multi>0&&cards>0&&changes>0);
   scope.value='267';scope.listeners.change();
   assert.match(root.textContent,/0\/\d+ participaciones con dato/);
   assert.ok(select.value);
@@ -206,4 +245,20 @@ test('paired tactical grid has shared header and pitch tracks on desktop and mob
  assert.match(css,/\.api-pitches-paired \.api-pitch-panel\{display:grid;grid-row:span 2;grid-template-rows:subgrid/);
  assert.match(css,/\.api-pitches-paired\{grid-template-rows:auto 1fr auto 1fr/);
  assert.match(css,/\.api-pitches-paired \.api-pitch-rows\{display:grid;grid-auto-rows:1fr/);
+});
+
+
+test('goal and own-goal icons are local and share proportions; card symbols do not use text',()=>{
+ for(const name of ['goal','own-goal','assist']){
+  const svg=readFileSync(new URL('../public/match-icons/'+name+'.svg',import.meta.url),'utf8');
+  assert.match(svg,/viewBox="0 0 24 24"/);
+  assert.match(svg,/<circle cx="12" cy="12" r="10.6"/);
+ }
+ const normal=readFileSync(new URL('../public/match-icons/goal.svg',import.meta.url),'utf8');
+ const own=readFileSync(new URL('../public/match-icons/own-goal.svg',import.meta.url),'utf8');
+ assert.match(normal,/fill="#fff"/);assert.match(own,/fill="#e74b50"/);
+ const css=readFileSync(new URL('../public/styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.api-pitch-score-icons\{position:absolute;right:-5px;bottom:-4px/);
+ assert.match(css,/\.api-lineup-badge\.api-event-symbol\.event-yellow\{background:#f6d13b\}/);
+ assert.match(css,/\.api-lineup-badge\.api-event-symbol\.event-red\{background:#d82b3e\}/);
 });

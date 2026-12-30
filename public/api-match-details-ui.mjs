@@ -1,6 +1,6 @@
 import {apiMatchDetails as data} from './api-match-details-data.mjs';
 import {apiFootballArchive as archive} from './api-football-data.mjs';
-import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute} from './match-lineup-reference.mjs';
+import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute,matchEventKinds} from './match-lineup-reference.mjs';
 import {photoCreditLabel,photoLicenseUrl} from './players-data.mjs';
 import {detailedFixtures,detailedPlayers,sortDetailedPlayers,metricText,collectiveSummary,detailMetrics,teamMetrics,referenceDiscrepancies,tacticalRows} from './api-match-details.mjs';
 
@@ -75,13 +75,35 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    if(match){used.set(match.localId,{name:names.get(p.id)||p.name,photo:match.photo});img.setAttribute('title',photoCreditLabel(match.photo));}
    return img;
  }
- function badges(p,team,annotations){
-   const list=el('span','api-lineup-badges');
-   for(const b of eventBadgeGroups(annotations.get(team+':'+p.id))){
-     const badge=el('span','api-lineup-badge event-'+b.kind,b.text);
-     badge.setAttribute('aria-label',b.label+' · '+b.minutes.join(', '));badge.setAttribute('title',b.label+' · '+b.minutes.join(', '));list.append(badge);
+ const scoringKinds=new Set(['goal','ownGoal','assist']);
+ const scoringIcons={goal:'goal',ownGoal:'own-goal',assist:'assist'};
+ function eventSymbol(kind,minute){
+   const label=matchEventKinds[kind].label+(minute?' · '+minute:'');
+   const change=kind==='out'||kind==='in';
+   const text=change?matchEventKinds[kind].code+(minute&&minute!=='Sin minuto'?' '+minute:''):'';
+   const badge=el('span','api-lineup-badge event-'+kind+(change?' api-event-change':' api-event-symbol'),text);
+   badge.setAttribute('role','img');badge.setAttribute('aria-label',label);badge.setAttribute('title',label);
+   if(scoringKinds.has(kind)){
+     const icon=el('img','api-event-icon');icon.src='match-icons/'+scoringIcons[kind]+'.svg';icon.alt='';icon.setAttribute('aria-hidden','true');badge.append(icon);
+   }
+   return badge;
+ }
+ function badges(p,team,annotations,{onFace=false,onPitch=false}={}){
+   const list=el('span',onFace?'api-pitch-score-icons':'api-lineup-badges');
+   const groups=eventBadgeGroups(annotations.get(team+':'+p.id));
+   for(const b of groups){
+     if(onFace&&!scoringKinds.has(b.kind)||onPitch&&scoringKinds.has(b.kind))continue;
+     for(const minute of b.minutes)list.append(eventSymbol(b.kind,minute));
    }
    return list;
+ }
+ function eventLegend(){
+   const legend=el('div','muted api-lineup-legend'),items=el('div','api-event-legend-items');
+   for(const [kind,info] of Object.entries(matchEventKinds)){
+     const entry=el('span','api-event-legend-item');entry.append(eventSymbol(kind),el('span','',info.label));items.append(entry);
+   }
+   legend.append(items,el('p','','Un símbolo por evento registrado. Los goles y asistencias van sobre el retrato; las tarjetas y los cambios debajo del nombre. La cronología conserva el detalle.'));
+   return legend;
  }
  function playerIdentity(p,team,annotations,used,{compact=false}={}){
    const box=el('span','api-lineup-identity'),label=el('span','api-lineup-identity-text');
@@ -117,8 +139,8 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
        const row=el('div','api-pitch-row');
        for(const p of players){
          const marker=el('div',className);marker.setAttribute('title',p.name+' · '+(p.number??'—'));
-         const face=el('span','api-pitch-face');face.append(portrait(p,used),el('span','api-pitch-dorsal',p.number??'—'));
-         marker.append(face,el('span','api-pitch-name',p.name),badges(p,lineup.team,annotations));row.append(marker);
+         const face=el('span','api-pitch-face');face.append(portrait(p,used),el('span','api-pitch-dorsal',p.number??'—'),badges(p,lineup.team,annotations,{onFace:true}));
+         marker.append(face,el('span','api-pitch-name',p.name),badges(p,lineup.team,annotations,{onPitch:true}));row.append(marker);
        }
        layer.append(row);
      }
@@ -171,7 +193,7 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    if(lineups.every(l=>tacticalRows(l)))pitches.className+=' api-pitches-paired';
    for(const l of lineups){pitches.append(lineupPanel(l,annotations,used));blocks.append(lineupList(l,annotations,used))}
    const content=[info,pitches,el('p','muted api-pitch-note','Posiciones esquemáticas según la cuadrícula de API-Football. Los retratos son de referencia y pueden ser de otra temporada.'),
-     el('p','muted api-lineup-legend','G Gol · A Asistencia · AG Autogol · TA Amarilla · TR Roja · ↓ Sale · ↑ Entra. Indicadores de eventos registrados; los repetidos idénticos se agrupan solo en las tarjetas. La cronología conserva el detalle.')];
+     eventLegend()];
    if(used.size)content.push(creditsForMatch(used));
    content.push(
      el('h3','','Eventos del encuentro'),eventTimeline(m),el('h3','','Alineaciones y suplentes'),blocks,el('h3','','Estadísticas colectivas'));

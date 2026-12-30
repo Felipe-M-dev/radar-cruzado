@@ -1,7 +1,7 @@
 import {apiFootballArchive as archive} from './api-football-data.mjs';
 import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {competitionLabel} from './competition-extras.mjs';
-import {playerPhotos,photoLicenseUrl} from './players-data.mjs';
+import {playerPhotos,photoLicenseUrl,photoCreditLabel} from './players-data.mjs';
 import {renderMatchDetailSection} from './api-match-details-ui.mjs';
 import {reviewedLocalId} from './api-profiles.mjs';
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
@@ -108,10 +108,11 @@ function photoCredits(){
  const used=archive.players.filter(p=>portraitFor(p)),box=el('details','stats-sources');
  box.append(el('summary','','Créditos de fotografías de referencia'));
  for(const p of used){
-   const photo=portraitFor(p),row=el('p','muted'),a=el('a','',p.name+' · '+photo.photoAuthor);
+   const photo=portraitFor(p),row=el('p','muted'),a=el('a','',p.name+' · '+photoCreditLabel(photo));
    a.href=photo.photoSource;a.target='_blank';a.rel='noopener noreferrer';row.append(a);
    const url=photoLicenseUrl(photo.photoLicense);
    if(url){const l=el('a','',' · '+photo.photoLicense);l.href=url;l.target='_blank';l.rel='noopener noreferrer';row.append(l)}
+   if(photo.photoProvider)row.append(el('span','',' · '+photo.photoLicense));
    if(photo.photoChanges)row.append(el('span','',' · '+photo.photoChanges));box.append(row);
  }return box;
 }

@@ -1,7 +1,7 @@
 import {historicalCrosscheckData} from './historical-crosscheck-data.mjs';
 import {createInitialPositionMap} from './lineup-positions-ui.mjs';
 import {deriveRegulatoryMinutes} from './continental-evidence.mjs';
-import {playerPhotos,photoLicenseUrl} from './players-data.mjs';
+import {playerPhotos,photoLicenseUrl,photoCreditLabel} from './players-data.mjs';
 import {buildRankings,rankingMinMinutes} from './player-rankings.mjs';
 import {createPlayerTimeline} from './performance-ui.mjs';
 import {historicalGroups,historicalRosterFor,historicalPlayerFor,seasonPlayers,compareStatRows} from './historical-roster.mjs';
@@ -37,7 +37,7 @@ function rankingRow(row,ranking,onPlayer){
  const item=el('li','ranking-row'),name=el('button','ranking-player'),photo=playerPhotos[row.player.id],img=el('img','ranking-avatar');
  img.src=photo?.photo||'players/default.svg';img.alt='';img.loading='lazy';img.decoding='async';
  img.onerror=()=>{img.onerror=null;img.src='players/default.svg'};
- if(photo)img.title='Foto: '+photo.photoAuthor+' · '+photo.photoLicense+' (créditos en ficha)';
+ if(photo)img.title='Foto: '+photoCreditLabel(photo)+' · '+photo.photoLicense+' (créditos en ficha)';
  name.type='button';name.onclick=()=>onPlayer(row.player);name.append(img,el('span','',row.player.name));
  const place=el('span','ranking-place'+(row.rank<=3?' podium-'+row.rank:''),row.rank);
  const value=el('strong','ranking-value',(row.partial?'≥ ':ranking.calculated?'≈ ':'')+(ranking.metric?rateText(row.value):String(row.value)));
@@ -80,7 +80,7 @@ function renderRankings(root,chosen,scope,onPlayer){
  section.append(grid);
  if(photos.size){
   const credits=el('details','stats-sources');credits.append(el('summary','','Créditos de fotografías'));
-  for(const [id,name] of photos){const photo=playerPhotos[id],a=el('a','',name+' · '+photo.photoAuthor+' · '+photo.photoLicense);a.href=photo.photoSource;a.target='_blank';a.rel='noopener noreferrer';credits.append(a);const url=photoLicenseUrl(photo.photoLicense);if(url){const license=el('a','','Licencia '+photo.photoLicense+' ↗');license.href=url;license.target='_blank';license.rel='noopener noreferrer';credits.append(license)}credits.append(el('p','muted',photo.photoChanges||''))}
+  for(const [id,name] of photos){const photo=playerPhotos[id],a=el('a','',name+' · '+photoCreditLabel(photo)+' · '+photo.photoLicense);a.href=photo.photoSource;a.target='_blank';a.rel='noopener noreferrer';credits.append(a);const url=photoLicenseUrl(photo.photoLicense);if(url){const license=el('a','','Licencia '+photo.photoLicense+' ↗');license.href=url;license.target='_blank';license.rel='noopener noreferrer';credits.append(license)}credits.append(el('p','muted',photo.photoChanges||''))}
   credits.append(el('p','muted','Fotografías redimensionadas y comprimidas. Licencia y fuente detalladas en la ficha individual.'));section.append(credits);
  }
  root.append(section);

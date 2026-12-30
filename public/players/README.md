@@ -19,3 +19,7 @@ Los créditos están disponibles mediante el icono de información de la ficha. 
 - Fernando Zuqui: zuqui.webp, Agencia de Noticias ANDES, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). Fuente: https://commons.wikimedia.org/wiki/File:InddelVal-Boca_(5).jpg. Fotografía de 2016; recortada, redimensionada y comprimida a WebP.
 - Eugenio Mena: mena.webp, Fanny Schertzer, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Fuente: https://commons.wikimedia.org/wiki/File:Eugenio_Mena_Footballteam_of_Chile_-_Spain_vs._Chile,_10th_September_2013_(cropped).jpg. Fotografía de 2013; recortada, redimensionada y comprimida a WebP.
 - Agustín Farías: farias.webp, Carlos yo, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Fuente: https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Far%C3%ADas_Palestino_v_Deportes_Copiap%C3%B3_20230730_01.jpg. Fotografía de 2023; recortada, redimensionada y comprimida a WebP.
+
+V9.8.1: las nuevas fotos autorizadas pueden incorporarse mediante el gestor local `scripts/player-portraits.mjs`. El registro generado `public/player-portraits-managed.mjs` documenta la procedencia, los créditos públicos y la licencia; conserva las imágenes existentes. Nunca publicar la galería de candidatos ni los documentos privados de autorización.
+
+Los retratos identificativos de API-Football incorporados por la opción expresa se distinguen de los archivos con licencia abierta: proveedor y condiciones visibles en los créditos, autor no identificado y derechos de terceros no verificados.

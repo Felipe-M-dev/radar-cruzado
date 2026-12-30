@@ -1,4 +1,5 @@
-export const playerPhotos = {
+import {managedPlayerPhotos} from './player-portraits-managed.mjs';
+const originalPlayerPhotos = {
   zampedri: { photo: "players/zampedri.webp", photoSource: "https://commons.wikimedia.org/wiki/File:Fernando_Zampedri_Universidad_Cat%C3%B3lica_v_Coquimbo_Unido_20230723_01.jpg", photoAuthor: "Carlos yo", photoLicense: "CC BY-SA 4.0", photoChanges: "Imagen redimensionada y comprimida a WebP." },
   ampuero: {"photo": "players/ampuero.webp", "photoSource": "https://commons.wikimedia.org/wiki/Special:Redirect/page/140937771", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."},
   montes: {"photo": "players/montes.webp", "photoSource": "https://commons.wikimedia.org/wiki/Special:Redirect/page/140937782", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Imagen redimensionada y comprimida a WebP."},
@@ -14,7 +15,16 @@ export const playerPhotos = {
   farias: {"photo": "players/farias.webp", "photoSource": "https://commons.wikimedia.org/wiki/File:Agust%C3%ADn_Far%C3%ADas_Palestino_v_Deportes_Copiap%C3%B3_20230730_01.jpg", "photoAuthor": "Carlos yo", "photoLicense": "CC BY-SA 4.0", "photoChanges": "Fotografía de 2023; recortada, redimensionada y comprimida a WebP."},
 };
 
+// Keep existing verified photos if a generated record ever overlaps.
+export const playerPhotos = {...managedPlayerPhotos,...originalPlayerPhotos};
+
 export function photoLicenseUrl(license){
+ if(license==='CC0 1.0')return 'https://creativecommons.org/publicdomain/zero/1.0/';
  const match=typeof license==="string"&&license.match(/^CC (BY(?:-SA)?) (2\.0|3\.0|4\.0)$/);
  return match?"https://creativecommons.org/licenses/"+match[1].toLowerCase()+"/"+match[2]+"/":null;
+}
+
+// The provider distributes the portrait; it is not necessarily the author.
+export function photoCreditLabel(photo){
+ return photo?.photoProvider?'Referencia: '+photo.photoProvider+' · '+(photo.photoAuthor||'Autor no identificado'):(photo?.photoAuthor||'Fuente original');
 }

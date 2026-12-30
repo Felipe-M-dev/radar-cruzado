@@ -820,3 +820,31 @@ Las publicaciones públicas, fichas, eventos, necesidades y revisiones deben usa
 - Se amplían las fichas de Reyes, Pavez, Servín, Salinas, Ruiz, González Metilli y Lago con datos biográficos consultados el 30-12-2026 en clubes o federaciones. Los datos físicos son de referencia, no mediciones actuales de UC; para Lago se registra solo la fecha de nacimiento del anuario CONMEBOL 2022.
 - Se reutilizan las fotos locales con licencia en el seguimiento de mercado y la lista filtrable de jugadores. Si no existe una imagen autorizada o falla su carga, se muestra la silueta; los créditos siguen disponibles en la ficha.
 - No se publican retratos descargados de API-Football sin autorización, ni se modifican nacionalidades, estados de mercado, dorsales oficiales o estadísticas por incorporar estas referencias.
+
+### V9.8.1 · Gestor local de retratos
+
+El gestor de fotografías no modifica estados de mercado ni usa credenciales en el sitio. La búsqueda y la publicación son acciones separadas. Ejecutar desde la raíz del repositorio con Node.js 22 o superior:
+
+- `node scripts/player-portraits.mjs scan`: inventario y galería local en `~/Downloads/datos-cruzados-retratos/index.html`. No consume consultas de API; usa los IDs previamente vinculados. Abrir la galería solicita las miniaturas externas al navegador.
+- `node scripts/player-portraits.mjs scan --lookup commons --limit 8`: busca archivos de Commons por nombre, con metadatos de licencia declarados por la fuente. Revisar identidad y licencia antes de usar. No usa una clave.
+- `node scripts/player-portraits.mjs scan --lookup api --limit 8`: busca perfiles faltantes por apellido (primera página), usando `API_FOOTBALL_KEY` del entorno local. Conserva candidatos ya asociados y pausa ante errores o límites. No publica imágenes. Se puede usar `--lookup all` para ambos proveedores.
+- Las búsquedas guardan resultados en `candidates-cache.json`, fuera del repositorio; al repetir, se continúa con los pendientes. `--refresh` vuelve a buscar los primeros seleccionados. `--limit` es el máximo de consultas **por proveedor** (1–30). No se garantiza que haya una foto real ni permiso de reutilización. Códigos, resultados y miniaturas no equivalen a verificación.
+- La fuente API-Football ofrece imágenes identificativas gratuitas, pero no garantiza derechos de terceros (https://www.api-football.com/terms). Por defecto no se usan en el sitio sin aprobación expresa de identidad y reutilización. La excepción de retratos identificativos de referencia, optativa, se documenta a continuación y no equivale a una licencia de terceros. No se incluye integración automática con TheSportsDB ni generador de retratos ficticios.
+
+#### Importación de fotos verificadas
+
+Seleccionar candidatos en la galería y descargar el borrador prellenado (o copiar `approval-template.json` y dejar solo los jugadores que se incorporarán). Guardarlo como `approved.json` en la carpeta privada y rellenar los campos. `image` admite ruta local (relativa al manifiesto o absoluta) o URL HTTPS directa de Commons/API-Football; otras fuentes se suministran como archivos locales. `source` es la página pública de origen, `author` la atribución pública exigida, `license` una de CC BY/CC BY-SA 2.0, 3.0 o 4.0, CC0 1.0 o `Permiso de reutilización`. `rightsEvidence` documenta la autorización/licencia revisada y se mantiene local. Confirmar `identityConfirmed` y `reuseConfirmed` únicamente después de la revisión; `year` es opcional (null si no se conoce). No incluir datos personales del colaborador en los campos públicos.
+
+- Vista previa (no descarga, no escribe): `node scripts/player-portraits.mjs approve --manifest "$HOME/Downloads/datos-cruzados-retratos/approved.json"`.
+- Verificar disponibilidad de Pillow: `python -c "import PIL; print(PIL.__version__)"`. La instalación no es automática y no es necesaria para el inventario. Si falta, instalar solo con autorización.
+- Aplicar a la copia local: agregar `--apply` a la vista previa. Descarga exclusivamente las URLs aprobadas admitidas, convierte con Pillow a WebP (máx. 480 × 600), elimina metadatos de imagen y rechaza formatos inválidos. No sobrescribe retratos existentes. Las nuevas imágenes y sus créditos se guardan en `public/players/` y `public/player-portraits-managed.mjs`. Revisar el diff, ejecutar pruebas y hacer commit/deploy de forma separada. La galería privada, el manifiesto y la prueba de derechos **no se suben**.
+- El registro se combina con las fotos existentes y las fichas/listas/rankings que usan el catálogo compartido. Las alineaciones históricas de ambos equipos todavía requieren la integración de la V9.9.
+
+
+#### Retratos identificativos de API-Football (opción expresa)
+
+Modo independiente de las fotografías con licencia: el manifiesto debe declarar `providerReference: true`, `referenceAccepted: true`, `identityConfirmed: true`, `reuseConfirmed: false`, ID del proveedor, fecha de nacimiento contrastada y URL exacta del retrato. El comando requiere además `--allow-provider-reference`. No se inventan autor, fecha, licencia ni evidencia de autorización; los créditos indican API-Football como distribuidor y **derechos de terceros no verificados**, con enlace a sus condiciones. El uso identificativo fue elegido expresamente para estos retratos. La decisión no acredita permisos de terceros. No se modifican las fotos con licencia ni los datos deportivos y editoriales. En caso de una reclamación, retirar la imagen correspondiente.
+
+Ejemplo de vista previa: `node scripts/player-portraits.mjs approve --manifest "$HOME/Downloads/dc-portraits-provider-reference.json" --allow-provider-reference`. Solo con `--apply` se descargan y convierten las fotos. Para utilizar el entorno virtual local, establecer `PYTHON="$HOME/Downloads/datos-cruzados-retratos/.venv/Scripts/python.exe"`. El manifiesto debe permanecer fuera del repositorio.
+
+Commons: los errores de saturación se muestran con su código e información; una respuesta vacía normal se registra como cero candidatos y permite avanzar.

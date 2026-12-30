@@ -791,3 +791,22 @@ La programación del organizador (29-12-2026) incorpora las semifinales Coquimbo
 ### V9.6.2 — Privacidad editorial
 
 Las publicaciones públicas, fichas, eventos, necesidades y revisiones deben usar lenguaje impersonal y atribuir las novedades a las cuentas oficiales o fuentes periodísticas correspondientes. No incluir nombres, usuarios, correos, identificadores ni otros datos personales de responsables, revisores o personas que faciliten evidencia. Usar «Revisión editorial» para identificar la revisión; conservar la fuente original, sus datos verificables y los límites de verificación. No sustituir nombres de futbolistas, periodistas ni autores de las fuentes. Un control preventivo detecta expresiones habituales de atribución de capturas a personas, pero no sustituye la revisión humana. La redacción del anuncio de Salinas se corrige sin cambiar su estado, fecha ni identificadores; una migración puntual corrige también las copias ya persistidas en D1.
+
+### V9.7 — Alertas editoriales por GitHub (activación opcional)
+
+- Se utiliza una única incidencia de GitHub, independiente de la web pública. Se notifica por comentario al detectar una propuesta editorial abierta o una novedad material de mercado. La suscripción de cada persona se gestiona desde GitHub; no se asigna ni menciona automáticamente a nadie. No se incorporan servicios de pago, tokens nuevos ni datos personales a la web. GitHub Actions continúa sujeto a su cuota de uso.
+- En los avisos de mercado se conserva la agrupación de la bandeja existente: se priorizan fuentes institucionales, menciones/publicaciones de las cuentas periodísticas seleccionadas (distinguiendo ambas) y posibles cambios de estado de jugadores vinculados. Las identidades ambiguas, titulares ya revisados, noticias anteriores al corte y noticias de más de 48 horas no generan nuevos avisos. Para nombres nuevos se exige una fuente priorizada. Una alerta no constituye corroboración ni oficialización.
+- Se deduplica por jugador (o nombre detectado), revisión individual y tipo de cambio, no por titular ni por el corte global. Otra noticia sobre el mismo acuerdo no genera un segundo aviso; una contradicción material o un PR nuevo tiene su propia alerta. Se guardan claves en comentarios del bot en la incidencia; no se guardan datos en D1 ni se altera el plantel. Conservar los comentarios para mantener la deduplicación. Se consultan todas las páginas de comentarios/PRs y se envían hasta 25 alertas en un solo comentario por ejecución. Si la ingesta no es completa y reciente (máximo 60 minutos), solo se avisa de PRs pendientes.
+- El flujo compartido se ejecuta después de **Ingest RSS** y de la creación manual de una propuesta en **Editorial review**, o se puede lanzar mediante **Editorial alerts**. Las ejecuciones se serializan. El permiso de escritura se limita a Issues en este job; no usa el token editorial, no fusiona, no cambia producción. No se requiere asignar la incidencia a una cuenta personal.
+- Activación (solo una vez): comprobar que Issues está habilitado, crear la incidencia con el título y marcador exactos, y configurar la variable de repositorio con su número. Desde Git Bash:
+  ```bash
+  gh repo view --json hasIssuesEnabled
+  ```
+  ```bash
+  gh issue create --title "Datos Cruzados · Alertas editoriales" --body "<!-- dc-editorial-alerts:v1 --> Bandeja de avisos para revisión humana. No publicar datos personales."
+  ```
+  ```bash
+  gh variable set EDITORIAL_ALERT_ISSUE --body NUMERO_DE_INCIDENCIA
+  ```
+  Abrir dicha incidencia en GitHub y pulsar **Subscribe** si no está suscrita. Configurar correo o bandeja de GitHub desde las preferencias de notificaciones. La incidencia y comentarios son visibles a quienes tienen acceso al repositorio, y la entrega efectiva depende de la configuración de notificaciones de GitHub.
+- Prueba manual: `gh workflow run editorial_alerts.yml --ref main`. Revisar el Summary de la ejecución y la incidencia; si no hay noticias o PRs elegibles no se crea comentario. Repetir sin cambios no debe generar otro comentario. Para pausar, eliminar la variable `gh variable delete EDITORIAL_ALERT_ISSUE` (no elimina comentarios ni modifica producción). No se utiliza una identidad personal en contenido de los avisos.

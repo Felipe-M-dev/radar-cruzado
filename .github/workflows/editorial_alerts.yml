@@ -1,0 +1,33 @@
+name: Editorial alerts
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+jobs:
+  alerts:
+    if: github.ref == 'refs/heads/main' && vars.EDITORIAL_ALERT_ISSUE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: radar-editorial-alerts
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      EDITORIAL_ALERT_ISSUE: ${{ vars.EDITORIAL_ALERT_ISSUE }}
+      RADAR_URL: ${{ vars.RADAR_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read public state and notify on new editorial candidates
+        run: |
+          state="$RUNNER_TEMP/editorial-alert-state.json"
+          if ! curl --fail --silent --show-error --retry 1 --max-time 20 "${RADAR_URL%/}/api/state?alerts=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -o "$state"; then rm -f "$state"; fi
+          node scripts/editorial-alerts.mjs "$state" >> "$GITHUB_STEP_SUMMARY"

@@ -91,3 +91,11 @@ jobs:
           echo "Branch: $branch"
           echo "Review: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
           gh pr create --base main --head "$branch" --title "Editorial: propuesta revisada $GITHUB_RUN_ID" --body-file "$RUNNER_TEMP/pr-body.md"
+  notify-editorial:
+    if: inputs.mode == 'propose' && needs.propose.result == 'success'
+    needs: propose
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    uses: ./.github/workflows/editorial_alerts.yml

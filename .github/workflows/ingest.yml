@@ -117,3 +117,11 @@ jobs:
           git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           echo "Revisión: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1" >> "$GITHUB_STEP_SUMMARY"
           gh pr create --base main --head "$branch" --title "Editorial automático: revisión requerida ($PROPOSAL_ID)" --body-file "$RUNNER_TEMP/auto-review.md"
+  notify-editorial:
+    if: always() && github.ref == 'refs/heads/main' && needs.ingest.result == 'success'
+    needs: [ingest, prepare-editorial]
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    uses: ./.github/workflows/editorial_alerts.yml

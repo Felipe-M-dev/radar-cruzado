@@ -848,3 +848,10 @@ Modo independiente de las fotografías con licencia: el manifiesto debe declarar
 Ejemplo de vista previa: `node scripts/player-portraits.mjs approve --manifest "$HOME/Downloads/dc-portraits-provider-reference.json" --allow-provider-reference`. Solo con `--apply` se descargan y convierten las fotos. Para utilizar el entorno virtual local, establecer `PYTHON="$HOME/Downloads/datos-cruzados-retratos/.venv/Scripts/python.exe"`. El manifiesto debe permanecer fuera del repositorio.
 
 Commons: los errores de saturación se muestran con su código e información; una respuesta vacía normal se registra como cero candidatos y permite avanzar.
+
+
+### V9.9.1 · Alineaciones históricas y eventos por jugador
+- Las 34 fichas detalladas del archivo 2024 mantienen ambos onces: 62 cuadrículas tácticas válidas, y listados para los seis onces de Copa Chile sin cuadrícula verificable. Los dorsales son los del encuentro, no los de 2027.
+- Se reutilizan retratos locales con identificadores API revisados, incluso si se trata del equipo rival o si la foto es de otra temporada; nunca se asignan por semejanza del nombre. Se incorporan los cuatro IDs contrastados el 30-12-2026; si no existe foto o la carga falla se usa la silueta. Los créditos conservan autor, fuente, licencia o la condición de referencia del proveedor con derechos no verificados.
+- Los indicadores G/A/AG/TA/TR y cambios de entrada/salida se derivan de los eventos de cada equipo e ID de jugador. Los autogoles se atribuyen al actor del equipo contrario al beneficiado; las asistencias se registran solo cuando el evento de gol normal identifica al asistente. Los eventos idénticos se agrupan en los marcadores únicamente; la cronología mantiene el registro original. No se inventan ceros ni se toman los indicadores como totales individuales oficiales. Los cambios muestran el minuto (incluido descuento informado).
+- Canchas lado a lado en escritorio y apiladas en espacio reducido, con retrato, dorsal superpuesto y nombre. Las comparativas gráficas y el rendimiento individual ampliado quedan para V9.9.2 y V9.9.3; no se añaden peticiones API ni se cambian estados editoriales.

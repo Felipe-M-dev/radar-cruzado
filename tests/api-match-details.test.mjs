@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {apiMatchDetails as d} from '../public/api-match-details-data.mjs';
 import {apiFootballArchive as a} from '../public/api-football-data.mjs';
 import {detailedFixtures,detailedPlayers,metricText,collectiveSummary,referenceDiscrepancies,tacticalRows} from '../public/api-match-details.mjs';
+import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute} from '../public/match-lineup-reference.mjs';
 import {renderApiFootballArchive} from '../public/api-football-ui.mjs';
 test('34 fixture details independently reconcile goals and lineup appearances with the archive',()=>{
  const src=readFileSync(new URL('../public/api-match-details-data.mjs',import.meta.url),'utf8');
@@ -93,6 +94,13 @@ test('UC match cards open a modal without changing scope; missing tactical infor
   assert.equal(dialog.open,true);assert.match(dialog.textContent,/Once inicial/);assert.match(dialog.textContent,/Eventos del encuentro/);
   assert.equal(walk(dialog,n=>n.className==='api-pitch').length,2);
   assert.equal(walk(dialog,n=>n.className?.startsWith('api-pitch-player ')).length,22);
+  const faces=walk(dialog,n=>n.className==='api-pitch-face');
+  assert.equal(faces.length,22);
+  assert.ok(faces.every(n=>n.children.some(c=>c.tag==='img')&&n.children.some(c=>c.className==='api-pitch-dorsal')));
+  assert.ok(faces.some(n=>n.children[0].src==='players/default.svg'));
+  assert.ok(faces.some(n=>n.children[0].src!=='players/default.svg'));
+  assert.ok(walk(dialog,n=>n.className?.startsWith('api-lineup-badge event-')).length>0);
+  assert.match(dialog.textContent,/Créditos de fotografías/);
   assert.equal(scope.value,'all');
   walk(dialog,n=>n.attrs['aria-label']==='Cerrar ficha del partido')[0].listeners.click();
   assert.equal(dialog.open,false);assert.equal(button.focused,true);
@@ -103,9 +111,60 @@ test('UC match cards open a modal without changing scope; missing tactical infor
   assert.equal(dialog.open,true);
   assert.equal(walk(dialog,n=>n.className==='api-pitch-unavailable').length,2);
   assert.equal(walk(dialog,n=>n.className==='api-pitch').length,0);
+  assert.ok(walk(dialog,n=>n.className==='api-lineup-portrait').length>=22);
   assert.match(dialog.textContent,/Sin bloque colectivo informado/);
   assert.match(dialog.textContent,/sin ubicación táctica verificable/);
   dialog.close();
 
  }finally{globalThis.document=old}
+});
+
+
+test('photo identity uses reviewed provider IDs for both teams, never names or unknown IDs',()=>{
+ const photo=id=>({photo:'players/'+id+'.webp'});
+ const known={bernedo:photo('bernedo'),'gonzalez-d':photo('gonzalez-d'),rossel:photo('rossel'),'perez-i':photo('perez-i'),reyes:photo('reyes')};
+ assert.equal(matchPortraitFor(201905,known).localId,'bernedo');
+ assert.equal(matchPortraitFor(309608,known).localId,'bernedo');
+ assert.equal(matchPortraitFor(11850,known).localId,'gonzalez-d');
+ assert.equal(matchPortraitFor(207792,known).localId,'reyes');
+ assert.equal(matchPortraitFor(408941,known).localId,'rossel');
+ assert.equal(matchPortraitFor(414502,known),null); // review-only identity
+ assert.equal(matchPortraitFor(999999,known),null);
+ assert.equal(matchPortraitFor('201905',known),null);
+ assert.equal(matchPortraitFor(11850,{'gonzalez-d':{photo:'https://example.org/image.png'}}),null);
+});
+test('all 34 fixtures preserve UC goals and assists; own goals belong to actors, not benefiting team',()=>{
+ let ownGoals=0,goals=0,assists=0;
+ for(const m of detailedFixtures()){
+  const index=lineupAnnotations(m);
+  for(const p of m.players){
+   const annotations=index.get(a.team+':'+p.id)||[];
+   const g=annotations.filter(e=>e.kind==='goal').length,s=annotations.filter(e=>e.kind==='assist').length;
+   assert.equal(g,p.goals);assert.equal(s,p.assistEvents);goals+=g;assists+=s;
+  }
+  for(const e of m.events.filter(e=>e.detail==='Own Goal')){
+   const actor=m.lineups.find(l=>l.team!==e.team&&l.players.some(p=>p.id===e.playerId));
+   assert.ok(actor);
+   assert.ok(index.get(actor.team+':'+e.playerId).some(x=>x.kind==='ownGoal'));
+   assert.ok(!index.get(e.team+':'+e.playerId)?.some(x=>x.kind==='goal'));ownGoals++;
+  }
+ }
+ assert.equal(goals,48);assert.equal(assists,32);assert.equal(ownGoals,2);
+});
+test('badge minutes include added time, pre-match and changes, and exact duplicates are display-only',()=>{
+ const m={lineups:[{team:1,players:[{id:10},{id:11}]},{team:2,players:[{id:20}]}],events:[
+  {team:1,playerId:10,type:'Card',detail:'Yellow Card',minute:-5,extra:null},
+  {team:1,playerId:10,type:'Card',detail:'Yellow Card',minute:-5,extra:null},
+  {team:1,playerId:10,type:'Goal',detail:'Normal Goal',minute:45,extra:2,otherId:11},
+  {team:1,playerId:10,type:'subst',detail:'Substitution 1',minute:65,extra:null,otherId:11},
+  {team:1,playerId:10,type:'Var',detail:'Goal cancelled',minute:3,extra:null},
+  {team:2,playerId:10,type:'Card',detail:'Red Card',minute:80,extra:null}
+ ]};
+ const original=structuredClone(m),index=lineupAnnotations(m);
+ const groups=eventBadgeGroups(index.get('1:10'));
+ assert.deepEqual(groups.map(g=>[g.kind,g.minutes]),[['goal',['45+2′']],['yellow',['Previo']],['out',['65′']]]);
+ assert.equal(groups.find(g=>g.kind==='out').text,'↓ 65′');
+ assert.deepEqual(eventBadgeGroups(index.get('1:11')).map(g=>g.kind),['assist','in']);
+ assert.deepEqual(eventBadgeGroups(index.get('2:20')),[]);
+ assert.equal(eventMinute({minute:null}),'Sin minuto');assert.deepEqual(m,original);
 });

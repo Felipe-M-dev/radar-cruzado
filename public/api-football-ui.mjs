@@ -1,9 +1,9 @@
 import {apiFootballArchive as archive} from './api-football-data.mjs';
 import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {competitionLabel} from './competition-extras.mjs';
-import {playerPhotos,photoLicenseUrl,photoCreditLabel} from './players-data.mjs';
+import {photoLicenseUrl,photoCreditLabel} from './players-data.mjs';
 import {renderMatchDetailSection} from './api-match-details-ui.mjs';
-import {reviewedLocalId} from './api-profiles.mjs';
+import {matchPortraitFor} from './match-lineup-reference.mjs';
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
 const add=(select,value,label)=>{const o=el('option','',label);o.value=String(value);select.append(o)};
 const display=v=>v==null?'—':String(v);
@@ -91,9 +91,8 @@ function renderMatchList(root,competition,team,openDetail){
   if(!matches.length)root.append(el('p','muted','No hay partidos en este alcance del archivo de referencia.'));
 }
 function portraitFor(p){
- const id=reviewedLocalId(p.id);
- const photo=id&&id===p.localCandidate?playerPhotos[id]:null;
- return photo||null;
+ const identity=matchPortraitFor(p.id);
+ return identity&&(!p.localCandidate||p.localCandidate===identity.localId)?identity.photo:null;
 }
 function playerLabel(p){
  const box=el('span','api-reference-player'),img=el('img','api-reference-player-photo'),photo=portraitFor(p);

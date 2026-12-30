@@ -71,6 +71,55 @@ class TestEditorial(unittest.TestCase):
         self.change["evidence"]["url"] = "https://x.com/Cruzados/status/123456789"
         self.assertEqual(self.apply()[1]["changes"][0]["to"], "oficial")
 
+    def instagram_evidence(self):
+        self.change["evidence"].update(
+            url="https://www.instagram.com/reel/Synthetic_test/",
+            source="Cruzados", reporter="@cruzados_oficial",
+            published_at="2026-12-26T23:30:00Z",
+            instagram_review={"account": "cruzados_oficial", "method": "human_visual",
+                              "observed_at": "2026-12-26T23:30:00Z", "time_basis": "observed"})
+
+    def test_instagram_manual_attestation_and_unknown_publication_time(self):
+        self.instagram_evidence()
+        result, summary = self.apply()
+        self.assertEqual(summary["changes"][0]["to"], "oficial")
+        self.assertIn("hora exacta de publicación no comprobada", result["news"][-1]["summary"])
+        self.assertEqual(result["news"][-1]["published_at"], "2026-12-26T23:30:00Z")
+        # Instagram remains outside the direct automatic link validator.
+        self.assertFalse(editorial.is_official_link(self.change["evidence"]["url"]))
+
+    def test_instagram_shortcode_without_explicit_review_rejected(self):
+        self.instagram_evidence()
+        self.change["evidence"].pop("instagram_review")
+        with self.assertRaisesRegex(ValueError, "specific Cruzados"):
+            self.apply()
+
+    def test_instagram_mismatched_identity_link_or_dates_rejected(self):
+        for field, value in [
+            ("url", "https://www.instagram.com/cruzados_oficial/"),
+            ("url", "https://instagram.com.evil.example/reel/Synthetic_test/"),
+            ("url", "https://www.instagram.com/reel/Synthetic_test/?tracking=1"),
+            ("reporter", "@another_account"),
+        ]:
+            self.instagram_evidence()
+            self.change["evidence"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.apply()
+        for field, value in [
+            ("account", "another_account"), ("method", "automatic"),
+            ("observed_at", "2026-12-27T01:00:00Z"),
+            ("observed_at", "2026-12-26T23:45:00Z"),
+            ("time_basis", "guessed"),
+        ]:
+            self.instagram_evidence()
+            self.change["evidence"]["instagram_review"][field] = value
+            with self.subTest(field=field, value=value), self.assertRaises(ValueError):
+                self.apply()
+        self.instagram_evidence()
+        self.change["evidence"]["instagram_review"]["time_basis"] = "published"
+        result, _ = self.apply()
+        self.assertNotIn("hora exacta de publicación no comprobada", result["news"][-1]["summary"])
+
     def test_wrong_evidence_type_rejected(self):
         self.change["evidence"]["kind"] = "reported_agreement"
         with self.assertRaisesRegex(ValueError, "Evidence kind"):

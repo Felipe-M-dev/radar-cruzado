@@ -764,3 +764,26 @@ La programación del organizador (29-12-2026) incorpora las semifinales Coquimbo
   ancho disponible. Las URLs de respaldo dentro de resúmenes y notas se
   muestran como enlaces con el dominio y conservan su dirección completa.
   No se altera el texto de origen guardado ni se corta la evidencia.
+
+### V9.6 — Anuncios oficiales de Instagram (revisión humana)
+
+- Se incorpora el perfil institucional [@cruzados_oficial](https://www.instagram.com/cruzados_oficial/)
+  a Fuentes de mercado. Instagram no se incorpora como feed automático: un
+  permalink por sí solo no identifica ni autentica a su autor.
+- El flujo **Editorial review** permite un anuncio oficial procedente de un
+  post o reel específico, sin parámetros de seguimiento, únicamente con
+  evidencia `source: Cruzados`, `reporter: @cruzados_oficial` y una
+  declaración explícita `instagram_review` con cuenta, método
+  `human_visual`, fecha de observación UTC y base temporal. El revisor debe
+  abrir la publicación original o disponer de evidencia visual verificable
+  de la cuenta y el contenido. El validador comprueba la estructura, no
+  autentica la cuenta ni el contenido de Instagram.
+- Si la hora exacta de publicación no consta, se registra la hora de
+  observación ( `time_basis: observed`, `published_at == observed_at` ),
+  marcada expresamente en el resumen; no se inventa un horario.
+  Con hora exacta documentada se admite `time_basis: published`.
+- La propuesta debe pasar validaciones, PR y aprobación manual como antes.
+  No se habilitan lecturas de Instagram, automatización de anuncios sociales,
+  nuevas credenciales ni cambios en D1. El detector automático conserva
+  la lista de fuentes y restricciones V9.5; no considera Instagram una
+  fuente automáticamente verificable.

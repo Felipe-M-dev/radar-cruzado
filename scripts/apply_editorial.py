@@ -76,6 +76,40 @@ def is_official_link(value):
     return False
 
 
+def is_instagram_post_link(value):
+    """A specific Instagram post, NOT proof of the account owning it."""
+    if not https(value):
+        return False
+    try:
+        u = urllib.parse.urlparse(value)
+        return (u.hostname in {"instagram.com", "www.instagram.com"}
+                and u.port in (None, 443) and not u.query and not u.fragment
+                and bool(re.fullmatch(r"/(?:p|reel)/[A-Za-z0-9_-]{5,64}/?", u.path)))
+    except ValueError:
+        return False
+
+
+def validate_instagram_review(evidence, reviewed):
+    """An explicit human attestation; the shortcode alone cannot prove authorship.
+
+    This is separate from is_official_link so automatic ingestion does not
+    acquire a new route to official status. Git PR approval is still required.
+    """
+    r = evidence["instagram_review"]
+    keys(r, {"account", "method", "observed_at", "time_basis"})
+    require(is_instagram_post_link(evidence["url"]), "Specific clean Instagram post or reel URL required")
+    require(r["account"] == "cruzados_oficial" and r["method"] == "human_visual"
+            and evidence["source"] == "Cruzados" and evidence["reporter"] == "@cruzados_oficial",
+            "Instagram official announcement requires visual review of the institutional account")
+    observed = timestamp(r["observed_at"])
+    published = timestamp(evidence["published_at"])
+    require(published <= observed <= reviewed, "Instagram observation dates must precede review")
+    require(r["time_basis"] in {"observed", "published"}, "Invalid Instagram time basis")
+    if r["time_basis"] == "observed":
+        require(published == observed, "Unknown publication time must use observation time")
+    return r
+
+
 def safe_id(value):
     return isinstance(value, str) and bool(ID.fullmatch(value))
 
@@ -162,12 +196,19 @@ def apply_proposal(snapshot, proposal, reference=None):
         require(type(c["contradiction"]) is bool and text(c["note"], 700), "Reviewed note and contradiction flag required")
         require(not (status in OFFICIAL and c["contradiction"]), "An official state cannot be proposed as contradictory")
         evidence = c["evidence"]
-        keys(evidence, {"kind", "source", "reporter", "url", "published_at", "title", "summary"})
+        keys(evidence, {"kind", "source", "reporter", "url", "published_at", "title", "summary"}, {"instagram_review"})
         require(evidence["kind"] == EVIDENCE[status], "Evidence kind does not support requested state")
         require(https(evidence["url"]) and text(evidence["source"], 150) and text(evidence["reporter"], 100)
                 and text(evidence["title"], 350) and text(evidence["summary"], 700), "Incomplete source evidence")
         require(timestamp(evidence["published_at"]) <= reviewed, "Evidence publication after review")
-        if status in OFFICIAL:
+        story_summary = evidence["summary"]
+        if "instagram_review" in evidence:
+            require(status in OFFICIAL, "Instagram visual attestation supports only official announcements")
+            review = validate_instagram_review(evidence, reviewed)
+            if review["time_basis"] == "observed":
+                story_summary += " Hora registrada: observación editorial; hora exacta de publicación no comprobada."
+            require(text(story_summary, 700), "Instagram story summary too long")
+        elif status in OFFICIAL:
             require(is_official_link(evidence["url"]), "Official states require a specific Cruzados announcement link")
         current = by_id.get(player_id)
         if current is None:
@@ -203,7 +244,7 @@ def apply_proposal(snapshot, proposal, reference=None):
             grouped_news[story_key] = {
                 "id": stable_id("editorial", pid, *story_key), "title": evidence["title"],
                 "source": evidence["source"], "url": evidence["url"],
-                "published_at": evidence["published_at"], "summary": evidence["summary"],
+                "published_at": evidence["published_at"], "summary": story_summary,
                 "player_ids": [], "signal": status, "origin": "editorial"
             }
         story = grouped_news[story_key]

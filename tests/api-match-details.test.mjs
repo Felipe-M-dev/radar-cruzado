@@ -5,6 +5,7 @@ import {apiMatchDetails as d} from '../public/api-match-details-data.mjs';
 import {apiFootballArchive as a} from '../public/api-football-data.mjs';
 import {detailedFixtures,detailedPlayers,metricText,collectiveSummary,referenceDiscrepancies,tacticalRows} from '../public/api-match-details.mjs';
 import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute} from '../public/match-lineup-reference.mjs';
+import {inventory as historicalInventory,approvalPlan as historicalApproval,gallery as historicalGallery} from '../scripts/historical-portraits.mjs';
 import {renderApiFootballArchive} from '../public/api-football-ui.mjs';
 test('34 fixture details independently reconcile goals and lineup appearances with the archive',()=>{
  const src=readFileSync(new URL('../public/api-match-details-data.mjs',import.meta.url),'utf8');
@@ -93,6 +94,8 @@ test('UC match cards open a modal without changing scope; missing tactical infor
   button.listeners.click();
   assert.equal(dialog.open,true);assert.match(dialog.textContent,/Once inicial/);assert.match(dialog.textContent,/Eventos del encuentro/);
   assert.equal(walk(dialog,n=>n.className==='api-pitch').length,2);
+  assert.equal(walk(dialog,n=>n.className==='api-match-pitches api-pitches-paired').length,1);
+  assert.equal(walk(dialog,n=>n.className==='api-pitch-header').length,2);
   assert.equal(walk(dialog,n=>n.className?.startsWith('api-pitch-player ')).length,22);
   const faces=walk(dialog,n=>n.className==='api-pitch-face');
   assert.equal(faces.length,22);
@@ -104,12 +107,18 @@ test('UC match cards open a modal without changing scope; missing tactical infor
   assert.equal(scope.value,'all');
   walk(dialog,n=>n.attrs['aria-label']==='Cerrar ficha del partido')[0].listeners.click();
   assert.equal(dialog.open,false);assert.equal(button.focused,true);
+  const mixed=detailedFixtures().find(m=>m.lineups.some(l=>l.formation==='4-2-3-1')&&m.lineups.some(l=>l.formation==='3-4-3'));
+  select.value=String(mixed.id);walk(root,n=>n.textContent==='Abrir ficha del partido')[0].listeners.click();
+  assert.equal(walk(dialog,n=>n.className==='api-match-pitches api-pitches-paired').length,1);
+  assert.deepEqual(walk(dialog,n=>n.className?.startsWith('api-pitch-rows ')).map(n=>n.children.length).sort(),[4,5]);
+  dialog.close();
   scope.value='267';scope.listeners.change();
   assert.match(root.textContent,/0\/\d+ participaciones con dato/);
   assert.ok(select.value);
   walk(root,n=>n.textContent==='Abrir ficha del partido')[0].listeners.click();
   assert.equal(dialog.open,true);
   assert.equal(walk(dialog,n=>n.className==='api-pitch-unavailable').length,2);
+  assert.equal(walk(dialog,n=>n.className==='api-match-pitches api-pitches-paired').length,0);
   assert.equal(walk(dialog,n=>n.className==='api-pitch').length,0);
   assert.ok(walk(dialog,n=>n.className==='api-lineup-portrait').length>=22);
   assert.match(dialog.textContent,/Sin bloque colectivo informado/);
@@ -167,4 +176,34 @@ test('badge minutes include added time, pre-match and changes, and exact duplica
  assert.deepEqual(eventBadgeGroups(index.get('1:11')).map(g=>g.kind),['assist','in']);
  assert.deepEqual(eventBadgeGroups(index.get('2:20')),[]);
  assert.equal(eventMinute({minute:null}),'Sin minuto');assert.deepEqual(m,original);
+});
+
+
+test('historical portrait inventory covers 35 exact UC IDs and never replaces active photos',()=>{
+ const rows=historicalInventory(()=>null,()=>false);
+ assert.equal(rows.length,35);
+ assert.equal(new Set(rows.map(p=>p.id)).size,35);
+ assert.ok(rows.every(p=>p.image==='https://media.api-sports.io/football/players/'+p.id+'.png'));
+ const [r]=historicalApproval([201909],rows,{});
+ assert.equal(r.record.photo,'players/historical-2024/201909.webp');
+ assert.equal(r.record.photoLicense,'Derechos de terceros no verificados');
+ assert.throws(()=>historicalApproval([201909,201909],rows,{}));
+ assert.throws(()=>historicalApproval([999999],rows,{}));
+ assert.throws(()=>historicalApproval([201909],rows.map(p=>({...p,covered:true})),{}));
+ const historical={201909:r.record};
+ assert.throws(()=>historicalApproval([201909],rows,historical));
+ assert.equal(matchPortraitFor(201909,{},historical).photo,r.record);
+ assert.equal(matchPortraitFor(999999,{},historical),null);
+ assert.equal(matchPortraitFor(201909,{}, {201909:{photo:'https://example.org/a.png'}}),null);
+ const existing={photo:'players/mena.webp'};
+ assert.equal(matchPortraitFor(2554,{mena:existing},{2554:{photo:'players/historical-2024/2554.webp'}}).photo,existing);
+ assert.match(historicalGallery(rows),/35 pendientes/);
+ assert.match(historicalGallery(rows),/uc-2024-portraits-approved.json/);
+});
+test('paired tactical grid has shared header and pitch tracks on desktop and mobile',()=>{
+ const css=readFileSync(new URL('../public/styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.api-pitches-paired\{grid-template-rows:auto 1fr;align-items:stretch\}/);
+ assert.match(css,/\.api-pitches-paired \.api-pitch-panel\{display:grid;grid-row:span 2;grid-template-rows:subgrid/);
+ assert.match(css,/\.api-pitches-paired\{grid-template-rows:auto 1fr auto 1fr/);
+ assert.match(css,/\.api-pitches-paired \.api-pitch-rows\{display:grid;grid-auto-rows:1fr/);
 });

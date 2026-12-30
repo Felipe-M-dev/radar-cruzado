@@ -1,4 +1,5 @@
 import {apiFootballArchive as archive} from './api-football-data.mjs';
+import {apiMatchDetails as matchArchive} from './api-match-details-data.mjs';
 import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {competitionLabel} from './competition-extras.mjs';
 import {photoLicenseUrl,photoCreditLabel} from './players-data.mjs';
@@ -92,7 +93,7 @@ function renderMatchList(root,competition,team,openDetail){
 }
 function portraitFor(p){
  const identity=matchPortraitFor(p.id);
- return identity&&(!p.localCandidate||p.localCandidate===identity.localId)?identity.photo:null;
+ return identity&&(!p.localCandidate||p.localCandidate===identity.localId||identity.localId==='historical-2024-'+p.id)?identity.photo:null;
 }
 function playerLabel(p){
  const box=el('span','api-reference-player'),img=el('img','api-reference-player-photo'),photo=portraitFor(p);
@@ -104,13 +105,14 @@ function playerTable(rows,label){
   return table(['Jugador','Posición',...Object.values(metricLabels),'ID API'],rows.map(p=>({values:[playerLabel(p),positionLabels[p.position]||'—',...Object.keys(metricLabels).map(k=>p.metrics[k]),p.id]})),label);
 }
 function photoCredits(){
- const used=archive.players.filter(p=>portraitFor(p)),box=el('details','stats-sources');
+ const all=new Map([...matchArchive.players,...archive.players].map(p=>[p.id,p]));
+ const used=[...all.values()].filter(p=>portraitFor(p)),box=el('details','stats-sources');
  box.append(el('summary','','Créditos de fotografías de referencia'));
  for(const p of used){
    const photo=portraitFor(p),row=el('p','muted'),a=el('a','',p.name+' · '+photoCreditLabel(photo));
    a.href=photo.photoSource;a.target='_blank';a.rel='noopener noreferrer';row.append(a);
    const url=photoLicenseUrl(photo.photoLicense);
-   if(url){const l=el('a','',' · '+photo.photoLicense);l.href=url;l.target='_blank';l.rel='noopener noreferrer';row.append(l)}
+   if(url||photo.photoTerms){const l=el('a','',' · '+(url?photo.photoLicense:'Condiciones del proveedor'));l.href=url||photo.photoTerms;l.target='_blank';l.rel='noopener noreferrer';row.append(l)}
    if(photo.photoProvider)row.append(el('span','',' · '+photo.photoLicense));
    if(photo.photoChanges)row.append(el('span','',' · '+photo.photoChanges));box.append(row);
  }return box;

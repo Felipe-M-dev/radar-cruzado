@@ -1,16 +1,20 @@
 // Match annotations are reference events, not season totals or player ratings.
 import {reviewedLocalId} from './api-profiles.mjs';
 import {playerPhotos} from './players-data.mjs';
+import {historicalPortraits2024} from './historical-portraits-2024.mjs';
 
 // Additional exact IDs cross-checked with profile responses on 2026-12-30.
 // No name-only matching; club membership is irrelevant to identity.
 const reviewedAdditionalIds=Object.freeze({11850:'gonzalez-d',304608:'servin',207792:'reyes',169884:'lago'});
 
-export function matchPortraitFor(apiId,photos=playerPhotos){
+export function matchPortraitFor(apiId,photos=playerPhotos,historical=historicalPortraits2024){
  if(!Number.isSafeInteger(apiId)||apiId<=0)return null;
  const localId=reviewedLocalId(apiId)||reviewedAdditionalIds[apiId];
  const photo=localId&&Object.hasOwn(photos,localId)?photos[localId]:null;
- return photo&&/^players\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(photo.photo||'')?{localId,photo}:null;
+ if(photo&&/^players\/[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/.test(photo.photo||''))return {localId,photo};
+ // Exact archive ID, separate from the current roster registry.
+ const ref=Object.hasOwn(historical,apiId)?historical[apiId]:null;
+ return ref?.photo==='players/historical-2024/'+apiId+'.webp'?{localId:'historical-2024-'+apiId,photo:ref}:null;
 }
 
 export const matchEventKinds=Object.freeze({

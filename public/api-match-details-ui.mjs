@@ -107,7 +107,7 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    const panel=el('section','api-pitch-panel');
    const title=el('div','api-pitch-title'),name=el('h3','',teamName(lineup.team));
    title.append(name,el('strong','api-pitch-formation',lineup.formation||'Sin formación'));
-   panel.append(title,el('p','muted api-pitch-coach','DT: '+(lineup.coach||'—')));
+   const header=el('div','api-pitch-header');header.append(title,el('p','muted api-pitch-coach','DT: '+(lineup.coach||'—')));panel.append(header);
    const rows=tacticalRows(lineup),className=lineup.team===archive.team?'api-pitch-player uc':'api-pitch-player rival';
    if(rows){
      const pitch=el('div','api-pitch');pitch.setAttribute('aria-label','Formación '+lineup.formation+' de '+teamName(lineup.team));
@@ -168,6 +168,7 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    if(f.penalties)info.append(el('p','','Penales: '+f.penalties.join(' – ')));
    const lineups=[f.home,f.away].map(t=>m.lineups.find(l=>l.team===t));
    const pitches=el('div','api-match-pitches'),blocks=el('div','api-detail-lineups'),annotations=lineupAnnotations(m),used=new Map();
+   if(lineups.every(l=>tacticalRows(l)))pitches.className+=' api-pitches-paired';
    for(const l of lineups){pitches.append(lineupPanel(l,annotations,used));blocks.append(lineupList(l,annotations,used))}
    const content=[info,pitches,el('p','muted api-pitch-note','Posiciones esquemáticas según la cuadrícula de API-Football. Los retratos son de referencia y pueden ser de otra temporada.'),
      el('p','muted api-lineup-legend','G Gol · A Asistencia · AG Autogol · TA Amarilla · TR Roja · ↓ Sale · ↑ Entra. Indicadores de eventos registrados; los repetidos idénticos se agrupan solo en las tarjetas. La cronología conserva el detalle.')];

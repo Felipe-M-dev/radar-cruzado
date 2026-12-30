@@ -1,5 +1,5 @@
 {
-  "editorial_at": "2026-12-29T20:44:49Z",
+  "editorial_at": "2026-12-30T16:16:03Z",
   "players": [
     {
       "id": "bernedo",
@@ -238,16 +238,16 @@
       "ranks": {
         "LD": 92
       },
-      "status": "acuerdo",
-      "source_url": "https://www.latercera.com/el-deportivo/noticia/el-tercer-refuerzo-es-figura-de-coquimbo-la-millonaria-operacion-detras-del-arribo-de-francisco-salinas-a-la-uc/",
-      "note": "Préstamo reportado; falta oficialización y confirmar condiciones finales.",
+      "status": "oficial",
+      "source_url": "https://www.instagram.com/reel/DhlCM5KhB_r/",
+      "note": "La cuenta institucional de Cruzados en Instagram anunció la contratación de Francisco Salinas Concha para 2027. Llega desde Coquimbo Unido a préstamo por un año, con opción de compra. Evidencia: captura facilitada por Felipe; acceso directo al reel no disponible durante esta revisión.",
       "age_group": "",
       "nationality": "CL",
       "aliases": [
         "Francisco Salinas"
       ],
       "contradiction": false,
-      "updated_at": "2026-12-26T23:00:00Z"
+      "updated_at": "2026-12-30T16:16:03Z"
     },
     {
       "id": "sekgotta",
@@ -897,6 +897,19 @@
       ],
       "signal": "salida_oficial",
       "origin": "editorial"
+    },
+    {
+      "id": "editorial-5930efec9481d2387ffaeb58f6b51791",
+      "title": "Cruzados anuncia la incorporación de Francisco Salinas",
+      "source": "Cruzados",
+      "url": "https://www.instagram.com/reel/DhlCM5KhB_r/",
+      "published_at": "2026-12-30T16:16:03Z",
+      "summary": "Según el comunicado institucional en Instagram mostrado en la captura aportada por Felipe, el lateral chileno llega desde Coquimbo Unido para la temporada 2027, cedido por un año con opción de compra. No se comprobó el acceso directo al reel. Hora registrada: observación editorial; hora exacta de publicación no comprobada.",
+      "player_ids": [
+        "salinas"
+      ],
+      "signal": "oficial",
+      "origin": "editorial"
     }
   ],
   "events": [
@@ -1227,6 +1240,14 @@
       "note": "Cruzados comunicó que Cristián Cuevas no continuará en el plantel 2027. Publicación institucional del 28 de diciembre reproducida con enlace directo en Cooperativa y por TVN. El destino Liga de Quito se mantiene como reporte de prensa.",
       "source_url": "https://x.com/Cruzados/status/2137632465212907912",
       "occurred_at": "2026-12-29T20:44:49Z"
+    },
+    {
+      "id": "edit-54115b69333f310339d560a73e38d818",
+      "player_id": "salinas",
+      "status": "oficial",
+      "note": "La cuenta institucional de Cruzados en Instagram anunció la contratación de Francisco Salinas Concha para 2027. Llega desde Coquimbo Unido a préstamo por un año, con opción de compra. Evidencia: captura facilitada por Felipe; acceso directo al reel no disponible durante esta revisión.",
+      "source_url": "https://www.instagram.com/reel/DhlCM5KhB_r/",
+      "occurred_at": "2026-12-30T16:16:03Z"
     }
   ],
   "ingestion": {

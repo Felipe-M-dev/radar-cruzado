@@ -1,0 +1,30 @@
+{
+  "proposal_id": "market-20261230-salinas-instagram",
+  "expected_editorial_at": "2026-12-29T20:44:49Z",
+  "reviewed_at": "2026-12-30T16:16:03Z",
+  "reviewed_by": "Revisión visual de captura aportada por Felipe; aprobación pendiente",
+  "changes": [
+    {
+      "player_id": "salinas",
+      "expected_status": "acuerdo",
+      "status": "oficial",
+      "contradiction": false,
+      "note": "La cuenta institucional de Cruzados en Instagram anunció la contratación de Francisco Salinas Concha para 2027. Llega desde Coquimbo Unido a préstamo por un año, con opción de compra. Evidencia: captura facilitada por Felipe; acceso directo al reel no disponible durante esta revisión.",
+      "evidence": {
+        "kind": "official_announcement",
+        "source": "Cruzados",
+        "reporter": "@cruzados_oficial",
+        "url": "https://www.instagram.com/reel/DhlCM5KhB_r/",
+        "published_at": "2026-12-30T16:16:03Z",
+        "title": "Cruzados anuncia la incorporación de Francisco Salinas",
+        "summary": "Según el comunicado institucional en Instagram mostrado en la captura aportada por Felipe, el lateral chileno llega desde Coquimbo Unido para la temporada 2027, cedido por un año con opción de compra. No se comprobó el acceso directo al reel.",
+        "instagram_review": {
+          "account": "cruzados_oficial",
+          "method": "human_visual",
+          "observed_at": "2026-12-30T16:16:03Z",
+          "time_basis": "observed"
+        }
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from api_football_backfill import (Cache, Client, Invalid, Paused, Planner, q,
-    read_response, seed, write_report, TEAM, LEAGUE)
+    read_response, seed, write_report, TEAM, LEAGUE, RANKINGS)
 
 
 def envelope(query, rows, pages=1, errors=None):
@@ -192,6 +192,45 @@ class BackfillTest(unittest.TestCase):
             saved=json.load(f)
         self.assertEqual(len([r for r in saved["requests"] if "sha256" in r]),2)
         self.assertEqual(self.cache.path(detail).read_bytes(),original)
+
+    def test_rankings_validated_and_preserve_provider_order(self):
+        query = q("players/topscorers", league=265, season=2024)
+        row = {"player":{"id":20, "name":"Test"}, "statistics":[{"league":{"id":265,"season":2024}, "goals":{"total":10}}]}
+        prev = {"player":{"id":21, "name":"Other"}, "statistics":[{"league":{"id":265,"season":2024}, "goals":{"total":5}}]}
+        data = raw(query,[row,prev])
+        self.assertEqual(self.cache.put(query,data),"saved")
+        self.assertEqual(self.cache.path(query).read_bytes(),data)
+        self.assertEqual(self.cache.get(query)["response"],[row,prev])
+        with self.assertRaisesRegex(Invalid,"duplicado"):
+            read_response(raw(query,[row,row]))
+        row["statistics"][0]["league"]["season"] = 2025
+        with self.assertRaisesRegex(Invalid,"fuera de alcance"):
+            read_response(raw(query,[row]))
+        self.assertEqual(read_response(raw(query,[]))[1]["results"],0)
+        with self.assertRaisesRegex(Invalid,"excede 20"):
+            read_response(raw(query,[{"player":{"id":i},"statistics":[{"league":{"id":265,"season":2024}}]} for i in range(1,22)]))
+
+    def test_rankings_opt_in_and_all_profiles_respect_precise_ids(self):
+        fixture = self.query
+        player = {"player":{"id":20,"name":"Rival"},"statistics":[{"team":{"id":21},"league":{"id":265,"season":2024}}]}
+        profile = q("players/profiles",player=20)
+        def get(query):
+            if query == fixture:
+                return envelope(query,[])
+            if query.endpoint == "players" or query.endpoint == "players/topscorers":
+                return envelope(query,[player])
+            return envelope(query,[])
+        old=Planner(get,(2024,),profiles=True).run()
+        self.assertFalse(any(k.endpoint.startswith("players/top") for k in old.requests))
+        self.assertNotIn(profile,old.requests)
+        new=Planner(get,(2024,),rankings=True,all_profiles=True).run()
+        self.assertEqual({k.endpoint for k in new.requests if k.endpoint.startswith("players/top")},
+                         {"players/"+k for k in RANKINGS})
+        self.assertIn(profile,new.requests)
+        self.assertEqual(new.coverage[0]["rankings"]["topscorers"],1)
+        self.assertEqual(new.coverage[0]["rankings"]["topassists"],0)
+        self.assertTrue(new.report()["allProfiles"])
+        self.assertTrue(new.report()["rankings"])
 
 
 if __name__ == "__main__":

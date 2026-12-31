@@ -24,6 +24,7 @@ DEFAULT_ROOT = Path.home() / "Downloads" / "datos-cruzados-api-cache"
 DEFAULT_SEASONS = (2025, 2026, 2024, 2023, 2022)
 BASE = "https://v3.football.api-sports.io/"
 MAX_BYTES = 32 * 1024 * 1024
+RANKINGS = ("topscorers", "topassists", "topyellowcards", "topredcards")
 # Only fixed, read-only endpoint shapes are supported. In particular, do not
 # accept URLs, credentials or arbitrary search parameters from seeded files.
 SHAPES = {
@@ -33,6 +34,7 @@ SHAPES = {
     "standings": [{"league", "season"}],
     "players": [{"team", "league", "season", "page"}, {"league", "season", "page"}],
     "players/profiles": [{"player"}],
+    **{f"players/{key}": [{"league", "season"}] for key in RANKINGS},
 }
 
 
@@ -125,10 +127,19 @@ def read_response(raw, query=None):
                 require("season" not in p or row["league"]["season"] == int(p["season"]), "Temporada partido no coincide")
                 require(fid not in seen, "Partido duplicado")
                 seen.add(fid)
-            elif found.endpoint in ("players", "players/profiles"):
+            elif found.endpoint in ("players", "players/profiles") or found.endpoint in {f"players/{key}" for key in RANKINGS}:
                 pid = row["player"]["id"]
                 require(type(pid) is int and pid >= 0, "ID jugador inválido")
                 require("player" not in p or pid == int(p["player"]), "ID perfil no coincide")
+                if found.endpoint in {f"players/{key}" for key in RANKINGS}:
+                    require(pid not in seen, "Jugador duplicado en ranking")
+                    seen.add(pid)
+                    stats = row.get("statistics")
+                    require(isinstance(stats, list) and any(
+                        isinstance(stat, dict) and isinstance(stat.get("league"), dict)
+                        and stat["league"].get("id") == int(p["league"])
+                        and stat["league"].get("season") == int(p["season"])
+                        for stat in stats), "Ranking fuera de alcance")
             elif found.endpoint in ("teams", "leagues", "standings"):
                 entity = row["team"] if found.endpoint == "teams" else row["league"]
                 require(positive(entity["id"]), "ID de equipo o liga inválido")
@@ -140,6 +151,8 @@ def read_response(raw, query=None):
             require(count == 1, "Detalle de partido ausente")
         if found.endpoint == "players/profiles":
             require(count <= 1, "Perfil ambiguo")
+        if found.endpoint in {f"players/{key}" for key in RANKINGS}:
+            require(count <= 20, "Ranking excede 20 registros")
         return found, data
     except (KeyError, TypeError, AttributeError, json.JSONDecodeError, UnicodeDecodeError) as e:
         raise Invalid("Formato API inválido") from e
@@ -315,12 +328,14 @@ def final(m):
 class Planner:
     """The same deterministic traversal drives dry-run, report and fetch."""
     def __init__(self, get, seasons=DEFAULT_SEASONS, league_wide=False, profiles=False,
-                 extra_competitions=(), peek=None):
+                 extra_competitions=(), peek=None, rankings=False, all_profiles=False):
         self.get = get
         self.peek = peek or get
         self.seasons = seasons
         self.league_wide = league_wide
         self.profiles = profiles
+        self.rankings = rankings
+        self.all_profiles = all_profiles
         self.extra = set(extra_competitions)
         self.requests = {}
         self.coverage = []
@@ -384,6 +399,25 @@ class Planner:
                 for stat in stats:
                     if isinstance(stat.get("team"), dict):
                         self.media("teams", stat["team"], season, stat["team"].get("id") == TEAM)
+
+    def league_rankings(self, year, coverage):
+        # These are provider top-20 references, not official/full standings.
+        # Preserve response order and all fields in the raw cache.
+        coverage["rankings"] = {}
+        for key in RANKINGS:
+            d = self.obtain(q("players/"+key, league=LEAGUE, season=year))
+            coverage["rankings"][key] = None if d is None else d["results"]
+            if d is None:
+                continue
+            for row in d["response"]:
+                stats = [s for s in row["statistics"] if isinstance(s, dict)
+                         and isinstance(s.get("league"), dict) and s["league"].get("id") == LEAGUE
+                         and s["league"].get("season") == year]
+                known_uc = any(s.get("team", {}).get("id") == TEAM for s in stats)
+                self.media("players", row["player"], year, known_uc)
+                for stat in stats:
+                    if isinstance(stat.get("team"), dict):
+                        self.media("teams", stat["team"], year, stat["team"].get("id") == TEAM)
 
     def season(self, year):
         c = {"season": year, "ucFixtures": None, "leagueFixtures": None, "competitions": [],
@@ -452,6 +486,8 @@ class Planner:
             self.player_pages(lid, year, True, c)
         if self.league_wide:
             self.player_pages(LEAGUE, year, False, c)
+        if self.rankings:
+            self.league_rankings(year, c)
         selected = [m for m in fixtures.values() if final(m)]
         c["knownFinal"] = len(selected)
         c["selectedFinal"] = len(selected) if uc is not None and league is not None and metadata is not None else None
@@ -479,8 +515,9 @@ class Planner:
     def run(self):
         for year in self.seasons:
             self.season(year)
-        if self.profiles:
-            for pid in sorted(self.uc_players):
+        if self.profiles or self.all_profiles:
+            ids = self.players if self.all_profiles else self.uc_players
+            for pid in sorted(ids):
                 self.obtain(q("players/profiles", player=pid))
         return self
 
@@ -496,6 +533,7 @@ class Planner:
                              "results": None if data is None else data["results"]})
         return {"schemaVersion": 1, "provider": "API-Football", "generatedAt": datetime.now(timezone.utc).isoformat(),
                 "seasons": list(self.seasons), "leagueWide": self.league_wide, "profiles": self.profiles,
+                "rankings": self.rankings, "allProfiles": self.all_profiles,
                 "coverage": self.coverage, "requests": requests,
                 "inventory": {"players": inventory("players", self.players), "teams": inventory("teams", self.teams),
                               "leagues": inventory("leagues", self.competitions)}}
@@ -508,6 +546,8 @@ def print_report(report):
         print(f"{c['season']}: UC listados={c['ucFixtures']} | liga listados={c['leagueFixtures']} | detalles={c['details']}/{c['knownFinal']} conocidos | bloques ambos: XI={c['lineupsBoth']}, colectivos={c['teamStatsBoth']}, individuales={c['playerStatsBoth']}")
         for label, page in c["playerPages"].items():
             print(f"  jugadores {label}: {page['known']}/{page['total']} páginas, {page['rows']} filas")
+        if "rankings" in c:
+            print("  rankings proveedor: "+", ".join(k+"="+("pendiente" if v is None else str(v)) for k,v in c["rankings"].items()))
         if c["excludedCompetitions"]:
             print("  Competiciones excluidas (revisar): "+str(c["excludedCompetitions"]))
     print("El total pendiente es un mínimo: las consultas dependientes aparecen al recibir listados y páginas iniciales.")
@@ -536,6 +576,8 @@ def main(argv=None):
         p.add_argument("--seasons", nargs="+", type=int, default=DEFAULT_SEASONS)
         p.add_argument("--league-wide", action="store_true", help="También detalles y jugadores de toda Primera División")
         p.add_argument("--profiles", action="store_true", help="Perfiles actuales por ID de jugadores UC encontrados")
+        p.add_argument("--rankings", action="store_true", help="Top 20 del proveedor: goleadores, asistencias, amarillas y rojas de Primera División")
+        p.add_argument("--all-profiles", action="store_true", help="Perfiles actuales de todos los IDs encontrados, incluidos rivales; puede consumir muchas consultas")
         p.add_argument("--extra-competition", action="append", type=int, default=[])
         if cmd == "fetch":
             p.add_argument("--max-requests", type=int, required=True)
@@ -559,12 +601,12 @@ def main(argv=None):
             with cache.locked():
                 client = Client(cache, key, args.max_requests, args.interval, args.daily_reserve)
                 try:
-                    Planner(client.get, *options, peek=cache.get).run()
+                    Planner(client.get, *options, peek=cache.get, rankings=args.rankings, all_profiles=args.all_profiles).run()
                 except Paused as e:
                     print("Pausado: "+str(e))
                     paused = True
                 print(f"Consultas intentadas: {client.attempts}")
-        report = Planner(cache.get, *options).run().report()
+        report = Planner(cache.get, *options, rankings=args.rankings, all_profiles=args.all_profiles).run().report()
         print_report(report)
         if args.command != "plan":
             print("Informe local:", write_report(cache, report))

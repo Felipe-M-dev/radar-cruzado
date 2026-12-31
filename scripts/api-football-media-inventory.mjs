@@ -7,7 +7,9 @@ import {matchPortraitFor} from '../public/match-lineup-reference.mjs';
 import {referenceClub} from '../public/api-football-ui.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
-const competitionIds={265:'liga-primera',267:'copa-chile',11:'sudamericana',13:'libertadores'};
+const competitionIds={265:'liga-primera',267:'copa-chile',11:'sudamericana',13:'libertadores',527:'supercopa',1220:'copa-liga'};
+// Exact IDs from the 2018–2026 archive, matched to existing named crest assets.
+const extraClubIds={135:'cruzeiro',450:'estudiantes',451:'boca-juniors',1152:'barcelona-sc',2324:'universidad-de-concepcion',2341:'la-serena',5635:'deportes-concepcion',16730:'deportes-limache'};
 export function classifyMedia(report,{portrait=matchPortraitFor,club=referenceClub,exists=p=>existsSync(resolve(ROOT,'public',p))}={}){
  if(report?.schemaVersion!==1||report.provider!=='API-Football'||!report.inventory)throw Error('Informe incompatible');
  const result={};
@@ -17,7 +19,7 @@ export function classifyMedia(report,{portrait=matchPortraitFor,club=referenceCl
   result[kind]=rows.map(row=>{
    if(!Number.isSafeInteger(row.id)||row.id<=0||seen.has(row.id))throw Error('ID inválido o duplicado: '+row.id);
    seen.add(row.id);
-   const local=kind==='players'?portrait(row.id)?.photo?.photo:kind==='teams'?club(row.id)?.team?.crest:
+   const local=kind==='players'?portrait(row.id)?.photo?.photo:kind==='teams'?(club(row.id)?.team?.crest||(Object.hasOwn(extraClubIds,row.id)?'crests/'+extraClubIds[row.id]+'.png':null)):
      Object.hasOwn(competitionIds,row.id)?'competitions/'+competitionIds[row.id]+'.png':null;
    const reviewed=typeof local==='string'&&/^(players|crests|competitions)\/[a-zA-Z0-9/_-]+\.(webp|png|svg)$/.test(local)&&exists(local);
    // Reconstruct candidate URL from exact verified positive ID. Never trust

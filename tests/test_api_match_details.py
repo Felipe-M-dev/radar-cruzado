@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from import_api_match_details import build_archive, read_archive, individual_record, individual_blocks
+from import_api_match_details import build_archive, read_archive, individual_record, individual_blocks, historical_venue
 
 class MatchDetailsTest(unittest.TestCase):
     def setUp(self):
@@ -154,3 +154,15 @@ class MatchDetailsTest(unittest.TestCase):
         block = individual_blocks({tid:{"players":[row]}}, lineups, [], {}, 1)
         self.assertEqual(block[str(tid)]["players"], {})
         self.assertEqual(block[str(tid)]["unmatched"][0]["sourceStatsId"],999999)
+
+    def test_historical_venue_preserves_reported_ground_and_city(self):
+        self.mutate(lambda d:d["response"][0]["fixture"].update(
+            venue={"id":342,"name":"Estadio Santa Laura-Universidad SEK","city":"Santiago de Chile"}))
+        result=build_archive(self.raw,self.archive)
+        self.assertEqual([m["venue"] for m in result["matches"] if m["venue"]["name"]],
+                         [{"id":342,"name":"Estadio Santa Laura-Universidad SEK","city":"Santiago de Chile"}])
+        self.assertEqual(historical_venue({}),{"id":None,"name":None,"city":None})
+        self.assertEqual(historical_venue({"venue":{"id":None,"name":"  ","city":"Santiago"}}),
+                         {"id":None,"name":None,"city":"Santiago"})
+        with self.assertRaisesRegex(ValueError,"Invalid venue"):
+            historical_venue({"venue":{"id":-1,"name":"Estadio"}})

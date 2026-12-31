@@ -116,6 +116,21 @@ def display_lineup(lineup, events, fid):
                          "position": p["pos"], "grid": p["grid"], "started": p["id"] in start,
                          "played": p["id"] in played} for p in roster.values()]}
 
+def historical_venue(fixture):
+    """Use the venue from the match response, never the current home stadium."""
+    venue = fixture.get("venue")
+    if venue is None:
+        return {"id": None, "name": None, "city": None}
+    require(isinstance(venue, dict), "Invalid venue")
+    vid = venue.get("id")
+    require(vid is None or (type(vid) is int and vid > 0), "Invalid venue ID")
+    def name(field):
+        value = venue.get(field)
+        require(value is None or isinstance(value, str), f"Invalid venue {field}")
+        return value.strip() or None if value is not None else None
+    return {"id": vid, "name": name("name"), "city": name("city")}
+
+
 def build_archive(raw, archive):
     require(archive["season"] == 2024 and archive["team"] == TEAM, "Wrong reference archive")
     expected = {m["id"]: m for m in archive["matches"] if TEAM in (m["home"], m["away"])}
@@ -228,7 +243,7 @@ def build_archive(raw, archive):
                 else:
                     values[key] = count(v, f"Team metric {key}/{fid}", nullable=True)
             team_stats[str(tid)] = values
-        matches.append({"id": fid, "formation": lineup["formation"], "coach": lineup["coach"]["name"],
+        matches.append({"id": fid, "venue": historical_venue(f), "formation": lineup["formation"], "coach": lineup["coach"]["name"],
                         "players": players, "events": events, "teamStats": team_stats,
                         "lineups": [display_lineup(lineups[tid], events, fid) for tid in (ref["home"], ref["away"])],
                         "individualStats": individual_blocks(blocks, lineups, events, raw_stats, fid),

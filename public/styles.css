@@ -1370,3 +1370,9 @@ html{scroll-padding-top:96px}
 .api-performance-number{color:var(--brand);font-weight:700;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
 .api-performance-rating{display:inline-block;padding:3px 8px;background:#eaf1fc;color:var(--brand);border-radius:6px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.api-player-performance{padding:12px 10px}.api-player-performance .api-reference-table th:first-child,.api-player-performance .api-reference-table td:first-child{min-width:155px;max-width:155px}.api-performance-player{gap:4px}.api-performance-player .api-lineup-portrait{width:29px;height:29px;flex-basis:29px}.api-performance-filters{grid-template-columns:1fr}}
+
+/* Historical venue comes from the fixture, not the club's current ground. */
+.api-match-venue{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:4px;row-gap:2px;font-size:13px;overflow-wrap:anywhere;color:var(--brand)}
+.api-match-venue-label,.api-match-venue-city{color:var(--muted);font-weight:400}
+.api-match-venue strong{min-width:0}
+@media(max-width:600px){.api-match-venue{font-size:12px}.api-match-venue-city{flex-basis:100%}}

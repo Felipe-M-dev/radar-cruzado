@@ -19,7 +19,9 @@ test('34 fixture details independently reconcile goals and lineup appearances wi
    assert.equal(m.players.reduce((n,p)=>n+p.goals,0),m.fixture.home===a.team?m.fixture.hg:m.fixture.ag);
    assert.equal(m.players.filter(p=>p.played).length,11+m.events.filter(e=>e.team===a.team&&e.type==='subst').length);
    assert.match(m.sha256,/^[a-f0-9]{64}$/);
+   assert.ok(Number.isInteger(m.venue.id)&&m.venue.name&&m.venue.city);
  }
+ assert.equal(new Set(d.matches.map(m=>m.venue.id)).size,17);
  const rows=detailedPlayers(detailedFixtures());
  assert.equal(rows.filter(p=>p.metrics.played.value>0).length,31);
  assert.equal(rows.reduce((n,p)=>n+p.metrics.played.value,0),528);
@@ -133,6 +135,8 @@ test('UC match cards open a modal without changing scope; missing tactical infor
     for(const row of rows.filter(r=>r.className.endsWith(' incomplete')))assert.equal(row.children.length,1);
     assert.match(section.textContent,/— = sin dato informado/);
    }else assert.match(section.textContent,/Sin bloque colectivo informado/);
+   const venue=walk(dialog,n=>n.className==='api-match-venue')[0];
+   assert.equal(venue.textContent,'Estadio: '+m.venue.name+' · '+m.venue.city);
    const individual=walk(dialog,n=>n.className==='api-player-performance')[0];assert.ok(individual);
    const team=walk(individual,n=>n.attrs['aria-label']==='Equipo de estadísticas individuales')[0];
    const category=walk(individual,n=>n.attrs['aria-label']==='Categoría de estadísticas individuales')[0];

@@ -256,6 +256,10 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    if(!m)return false;
    const f=m.fixture,score=scoreCard(f),info=el('div','api-detail-match-info');
    info.append(score,el('p','muted',date(f.date)+' · '+archive.competitions[f.competition]+' · '+phase(f.round)));
+   const venue=el('p','api-match-venue');
+   venue.append(el('span','api-match-venue-label','Estadio: '),el('strong','',m.venue?.name||'No informado'));
+   if(m.venue?.city)venue.append(el('span','api-match-venue-city',' · '+m.venue.city));
+   info.append(venue);
    if(f.penalties)info.append(el('p','','Penales: '+f.penalties.join(' – ')));
    const lineups=[f.home,f.away].map(t=>m.lineups.find(l=>l.team===t));
    const pitches=el('div','api-match-pitches'),blocks=el('div','api-detail-lineups'),annotations=lineupAnnotations(m),used=new Map();

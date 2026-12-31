@@ -84,3 +84,43 @@ class MatchDetailsTest(unittest.TestCase):
             "assist":{"id":999,"name":"unknown"},"type":"subst","detail":"Substitution 1"}))
         with self.assertRaisesRegex(ValueError,"Invalid substitution"):
             build_archive(self.raw,self.archive)
+
+
+    def test_extra_collective_metrics_are_preserved_with_nulls_and_percentages(self):
+        def add(d):
+            m = d["response"][0]
+            m["statistics"] = [
+                {"team": {"id": t["id"]}, "statistics": [
+                    {"type": "Passes %", "value": "78%"},
+                    {"type": "expected_goals", "value": "1.20"},
+                    {"type": "Red Cards", "value": 0},
+                    {"type": "Yellow Cards", "value": None},
+                    {"type": "Blocked Shots", "value": 3}]}
+                for t in m["teams"].values()]
+        self.mutate(add)
+        result = build_archive(self.raw, self.archive)
+        teams = next(m["teamStats"] for m in result["matches"] if m["teamStats"])
+        for stats in teams.values():
+            self.assertEqual(stats["passAccuracy"], 78)
+            self.assertEqual(stats["expectedGoals"], 1.2)
+            self.assertEqual(stats["redCards"], 0)
+            self.assertIsNone(stats["yellowCards"])
+            self.assertEqual(stats["shotsBlocked"], 3)
+            self.assertIsNone(stats["shots"])
+
+    def test_invalid_collective_percent_and_xg_are_rejected(self):
+        def add(d):
+            m = d["response"][0]
+            m["statistics"] = [
+                {"team": {"id": t["id"]}, "statistics": [
+                    {"type": "Passes %", "value": "101%"}]}
+                for t in m["teams"].values()]
+        self.mutate(add)
+        with self.assertRaisesRegex(ValueError, "Invalid passAccuracy"):
+            build_archive(self.raw, self.archive)
+        def add_xg(d):
+            for t in d["response"][0]["statistics"]:
+                t["statistics"] = [{"type": "expected_goals", "value": "-1.0"}]
+        self.mutate(add_xg)
+        with self.assertRaisesRegex(ValueError, "Invalid expectedGoals"):
+            build_archive(self.raw, self.archive)

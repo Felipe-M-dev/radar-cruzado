@@ -2,6 +2,7 @@ import {apiMatchDetails as data} from './api-match-details-data.mjs';
 import {apiFootballArchive as archive} from './api-football-data.mjs';
 import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute,matchEventKinds} from './match-lineup-reference.mjs';
 import {photoCreditLabel,photoLicenseUrl} from './players-data.mjs';
+import {matchTeamComparison,comparisonText} from './match-team-comparison.mjs';
 import {detailedFixtures,detailedPlayers,sortDetailedPlayers,metricText,collectiveSummary,detailMetrics,teamMetrics,referenceDiscrepancies,tacticalRows} from './api-match-details.mjs';
 
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
@@ -14,7 +15,7 @@ const eventLabels={Goal:'Gol',Card:'Tarjeta',subst:'Cambio',Var:'VAR'};
 const detailsLabels={'Normal Goal':'Gol','Own Goal':'Autogol','Penalty':'Penal','Yellow Card':'Amarilla','Red Card':'Roja','Goal cancelled':'Gol anulado','Penalty confirmed':'Penal confirmado','Penalty cancelled':'Penal anulado','Card upgrade':'Revisión de tarjeta'};
 const valueCell=(v,m)=>{const x=el('span','api-detail-value',v);const label=m.known+'/'+m.total+' con dato';x.setAttribute('title',label);if(!m.complete&&m.total>0)x.append(el('small','muted',label));return x};
 
-export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLabel,phase}){
+export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCard,playerLabel,phase}){
  const wrapper=el('details','api-reference-group api-match-detail-section');
  const filters=el('div','api-reference-filters'),scope=el('select'),sort=el('select'),summary=el('div'),rank=el('div');
  wrapper.append(el('summary','','Estadísticas por partido · temporada 2024'));
@@ -182,6 +183,39 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    if(!ordered.length)list.append(el('p','muted','Sin eventos informados.'));
    return list;
  }
+ function collectiveComparison(m){
+   const section=el('section','api-team-comparison'),f=m.fixture;
+   section.append(el('h3','','Estadísticas colectivas'));
+   const comparison=matchTeamComparison(m);
+   if(!comparison.available){section.append(el('p','muted','Sin bloque colectivo informado para este encuentro.'));return section;}
+   const teams=[f.home,f.away],header=el('div','api-comparison-header');
+   for(const id of teams){
+     const cell=el('div','api-comparison-team '+(id===archive.team?'uc':'rival'));
+     cell.append(teamBadge?teamBadge(id):el('strong','',teamName(id)));header.append(cell);
+   }
+   section.append(header);
+   for(const group of comparison.groups){
+     const block=el('div','api-comparison-group');block.append(el('h4','',group.label));
+     for(const row of group.rows){
+       const line=el('div','api-comparison-row'),values=el('div','api-comparison-values');
+       const texts=row.values.map(v=>comparisonText(v,row.kind));
+       values.append(el('strong','api-comparison-value home',texts[0]),el('span','api-comparison-label',row.label),el('strong','api-comparison-value away',texts[1]));
+       line.append(values);
+       if(row.complete){
+         const bars=el('div','api-comparison-bars');bars.setAttribute('aria-hidden','true');
+         for(const [i,id] of teams.entries()){
+           const track=el('span','api-comparison-track '+(i===0?'home':'away')),fill=el('span','api-comparison-fill '+(id===archive.team?'uc':'rival'));
+           fill.setAttribute('style','width:'+row.widths[i].toFixed(2)+'%');track.append(fill);bars.append(track);
+         }
+         line.append(bars);
+       }else line.className+=' incomplete';
+       block.append(line);
+     }
+     section.append(block);
+   }
+   section.append(el('p','muted api-comparison-note','Comparación disponible en '+comparison.complete+'/'+comparison.total+' métricas. — = sin dato informado. Las barras de conteos y xG se escalan al mayor valor de cada pareja; los porcentajes usan una escala de 0 a 100 %. Fuente: API-Football.'));
+   return section;
+ }
  function renderMatch(id){
    const m=detailedFixtures().find(x=>x.id===id);
    if(!m)return false;
@@ -195,10 +229,8 @@ export function renderMatchDetailSection(root,{table,teamName,scoreCard,playerLa
    const content=[info,pitches,el('p','muted api-pitch-note','Posiciones esquemáticas según la cuadrícula de API-Football. Los retratos son de referencia y pueden ser de otra temporada.'),
      eventLegend()];
    if(used.size)content.push(creditsForMatch(used));
-   content.push(
-     el('h3','','Eventos del encuentro'),eventTimeline(m),el('h3','','Alineaciones y suplentes'),blocks,el('h3','','Estadísticas colectivas'));
-   if(Object.keys(m.teamStats).length)content.push(table(['Métrica',teamName(f.home),teamName(f.away)],Object.entries(teamMetrics).map(([k,label])=>({values:[label,...[f.home,f.away].map(t=>{const v=m.teamStats[t]?.[k];return v==null?'—':v+(k==='possession'?'%':'')})]})),'Estadísticas colectivas del partido'));
-   else content.push(el('p','muted','Sin bloque colectivo informado para este encuentro.'));
+   content.push(collectiveComparison(m),
+     el('h3','','Eventos del encuentro'),eventTimeline(m),el('h3','','Alineaciones y suplentes'),blocks);
    content.push(el('h3','','Estadísticas individuales UC'));
    const keys=['minutes','goals','assists','shots','shotsOn','passes','keyPasses','tackles','interceptions','saves','yellow','red'];
    const rows=m.players.filter(p=>p.played).map(p=>({values:[playerLabel({id:p.id,name:names.get(p.id)}),...keys.map(k=>k==='goals'?p.goals:k==='assists'?(p.metrics.assists??(p.assistEvents?'≥ '+p.assistEvents:'—')):p.metrics[k])]}));

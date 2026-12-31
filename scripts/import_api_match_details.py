@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from import_api_football import read_inputs, require, count
@@ -15,7 +16,10 @@ METRICS = {"minutes": ("games", "minutes"), "assists": ("goals", "assists"),
 TEAM_METRICS = {"Total Shots": "shots", "Shots on Goal": "shotsOn", "Ball Possession": "possession",
                 "Total passes": "passes", "Passes accurate": "accuratePasses",
                 "Corner Kicks": "corners", "Fouls": "fouls", "Goalkeeper Saves": "saves",
-                "Offsides": "offsides"}
+                "Offsides": "offsides", "Shots off Goal": "shotsOff", "Blocked Shots": "shotsBlocked",
+                "Shots insidebox": "shotsInside", "Shots outsidebox": "shotsOutside",
+                "Passes %": "passAccuracy", "Yellow Cards": "yellowCards",
+                "Red Cards": "redCards", "expected_goals": "expectedGoals"}
 
 
 def read_archive(path):
@@ -160,11 +164,15 @@ def build_archive(raw, archive):
             values = {}
             for label, key in TEAM_METRICS.items():
                 v = metrics.get(label, {}).get("value")
-                if key == "possession" and v is not None:
-                    require(isinstance(v, str) and v.endswith("%") and v[:-1].isdigit(), "Invalid possession")
+                if key in ("possession", "passAccuracy") and v is not None:
+                    require(isinstance(v, str) and re.fullmatch(r"[0-9]{1,3}%", v), f"Invalid {key}")
                     v = int(v[:-1])
-                    require(v <= 100, "Invalid possession")
-                values[key] = count(v, f"Team metric {key}/{fid}", nullable=True)
+                    require(v <= 100, f"Invalid {key}")
+                if key == "expectedGoals" and v is not None:
+                    require(isinstance(v, str) and re.fullmatch(r"[0-9]{1,3}(?:\.[0-9]{1,6})?", v), "Invalid expectedGoals")
+                    values[key] = float(v)
+                else:
+                    values[key] = count(v, f"Team metric {key}/{fid}", nullable=True)
             team_stats[str(tid)] = values
         matches.append({"id": fid, "formation": lineup["formation"], "coach": lineup["coach"]["name"],
                         "players": players, "events": events, "teamStats": team_stats,

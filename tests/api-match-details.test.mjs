@@ -7,6 +7,7 @@ import {detailedFixtures,detailedPlayers,metricText,collectiveSummary,referenceD
 import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute} from '../public/match-lineup-reference.mjs';
 import {inventory as historicalInventory,approvalPlan as historicalApproval,gallery as historicalGallery} from '../scripts/historical-portraits.mjs';
 import {renderApiFootballArchive} from '../public/api-football-ui.mjs';
+import {matchTeamComparison} from '../public/match-team-comparison.mjs';
 test('34 fixture details independently reconcile goals and lineup appearances with the archive',()=>{
  const src=readFileSync(new URL('../public/api-match-details-data.mjs',import.meta.url),'utf8');
  assert.deepEqual(JSON.parse(src.slice(src.indexOf('{'),src.lastIndexOf('}')+1)),d);
@@ -120,6 +121,18 @@ test('UC match cards open a modal without changing scope; missing tactical infor
    walk(root,n=>n.textContent==='Abrir ficha del partido')[0].listeners.click();
    const expected=m.lineups.flatMap(l=>(tacticalRows(l)||[]).slice().reverse().flat().map(p=>({team:l.team,p})));
    const markers=walk(dialog,n=>n.className?.startsWith('api-pitch-player ')),index=lineupAnnotations(m);
+   const comparison=matchTeamComparison(m);
+   const section=walk(dialog,n=>n.className==='api-team-comparison')[0];assert.ok(section);
+   if(comparison.available){
+    const rows=walk(section,n=>n.className?.startsWith('api-comparison-row'));
+    assert.equal(rows.length,17);
+    assert.equal(walk(section,n=>n.className==='api-comparison-bars').length,comparison.complete);
+    const header=walk(section,n=>n.className==='api-comparison-header')[0];
+    assert.deepEqual(header.children.map(x=>x.className),[m.fixture.home,m.fixture.away].map(id=>'api-comparison-team '+(id===a.team?'uc':'rival')));
+    assert.ok(walk(header,n=>n.className==='club-crest').length>=1);
+    for(const row of rows.filter(r=>r.className.endsWith(' incomplete')))assert.equal(row.children.length,1);
+    assert.match(section.textContent,/— = sin dato informado/);
+   }else assert.match(section.textContent,/Sin bloque colectivo informado/);
    assert.equal(markers.length,expected.length);
    for(const [i,{team,p}] of expected.entries()){
     const marker=markers[i],face=marker.children[0],below=marker.children[2];

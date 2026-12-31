@@ -1327,3 +1327,29 @@ html{scroll-padding-top:96px}
  .api-pitch-score-icons{max-width:23px;right:-4px}
  .api-pitch-score-icons .api-lineup-badge.api-event-symbol{width:11px;height:11px;flex-basis:11px}
 }
+
+
+/* V9.9.2 · Per-match team comparison. Home left, away right; UC blue. */
+.api-team-comparison{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0 20px;background:#fff}
+.api-team-comparison h3{margin:0 0 12px;color:var(--brand)}
+.api-comparison-header,.api-comparison-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.api-comparison-header{margin:8px 0 18px;background:#f2f6fc;border-radius:9px;padding:12px}
+.api-comparison-team{min-width:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.api-comparison-team.uc{color:#0047a8}.api-comparison-team.rival{color:#485c73}
+.api-comparison-team:nth-child(2){justify-content:flex-end;text-align:right}
+.api-comparison-team .club-identity{min-width:0}
+.api-comparison-group{margin:12px 0 18px}
+.api-comparison-group h4{margin:0 0 6px;font-size:13px;color:var(--brand);padding:7px 0;border-bottom:1px solid var(--line)}
+.api-comparison-row{padding:6px 0 7px}
+.api-comparison-values{display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,2.5fr) minmax(44px,1fr);align-items:center;gap:6px;text-align:center;font-size:12px}
+.api-comparison-value{font-weight:800;font-variant-numeric:tabular-nums;color:#142f50}
+.api-comparison-value.home{text-align:left}.api-comparison-value.away{text-align:right}
+.api-comparison-label{overflow-wrap:anywhere;color:#41566c}
+.api-comparison-bars{margin-top:5px}
+.api-comparison-track{height:7px;background:#e9eef5;display:flex;overflow:hidden;border-radius:6px}
+.api-comparison-track.home{justify-content:flex-end}.api-comparison-track.away{justify-content:flex-start}
+.api-comparison-fill{height:100%;border-radius:6px}
+.api-comparison-fill.uc{background:#0752ad}.api-comparison-fill.rival{background:#758499}
+.api-comparison-row.incomplete{border-bottom:1px dashed #e3e8ef}
+.api-comparison-note{font-size:11px;line-height:1.5;margin:8px 0 0}
+@media(max-width:600px){.api-team-comparison{padding:12px 10px}.api-comparison-header{padding:8px;gap:8px}.api-comparison-team{font-size:11px}.api-comparison-values{font-size:11px;gap:4px;grid-template-columns:minmax(36px,1fr) minmax(0,2.2fr) minmax(36px,1fr)}}

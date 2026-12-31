@@ -162,6 +162,7 @@ export function renderApiFootballArchive(root){
   sort.addEventListener('change',renderPlayers);players.append(sort,playerContent,el('p','muted','— = sin dato. Los ceros son valores explícitos del proveedor. Los registros sin PJ positivos se mantienen separados; no se calculan tasas ni se completa la lista con supuestos.'));
   renderPlayers();players.append(photoCredits());root.append(players);
   matchBrowser=renderMatchDetailSection(root,{table,teamName,phase:referencePhase,
+    teamBadge:id=>{const club=referenceClub(id);return teamIdentity(club.team,{id:club.id})},
     scoreCard:m=>{const h=referenceClub(m.home),a=referenceClub(m.away);return matchIdentity({home:h.id,away:a.id,homeTeam:h.team,awayTeam:a.team},m.hg+' – '+m.ag,'club-match api-reference-score')},
     playerLabel:p=>playerLabel({...p,localCandidate:archive.players.find(x=>x.id===p.id)?.localCandidate})});
   const source=el('a','competition-source','Fuente: API-Football ↗');source.href=archive.source;source.target='_blank';source.rel='noopener noreferrer';root.append(source,el('p','muted','Escudos y logos locales de referencia visual; no necesariamente corresponden a la edición 2024. Los equipos sin escudo reutilizable mantienen sus iniciales.'));

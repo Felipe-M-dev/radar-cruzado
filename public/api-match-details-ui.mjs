@@ -1,10 +1,11 @@
+import {tacticalPresentation} from './tactical-lineups.mjs';
 import {apiMatchDetails as data} from './api-match-details-data.mjs';
 import {apiFootballArchive as archive} from './api-football-data.mjs';
 import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute,matchEventKinds} from './match-lineup-reference.mjs';
 import {photoCreditLabel,photoLicenseUrl} from './players-data.mjs';
 import {matchTeamComparison,comparisonText} from './match-team-comparison.mjs';
 import {individualGroups,individualLabels,individualText,matchPlayerPerformance} from './match-player-performance.mjs';
-import {detailedFixtures,detailedPlayers,sortDetailedPlayers,metricText,collectiveSummary,detailMetrics,teamMetrics,referenceDiscrepancies,tacticalRows} from './api-match-details.mjs';
+import {detailedFixtures,detailedPlayers,sortDetailedPlayers,metricText,collectiveSummary,detailMetrics,teamMetrics,referenceDiscrepancies} from './api-match-details.mjs';
 
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
 const option=(select,value,label)=>{const o=el('option','',label);o.value=String(value);select.append(o)};
@@ -70,6 +71,28 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    const unused=rows.filter(p=>p.metrics.played.value===0);
    if(unused.length)rank.append(el('p','muted','Convocados sin participación en este alcance: '+unused.map(p=>p.name).join(', ')+'.'));
  }
+ const renderDetail=createMatchDetailRenderer({table,teamName,teamBadge,scoreCard,phase,competitionName:id=>archive.competitions[id]});
+ function renderMatch(id){return renderDetail(detailedFixtures().find(x=>x.id===id),matchContent)}
+ function openMatch(id,trigger){
+   if(!renderMatch(id))return;
+   opener=trigger;
+   if(!dialog.open)dialog.showModal();
+   dialog.scrollTop=0;close.focus?.({preventScroll:true});
+ }
+
+ function updateScope(preferred){
+   const list=detailedFixtures(scope.value);matchSelect.replaceChildren();
+   for(const m of list){const f=m.fixture;option(matchSelect,m.id,date(f.date)+' · '+teamName(f.home)+' '+f.hg+'–'+f.ag+' '+teamName(f.away))}
+   matchSelect.value=String(list.find(m=>m.id===preferred)?.id??list[0]?.id??'');
+   renderRanking();openButton.disabled=!list.length;
+ }
+ scope.addEventListener('change',()=>updateScope());sort.addEventListener('change',renderRanking);
+ root.append(wrapper,dialog);updateScope();
+ return {selectFixture(id,trigger){openMatch(id,trigger)}};
+}
+
+// Shared match presentation; the caller supplies the selected archive and club labels.
+export function createMatchDetailRenderer({table,teamName,teamBadge,scoreCard,phase,competitionName}){
  function portrait(p,used){
    const match=matchPortraitFor(p.id),img=el('img','api-lineup-portrait');
    img.src=match?.photo.photo||'players/default.svg';img.alt='';img.loading='lazy';img.decoding='async';
@@ -127,14 +150,14 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    }
    return box;
  }
- function lineupPanel(lineup,annotations,used){
+ function lineupPanel(lineup,annotations,used,presentation){
    const panel=el('section','api-pitch-panel');
    const title=el('div','api-pitch-title'),name=el('h3','',teamName(lineup.team));
-   title.append(name,el('strong','api-pitch-formation',lineup.formation||'Sin formación'));
+   title.append(name,el('strong','api-pitch-formation',lineup.formation?(presentation.kind==='estimated'?lineup.formation+' · estimada':['grouped','conflict'].includes(presentation.kind)?lineup.formation+' · informada':lineup.formation):'Sin formación'));
    const header=el('div','api-pitch-header');header.append(title,el('p','muted api-pitch-coach','DT: '+(lineup.coach||'—')));panel.append(header);
-   const rows=tacticalRows(lineup),className=lineup.team===archive.team?'api-pitch-player uc':'api-pitch-player rival';
+   const {rows,kind,sources}=presentation,className=lineup.team===archive.team?'api-pitch-player uc':'api-pitch-player rival';
    if(rows){
-     const pitch=el('div','api-pitch');pitch.setAttribute('aria-label','Formación '+lineup.formation+' de '+teamName(lineup.team));
+     const pitch=el('div','api-pitch');pitch.setAttribute('aria-label',kind==='grouped'?'Jugadores agrupados por posición general de '+teamName(lineup.team):kind==='estimated'?'Formación estimada de '+teamName(lineup.team):'Formación '+lineup.formation+' de '+teamName(lineup.team));
      for(const cls of ['api-pitch-box top','api-pitch-box bottom','api-pitch-midline','api-pitch-circle']){const line=el('div',cls);line.setAttribute('aria-hidden','true');pitch.append(line)}
      const layer=el('div','api-pitch-rows api-pitch-lines-'+rows.length);
      for(const players of rows.slice().reverse()){
@@ -147,9 +170,23 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
        layer.append(row);
      }
      pitch.append(layer);panel.append(pitch);
+     if(kind==='grouped')header.append(el('p','muted api-pitch-note','Cuadrícula incompatible · agrupación por posición general, no representa bandas ni esquema táctico.'));
+     if(kind==='estimated'){
+       const note=el('p','muted api-pitch-note',presentation.note||('Formación estimada por posiciones de referencia ('+presentation.roleCoverage+'/11 con posición'+(presentation.specificCoverage?', '+presentation.specificCoverage+' con rol específico':'')+'). La ubicación y las bandas son orientativas, no verificadas.'));
+       for(const source of sources){const a=el('a','',' · '+source.label);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.append(a)}
+       header.append(note);
+     }
+     if(kind==='reviewed'){
+       const note=el('p','muted api-pitch-note',(presentation.note||'Formación contrastada')+' · ');
+       for(const [i,source] of sources.entries()){
+         if(i)note.append(el('span','',' · '));
+         const a=el('a','',source.label);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.append(a);
+       }
+       header.append(note);
+     }
    }else{
      const list=el('div','api-pitch-unavailable');
-     list.append(el('p','muted','Once inicial · sin ubicación táctica verificable'));
+     list.append(el('p','muted',kind==='conflict'?'Cuadrícula incompatible · once inicial sin ubicación táctica verificable':'Once inicial · sin ubicación táctica verificable'));
      for(const p of lineup.players.filter(p=>p.started)){const row=el('div','api-detail-lineup-row');row.append(el('strong','',p.number??'—'),playerIdentity(p,lineup.team,annotations,used,{compact:true}));list.append(row)}
      panel.append(list);
    }
@@ -176,9 +213,9 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    const ordered=m.events.slice().sort((a,b)=>(a.minute??-1)-(b.minute??-1)||(a.extra??0)-(b.extra??0));
    for(const e of ordered){
      const row=el('div','api-match-timeline-row'),home=el('div','api-match-event home'),away=el('div','api-match-event away');
-     const target=e.team===f.home?home:away;
+     const target=e.team===f.home?home:e.team===f.away?away:home;
      const kind=e.type==='Goal'?' goal':e.type==='Card'?(e.detail==='Red Card'?' red':' yellow'):e.type==='subst'?' substitution':'';
-     target.className+=kind;target.textContent=eventDescription(e);
+     target.className+=kind;target.textContent=(e.team!==f.home&&e.team!==f.away?'Equipo no identificado · ':'')+eventDescription(e);
      row.append(home,el('strong','api-match-minute',e.minute==null?'—':eventMinute(e)),away);list.append(row);
    }
    if(!ordered.length)list.append(el('p','muted','Sin eventos informados.'));
@@ -224,7 +261,7 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    category.setAttribute('aria-label','Categoría de estadísticas individuales');
    for(const l of m.lineups)option(team,l.team,teamName(l.team));
    for(const [key,group] of Object.entries(individualGroups))option(category,key,group.label);
-   team.value=String(archive.team);category.value='summary';filters.append(team,category);
+   team.value=String(m.lineups.some(l=>l.team===archive.team)?archive.team:m.lineups[0]?.team??'');category.value='summary';filters.append(team,category);
    section.append(el('h3','','Estadísticas individuales'),filters,coverage,body);
    function update(){
      const group=individualGroups[category.value]||individualGroups.summary;
@@ -251,11 +288,10 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    section.append(el('p','muted api-performance-note','— = sin dato informado. Goles y asistencias: eventos registrados; tarjetas: valores del bloque individual, no todos los eventos disciplinarios. Nota API: calificación del proveedor (no evaluación propia). Los porcentajes se calculan cuando numerador y denominador están informados y el denominador es positivo. Fuente: API-Football.'));
    return section;
  }
- function renderMatch(id){
-   const m=detailedFixtures().find(x=>x.id===id);
+ return function renderMatch(m,matchContent){
    if(!m)return false;
    const f=m.fixture,score=scoreCard(f),info=el('div','api-detail-match-info');
-   info.append(score,el('p','muted',date(f.date)+' · '+archive.competitions[f.competition]+' · '+phase(f.round)));
+   info.append(score,el('p','muted',date(f.date)+' · '+competitionName(f.competition)+' · '+phase(f.round)));
    const venue=el('p','api-match-venue');
    venue.append(el('span','api-match-venue-label','Estadio: '),el('strong','',m.venue?.name||'No informado'));
    if(m.venue?.city)venue.append(el('span','api-match-venue-city',' · '+m.venue.city));
@@ -263,9 +299,13 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    if(f.penalties)info.append(el('p','','Penales: '+f.penalties.join(' – ')));
    const lineups=[f.home,f.away].map(t=>m.lineups.find(l=>l.team===t));
    const pitches=el('div','api-match-pitches'),blocks=el('div','api-detail-lineups'),annotations=lineupAnnotations(m),used=new Map();
-   if(lineups.every(l=>tacticalRows(l)))pitches.className+=' api-pitches-paired';
-   for(const l of lineups){pitches.append(lineupPanel(l,annotations,used));blocks.append(lineupList(l,annotations,used))}
-   const content=[info,pitches,el('p','muted api-pitch-note','Posiciones esquemáticas según la cuadrícula de API-Football. Los retratos son de referencia y pueden ser de otra temporada.'),
+   const presentations=lineups.map(l=>l?tacticalPresentation(l,m.id,m.positionContext):null);
+   if(presentations.every(p=>p?.rows))pitches.className+=' api-pitches-paired';
+   for(const [i,l] of lineups.entries()){
+     if(l){pitches.append(lineupPanel(l,annotations,used,presentations[i]));blocks.append(lineupList(l,annotations,used))}
+     else pitches.append(el('p','muted',teamName([f.home,f.away][i])+' · Alineación no informada'));
+   }
+   const content=[info,pitches,el('p','muted api-pitch-note','Posiciones esquemáticas según la cuadrícula de API-Football, salvo correcciones contrastadas indicadas. Las formaciones estimadas o sin contraste pueden contener errores; las agrupaciones no son una táctica. Los retratos son de referencia y pueden ser de otra temporada.'),
      eventLegend()];
    if(used.size)content.push(creditsForMatch(used));
    content.push(collectiveComparison(m),
@@ -273,20 +313,4 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    content.push(individualPerformance(m));
    matchContent.replaceChildren(...content);return true;
  }
- function openMatch(id,trigger){
-   if(!renderMatch(id))return;
-   opener=trigger;
-   if(!dialog.open)dialog.showModal();
-   dialog.scrollTop=0;close.focus?.({preventScroll:true});
- }
-
- function updateScope(preferred){
-   const list=detailedFixtures(scope.value);matchSelect.replaceChildren();
-   for(const m of list){const f=m.fixture;option(matchSelect,m.id,date(f.date)+' · '+teamName(f.home)+' '+f.hg+'–'+f.ag+' '+teamName(f.away))}
-   matchSelect.value=String(list.find(m=>m.id===preferred)?.id??list[0]?.id??'');
-   renderRanking();openButton.disabled=!list.length;
- }
- scope.addEventListener('change',()=>updateScope());sort.addEventListener('change',renderRanking);
- root.append(wrapper,dialog);updateScope();
- return {selectFixture(id,trigger){openMatch(id,trigger)}};
 }

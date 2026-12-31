@@ -927,3 +927,50 @@ Siguiente subfase de V10.0: validar la descarga real y construir el importador m
 ### V10.0.2.1 · Formato real de imágenes y tolerancia a errores aislados
 - El CDN entregó el escudo 1177 como `image/png` y URL .png, pero su firma real era JPEG/JFIF. Se identifica el formato por los bytes, no por la extensión remota; se validan PNG (estructura y CRC) o JPEG (marcadores, dimensiones, escaneos y EOI), conservando el original con extensión .png o .jpg. No se requiere Pillow ni se convierte la imagen. La galería y manifest usan el nombre real. No es una verificación completa de decodificación.
 - Una imagen inválida o de formato no admitido deja un registro `.invalid.json` sin guardar el contenido y se continúa; tres inválidas consecutivas pausan el lote. `--retry-invalid` habilita revisar esos IDs en otra ejecución. Las respuestas no-imagen por cabecera, los errores de transporte, los límites HTTP y los archivos previamente guardados que resulten inválidos siguen deteniendo el proceso; no se sobrescribe la caché. Los candidatos previos PNG permanecen reutilizables.
+
+### V10.1 · Importador histórico multitemporada (fase local)
+- `scripts/import_historical_archive.py` procesa el ZIP definitivo de 2018–2026 directamente, sin extraer ni ejecutar su contenido, sin API, sin dependencias nuevas y sin modificar el frontend, el repositorio ni D1. Valida CRC, SHA-256 de las 5.606 respuestas, identidad de sus consultas, paginación y reproducción exacta del plan/inventario. Dos listados antiguos de 2024 no incluidos en el informe quedan fuera del importador; no se pierden del respaldo.
+- Ejecutar desde Git Bash: `python -X utf8 scripts/import_historical_archive.py build "$HOME/Downloads/datos-cruzados-api-2018-2026-final.zip"`. Escribe una carpeta nueva `~/Downloads/datos-cruzados-api-cache/historical-v1/`; no sobrescribe una exportación previa. Puede elegirse otro destino fuera del repo con `--output RUTA`. `audit ZIP` comprueba y resume sin escribir; `verify RUTA` comprueba la lista exacta de archivos, tamaños y hashes del resultado.
+- En el respaldo real se exportan 2.359 registros de calendario del alcance seleccionado (2.309 disputados FT/AET/PEN con ficha, 50 con estados no contabilizados como jugados automáticamente), 6.413 combinaciones jugador/equipo/competición/temporada, 2.862 perfiles en 32 bloques por ID módulo 32, y los rankings del proveedor en el orden de respuesta. Ninguna variante de estadísticas repetida se suma: se registran fuentes por consulta, se preservan variantes discrepantes y se mantienen separadas las observaciones fuera de alcance. Los IDs 0/null de partido no se enlazan a perfiles por nombre.
+- Se conservan tablas tal como las informa el proveedor y, separadamente, una conciliación PJ/PG/PE/PP/GF/GC con los partidos finalizados de liga. El respaldo tiene 28 filas de tabla que requieren revisión (16 en 2018: tabla de corte muy temprano; no se presenta como clasificación final; otras por revisar en 2019, 2020, 2022, 2023 y 2026). No se infieren resoluciones, sanciones ni puntos. Se mantienen los estados especiales y las competiciones excluidas sin elevarlos a datos oficiales. Los perfiles son la referencia capturada, no nacionalidad/edad contemporánea a cada partido.
+- El archivo separado `catalog.json` mantiene IDs, nombres y evidencia de temporadas. El manifiesto visual contiene 781 candidatos de retratos con hash repetido (grupos de 775 y 6); se marcan `repeated-review` y no se consideran fotos aprobadas. Las imágenes reales no se incluyeron en el ZIP definitivo; no se publican ni se reemplazan retratos existentes. La identidad visual y los derechos siguen pendientes.
+- Formato de integración: `index.json`, `catalog.json`, `sources.json`, `seasons/YYYY.json`, `seasons/YYYY-players.json`, `details/YYYY/ID.json`, `profiles/NN.json` y `manifest.json`. Los registros conservan datos seleccionados explícitamente, orden de eventos, posiciones y valores nulos, y referencias a consultas. Las estadísticas de pases de temporada y de encuentro conservan el valor del proveedor y no se mezclan. La carga bajo demanda y publicación se desarrollarán en V10.2; no copiar esta exportación a producción todavía.
+
+### V10.2 · Explorador histórico 2018–2026 (referencia API-Football)
+
+La sección Histórico incorpora un explorador independiente del archivo normalizado
+V10.1, sin reemplazar los historiales previos ni los modelos de análisis. Se carga
+solo al pulsar «Explorar temporadas 2018–2026». El índice y catálogo permiten
+seleccionar una temporada; el resultado, las estadísticas de jugadores, las fichas
+de partido y los perfiles consultan exclusivamente archivos JSON locales bajo
+demanda. No se hacen consultas API-Football desde este explorador.
+
+Preparación local, después de construir y verificar el archivo V10.1:
+
+```bash
+python -X utf8 scripts/stage_historical_archive.py "$HOME/Downloads/datos-cruzados-api-cache/historical-v1"
+python -m http.server 8000 --bind 127.0.0.1 --directory public
+```
+
+Abrir http://127.0.0.1:8000/#historico (el servidor local no implementa D1; el
+sitio puede usar el snapshot local). El comando de preparación verifica el
+manifest, copia exclusivamente rutas normalizadas autorizadas, vuelve a
+verificar los hashes y no sobrescribe un destino existente. No publica datos
+ni realiza consultas externas. El conjunto estático generado es
+`public/historical-data/`; el ZIP bruto y la caché se mantienen fuera del repo.
+Revisar permisos de redistribución del proveedor antes de subir los datos a
+producción. Mantener el archivo de evidencia privado respaldado fuera de Git.
+
+El nuevo explorador permite filtrar por temporada, equipo y competición, revisar
+resultados, estadios, tablas de referencia, rankings del proveedor y estadísticas
+por jugador/equipo/competición. Las fichas reutilizan la presentación anterior
+de dos canchas, eventos, estadísticas colectivas e individuales. Un ID ambiguo
+no se une por nombre; no se trasladan estadísticas de IDs no asociados. Los
+retratos ya revisados se reutilizan por ID exacto; no se publican candidatos de
+imágenes de la caché. La ausencia de información se indica explícitamente.
+Los perfiles son los capturados, no datos biográficos reconstruidos para el año
+elegido. Las tablas parciales (2018) o con discrepancias no son tablas oficiales
+de cierre. Los valores del proveedor no se combinan entre variantes en conflicto.
+
+Validaciones: `node --test tests/*.test.mjs` y
+`python -m unittest discover -s tests -p 'test_*.py'`.

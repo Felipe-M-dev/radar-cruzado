@@ -1376,3 +1376,14 @@ html{scroll-padding-top:96px}
 .api-match-venue-label,.api-match-venue-city{color:var(--muted);font-weight:400}
 .api-match-venue strong{min-width:0}
 @media(max-width:600px){.api-match-venue{font-size:12px}.api-match-venue-city{flex-basis:100%}}
+
+/* V10.2: historical reference browser. Tables scroll within their own panel. */
+.dc-historical-archive,.dc-history-body{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.dc-history-body .api-reference-filters{margin:12px 0}
+.dc-history-body .api-reference-filters select{min-width:0;max-width:100%}
+.dc-history-body select[hidden],.dc-historical-archive button[hidden]{display:none}
+.dc-history-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}
+.dc-history-pagination button:disabled{opacity:.45;cursor:default}
+.dc-history-player{display:flex;gap:8px;align-items:center;min-width:140px}
+.dc-history-player button{text-align:left;white-space:normal}
+@media(max-width:600px){.dc-history-body .api-reference-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.dc-history-body .api-reference-filters select{width:100%}}

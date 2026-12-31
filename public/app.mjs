@@ -1,3 +1,4 @@
+import {mountHistoricalArchive} from './historical-archive-ui.mjs';
 import {marketQueue,sourceEvidence} from './market-monitor.mjs';
 import {photoLicenseUrl,photoCreditLabel} from './players-data.mjs';
 import {competitionLabel} from './competition-extras.mjs';
@@ -687,7 +688,7 @@ const pageRenderers={
   competicion:()=>{renderUpcomingCalendar();renderCompetition()},
   estadisticas:renderPlayerComparison,
   analisis:renderAnalysis,
-  historico:()=>{renderHistorySeasons();renderHeadToHead();renderLeagueArchive();renderApiFootballArchive($('api-football-reference'))},
+  historico:()=>{mountHistoricalArchive($('historical-archive'));renderHistorySeasons();renderHeadToHead();renderLeagueArchive();renderApiFootballArchive($('api-football-reference'))},
   noticias:renderNews
 };
 function renderActivePage(){

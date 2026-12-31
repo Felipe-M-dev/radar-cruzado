@@ -133,6 +133,18 @@ test('UC match cards open a modal without changing scope; missing tactical infor
     for(const row of rows.filter(r=>r.className.endsWith(' incomplete')))assert.equal(row.children.length,1);
     assert.match(section.textContent,/— = sin dato informado/);
    }else assert.match(section.textContent,/Sin bloque colectivo informado/);
+   const individual=walk(dialog,n=>n.className==='api-player-performance')[0];assert.ok(individual);
+   const team=walk(individual,n=>n.attrs['aria-label']==='Equipo de estadísticas individuales')[0];
+   const category=walk(individual,n=>n.attrs['aria-label']==='Categoría de estadísticas individuales')[0];
+   const statsTable=()=>walk(individual,n=>n.tag==='table')[0];
+   assert.equal(team.value,'2994');
+   assert.match(statsTable().textContent,/Nota API/);
+   assert.equal(walk(statsTable(),n=>n.className==='api-performance-player').length,m.players.filter(p=>p.played).length);
+   team.value=String(m.lineups.find(l=>l.team!==a.team).team);team.listeners.change();
+   category.value='passing';category.listeners.change();
+   assert.match(statsTable().textContent,/Precisos/);
+   assert.equal(walk(statsTable(),n=>n.className==='api-performance-player').length,m.lineups.find(l=>l.team===Number(team.value)).players.filter(p=>p.played).length);
+   if(!comparison.available)assert.match(individual.textContent,/Sin bloque individual informado/);
    assert.equal(markers.length,expected.length);
    for(const [i,{team,p}] of expected.entries()){
     const marker=markers[i],face=marker.children[0],below=marker.children[2];

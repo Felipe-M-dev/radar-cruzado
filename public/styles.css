@@ -1353,3 +1353,20 @@ html{scroll-padding-top:96px}
 .api-comparison-row.incomplete{border-bottom:1px dashed #e3e8ef}
 .api-comparison-note{font-size:11px;line-height:1.5;margin:8px 0 0}
 @media(max-width:600px){.api-team-comparison{padding:12px 10px}.api-comparison-header{padding:8px;gap:8px}.api-comparison-team{font-size:11px}.api-comparison-values{font-size:11px;gap:4px;grid-template-columns:minmax(36px,1fr) minmax(0,2.2fr) minmax(36px,1fr)}}
+
+/* Match-level individual statistics: independent team and category selectors. */
+.api-player-performance{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;background:#fff;min-width:0}
+.api-player-performance h3{margin:0 0 12px;color:var(--brand)}
+.api-performance-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.api-performance-filters select{min-width:0;width:100%}
+.api-performance-coverage,.api-performance-note,.api-performance-unmatched{font-size:12px;overflow-wrap:anywhere}
+.api-player-performance .api-reference-scroll{max-width:100%;overflow-x:auto}
+.api-player-performance .api-reference-table{min-width:670px}
+.api-player-performance .api-reference-table th:not(:first-child),.api-player-performance .api-reference-table td:not(:first-child){text-align:center;white-space:nowrap}
+.api-player-performance .api-reference-table th:first-child,.api-player-performance .api-reference-table td:first-child{min-width:215px;position:sticky;left:0;background:#fff;z-index:1}
+.api-player-performance .api-reference-table th:first-child{background:#eef3fa}
+.api-performance-player{display:flex;align-items:center;gap:7px;text-align:left;min-width:0}
+.api-performance-player-info{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere;font-size:12px}
+.api-performance-number{color:var(--brand);font-weight:700;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.api-performance-rating{display:inline-block;padding:3px 8px;background:#eaf1fc;color:var(--brand);border-radius:6px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.api-player-performance{padding:12px 10px}.api-player-performance .api-reference-table th:first-child,.api-player-performance .api-reference-table td:first-child{min-width:155px;max-width:155px}.api-performance-player{gap:4px}.api-performance-player .api-lineup-portrait{width:29px;height:29px;flex-basis:29px}.api-performance-filters{grid-template-columns:1fr}}

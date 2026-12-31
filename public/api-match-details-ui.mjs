@@ -3,6 +3,7 @@ import {apiFootballArchive as archive} from './api-football-data.mjs';
 import {matchPortraitFor,lineupAnnotations,eventBadgeGroups,eventMinute,matchEventKinds} from './match-lineup-reference.mjs';
 import {photoCreditLabel,photoLicenseUrl} from './players-data.mjs';
 import {matchTeamComparison,comparisonText} from './match-team-comparison.mjs';
+import {individualGroups,individualLabels,individualText,matchPlayerPerformance} from './match-player-performance.mjs';
 import {detailedFixtures,detailedPlayers,sortDetailedPlayers,metricText,collectiveSummary,detailMetrics,teamMetrics,referenceDiscrepancies,tacticalRows} from './api-match-details.mjs';
 
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
@@ -216,6 +217,40 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    section.append(el('p','muted api-comparison-note','Comparación disponible en '+comparison.complete+'/'+comparison.total+' métricas. — = sin dato informado. Las barras de conteos y xG se escalan al mayor valor de cada pareja; los porcentajes usan una escala de 0 a 100 %. Fuente: API-Football.'));
    return section;
  }
+ function individualPerformance(m){
+   const section=el('section','api-player-performance'),filters=el('div','api-reference-filters api-performance-filters');
+   const team=el('select'),category=el('select'),coverage=el('p','muted api-performance-coverage'),body=el('div','api-performance-body');
+   team.setAttribute('aria-label','Equipo de estadísticas individuales');
+   category.setAttribute('aria-label','Categoría de estadísticas individuales');
+   for(const l of m.lineups)option(team,l.team,teamName(l.team));
+   for(const [key,group] of Object.entries(individualGroups))option(category,key,group.label);
+   team.value=String(archive.team);category.value='summary';filters.append(team,category);
+   section.append(el('h3','','Estadísticas individuales'),filters,coverage,body);
+   function update(){
+     const group=individualGroups[category.value]||individualGroups.summary;
+     const performance=matchPlayerPerformance(m,Number(team.value),category.value);
+     coverage.textContent=performance.available
+       ?'Minutos: '+performance.minutesKnown+'/'+performance.total+' · Nota API: '+performance.ratingKnown+'/'+performance.total+' participantes con dato.'
+       :'Sin bloque individual informado para este encuentro. Se muestran los goles y asistencias registrados en eventos.';
+     const rows=performance.rows.map(p=>{
+       const label=el('span','api-performance-player'),info=el('span','api-performance-player-info');
+       info.append(el('strong','',p.name),el('small','muted',(p.started?'Titular':'Suplente ingresado')+' · '+(positions[p.position]||'—')));
+       label.append(el('span','api-performance-number',p.number??'—'),portrait(p,new Map()),info);
+       return {values:[label,...group.keys.map(key=>{
+         const value=individualText(p.values[key],key);
+         return key==='rating'&&value!=='—'?el('strong','api-performance-rating',value):value;
+       })]};
+     });
+     const label='Estadísticas individuales · '+teamName(Number(team.value))+' · '+group.label;
+     body.replaceChildren(rows.length?table(['Jugador',...group.keys.map(k=>individualLabels[k])],rows,label):el('p','muted','Sin participantes en esta categoría.'));
+     if(performance.unmatched.length){
+       body.append(el('p','muted api-performance-unmatched','Registro sin correspondencia de ID en la alineación: '+performance.unmatched.map(p=>p.name+' (ID '+p.sourceStatsId+')').join(', ')+'. No se atribuyen sus estadísticas a otro jugador.'));
+     }
+   }
+   team.addEventListener('change',update);category.addEventListener('change',update);update();
+   section.append(el('p','muted api-performance-note','— = sin dato informado. Goles y asistencias: eventos registrados; tarjetas: valores del bloque individual, no todos los eventos disciplinarios. Nota API: calificación del proveedor (no evaluación propia). Los porcentajes se calculan cuando numerador y denominador están informados y el denominador es positivo. Fuente: API-Football.'));
+   return section;
+ }
  function renderMatch(id){
    const m=detailedFixtures().find(x=>x.id===id);
    if(!m)return false;
@@ -231,11 +266,7 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
    if(used.size)content.push(creditsForMatch(used));
    content.push(collectiveComparison(m),
      el('h3','','Eventos del encuentro'),eventTimeline(m),el('h3','','Alineaciones y suplentes'),blocks);
-   content.push(el('h3','','Estadísticas individuales UC'));
-   const keys=['minutes','goals','assists','shots','shotsOn','passes','keyPasses','tackles','interceptions','saves','yellow','red'];
-   const rows=m.players.filter(p=>p.played).map(p=>({values:[playerLabel({id:p.id,name:names.get(p.id)}),...keys.map(k=>k==='goals'?p.goals:k==='assists'?(p.metrics.assists??(p.assistEvents?'≥ '+p.assistEvents:'—')):p.metrics[k])]}));
-   content.push(table(['Jugador',...keys.map(k=>detailMetrics[k])],rows,'Estadísticas individuales del partido'));
-   content.push(el('p','muted','Los eventos incluyen tarjetas previas o de suplentes. Se conservan separados de los totales individuales. Fuente de referencia: API-Football.'));
+   content.push(individualPerformance(m));
    matchContent.replaceChildren(...content);return true;
  }
  function openMatch(id,trigger){

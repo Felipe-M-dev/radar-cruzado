@@ -22,6 +22,60 @@ TEAM_METRICS = {"Total Shots": "shots", "Shots on Goal": "shotsOn", "Ball Posses
                 "Red Cards": "redCards", "expected_goals": "expectedGoals"}
 
 
+# Fixture-level player pass accuracy is a count of completed passes in this
+# archive (not a percentage). Keep the count and derive a ratio in the UI.
+INDIVIDUAL_METRICS = {**METRICS,
+    "goals": ("goals", "total"), "conceded": ("goals", "conceded"),
+    "blocks": ("tackles", "blocks"), "duels": ("duels", "total"),
+    "duelsWon": ("duels", "won"), "dribbles": ("dribbles", "attempts"),
+    "dribblesWon": ("dribbles", "success"), "dribbledPast": ("dribbles", "past"),
+    "foulsDrawn": ("fouls", "drawn"), "foulsCommitted": ("fouls", "committed"),
+    "penaltiesSaved": ("penalty", "saved"), "penaltiesScored": ("penalty", "scored"),
+    "penaltiesMissed": ("penalty", "missed")}
+
+
+def individual_record(row, fid):
+    require(len(row["statistics"]) == 1, f"Ambiguous individual stats {fid}")
+    s = row["statistics"][0]
+    pid = row["player"]["id"]
+    metrics = {k: count(s.get(group, {}).get(field), f"Individual {k}/{fid}/{pid}", nullable=True)
+               for k, (group, field) in INDIVIDUAL_METRICS.items()}
+    precise = s.get("passes", {}).get("accuracy")
+    if precise is not None:
+        require(isinstance(precise, str) and re.fullmatch(r"[0-9]+", precise), f"Invalid accurate passes {fid}/{pid}")
+        precise = int(precise)
+        require(metrics["passes"] is not None and precise <= metrics["passes"], f"Invalid accurate passes {fid}/{pid}")
+    metrics["accuratePasses"] = precise
+    rating = s["games"].get("rating")
+    if rating is not None:
+        require(isinstance(rating, str) and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", rating), f"Invalid rating {fid}/{pid}")
+        rating = float(rating)
+        require(0 <= rating <= 10, f"Invalid rating {fid}/{pid}")
+    metrics["rating"] = rating
+    return {"sourceStatsId": pid, "name": row["player"]["name"],
+            "position": s["games"]["position"], "metrics": metrics}
+
+
+def individual_blocks(blocks, lineups, events, uc_stats, fid):
+    result = {}
+    for tid, block in blocks.items():
+        lineup = display_lineup(lineups[tid], events, fid)
+        roster = {p["id"]: p for p in lineup["players"]}
+        # Reuse only the already verified UC alias from the original importer.
+        rows = uc_stats if tid == TEAM else unique_by(block["players"], lambda r: r["player"]["id"])
+        players, unmatched = {}, []
+        for pid, row in rows.items():
+            record = individual_record(row, fid)
+            if pid not in roster:
+                unmatched.append(record)
+                continue
+            require(not record["metrics"]["minutes"] or roster[pid]["played"],
+                    f"Individual minutes without appearance {fid}/{pid}")
+            players[str(pid)] = record
+        result[str(tid)] = {"players": players, "unmatched": unmatched}
+    return result
+
+
 def read_archive(path):
     return json.loads(Path(path).read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";"))
 
@@ -177,6 +231,7 @@ def build_archive(raw, archive):
         matches.append({"id": fid, "formation": lineup["formation"], "coach": lineup["coach"]["name"],
                         "players": players, "events": events, "teamStats": team_stats,
                         "lineups": [display_lineup(lineups[tid], events, fid) for tid in (ref["home"], ref["away"])],
+                        "individualStats": individual_blocks(blocks, lineups, events, raw_stats, fid),
                         "sha256": hashlib.sha256(content).hexdigest()})
     # Prefer names from the season endpoint only for identical IDs.
     for p in archive["players"]:

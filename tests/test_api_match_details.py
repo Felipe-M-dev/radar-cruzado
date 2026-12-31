@@ -5,7 +5,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from import_api_match_details import build_archive, read_archive
+from import_api_match_details import build_archive, read_archive, individual_record, individual_blocks
 
 class MatchDetailsTest(unittest.TestCase):
     def setUp(self):
@@ -124,3 +124,33 @@ class MatchDetailsTest(unittest.TestCase):
         self.mutate(add_xg)
         with self.assertRaisesRegex(ValueError, "Invalid expectedGoals"):
             build_archive(self.raw, self.archive)
+
+    def test_individual_parsing_keeps_explicit_zero_counts_and_nulls(self):
+        row = {"player": {"id": 10, "name": "Jugador"},
+               "statistics": [{"games": {"minutes": 90, "rating": "7.3", "position": "M"},
+                               "passes": {"total": 25, "accuracy": "23"},
+                               "duels": {"total": 5, "won": 0},
+                               "cards": {"yellow": 0, "red": None}}]}
+        result = individual_record(row, 1)
+        self.assertEqual(result["metrics"]["accuratePasses"], 23)
+        self.assertEqual(result["metrics"]["rating"], 7.3)
+        self.assertEqual(result["metrics"]["duelsWon"], 0)
+        self.assertIsNone(result["metrics"]["red"])
+        self.assertIsNone(result["metrics"]["interceptions"])
+        row["statistics"][0]["passes"]["accuracy"] = "26"
+        with self.assertRaisesRegex(ValueError, "Invalid accurate passes"):
+            individual_record(row, 1)
+        row["statistics"][0]["passes"]["accuracy"] = "23"
+        row["statistics"][0]["games"]["rating"] = "11"
+        with self.assertRaisesRegex(ValueError, "Invalid rating"):
+            individual_record(row, 1)
+
+    def test_rival_unmatched_stats_remain_separate(self):
+        fixture = json.loads(next(iter(self.raw.values())))["response"][0]
+        lineups = {l["team"]["id"]:l for l in fixture["lineups"]}
+        tid = next(t for t in lineups if t != 2994)
+        row = {"player":{"id":999999,"name":"Otro ID"},
+               "statistics":[{"games":{"minutes":90,"rating":"7","position":"D"}}]}
+        block = individual_blocks({tid:{"players":[row]}}, lineups, [], {}, 1)
+        self.assertEqual(block[str(tid)]["players"], {})
+        self.assertEqual(block[str(tid)]["unmatched"][0]["sourceStatsId"],999999)

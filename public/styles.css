@@ -1441,3 +1441,51 @@ html{scroll-padding-top:96px}
  .dc-history-roster-card .dc-history-player{min-width:0;flex-wrap:wrap}
 }
 @media(max-width:350px){.dc-history-filters,.dc-history-roster{grid-template-columns:1fr}}
+
+/* V10.3.3 — player career inside the historical archive */
+.dc-career-profile{padding-top:12px;min-width:0}
+.dc-career-header{display:flex;align-items:center;gap:16px;margin:4px 0 14px}
+.dc-career-portrait{width:90px;height:90px;flex:0 0 90px;object-fit:cover;border-radius:50%;border:2px solid #dbe6f5;background:#eef4fc}
+.dc-career-heading{min-width:0}
+.dc-career-heading h3{font-size:clamp(20px,3vw,26px);color:var(--brand);margin:0 0 5px;overflow-wrap:anywhere}
+.dc-career-heading p{margin:0 0 5px}
+.dc-career-photo-credit{font-size:11px}
+.dc-career-bio{margin:0 0 14px}
+.dc-career-bio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:10px 0}
+.dc-career-bio-grid>div{display:grid;gap:4px;overflow-wrap:anywhere}
+.dc-career-coverage,.dc-career-source{font-size:12px;line-height:1.55}
+.dc-career-profile h4{font-size:17px;color:var(--brand);margin:20px 0 8px}
+.dc-career-profile h5{font-size:14px;color:var(--brand);margin:16px 0 8px}
+.dc-career-uc{background:#f5f8fd;border:1px solid #dbe6f5;border-radius:12px;padding:12px 14px;margin:16px 0}
+.dc-career-uc h4{margin-top:0}
+.dc-career-uc p{margin:0 0 8px;font-size:12px}
+.dc-career-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.dc-career-metrics .dc-history-metric{overflow-wrap:anywhere}
+.dc-career-metrics .dc-history-metric strong{font-size:clamp(18px,2.6vw,25px)}
+.dc-career-metrics small{font-size:10px;line-height:1.3}
+.dc-career-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.dc-career-chart{border:1px solid var(--line);border-radius:10px;padding:12px}
+.dc-career-chart-row{display:grid;grid-template-columns:50px minmax(0,1fr) 76px;align-items:center;gap:10px;font-size:12px;margin:8px 0}
+.dc-career-chart-row strong{color:var(--brand)}
+.dc-career-track{height:11px;background:#eef2f7;border-radius:3px;overflow:hidden}
+.dc-career-fill{display:block;height:100%;background:#003da5;border-radius:3px}
+.dc-career-fill.partial{background:repeating-linear-gradient(135deg,#6b8cbd,#6b8cbd 5px,#a4b8d5 5px,#a4b8d5 9px)}
+.dc-career-chart-value{text-align:right;font-variant-numeric:tabular-nums}
+.dc-career-source{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+.dc-career-dialog .api-reference-scroll{max-width:100%;overflow-x:auto}
+.dc-career-dialog .api-reference-table{min-width:620px}
+.dc-career-dialog .api-reference-table td:nth-child(2){white-space:normal}
+button.dc-career-player-link{appearance:none;border:0;background:transparent;border-radius:3px;padding:0;color:var(--brand);font:inherit;text-align:left;cursor:pointer;min-width:0;white-space:normal;overflow-wrap:anywhere}
+button.dc-career-player-link:not(.api-pitch-name):hover{text-decoration:underline}
+button.dc-career-player-link:focus-visible{outline:2px solid #5089e8;outline-offset:2px}
+button.api-pitch-name.dc-career-player-link{display:block;background:#143d2e;color:white;font-size:11px;font-weight:750;line-height:1.2;padding:3px 4px;max-width:100%;text-align:center}
+button.api-pitch-name.dc-career-player-link:hover{background:#245e44;text-decoration:underline}
+@media(max-width:600px){
+ .dc-career-header{gap:10px}
+ .dc-career-portrait{width:64px;height:64px;flex-basis:64px}
+ .dc-career-metrics,.dc-career-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dc-career-filters .dc-history-field:last-child{grid-column:1/-1}
+ .dc-career-chart{padding:8px}
+ .dc-career-chart-row{grid-template-columns:40px minmax(0,1fr) 62px;gap:5px}
+}
+@media(max-width:400px){button.api-pitch-name.dc-career-player-link{font-size:10px;padding:2px 3px}}

@@ -986,8 +986,27 @@ Validaciones: `node --test tests/*.test.mjs` y
 #### Hoja de ruta histórica
 
 - [x] V10.3.2: navegación unificada, resumen, resultados, clasificación, plantel, estadísticas y enfrentamientos multitemporada.
-- [ ] V10.3.3: perfil histórico del jugador por temporadas y equipos, con evolución de partidos, minutos, goles y asistencias; distinguir datos faltantes.
+- [x] V10.3.3: perfil histórico del jugador por temporadas y equipos, con evolución de partidos, minutos, goles y asistencias; distinguir datos faltantes.
 - [ ] V10.3.4: resumen comparativo de temporadas y campeonatos, rachas y rendimiento local/visitante, condicionado a la cobertura real del proveedor.
 - [ ] V10.3.5: mejorar las posiciones tácticas de referencia que aún presentan discrepancias y completar cruces con fuentes oficiales cuando existan.
 
 Validar localmente con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`. No es necesario volver a importar datos o imágenes.
+
+
+### V10.3.3 · Trayectoria histórica individual
+
+- El nombre de un jugador abre una ficha histórica desde Plantel, Estadísticas (incluidos rankings) y las alineaciones, suplentes y rendimiento individual de las fichas de partido del archivo 2018–2026. Se conserva la ficha de partido al cerrar el perfil. Los jugadores de identidad desconocida no se enlazan por nombre.
+- Identidad por ID exacto de API-Football. Se reutiliza el retrato disponible y la ficha biográfica capturada (no datos reconstruidos para temporadas antiguas). El acumulado de Universidad Católica se presenta separado del filtro por equipo y competición, con evolución por año y detalle de partidos, titularidades, minutos, goles, asistencias y tarjetas.
+- Las temporadas son las del proveedor; una competición puede haberse disputado fuera del año que identifica su temporada. La trayectoria representa únicamente el archivo de Primera División de Chile y otras competiciones seleccionadas de la UC, no toda la carrera profesional ni cifras oficiales. Una temporada sin registro no implica que el jugador no haya participado.
+- Se carga bajo demanda el perfil y las temporadas del catálogo con evidencia del ID (más la temporada de la ficha abierta, si procede; sin evidencia de catálogo, se consultan las nueve). Las solicitudes reutilizan la caché existente. Si un archivo no carga, se muestran los registros disponibles y se permite reintentar; no se presenta el acumulado como completo.
+- Una fila por ID de jugador, año, equipo y competición. Observaciones repetidas no se suman; variantes contradictorias se excluyen. Solo se agregan conteos enteros no negativos conocidos. Los nulos son desconocidos: `≥` identifica valores parciales y `—` ausencia de dato. No se fusionan estadísticas por partido, datos oficiales, otras fuentes ni calificaciones del proveedor.
+- No requiere nuevas descargas ni consultas a API-Football, ni modifica el archivo de datos, retratos, base de datos o workflows. Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.
+
+
+#### V10.3.3.1 · Controles de coherencia antes de sumar trayectoria
+
+El contraste de los 6.413 registros por jugador/equipo/competición/temporada con el calendario del mismo archivo detectó 27 registros que no deben sumarse (partidos o goles superiores al total registrado del equipo, o ausencia de partidos para ese equipo y competición). Ejemplo: API-Football devuelve 26 PJ de Fernando Zampedri en Copa Chile 2023 y 2024, pero el archivo solo registra cinco y tres partidos finalizados de la UC, respectivamente. Se conservan intactos los JSON originales; las filas se muestran en revisión y no aportan métricas al acumulado ni a los rankings locales de estadísticas por jugador.
+
+- Se verifican los totales contra el número de fixtures FT/AET/PEN disputados, deduplicados por ID, y los goles del equipo cuando todos los marcadores están disponibles. Una variante contradictoria, un calendario ausente, una identidad sin respaldo en los encuentros o titularidades mayores a PJ no se convierten en cero. La compatibilidad con el calendario no constituye validación oficial.
+- Un equipo con partidos de una competición pero sin bloque de estadísticas de temporada queda señalado como brecha de cobertura. Los totales y gráficos del filtro se marcan parciales; no se presume participación cero de los jugadores. Se reutiliza la caché de archivos locales, sin nuevas peticiones al proveedor.
+- El resumen revisado de Zampedri para 2024 muestra al menos 27 partidos y 18 goles según las filas compatibles; las cifras de Copa Chile quedan excluidas hasta contar con una revisión específica. Este procedimiento no reemplaza ni mezcla los totales de temporada con la reconstrucción por encuentro.

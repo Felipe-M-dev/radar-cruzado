@@ -47,24 +47,34 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
  const m2={...m,id:20,season:2019,date:'2019-06-01T18:00:00Z',home:2315,away:2994,goals:{home:2,away:2},detail:'details/2019/20.json'};
  const otherSeason={season:2019,fixtures:[m2],standings:[],standingsState:'reconciled',standingsReview:[],rankings:{}};
  const load=async(type,y,id)=>{calls.push([type,y,id]);if(type==='season'&&y===2019){if(fail2019){fail2019=false;throw Error('offline')}return otherSeason}return ({
-  index:{seasons:[{season:2018},{season:2019}]},catalog:{teams:[{id:2994,names:['UC']},{id:2315,names:['Colo-Colo']}],leagues:[{id:265,names:['Primera División']}],players:[{id:10,names:['Jugador']}]},
+  index:{seasons:[{season:2018},{season:2019}]},catalog:{teams:[{id:2994,names:['UC']},{id:2315,names:['Colo-Colo']}],leagues:[{id:265,names:['Primera División']}],players:[{id:10,names:['Jugador'],seasons:[2018,2019]}]},
   season:{season:2018,fixtures:[m],standings:[],standingsState:'partial-snapshot',standingsReview:[],rankings:{}},
-  players:{rows:[{player:10,team:2994,competition:265,variants:[{metrics:{games:{minutes:90}}}]}]},
-  detail:{match:m,lineups:[],events:[],teamStatistics:[],playerStatistics:[]},
+  players:{season:y,rows:[{player:10,team:y===2019?2315:2994,competition:265,variants:[{metrics:{games:{minutes:90,appearences:1,lineups:1},goals:{total:1,assists:0}}}]}]},
+  detail:{match:m,lineups:[{team:2994,coach:{name:'DT'},formation:null,startXI:[{id:10,name:'Jugador',number:9,pos:'F',grid:null},{id:0,name:'Desconocido',number:20,pos:'M',grid:null}],substitutes:[]}],events:[],teamStatistics:[],playerStatistics:[]},
   profile:{players:[{id:10,profile:{name:'Jugador',nationality:'Chile',birth:{}}}]}
  })[type]};
  try{
   const root=new E('section');const controller=mountHistoricalArchive(root,load);assert.equal(mountHistoricalArchive(root,load),controller);
   await tick();assert.deepEqual(calls.map(c=>c[0]),['index','catalog','season']);
-  const fixture=walk(root,n=>n.tag==='button'&&n.textContent==='Ver ficha del partido')[0];await fixture.listeners.click();assert.equal(calls.at(-1)[0],'detail');assert.match(root.textContent,/Alineación no informada/);
-  const dialogs=walk(root,n=>n.tag==='dialog');assert.equal(dialogs[0].open,true);dialogs[0].close();
+  const fixture=walk(root,n=>n.tag==='button'&&n.textContent==='Ver ficha del partido')[0];await fixture.listeners.click();assert.ok(calls.some(c=>c[0]==='detail'));assert.match(root.textContent,/Alineación no informada/);
+  const dialogs=walk(root,n=>n.tag==='dialog');assert.equal(dialogs[0].open,true);
+  const matchProfile=walk(dialogs[0],n=>n.attrs['aria-label']==='Ver perfil histórico de Jugador')[0];assert.ok(matchProfile);
+  assert.equal(walk(dialogs[0],n=>n.attrs['aria-label']==='Ver perfil histórico de Desconocido').length,0);
+  await matchProfile.listeners.click();assert.equal(dialogs[1].open,true);assert.equal(dialogs[0].open,true);
+  assert.match(dialogs[1].textContent,/Trayectoria por temporada/);dialogs[1].close();assert.equal(dialogs[0].open,true);dialogs[0].close();
   const clickTab=label=>walk(root,n=>n.tag==='button'&&n.textContent===label)[0].listeners.click();
   assert.match(root.textContent,/Últimos partidos/);
   await clickTab('Clasificación');assert.match(root.textContent,/Tabla parcial/);
   await clickTab('Estadísticas');await tick();assert.equal(calls.at(-1)[0],'players');
-  const p=walk(root,n=>n.tag==='button'&&n.textContent==='Jugador')[0];await p.listeners.click();assert.equal(calls.at(-1)[0],'profile');assert.equal(dialogs[1].open,true);assert.match(dialogs[1].textContent,/Chile/);dialogs[1].close();
+  const p=walk(root,n=>n.tag==='button'&&n.textContent==='Jugador')[0];await p.listeners.click();assert.ok(calls.some(c=>c[0]==='profile'&&c[2]===10));assert.equal(dialogs[1].open,true);assert.match(dialogs[1].textContent,/Chile/);
+  assert.match(dialogs[1].textContent,/Acumulado en Universidad Católica/);assert.match(dialogs[1].textContent,/Trayectoria por temporada/);
+  assert.equal(walk(dialogs[1],n=>n.className==='dc-career-chart-row').length,2);
+  const teamFilter=walk(dialogs[1],n=>n.attrs['aria-label']==='Equipo de trayectoria')[0];teamFilter.value='2315';teamFilter.listeners.change();
+  const detailTable=walk(dialogs[1],n=>n.tag==='table'&&n.attrs['aria-label']==='Trayectoria por equipo y competición')[0];
+  assert.match(detailTable.textContent,/Colo-Colo/);assert.doesNotMatch(detailTable.textContent,/Universidad Católica/);
+  dialogs[1].close();
   await clickTab('Plantel');assert.match(root.textContent,/1 jugadores registrados/);
-  await controller.showView('h2h','colo-colo');assert.match(root.textContent,/Universidad Católica vs Colo-Colo/);assert.match(root.textContent,/1 partidos con marcador final/);
+  fail2019=true;await controller.showView('h2h','colo-colo');assert.match(root.textContent,/Universidad Católica vs Colo-Colo/);assert.match(root.textContent,/1 partidos con marcador final/);
   assert.match(root.textContent,/Temporadas consultadas: 2018/);assert.match(root.textContent,/Cobertura incompleta/);
   await walk(root,n=>n.tag==='button'&&n.textContent==='Reintentar')[0].listeners.click();
   assert.match(root.textContent,/Temporadas consultadas: 2018, 2019/);assert.match(root.textContent,/2 partidos con marcador final/);

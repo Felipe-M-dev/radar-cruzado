@@ -990,6 +990,7 @@ Validaciones: `node --test tests/*.test.mjs` y
 - [x] V10.3.4: resumen comparativo de temporadas y campeonatos, rachas y rendimiento local/visitante, condicionado a la cobertura real del proveedor.
 - [x] V10.3.5: mejorar las posiciones tácticas de referencia que aún presentan discrepancias y completar cruces con fuentes oficiales cuando existan.
 - [x] V10.4: récords del archivo, rankings de jugadores reconstruidos por partido, goleadas, rachas, rivales y rendimiento por entrenador, estadio y competición.
+- [x] V10.5: buscador histórico por jugadores y encuentros, filtros cruzados y acceso a fichas y nóminas.
 
 Validar localmente con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`. No es necesario volver a importar datos o imágenes.
 
@@ -1044,5 +1045,16 @@ Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tes
 - Rachas dentro de una edición, ordenadas por fecha; partidos cancelados omitidos, resultados pendientes interrumpen secuencias. Los partidos contradictorios se excluyen y, si existen, no se publica una racha. Los penales no alteran V/E/D. Las goleadas se ordenan por diferencia de goles, con empate resuelto por fecha.
 - Entrenadores por ID informado por API-Football; pueden existir IDs distintos para la misma persona, sin fusión automática. Estadios por ID o, si falta ID, nombre y ciudad normalizados con coincidencia no ambigua. No se validan las asignaciones contra fuentes externas. Rivalidad conforme a la muestra del filtro; mínimo configurable y tabla completa accesible.
 - Regenerar el índice local con `node scripts/build-historical-records.mjs` tras actualizar el archivo histórico. No consume cuota API, no modifica datos base, imágenes, Worker, D1 ni workflows. Se carga bajo demanda un único JSON compacto (aprox. 354 kB sin compresión) y se comparte caché; los filtros secundarios no vuelven a descargarlo.
+
+Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.
+
+
+### V10.5 · Buscador histórico
+
+- Nueva pestaña «Buscar» dentro de Histórico, con dos vistas independientes (jugadores y partidos), preselección UC y posibilidad de consultar todos los equipos disponibles. Conserva texto, filtros, página y modo al volver desde las demás pestañas. Pagina los resultados y reutiliza retratos, escudos y los modales de perfil y partido.
+- Jugadores: nombre completo del perfil capturado y alias del catálogo/alineaciones por ID exacto; búsqueda insensible a tildes y variantes de puntuación, por nombres o apellidos. Las coincidencias exactas tienen prioridad. Filtros por temporada, club y competición exigen una misma afiliación: filas estadísticas o nómina del partido, no afiliaciones inferidas por homonimia o nacionalidad. Los registros de catálogo sin equipo solo entran en búsquedas sin filtro de equipo/competición. «Ver partidos en nómina» enlaza los encuentros donde ese ID aparece en el XI o banco del equipo filtrado; **no representa partidos efectivamente jugados**.
+- Partidos: búsquedas por nombres de equipos, alias, fecha local chilena (DD-MM-AAAA o AAAA-MM-DD, con guiones o barras), marcador local–visita (ej. 3-1), estadio, competición y fase. Los nombres completos de clubes se resuelven como entidades del fixture, evitando coincidencias accidentales con Copa Chile o nombres de otros equipos. Filtros de temporada, equipo, rival, competición, localía, resultado y disponibilidad de ficha. V/E/D se determina por marcador válido, no por tanda de penales. Sin marcador final válido o ficha, se muestra explícitamente; no se crean detalles inexistentes.
+- El índice de referencia contiene 2.862 jugadores, 2.359 partidos, 2.309 fichas compatibles con el fixture y 2.308 partidos con al menos una nómina de IDs utilizable. No se infieren participaciones o posiciones ni se fusionan jugadores por nombre; IDs duplicados en nóminas o presentes en ambos equipos se excluyen de las asociaciones del encuentro. La cobertura de 2018–2026 no representa la totalidad de carreras ni de todas las competiciones.
+- Regeneración reproducible: `node scripts/build-historical-search.mjs`. El archivo derivado `public/historical-search/index.json` pesa aproximadamente 1,96 MB sin compresión, se carga una vez bajo demanda al abrir Buscar y no consulta API-Football. Los filtros operan localmente. No se modifican el archivo base, fotos, D1, Worker ni workflows.
 
 Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.

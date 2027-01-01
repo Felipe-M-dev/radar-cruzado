@@ -15,6 +15,11 @@ test('archive loads only requested paths; cached requests retry after failure',a
  const records={schemaVersion:1,years:[2024],conflicts:[],records:[],exclusions:[]};
  const recordsLoader=createArchiveLoader(async url=>{assert.equal(url,'historical-records/index.json');return {ok:true,json:async()=>records}});
  assert.equal(await recordsLoader('records'),records);
+ assert.equal(archivePath('search'),'historical-search/index.json');
+ const search={schemaVersion:1,years:[2024],matches:[],players:[],coverage:{conflicts:[],missingDetails:0}};
+ const searchCalls=[],searchLoader=createArchiveLoader(async url=>{searchCalls.push(url);return {ok:true,json:async()=>search}});
+ assert.equal(await searchLoader('search'),search);assert.equal(await searchLoader('search'),search);
+ assert.deepEqual(searchCalls,['historical-search/index.json']);
  assert.throws(()=>archivePath('detail',2027,123));assert.throws(()=>archivePath('detail',2024,'../x'));
 });
 test('historical rows distinguish missing score and filters, partial snapshot explicit',()=>{
@@ -56,6 +61,7 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   players:{season:y,rows:[{player:10,team:y===2019?2315:2994,competition:265,variants:[{metrics:{games:{minutes:90,appearences:1,lineups:1},goals:{total:1,assists:0}}}]}]},
   detail:{match:m,lineups:[{team:2994,coach:{name:'DT'},formation:null,startXI:[{id:10,name:'Jugador',number:9,pos:'F',grid:null},{id:0,name:'Desconocido',number:20,pos:'M',grid:null}],substitutes:[]}],events:[],teamStatistics:[],playerStatistics:[]},
   records:{schemaVersion:1,years:[2019,2018],conflicts:[],exclusions:[],records:[{...m,coach:{id:1,name:'DT prueba'},players:[{id:10,pj:1,g:1,a:0},{id:11,pj:1,g:0,a:1}],goalEvents:true,appearanceEvidence:true,detailMatched:true,unattributed:0,ownGoalsFor:0},{...m2,players:[{id:10,pj:1,g:0,a:0}],unattributed:2}]},
+  search:{schemaVersion:1,years:[2019,2018],coverage:{conflicts:[],missingDetails:0},players:[{id:10,name:'Jugador',aliases:['Jugador','J. Prueba'],years:[2019,2018],affiliations:[[2018,2994,265,3],[2019,2315,265,1]]}],matches:[{...m,lineups:[[2994,[10]]],detail:true},{...m2,lineups:[],detail:false}]},
   profile:{players:[{id:10,profile:{name:'Jugador',nationality:'Chile',birth:{}}}]}
  })[type]};
  try{
@@ -107,6 +113,20 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   const recordYear=walk(root,n=>n.attrs['aria-label']==='Período de récords')[0];recordYear.value='2019';recordYear.listeners.change();assert.doesNotMatch(root.textContent,/DT prueba/);
   await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
   await clickTab('Récords');assert.equal(walk(root,n=>n.attrs['aria-label']==='Período de récords')[0].value,'2019');
+  assert.equal(calls.filter(c=>c[0]==='search').length,0);
+  await clickTab('Buscar');assert.match(root.textContent,/Buscador histórico/);assert.match(root.textContent,/1 jugador encontrado/);
+  assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,true);
+  const q=walk(root,n=>n.attrs['aria-label']==='Nombre del jugador')[0],beforeSearch=calls.length;
+  q.value='Prueba';q.listeners.input();assert.match(root.textContent,/1 jugador encontrado/);
+  q.value='No existe';q.listeners.input();assert.match(root.textContent,/No hay coincidencias/);assert.equal(calls.length,beforeSearch);
+  q.value='Jugador';q.listeners.input();await walk(root,n=>n.tag==='button'&&n.textContent==='Jugador')[0].listeners.click();assert.equal(dialogs[1].open,true);dialogs[1].close();
+  await clickTab('Ver partidos en nómina');assert.match(root.textContent,/En nómina: Jugador/);assert.match(root.textContent,/1 partido encontrado/);
+  await walk(root,n=>n.tag==='button'&&n.textContent==='Ver ficha del partido')[0].listeners.click();assert.equal(dialogs[0].open,true);dialogs[0].close();
+  const beforeFilter=calls.length;await clickTab('Quitar jugador');const qMatch=walk(root,n=>n.attrs['aria-label']==='Equipo, fecha, marcador o estadio')[0];qMatch.value='Colo Colo';qMatch.listeners.input();assert.equal(calls.length,beforeFilter);
+  assert.match(root.textContent,/1 partido encontrado/); // only the match with ficha remains
+  await clickTab('Buscar jugadores');assert.equal(walk(root,n=>n.attrs['aria-label']==='Nombre del jugador')[0].value,'Jugador');
+  await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
+  await clickTab('Buscar');assert.equal(walk(root,n=>n.attrs['aria-label']==='Nombre del jugador')[0].value,'Jugador');
   assert.equal(walk(root,n=>n.attrs['aria-pressed']==='true').filter(n=>n.className==='dc-history-tab').length,1);
  }finally{globalThis.document=old}
 });

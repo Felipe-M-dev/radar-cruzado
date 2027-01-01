@@ -92,7 +92,7 @@ export function renderMatchDetailSection(root,{table,teamName,teamBadge,scoreCar
 }
 
 // Shared match presentation; the caller supplies the selected archive and club labels.
-export function createMatchDetailRenderer({table,teamName,teamBadge,scoreCard,phase,competitionName,openPlayer}){
+export function createMatchDetailRenderer({table,teamName,teamBadge,scoreCard,phase,competitionName,openPlayer,openCoach}){
  function playerName(p,name,cls,tag,year){
    if(typeof openPlayer!=='function'||!Number.isSafeInteger(p.id)||p.id<=0)return el(tag,cls,name);
    const b=el('button',cls+' dc-career-player-link',name);b.type='button';
@@ -161,7 +161,12 @@ export function createMatchDetailRenderer({table,teamName,teamBadge,scoreCard,ph
    const title=el('div','api-pitch-title'),name=el('h3','',teamName(lineup.team));
    const formation=presentation.formation||lineup.formation;
    title.append(name,el('strong','api-pitch-formation',formation?(presentation.kind==='estimated'?formation+(presentation.sourceLines?' · líneas contrastadas':' · estimada'):['grouped','conflict'].includes(presentation.kind)?formation+' · informada':formation):'Sin formación'));
-   const header=el('div','api-pitch-header');header.append(title,el('p','muted api-pitch-coach','DT: '+(lineup.coach||'—')));panel.append(header);
+   const header=el('div','api-pitch-header'),coach=el('p','muted api-pitch-coach','DT: ');
+   if(typeof openCoach==='function'&&Number.isSafeInteger(lineup.coachId)&&lineup.coachId>0){
+     const link=el('button','api-detail-link',lineup.coach||'Entrenador');link.type='button';link.setAttribute('aria-label','Ver perfil del entrenador '+(lineup.coach||lineup.coachId));
+     link.addEventListener('click',()=>openCoach(lineup.coachId,link,lineup.team,year));coach.append(link);
+   }else coach.textContent='DT: '+(lineup.coach||'—');
+   header.append(title,coach);panel.append(header);
    const {rows,kind,sources}=presentation,className=lineup.team===archive.team?'api-pitch-player uc':'api-pitch-player rival';
    if(rows){
      const pitch=el('div','api-pitch');pitch.setAttribute('aria-label',kind==='grouped'?'Jugadores agrupados por posición general de '+teamName(lineup.team):kind==='estimated'?(presentation.sourceLines?'Formación con líneas contrastadas de ':'Formación estimada de ')+teamName(lineup.team):'Formación '+lineup.formation+' de '+teamName(lineup.team));

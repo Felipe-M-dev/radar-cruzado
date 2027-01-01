@@ -9,6 +9,8 @@ import {renderHistoricalPlayerProfile} from './historical-player-profile-ui.mjs'
 import {renderHistoricalPlayerComparison,createPlayerComparisonState} from './historical-player-comparison-ui.mjs';
 import {renderHistoricalSearch,createSearchState} from './historical-search-ui.mjs';
 import {renderHistoricalRecords} from './historical-records-ui.mjs';
+import {initialCoachState} from './historical-coaches.mjs';
+import {renderHistoricalCoaches,renderHistoricalCoachProfile} from './historical-coaches-ui.mjs';
 import {renderHistoricalSeasonComparison} from './historical-season-comparison-ui.mjs';
 
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
@@ -20,7 +22,7 @@ const statuses={FT:'Finalizado',AET:'Tras prórroga',PEN:'Por penales',NS:'Progr
 const rankLabels={topscorers:'Goleadores',topassists:'Asistencias',topyellowcards:'Amarillas',topredcards:'Rojas'};
 const rankMetric={topscorers:['goals','total'],topassists:['goals','assists'],topyellowcards:['cards','yellow'],topredcards:['cards','red']};
 const mounts=new WeakMap();
-const views=[['summary','Resumen'],['matches','Partidos'],['standings','Clasificación'],['roster','Plantel'],['players','Estadísticas'],['h2h','Enfrentamientos'],['compare','Comparar temporadas'],['records','Récords'],['search','Buscar'],['playerComparison','Comparar jugadores']];
+const views=[['summary','Resumen'],['matches','Partidos'],['standings','Clasificación'],['roster','Plantel'],['players','Estadísticas'],['h2h','Enfrentamientos'],['compare','Comparar temporadas'],['records','Récords'],['search','Buscar'],['playerComparison','Comparar jugadores'],['coaches','Entrenadores']];
 const positions={Goalkeeper:'Arquero',Defender:'Defensa',Midfielder:'Volante',Attacker:'Delantero'};
 function table(headers,rows,label){
  const wrap=el('div','api-reference-scroll'),t=el('table','api-reference-table'),head=el('thead'),body=el('tbody'),r=el('tr');
@@ -37,7 +39,7 @@ function dialogFor(root,title,cls=''){
  close.addEventListener('click',()=>d.close());
  d.addEventListener('click',e=>{if(e.target===d)d.close()});
  d.addEventListener('close',()=>{revision++;body.replaceChildren();opener?.focus?.({preventScroll:true});opener=null});
- return {body,async open(trigger,render){const r=++revision;opener=trigger;body.replaceChildren(el('p','muted','Cargando…'));if(!d.open)d.showModal();d.scrollTop=0;close.focus?.();
+ return {body,close(){if(d.open)d.close()},async open(trigger,render){const r=++revision;opener=trigger;body.replaceChildren(el('p','muted','Cargando…'));if(!d.open)d.showModal();d.scrollTop=0;close.focus?.();
    try{await render(body,()=>r===revision&&d.open)}catch{if(r===revision&&d.open)body.replaceChildren(el('p','muted','No se pudo cargar la ficha. Cierra y vuelve a intentarlo.'))}
  }};
 }
@@ -61,14 +63,14 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
  function start(index,catalog){
    const map=kind=>new Map(catalog[kind].map(x=>[x.id,x.names[0]]));
    const teams=map('teams'),competitions=map('leagues'),players=map('players');
-   const club=id=>referenceClub(id,teams.get(id)||'Equipo '+id);
-   const teamName=id=>club(id).team.name;
+   const club=(id,fallback)=>referenceClub(id,teams.get(id)||fallback||'Equipo '+id);
+   const teamName=(id,fallback)=>club(id,fallback).team.name;
    const compName=id=>({527:'Supercopa de Chile',1220:'Copa de la Liga'})[id]||competitions.get(id)||'Competición '+id;
    const badge=id=>{const c=club(id);return teamIdentity(c.team,{id:c.id})};
    const score=m=>{const h=club(m.home),a=club(m.away);return matchIdentity({home:h.id,away:a.id,homeTeam:h.team,awayTeam:a.team},m.hg!=null&&m.ag!=null?m.hg+' – '+m.ag:'VS','club-match api-reference-score')};
-   const matchDialog=dialogFor(root,'Ficha del partido'),profileDialog=dialogFor(root,'Perfil histórico del jugador','dc-career-dialog');
+   const matchDialog=dialogFor(root,'Ficha del partido'),profileDialog=dialogFor(root,'Perfil histórico del jugador','dc-career-dialog'),coachDialog=dialogFor(root,'Perfil histórico del entrenador','dc-career-dialog');
    const playerCatalog=new Map(catalog.players.map(p=>[p.id,p]));
-   const renderDetail=createMatchDetailRenderer({table,teamName,teamBadge:badge,scoreCard:score,phase:r=>referencePhase(r||'Sin fase'),competitionName:compName,openPlayer:showPlayer});
+   const renderDetail=createMatchDetailRenderer({table,teamName,teamBadge:badge,scoreCard:score,phase:r=>referencePhase(r||'Sin fase'),competitionName:compName,openPlayer:showPlayer,openCoach:showCoach});
    const filters=el('div','dc-history-filters'),year=select('Temporada histórica'),team=select('Equipo histórico'),comp=select('Competición histórica'),output=el('div','dc-history-output');
    const tabs=el('div','dc-history-tabs'),tabButtons=new Map();
    tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Vistas del histórico');
@@ -88,18 +90,19 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
    const recordsState={year:'all',competition:'league',view:'team',metric:'g',minRival:5,a:null,b:null};
    const historicalSearchState=createSearchState();
    const playerComparisonState=createPlayerComparisonState(index.seasons.map(s=>s.season));
+   const coachState=initialCoachState();
    function controls(){
      const h2h=view==='h2h',compare=view==='compare';
-     filters.hidden=compare||view==='records'||view==='search'||view==='playerComparison';
+     filters.hidden=compare||view==='records'||view==='search'||view==='playerComparison'||view==='coaches';
      for(const [key,b] of tabButtons)b.setAttribute('aria-pressed',String(key===view));
      teamField.hidden=compField.hidden=view==='standings'||(view==='players'&&statsView==='rankings');
      if(team.children[0])team.children[0].disabled=h2h;
      scopeField.hidden=rivalField.hidden=!h2h;yearField.hidden=h2h&&scope.value==='all';
-     heading.textContent=view==='playerComparison'?'Comparación de jugadores':view==='search'?'Buscador histórico':view==='records'?'Récords históricos':compare?'Comparación histórica':h2h?'Historial de enfrentamientos':'Temporada '+year.value;
+     heading.textContent=view==='coaches'?'Entrenadores históricos':view==='playerComparison'?'Comparación de jugadores':view==='search'?'Buscador histórico':view==='records'?'Récords históricos':compare?'Comparación histórica':h2h?'Historial de enfrentamientos':'Temporada '+year.value;
    }
    function switchView(next,rivalId=null){
      view=next;page=1;searchText='';if(rivalId!=null){preferredRival=rivalId;preferredTeam=String(UC);preferredComp='all';scope.value='all';if(season){team.value=String(UC);comp.value='all'}}
-     if(season&&view!=='h2h'&&view!=='compare'&&view!=='records'&&view!=='search'&&view!=='playerComparison'){setSeasonTeams(season);updateCompetitions(season.fixtures)}
+     if(season&&view!=='h2h'&&view!=='compare'&&view!=='records'&&view!=='search'&&view!=='playerComparison'&&view!=='coaches'){setSeasonTeams(season);updateCompetitions(season.fixtures)}
      controls();if(season)return render();
    }
    pendingRival=null;openView=switchView;controls();
@@ -111,6 +114,13 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
        teamName,teamBadge:badge,competitionName:compName,table
      }));
      return open();
+   }
+   function showCoach(id,trigger,club='all',year='all',competition='all'){
+     if(!Number.isSafeInteger(id)||id<=0)return;
+     return coachDialog.open(trigger,async(body,current)=>{
+       const data=await load('coaches');if(!current())return;
+       renderHistoricalCoachProfile(body,{data,id,club,year,competition,table,teamName,teamBadge:badge,competitionName:compName,matchDetailButton:m=>matchDetailButton(m,()=>coachDialog.close())});
+     });
    }
    const playerLabel=(id,name,contextYear=season?.season)=>{
      const label=el('span','dc-history-player'),img=el('img','api-lineup-portrait'),p=matchPortraitFor(id);
@@ -141,9 +151,9 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
        updateCompetitions(s.fixtures);page=1;await render();
      }catch{if(r===revision)output.replaceChildren(el('p','muted','No se pudo cargar la temporada.'),button('Reintentar',changeYear))}
    }
-   function matchDetailButton(m){
+   function matchDetailButton(m,beforeOpen){
      if(!m.detail)return el('span','muted','Sin ficha');
-     const b=button('Ver ficha del partido',()=>matchDialog.open(b,async(body,current)=>{const d=await load('detail',m.season,m.id);if(!current())return;const adapted=adaptHistoricalDetail(d);const needsReference=adapted.lineups.some(l=>{const p=tacticalPresentation(l,m.id,{season:m.season,individualStats:adapted.individualStats});return !['reviewed','provider'].includes(p.kind)&&!p.sourceLines&&!p.note});adapted.positionContext={season:m.season,individualStats:adapted.individualStats};if(needsReference){let reference=null;try{reference=await load('positionReference',m.season)}catch{/* Match positions still available offline. */}adapted.positionContext={season:m.season,reference,individualStats:adapted.individualStats}}if(current())renderDetail(adapted,body)}));return b;
+     const b=button('Ver ficha del partido',()=>{beforeOpen?.();return matchDialog.open(b,async(body,current)=>{const d=await load('detail',m.season,m.id);if(!current())return;const adapted=adaptHistoricalDetail(d);const needsReference=adapted.lineups.some(l=>{const p=tacticalPresentation(l,m.id,{season:m.season,individualStats:adapted.individualStats});return !['reviewed','provider'].includes(p.kind)&&!p.sourceLines&&!p.note});adapted.positionContext={season:m.season,individualStats:adapted.individualStats};if(needsReference){let reference=null;try{reference=await load('positionReference',m.season)}catch{/* Match positions still available offline. */}adapted.positionContext={season:m.season,reference,individualStats:adapted.individualStats}}if(current())renderDetail(adapted,body)})});return b;
    }
    function matchCard(m){
      const card=el('article','api-reference-match dc-history-match'),top=el('div','dc-history-match-top');
@@ -194,6 +204,11 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
      }else if(view==='matches'){
        const rows=currentRows();
        output.replaceChildren(el('h3','','Partidos'),el('p','muted',rows.length+' encuentros · '+rows.filter(scoredFixture).length+' con marcador final'),matchList(rows));
+     }else if(view==='coaches'){
+       output.replaceChildren(el('p','muted','Cargando entrenadores históricos…'));
+       try{const data=await load('coaches');if(r!==revision)return;
+         renderHistoricalCoaches(output,{data,state:coachState,table,teamName,teamBadge:badge,competitionName:compName,openCoach:showCoach});
+       }catch{if(r===revision)output.replaceChildren(el('p','muted','No se pudieron cargar los entrenadores.'),button('Reintentar',render))}
      }else if(view==='playerComparison'){
        output.replaceChildren(el('p','muted','Cargando comparador de jugadores…'));
        try{const data=await load('playerComparison');if(r!==revision)return;
@@ -207,7 +222,7 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
      }else if(view==='records'){
        output.replaceChildren(el('p','muted','Cargando récords del archivo…'));
        try{const data=await load('records');if(r!==revision)return;
-         renderHistoricalRecords(output,{data,state:recordsState,table,teamName,teamBadge:badge,competitionName:compName,playerName:id=>players.get(id)||'Jugador '+id,playerLabel,matchDetailButton});
+         renderHistoricalRecords(output,{data,state:recordsState,table,teamName,teamBadge:badge,competitionName:compName,playerName:id=>players.get(id)||'Jugador '+id,playerLabel,matchDetailButton,openCoach:showCoach});
        }catch{if(r===revision)output.replaceChildren(el('p','muted','No se pudieron cargar los récords históricos.'),button('Reintentar',render))}
      }else if(view==='compare'){
        output.replaceChildren(el('p','muted','Cargando temporadas para comparar…'));

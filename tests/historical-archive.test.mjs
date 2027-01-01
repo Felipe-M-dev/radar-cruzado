@@ -25,6 +25,9 @@ test('archive loads only requested paths; cached requests retry after failure',a
  const comparisonCalls=[],comparisonLoader=createArchiveLoader(async url=>{comparisonCalls.push(url);return {ok:true,json:async()=>comparison}});
  assert.equal(await comparisonLoader('playerComparison'),comparison);assert.equal(await comparisonLoader('playerComparison'),comparison);
  assert.deepEqual(comparisonCalls,['historical-player-comparison/index.json']);
+ const coachData={schemaVersion:1,years:[2024],coaches:[],matches:[],coverage:{assignedTeamMatches:0}};
+ const coachCalls=[],coachLoader=createArchiveLoader(async url=>{coachCalls.push(url);return {ok:true,json:async()=>coachData}});
+ assert.equal(await coachLoader('coaches'),coachData);assert.equal(await coachLoader('coaches'),coachData);assert.deepEqual(coachCalls,['historical-coaches/index.json']);
  assert.throws(()=>archivePath('detail',2027,123));assert.throws(()=>archivePath('detail',2024,'../x'));
 });
 test('historical rows distinguish missing score and filters, partial snapshot explicit',()=>{
@@ -66,10 +69,11 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   index:{seasons:[{season:2018},{season:2019}]},catalog:{teams:[{id:2994,names:['UC']},{id:2315,names:['Colo-Colo']}],leagues:[{id:265,names:['Primera División']}],players:[{id:10,names:['Jugador'],seasons:[2018,2019]}]},
   season:{season:2018,fixtures:[m],standings:[],standingsState:'partial-snapshot',standingsReview:[],rankings:{}},
   players:{season:y,rows:[{player:10,team:y===2019?2315:2994,competition:265,variants:[{metrics:{games:{minutes:90,appearences:1,lineups:1},goals:{total:1,assists:0}}}]}]},
-  detail:{match:m,lineups:[{team:2994,coach:{name:'DT'},formation:null,startXI:[{id:10,name:'Jugador',number:9,pos:'F',grid:null},{id:0,name:'Desconocido',number:20,pos:'M',grid:null}],substitutes:[]}],events:[],teamStatistics:[],playerStatistics:[]},
+  detail:{match:m,lineups:[{team:2994,coach:{id:1,name:'DT'},formation:null,startXI:[{id:10,name:'Jugador',number:9,pos:'F',grid:null},{id:0,name:'Desconocido',number:20,pos:'M',grid:null}],substitutes:[]}],events:[],teamStatistics:[],playerStatistics:[]},
   records:{schemaVersion:1,years:[2019,2018],conflicts:[],exclusions:[],records:[{...m,coach:{id:1,name:'DT prueba'},players:[{id:10,pj:1,g:1,a:0},{id:11,pj:1,g:0,a:1}],goalEvents:true,appearanceEvidence:true,detailMatched:true,unattributed:0,ownGoalsFor:0},{...m2,players:[{id:10,pj:1,g:0,a:0}],unattributed:2}]},
   search:{schemaVersion:1,years:[2019,2018],coverage:{conflicts:[],missingDetails:0},players:[{id:10,name:'Jugador',aliases:['Jugador','J. Prueba'],years:[2019,2018],affiliations:[[2018,2994,265,3],[2019,2315,265,1]]}],matches:[{...m,lineups:[[2994,[10]]],detail:true},{...m2,lineups:[],detail:false}]},
   playerComparison:{schemaVersion:1,years:[2019,2018],coverage:{calendarYears:[2019,2018]},players:[{id:10,name:'Jugador',aliases:['J. Prueba'],years:[2019,2018],rows:[sampleRow(2019,2994,2),sampleRow(2018,2994,1)]},{id:20,name:'Otro jugador',aliases:['Otro'],years:[2018],rows:[sampleRow(2018,2315,0)]}]},
+  coaches:{schemaVersion:1,years:[2019,2018],coverage:{assignedTeamMatches:2},coaches:[{id:1,sourceIds:[1],name:'DT prueba',aliases:[],career:[],birth:{},nationality:'Chile',photo:null},{id:2,sourceIds:[2],name:'Otro DT',aliases:[],career:[],birth:{},nationality:'Argentina',photo:null}],matches:[{...m,assignments:[{team:2994,coach:1,formation:'4-4-2',sourceId:1}]},{...m2,assignments:[{team:2994,coach:2,formation:'4-3-3',sourceId:2}]}]},
   profile:{players:[{id:10,profile:{name:'Jugador',nationality:'Chile',birth:{}}}]}
  })[type]};
  try{
@@ -148,6 +152,24 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
   await clickTab('Comparar jugadores');assert.equal(walk(root,n=>n.attrs['aria-label']==='Seleccionar jugador B')[0].value,'20');
   assert.equal(walk(root,n=>n.attrs['aria-pressed']==='true').filter(n=>n.className==='dc-history-tab').length,1);
+  assert.equal(calls.filter(c=>c[0]==='coaches').length,0);
+  await clickTab('Entrenadores');assert.match(root.textContent,/Entrenadores históricos/);assert.match(root.textContent,/2 entrenadores/);
+  assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,true);
+  const coachBefore=calls.length,coachSearch=walk(root,n=>n.attrs['aria-label']==='Buscar entrenador')[0];
+  coachSearch.value='prueba';coachSearch.listeners.input();assert.match(root.textContent,/1 entrenador/);assert.equal(calls.length,coachBefore);
+  const coachLink=walk(root,n=>n.tag==='button'&&n.textContent==='DT prueba')[0];await coachLink.listeners.click();
+  assert.equal(dialogs[2].open,true);assert.match(dialogs[2].textContent,/Rendimiento por temporada/);
+  await walk(dialogs[2],n=>n.tag==='button'&&n.textContent==='Ver ficha del partido')[0].listeners.click();assert.equal(dialogs[2].open,false);assert.equal(dialogs[0].open,true);
+  const pitchDT=walk(dialogs[0],n=>n.attrs['aria-label']==='Ver perfil del entrenador DT')[0];assert.ok(pitchDT);
+  await pitchDT.listeners.click();assert.equal(dialogs[0].open,true);assert.equal(dialogs[2].open,true);dialogs[2].close();dialogs[0].close();
+  await clickTab('Comparar entrenadores');assert.match(root.textContent,/Comparación directa/);assert.match(root.textContent,/Otro DT/);
+  await clickTab('Récords');
+  const yearFilter=walk(root,n=>n.attrs['aria-label']==='Período de récords')[0];yearFilter.value='all';yearFilter.listeners.change();
+  const recordsCoach=walk(root,n=>n.tag==='button'&&n.textContent==='DT prueba · ID 1')[0];assert.ok(recordsCoach);
+  await recordsCoach.listeners.click();assert.equal(dialogs[2].open,true);dialogs[2].close();
+
+  await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
+
  }finally{globalThis.document=old}
 });
 

@@ -34,6 +34,7 @@ SHAPES = {
     "standings": [{"league", "season"}],
     "players": [{"team", "league", "season", "page"}, {"league", "season", "page"}],
     "players/profiles": [{"player"}],
+    "coachs": [{"id"}],
     **{f"players/{key}": [{"league", "season"}] for key in RANKINGS},
 }
 
@@ -140,6 +141,10 @@ def read_response(raw, query=None):
                         and stat["league"].get("id") == int(p["league"])
                         and stat["league"].get("season") == int(p["season"])
                         for stat in stats), "Ranking fuera de alcance")
+            elif found.endpoint == "coachs":
+                require(positive(row.get("id")) and row["id"] == int(p["id"]), "ID entrenador no coincide")
+                require(isinstance(row.get("name"), str) and bool(row["name"].strip()), "Nombre entrenador inválido")
+                require(row.get("career") is None or isinstance(row["career"], list), "Trayectoria entrenador inválida")
             elif found.endpoint in ("teams", "leagues", "standings"):
                 entity = row["team"] if found.endpoint == "teams" else row["league"]
                 require(positive(entity["id"]), "ID de equipo o liga inválido")
@@ -149,7 +154,7 @@ def read_response(raw, query=None):
         # mark it downloaded. Zero-results lists are valid snapshots.
         if found.endpoint == "fixtures" and "id" in p:
             require(count == 1, "Detalle de partido ausente")
-        if found.endpoint == "players/profiles":
+        if found.endpoint in ("players/profiles", "coachs"):
             require(count <= 1, "Perfil ambiguo")
         if found.endpoint in {f"players/{key}" for key in RANKINGS}:
             require(count <= 20, "Ranking excede 20 registros")

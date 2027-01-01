@@ -10,6 +10,7 @@ export function archivePath(type,year,id){
   if(type==='records')return 'historical-records/index.json';
   if(type==='search')return 'historical-search/index.json';
   if(type==='playerComparison')return 'historical-player-comparison/index.json';
+  if(type==='coaches')return 'historical-coaches/index.json';
   if(!validYear(year))throw Error('Temporada no válida');
   if(type==='positionReference')return 'historical-positions/'+year+'.json';
   if(type==='season')return 'seasons/'+year+'.json';
@@ -22,14 +23,15 @@ export function createArchiveLoader(fetcher=(...a)=>fetch(...a)){
   return async(type,year,id)=>{
     const path=archivePath(type,year,id);
     if(!cache.has(path)){
-      const promise=Promise.resolve().then(()=>fetcher(['positionReference','records','search','playerComparison'].includes(type)?path:'historical-data/'+path)).then(async r=>{
+      const promise=Promise.resolve().then(()=>fetcher(['positionReference','records','search','playerComparison','coaches'].includes(type)?path:'historical-data/'+path)).then(async r=>{
         if(!r.ok)throw Error('HTTP '+r.status);
         const d=await r.json();
         if(d.schemaVersion!==1||(['season','players','positionReference'].includes(type)&&d.season!==year)||
           (type==='detail'&&(d.match?.id!==id||d.match?.season!==year))||
           (type==='records'&&(!Array.isArray(d.records)||!Array.isArray(d.years)||!Array.isArray(d.conflicts)||!Array.isArray(d.exclusions)))||
           (type==='search'&&(!Array.isArray(d.players)||!Array.isArray(d.matches)||!Array.isArray(d.years)||!Array.isArray(d.coverage?.conflicts)||!Number.isInteger(d.coverage?.missingDetails)))||
-          (type==='playerComparison'&&(!Array.isArray(d.players)||!Array.isArray(d.years)||!Array.isArray(d.coverage?.calendarYears))))throw Error('Archivo incompatible');
+          (type==='playerComparison'&&(!Array.isArray(d.players)||!Array.isArray(d.years)||!Array.isArray(d.coverage?.calendarYears)))||
+          (type==='coaches'&&(!Array.isArray(d.coaches)||!Array.isArray(d.matches)||!Array.isArray(d.years)||!Number.isInteger(d.coverage?.assignedTeamMatches))))throw Error('Archivo incompatible');
         return d;
       }).catch(e=>{cache.delete(path);throw e});
       cache.set(path,promise);
@@ -55,7 +57,7 @@ function number(v){
 export function adaptHistoricalDetail(d){
  const m=d.match, teams=[m.home,m.away];
  const events=d.events.map(e=>({team:e.team?.id,minute:e.time?.elapsed??null,extra:e.time?.extra??null,type:e.type,detail:e.detail,player:e.player?.name,other:e.assist?.name,playerId:positive(e.player?.id)?e.player.id:null,otherId:positive(e.assist?.id)?e.assist.id:null}));
- const lineups=d.lineups.filter(l=>teams.includes(l.team)).map(l=>({team:l.team,coach:l.coach?.name,formation:l.formation,players:[...l.startXI,...l.substitutes].map((p,i)=>({...p,id:positive(p.id)?p.id:'unknown-'+i,position:p.pos,started:i<l.startXI.length,played:i<l.startXI.length||(positive(p.id)&&events.some(e=>e.team===l.team&&e.type==='subst'&&e.otherId===p.id))}))}));
+ const lineups=d.lineups.filter(l=>teams.includes(l.team)).map(l=>({team:l.team,coach:l.coach?.name,coachId:positive(l.coach?.id)?l.coach.id:null,formation:l.formation,players:[...l.startXI,...l.substitutes].map((p,i)=>({...p,id:positive(p.id)?p.id:'unknown-'+i,position:p.pos,started:i<l.startXI.length,played:i<l.startXI.length||(positive(p.id)&&events.some(e=>e.team===l.team&&e.type==='subst'&&e.otherId===p.id))}))}));
  const teamStats={};
  for(const b of d.teamStatistics){
    const metrics={};

@@ -15,7 +15,7 @@ function selector(parent,label,options,value,onChange){
  input.value=String(value);input.addEventListener('change',()=>onChange(input.value));field.append(el('span','',label),input);parent.append(field);return input;
 }
 function lineStats(r){return [r.played,r.wins,r.draws,r.losses,r.gf,r.ga,pct(r)]}
-export function renderHistoricalRecords(root,{data,state,table,teamName,teamBadge,competitionName,playerName,playerLabel,matchDetailButton}){
+export function renderHistoricalRecords(root,{data,state,table,teamName,teamBadge,competitionName,playerName,playerLabel,matchDetailButton,openCoach}){
  const controls=el('div','dc-record-filters'),nav=el('div','dc-history-subtabs'),content=el('div','dc-record-content'),buttons=new Map();
  const scopes=[['league','Primera División · fase regular'],['all','Todas las competiciones registradas'],...Array.from(new Set(data.records.map(m=>m.competition))).filter(id=>id!==LEAGUE).sort((a,b)=>competitionName(a).localeCompare(competitionName(b),'es')).map(id=>[id,competitionName(id)])];
  if(!scopes.some(([v])=>String(v)===String(state.competition)))state.competition='league';
@@ -92,7 +92,10 @@ export function renderHistoricalRecords(root,{data,state,table,teamName,teamBadg
  }
  function contextView(r){
    const m=r.metrics;
-   const coaches=balanceTable('Entrenadores informados','Entrenador',r.coaches,v=>v.name+' · ID '+v.key);
+   const coaches=balanceTable('Entrenadores informados','Entrenador',r.coaches,v=>{
+     if(typeof openCoach!=='function')return v.name+' · ID '+v.key;
+     const link=el('button','api-detail-link',v.name+' · ID '+v.key);link.type='button';link.addEventListener('click',()=>openCoach(Number(v.key),link,UC,state.year,state.competition));return link;
+   });
    coaches.append(el('p','muted',m.coach+'/'+r.balance.played+' partidos con DT identificado. Se agrupan solo por ID del proveedor; nombres repetidos pueden representar la misma persona. No se certifican períodos en el cargo.'));
    content.append(coaches);
    const venues=balanceTable('Rendimiento por estadio','Estadio',r.venues,v=>v.name+(v.city?' · '+v.city:''));

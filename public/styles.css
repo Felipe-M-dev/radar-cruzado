@@ -1612,3 +1612,33 @@ button.api-pitch-name.dc-career-player-link:hover{background:#245e44;text-decora
 @media(max-width:950px){.dc-player-compare-fields{grid-template-columns:1fr}.dc-player-compare-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-player-compare-filters .dc-history-field:last-child{grid-column:1/-1}.dc-player-compare-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:660px){.dc-player-compare-pair{grid-template-columns:1fr}.dc-player-compare-toolbar{grid-template-columns:1fr}.dc-player-compare-modes{justify-content:flex-start}.dc-player-compare-card,.dc-player-compare-panel{padding:10px}.dc-player-compare-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-player-compare-kpis .dc-history-metric strong{font-size:18px}}
 @media(max-width:420px){.dc-player-compare-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-player-compare-chart-row{grid-template-columns:42px minmax(0,1fr)}.dc-player-compare-chart-bar{grid-template-columns:minmax(0,1fr) 58px;gap:5px}}
+
+/* V10.7 · Entrenadores históricos */
+.dc-coach-content{display:grid;gap:14px;margin-top:16px;min-width:0}
+.dc-coach-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dc-coach-query{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.dc-coach-content .api-reference-scroll{max-width:100%;overflow:auto}
+.dc-coach-content .api-reference-table{min-width:650px}
+.dc-coach-content .api-reference-table td{vertical-align:middle}
+.dc-coach-panel{min-width:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.dc-coach-panel h4{color:#003da5;margin:0 0 12px;font-size:15px}
+.dc-coach-panel .muted,.dc-coach-content>.muted{font-size:12px}
+.dc-coach-photo{width:44px;height:44px;flex:0 0 44px;object-fit:cover;border:1px solid var(--line);background:#f0f4fa;border-radius:50%}
+.dc-coach-photo.large{width:84px;height:84px;flex:0 0 84px}
+.dc-coach-label{min-width:175px;align-items:center}
+.dc-coach-label button{text-align:left;white-space:normal}
+.dc-coach-profile-header{display:flex;align-items:center;gap:16px;padding:12px 0 16px;min-width:0}
+.dc-coach-profile-header h2{font-size:clamp(18px,3vw,26px);margin:0 0 8px;color:#003da5;overflow-wrap:anywhere}
+.dc-coach-profile-header p{font-size:13px;margin:5px 0}
+.dc-coach-profile-header+.api-reference-group{margin-bottom:12px}
+.dc-coach-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dc-coach-pair .dc-coach-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dc-coach-kpis .dc-history-metric{min-height:75px;align-content:center}
+.dc-coach-formation{display:grid;grid-template-columns:70px minmax(0,1fr) 100px;align-items:center;gap:10px;font-size:13px;margin-top:10px}
+.dc-coach-formation strong{color:#003da5;font-variant-numeric:tabular-nums}
+.dc-coach-formation>span{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dc-coach-track{height:11px;border-radius:4px;background:#edf2f8;overflow:hidden}
+.dc-coach-track span{height:100%;display:block;border-radius:4px;background:#003da5}
+.api-pitch-coach .api-detail-link{padding:0;min-height:0;font-size:inherit;text-align:left;line-height:inherit}
+@media(max-width:760px){.dc-coach-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-coach-filters label:last-child{grid-column:1/-1}.dc-coach-pair{grid-template-columns:1fr}}
+@media(max-width:480px){.dc-coach-filters,.dc-coach-query{grid-template-columns:1fr}.dc-coach-panel{padding:10px}.dc-coach-formation{grid-template-columns:58px minmax(0,1fr) 76px;gap:6px;font-size:12px}.dc-coach-photo.large{width:65px;height:65px;flex:0 0 65px}.dc-coach-profile-header{gap:10px}.dc-coach-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}

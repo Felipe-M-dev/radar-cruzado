@@ -20,6 +20,11 @@ test('archive loads only requested paths; cached requests retry after failure',a
  const searchCalls=[],searchLoader=createArchiveLoader(async url=>{searchCalls.push(url);return {ok:true,json:async()=>search}});
  assert.equal(await searchLoader('search'),search);assert.equal(await searchLoader('search'),search);
  assert.deepEqual(searchCalls,['historical-search/index.json']);
+ assert.equal(archivePath('playerComparison'),'historical-player-comparison/index.json');
+ const comparison={schemaVersion:1,years:[2024],players:[],coverage:{calendarYears:[2024]}};
+ const comparisonCalls=[],comparisonLoader=createArchiveLoader(async url=>{comparisonCalls.push(url);return {ok:true,json:async()=>comparison}});
+ assert.equal(await comparisonLoader('playerComparison'),comparison);assert.equal(await comparisonLoader('playerComparison'),comparison);
+ assert.deepEqual(comparisonCalls,['historical-player-comparison/index.json']);
  assert.throws(()=>archivePath('detail',2027,123));assert.throws(()=>archivePath('detail',2024,'../x'));
 });
 test('historical rows distinguish missing score and filters, partial snapshot explicit',()=>{
@@ -41,6 +46,7 @@ test('adapter preserves missing metrics and does not join unknown identities',()
 });
 test('historical UI fetches on demand; seasons, standings, profiles and match modal are independent',async()=>{
  const {mountHistoricalArchive}=await import('../public/historical-archive-ui.mjs');
+ const {comparisonMetrics}=await import('../public/historical-player-comparison.mjs');
  class E{
   constructor(tag){this.tag=tag;this.children=[];this.listeners={};this.attrs={};this.style={};this.value='';this._text='';}
   set textContent(v){this._text=String(v);this.children=[]}get textContent(){return this._text+this.children.map(c=>c.textContent).join('')}
@@ -55,6 +61,7 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
  let fail2019=true;
  const m2={...m,id:20,season:2019,date:'2019-06-01T18:00:00Z',home:2315,away:2994,goals:{home:2,away:2},detail:'details/2019/20.json'};
  const otherSeason={season:2019,fixtures:[m2],standings:[],standingsState:'reconciled',standingsReview:[],rankings:{}};
+ const sampleRow=(season,team,goals)=>({season,team,competition:265,kind:'stats',position:'Attacker',values:Object.fromEntries(Object.keys(comparisonMetrics).map(k=>[k,{played:1,starts:1,minutes:90,goals,assists:0}[k]??null])),review:null,issues:[]});
  const load=async(type,y,id)=>{calls.push([type,y,id]);if(type==='season'&&y===2019){if(fail2019){fail2019=false;throw Error('offline')}return otherSeason}return ({
   index:{seasons:[{season:2018},{season:2019}]},catalog:{teams:[{id:2994,names:['UC']},{id:2315,names:['Colo-Colo']}],leagues:[{id:265,names:['Primera División']}],players:[{id:10,names:['Jugador'],seasons:[2018,2019]}]},
   season:{season:2018,fixtures:[m],standings:[],standingsState:'partial-snapshot',standingsReview:[],rankings:{}},
@@ -62,6 +69,7 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   detail:{match:m,lineups:[{team:2994,coach:{name:'DT'},formation:null,startXI:[{id:10,name:'Jugador',number:9,pos:'F',grid:null},{id:0,name:'Desconocido',number:20,pos:'M',grid:null}],substitutes:[]}],events:[],teamStatistics:[],playerStatistics:[]},
   records:{schemaVersion:1,years:[2019,2018],conflicts:[],exclusions:[],records:[{...m,coach:{id:1,name:'DT prueba'},players:[{id:10,pj:1,g:1,a:0},{id:11,pj:1,g:0,a:1}],goalEvents:true,appearanceEvidence:true,detailMatched:true,unattributed:0,ownGoalsFor:0},{...m2,players:[{id:10,pj:1,g:0,a:0}],unattributed:2}]},
   search:{schemaVersion:1,years:[2019,2018],coverage:{conflicts:[],missingDetails:0},players:[{id:10,name:'Jugador',aliases:['Jugador','J. Prueba'],years:[2019,2018],affiliations:[[2018,2994,265,3],[2019,2315,265,1]]}],matches:[{...m,lineups:[[2994,[10]]],detail:true},{...m2,lineups:[],detail:false}]},
+  playerComparison:{schemaVersion:1,years:[2019,2018],coverage:{calendarYears:[2019,2018]},players:[{id:10,name:'Jugador',aliases:['J. Prueba'],years:[2019,2018],rows:[sampleRow(2019,2994,2),sampleRow(2018,2994,1)]},{id:20,name:'Otro jugador',aliases:['Otro'],years:[2018],rows:[sampleRow(2018,2315,0)]}]},
   profile:{players:[{id:10,profile:{name:'Jugador',nationality:'Chile',birth:{}}}]}
  })[type]};
  try{
@@ -127,6 +135,18 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   await clickTab('Buscar jugadores');assert.equal(walk(root,n=>n.attrs['aria-label']==='Nombre del jugador')[0].value,'Jugador');
   await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
   await clickTab('Buscar');assert.equal(walk(root,n=>n.attrs['aria-label']==='Nombre del jugador')[0].value,'Jugador');
+  assert.equal(calls.filter(c=>c[0]==='playerComparison').length,0);
+  await clickTab('Comparar jugadores');assert.match(root.textContent,/Comparación de jugadores/);assert.match(root.textContent,/Evolución por temporada/);
+  assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,true);
+  const compBefore=calls.length,role=walk(root,n=>n.attrs['aria-label']==='Grupo de indicadores')[0];role.value='general';role.listeners.change();
+  assert.match(root.textContent,/Titularidades/);await clickTab('Por 90 minutos');assert.match(root.textContent,/General · por 90 minutos/);
+  const yearB=walk(root,n=>n.attrs['aria-label']==='Temporada jugador B')[0];yearB.value='2019';yearB.listeners.change();
+  const qB=walk(root,n=>n.attrs['aria-label']==='Buscar jugador B')[0];qB.value='Otro';qB.listeners.input();
+  const choice=walk(root,n=>n.attrs['aria-label']==='Seleccionar jugador B')[0];choice.value='20';choice.listeners.change();
+  assert.match(root.textContent,/Otro jugador/);assert.equal(calls.length,compBefore);
+  const trends=walk(root,n=>n.attrs['aria-label']==='Indicador de evolución')[0];trends.value='assists';trends.listeners.change();assert.equal(calls.length,compBefore);
+  await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
+  await clickTab('Comparar jugadores');assert.equal(walk(root,n=>n.attrs['aria-label']==='Seleccionar jugador B')[0].value,'20');
   assert.equal(walk(root,n=>n.attrs['aria-pressed']==='true').filter(n=>n.className==='dc-history-tab').length,1);
  }finally{globalThis.document=old}
 });

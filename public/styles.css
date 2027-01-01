@@ -1558,3 +1558,57 @@ button.api-pitch-name.dc-career-player-link:hover{background:#245e44;text-decora
 .dc-search-results .dc-history-pagination[hidden]{display:none}
 @media(max-width:740px){.dc-search-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-search-controls{padding:10px}.dc-search-input{font-size:16px}}
 @media(max-width:480px){.dc-search-query,.dc-search-filters{grid-template-columns:1fr}.dc-search-query .api-detail-link{justify-self:start}.dc-search-list .api-reference-table{min-width:580px}}
+
+/* V10.6 · Comparador avanzado de jugadores */
+.dc-player-compare-header .muted{font-size:13px;margin:8px 0 14px}
+.dc-player-compare-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dc-player-compare-card{min-width:0;border:1px solid var(--line);border-top:3px solid #003da5;border-radius:10px;padding:14px;background:#fff}
+.dc-player-compare-card.dc-player-compare-b{border-top-color:#a62532}
+.dc-player-compare-card h4,.dc-player-compare-panel h4{font-size:15px;color:#003da5;margin:0 0 12px}
+.dc-player-compare-card.dc-player-compare-b h4{color:#a62532}
+.dc-player-compare-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.dc-player-compare-hits{grid-column:1/-1;font-size:11px;min-height:16px}
+.dc-player-compare-filters{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.1fr) minmax(0,1.25fr);gap:8px}
+.dc-player-compare-identity{display:grid;gap:7px;min-width:0;background:#f2f5fb;border:1px solid var(--line);border-radius:8px;padding:12px;margin:14px 0}
+.dc-player-compare-identity .dc-history-player{min-width:0}
+.dc-player-compare-identity .dc-history-player .api-lineup-portrait{width:60px;height:60px;flex:0 0 60px}
+.dc-player-compare-identity .dc-history-player button{font-size:17px;font-weight:750}
+.dc-player-compare-meta{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px}
+.dc-player-compare-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dc-player-compare-kpis .dc-history-metric{min-width:0;padding:8px 4px}
+.dc-player-compare-kpis .dc-history-metric strong{font-size:20px;white-space:nowrap}
+.dc-player-compare-kpis .dc-history-metric small{font-size:10px}
+.dc-player-compare-coverage{font-size:12px;margin:10px 0 0}
+.dc-player-compare-card .dc-history-warning{font-size:12px;margin:8px 0 0}
+.dc-player-compare-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.dc-player-compare-actions button{border:1px solid var(--line);border-radius:6px;padding:7px 12px;background:#fff}
+.dc-player-compare-toolbar{display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1fr);align-items:end;gap:12px;margin-bottom:14px}
+.dc-player-compare-modes{justify-content:flex-end;margin:0;align-items:center}
+.dc-player-compare-modes button{min-height:42px;padding:8px 12px}
+.dc-player-compare-content{display:grid;gap:14px;min-width:0}
+.dc-player-compare-panel{min-width:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.dc-player-compare-panel .api-reference-scroll{overflow:auto;max-width:100%}
+.dc-player-compare-panel .api-reference-table{min-width:500px}
+.dc-player-compare-panel .muted{font-size:12px}
+.dc-player-compare-cell{display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.dc-player-compare-cell small{font-size:11px}
+.dc-player-compare-trend-filter{max-width:340px;margin-bottom:12px}
+.dc-player-compare-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 12px;font-size:12px;font-weight:650}
+.dc-player-compare-legend-a{color:#003da5}
+.dc-player-compare-legend-b{color:#a62532}
+.dc-player-compare-chart{display:grid;gap:9px}
+.dc-player-compare-chart-row{display:grid;grid-template-columns:50px minmax(0,1fr);gap:8px;align-items:center}
+.dc-player-compare-chart-year{display:flex;flex-direction:column;color:#003da5;font-size:12px}
+.dc-player-compare-chart-bars{display:grid;gap:4px}
+.dc-player-compare-chart-bar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:9px;align-items:center}
+.dc-player-compare-track{height:12px;border-radius:4px;overflow:hidden;background:#eff3f8}
+.dc-player-compare-track.missing{background:transparent}
+.dc-player-compare-fill{display:block;height:100%;border-radius:4px}
+.dc-player-compare-fill.a{background:#003da5}
+.dc-player-compare-fill.b{background:#a62532}
+.dc-player-compare-fill.a.partial{background:repeating-linear-gradient(135deg,#003da5,#003da5 5px,#9fb7d8 5px,#9fb7d8 9px)}
+.dc-player-compare-fill.b.partial{background:repeating-linear-gradient(135deg,#a62532,#a62532 5px,#efb5bb 5px,#efb5bb 9px)}
+.dc-player-compare-value{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+@media(max-width:950px){.dc-player-compare-fields{grid-template-columns:1fr}.dc-player-compare-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-player-compare-filters .dc-history-field:last-child{grid-column:1/-1}.dc-player-compare-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.dc-player-compare-pair{grid-template-columns:1fr}.dc-player-compare-toolbar{grid-template-columns:1fr}.dc-player-compare-modes{justify-content:flex-start}.dc-player-compare-card,.dc-player-compare-panel{padding:10px}.dc-player-compare-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dc-player-compare-kpis .dc-history-metric strong{font-size:18px}}
+@media(max-width:420px){.dc-player-compare-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-player-compare-chart-row{grid-template-columns:42px minmax(0,1fr)}.dc-player-compare-chart-bar{grid-template-columns:minmax(0,1fr) 58px;gap:5px}}

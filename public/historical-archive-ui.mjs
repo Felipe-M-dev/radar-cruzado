@@ -6,6 +6,7 @@ import {teamIdentity,matchIdentity} from './team-identity.mjs';
 import {matchPortraitFor} from './match-lineup-reference.mjs';
 import {careerYears,careerFixtureBounds,auditCareerRow} from './historical-player-career.mjs';
 import {renderHistoricalPlayerProfile} from './historical-player-profile-ui.mjs';
+import {renderHistoricalPlayerComparison,createPlayerComparisonState} from './historical-player-comparison-ui.mjs';
 import {renderHistoricalSearch,createSearchState} from './historical-search-ui.mjs';
 import {renderHistoricalRecords} from './historical-records-ui.mjs';
 import {renderHistoricalSeasonComparison} from './historical-season-comparison-ui.mjs';
@@ -19,7 +20,7 @@ const statuses={FT:'Finalizado',AET:'Tras prórroga',PEN:'Por penales',NS:'Progr
 const rankLabels={topscorers:'Goleadores',topassists:'Asistencias',topyellowcards:'Amarillas',topredcards:'Rojas'};
 const rankMetric={topscorers:['goals','total'],topassists:['goals','assists'],topyellowcards:['cards','yellow'],topredcards:['cards','red']};
 const mounts=new WeakMap();
-const views=[['summary','Resumen'],['matches','Partidos'],['standings','Clasificación'],['roster','Plantel'],['players','Estadísticas'],['h2h','Enfrentamientos'],['compare','Comparar temporadas'],['records','Récords'],['search','Buscar']];
+const views=[['summary','Resumen'],['matches','Partidos'],['standings','Clasificación'],['roster','Plantel'],['players','Estadísticas'],['h2h','Enfrentamientos'],['compare','Comparar temporadas'],['records','Récords'],['search','Buscar'],['playerComparison','Comparar jugadores']];
 const positions={Goalkeeper:'Arquero',Defender:'Defensa',Midfielder:'Volante',Attacker:'Delantero'};
 function table(headers,rows,label){
  const wrap=el('div','api-reference-scroll'),t=el('table','api-reference-table'),head=el('thead'),body=el('tbody'),r=el('tr');
@@ -86,18 +87,19 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
    const comparisonState={scope:'league',metric:'winRate',a:index.seasons[0].season,b:index.seasons[1]?.season??index.seasons[0].season};
    const recordsState={year:'all',competition:'league',view:'team',metric:'g',minRival:5,a:null,b:null};
    const historicalSearchState=createSearchState();
+   const playerComparisonState=createPlayerComparisonState(index.seasons.map(s=>s.season));
    function controls(){
      const h2h=view==='h2h',compare=view==='compare';
-     filters.hidden=compare||view==='records'||view==='search';
+     filters.hidden=compare||view==='records'||view==='search'||view==='playerComparison';
      for(const [key,b] of tabButtons)b.setAttribute('aria-pressed',String(key===view));
      teamField.hidden=compField.hidden=view==='standings'||(view==='players'&&statsView==='rankings');
      if(team.children[0])team.children[0].disabled=h2h;
      scopeField.hidden=rivalField.hidden=!h2h;yearField.hidden=h2h&&scope.value==='all';
-     heading.textContent=view==='search'?'Buscador histórico':view==='records'?'Récords históricos':compare?'Comparación histórica':h2h?'Historial de enfrentamientos':'Temporada '+year.value;
+     heading.textContent=view==='playerComparison'?'Comparación de jugadores':view==='search'?'Buscador histórico':view==='records'?'Récords históricos':compare?'Comparación histórica':h2h?'Historial de enfrentamientos':'Temporada '+year.value;
    }
    function switchView(next,rivalId=null){
      view=next;page=1;searchText='';if(rivalId!=null){preferredRival=rivalId;preferredTeam=String(UC);preferredComp='all';scope.value='all';if(season){team.value=String(UC);comp.value='all'}}
-     if(season&&view!=='h2h'&&view!=='compare'&&view!=='records'&&view!=='search'){setSeasonTeams(season);updateCompetitions(season.fixtures)}
+     if(season&&view!=='h2h'&&view!=='compare'&&view!=='records'&&view!=='search'&&view!=='playerComparison'){setSeasonTeams(season);updateCompetitions(season.fixtures)}
      controls();if(season)return render();
    }
    pendingRival=null;openView=switchView;controls();
@@ -192,6 +194,11 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
      }else if(view==='matches'){
        const rows=currentRows();
        output.replaceChildren(el('h3','','Partidos'),el('p','muted',rows.length+' encuentros · '+rows.filter(scoredFixture).length+' con marcador final'),matchList(rows));
+     }else if(view==='playerComparison'){
+       output.replaceChildren(el('p','muted','Cargando comparador de jugadores…'));
+       try{const data=await load('playerComparison');if(r!==revision)return;
+         renderHistoricalPlayerComparison(output,{data,state:playerComparisonState,table,teamName,teamBadge:badge,competitionName:compName,playerLabel});
+       }catch{if(r===revision)output.replaceChildren(el('p','muted','No se pudo cargar el comparador de jugadores.'),button('Reintentar',render))}
      }else if(view==='search'){
        output.replaceChildren(el('p','muted','Cargando buscador histórico…'));
        try{const data=await load('search');if(r!==revision)return;
@@ -281,7 +288,7 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
    }
    function statsControls(){const g=el('div','dc-history-subtabs');g.setAttribute('role','group');g.setAttribute('aria-label','Tipo de estadísticas');for(const [k,label] of [['players','Por jugador'],['rankings','Rankings de liga']]){const b=button(label,()=>{statsView=k;page=1;render()});b.setAttribute('aria-pressed',String(k===statsView));g.append(b)}return g}
    year.addEventListener('change',changeYear);
-   team.addEventListener('change',()=>{preferredTeam=team.value;preferredRival=null;preferredComp='all';if(season&&view!=='h2h'&&view!=='compare'&&view!=='records'&&view!=='search')updateCompetitions(season.fixtures);page=1;render()});
+   team.addEventListener('change',()=>{preferredTeam=team.value;preferredRival=null;preferredComp='all';if(season&&view!=='h2h'&&view!=='compare'&&view!=='records'&&view!=='search'&&view!=='playerComparison')updateCompetitions(season.fixtures);page=1;render()});
    comp.addEventListener('change',()=>{preferredComp=comp.value;page=1;render()});
    scope.addEventListener('change',()=>{page=1;render()});
    rival.addEventListener('change',()=>{preferredRival=rival.value;page=1;render()});

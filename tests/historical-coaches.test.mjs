@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {coachPortrait,coachPortraitReferences} from '../public/historical-coach-portraits.mjs';
 import {coachBalance,coachDirectory,coachProfile,coachObservations,resolveCoach,coachNameMatches} from '../public/historical-coaches.mjs';
 const c1={id:1,sourceIds:[1,11],name:'Daniel Óscar Garnero',aliases:['D. Garnero']};
 const c2={id:2,sourceIds:[2],name:'Otro DT',aliases:[]};
@@ -48,4 +49,54 @@ test('production coach index reconciles full archive and every distinct publishe
  assert.equal(photos.length,28);assert.equal(new Set(photos.map(c=>c.photo)).size,28);
  assert.ok(photos.every(c=>existsSync(new URL('../public/'+c.photo,import.meta.url))));
  assert.equal(resolveCoach(d,12506).photo,null);
+});
+
+test('curated local references complete UC portrait coverage, without overwriting API images or identities',()=>{
+ const d=JSON.parse(readFileSync(new URL('../public/historical-coaches/index.json',import.meta.url)));
+ const uc=coachDirectory(d,{club:'2994'}).list.map(r=>r.coach);
+ assert.equal(Object.keys(coachPortraitReferences).length,6);
+ assert.equal(uc.filter(c=>coachPortrait(c)).length,9);
+ assert.equal(d.coaches.filter(c=>coachPortrait(c)).length,34);
+ for(const c of uc){
+   const photo=coachPortrait(c);
+   assert.ok(existsSync(new URL('../public/'+photo.src,import.meta.url)));
+   if(c.photo){assert.equal(photo.src,c.photo);assert.equal(photo.provider,'API-Football');continue}
+   assert.match(photo.src,/^historical-coaches\/reference\/\d+\.png$/);
+   assert.ok(photo.author&&photo.title&&photo.changes);
+   assert.match(photo.source,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+   assert.match(photo.licenseUrl,/^https:\/\/creativecommons\.org\/licenses\/by(?:-sa)?\/(?:3|4)\.0\/$/);
+   const png=readFileSync(new URL('../public/'+photo.src,import.meta.url));
+   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+   assert.ok(png.readUInt32BE(16)>=235&&png.readUInt32BE(20)>=250);
+ }
+ assert.equal(coachPortrait(resolveCoach(d,25821)).src,'historical-coaches/reference/647.png');
+ assert.equal(coachPortrait(resolveCoach(d,12506)),null);
+ assert.equal(coachPortrait({id:834,photo:'existing.png'}).src,'existing.png');
+});
+
+test('coach profile shows the Wikimedia portrait and attribution for the reconciled ID',async()=>{
+ const {renderHistoricalCoachProfile}=await import('../public/historical-coaches-ui.mjs');
+ class E{
+   constructor(tag){this.tag=tag;this.children=[];this.style={};this._text=''}
+   set textContent(v){this._text=String(v);this.children=[]}
+   get textContent(){return this._text+this.children.map(c=>c.textContent).join('')}
+   append(...children){this.children.push(...children)}
+   replaceChildren(...children){this._text='';this.children=children}
+   setAttribute(){} addEventListener(){}
+ }
+ const old=globalThis.document;globalThis.document={createElement:t=>new E(t)};
+ const walk=(n,p)=>[...(p(n)?[n]:[]),...n.children.flatMap(c=>walk(c,p))];
+ try{
+   const d=JSON.parse(readFileSync(new URL('../public/historical-coaches/index.json',import.meta.url)));
+   const root=new E('div');
+   renderHistoricalCoachProfile(root,{data:d,id:25821,club:'2994',year:'2026',table:()=>new E('table'),teamName:String,teamBadge:String,competitionName:String,matchDetailButton:()=>new E('button')});
+   const img=walk(root,n=>n.tag==='img')[0];
+   assert.equal(img.src,'historical-coaches/reference/647.png');
+   assert.match(root.textContent,/Télam/);
+   assert.match(root.textContent,/Datos biográficos: API-Football · ID 647, 25821/);
+   const links=walk(root,n=>n.tag==='a');
+   assert.ok(links.some(n=>n.href===coachPortraitReferences[647].source));
+   assert.ok(links.some(n=>n.href===coachPortraitReferences[647].licenseUrl));
+   img.onerror();assert.equal(img.src,'players/default.svg');
+ }finally{globalThis.document=old}
 });

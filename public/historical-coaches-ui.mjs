@@ -1,5 +1,6 @@
 import {UC} from './historical-archive.mjs';
 import {coachDirectory,coachProfile,coachFilterOptions,resolveCoach,initialCoachState} from './historical-coaches.mjs';
+import {coachPortrait} from './historical-coach-portraits.mjs';
 const el=(tag,cls='',value='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=String(value);return n};
 const button=(label,fn)=>{const b=el('button','api-detail-link',label);b.type='button';b.addEventListener('click',fn);return b};
 const pct=v=>v==null?'—':new Intl.NumberFormat('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1}).format(v)+'%';
@@ -19,7 +20,17 @@ function textField(parent,label,value,change){
  s.addEventListener('input',()=>change(s.value));f.append(el('span','',label),s);parent.append(f);return s;
 }
 function portrait(coach,cls=''){
- const img=el('img','dc-coach-photo'+(cls?' '+cls:''));img.src=coach.photo||'players/default.svg';img.alt='';img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src='players/default.svg'};return img;
+ const ref=coachPortrait(coach),img=el('img','dc-coach-photo'+(cls?' '+cls:''));img.src=ref?.src||'players/default.svg';img.alt='';img.loading='lazy';
+ if(ref?.position)img.style.objectPosition=ref.position;
+ if(ref?.author)img.title=ref.author+' · '+ref.license+' · '+ref.date;
+ img.onerror=()=>{img.onerror=null;img.src='players/default.svg';img.title=''};return img;
+}
+function externalLink(label,href){const a=el('a','',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
+function portraitCredit(coach){
+ const ref=coachPortrait(coach),p=el('p','muted');
+ if(ref?.author){p.append(el('span','','Fotografía de referencia · '+ref.author+' · '+dateOnly(ref.date)+' · '),externalLink('Wikimedia Commons',ref.source),el('span','',' · '),externalLink(ref.license,ref.licenseUrl),el('span','',' · '+ref.changes));}
+ else p.textContent=ref?'Fotografía de referencia · API-Football':'Sin retrato disponible';
+ return p;
 }
 function label(c,open,team,year,competition){
  const n=el('span','dc-history-player dc-coach-label'),b=button(c.name,()=>open(c.id,b,team,year,competition));n.append(portrait(c),b);return n;
@@ -105,7 +116,7 @@ export function renderHistoricalCoaches(root,{data,state=initialCoachState(),tab
      if(Math.min(a.balance.played,b.balance.played)<10)c.append(el('p','dc-history-warning','Muestra baja: al menos un entrenador tiene menos de 10 partidos en el ámbito seleccionado.'));
      target.append(c);const forms=el('div','dc-coach-pair');forms.append(formations(a),formations(b));target.append(forms);
    }
-   target.append(el('p','muted','Rendimiento = puntos obtenidos ÷ puntos posibles (3 por victoria, 1 por empate; no es una tabla de posiciones). Las tandas de penales no cambian el V/E/D. Solo encuentros del archivo con marcador final.'));
+   target.append(el('p','muted','Rendimiento = puntos obtenidos ÷ puntos posibles (3 por victoria, 1 por empate; no es una tabla de posiciones). Las tandas de penales no cambian el V/E/D. Solo encuentros del archivo con marcador final. Créditos de retratos en cada perfil.'));
  }
  draw();
 }
@@ -113,7 +124,7 @@ export function renderHistoricalCoachProfile(root,{data,id,club='all',year='all'
  const c=resolveCoach(data,id);
  if(!c){root.replaceChildren(el('p','muted','Entrenador sin perfil en el archivo.'));return}
  const header=el('div','dc-coach-profile-header'),bio=el('div');bio.append(el('h2','',c.name),el('p','muted',[c.nationality,c.birth?.date?'Nacimiento: '+dateOnly(c.birth.date):null,c.birth?.place,c.birth?.country!==c.nationality?c.birth?.country:null].filter(Boolean).join(' · ')||'Datos biográficos no informados'),
-   el('p','muted',(c.photo?'Fotografía de referencia · ':'Sin retrato disponible · ')+'API-Football · ID '+c.sourceIds.join(', ')));
+   portraitCredit(c),el('p','muted','Datos biográficos: API-Football · ID '+c.sourceIds.join(', ')));
  header.append(portrait(c,'large'),bio);
  const state={club:String(club??'all'),year:String(year??'all'),competition:String(competition??'all'),page:1};
  // Preserve the context; the user can broaden filters to the full archive.

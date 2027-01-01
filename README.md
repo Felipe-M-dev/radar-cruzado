@@ -992,6 +992,23 @@ Validaciones: `node --test tests/*.test.mjs` y
 - [x] V10.4: récords del archivo, rankings de jugadores reconstruidos por partido, goleadas, rachas, rivales y rendimiento por entrenador, estadio y competición.
 - [x] V10.5: buscador histórico por jugadores y encuentros, filtros cruzados y acceso a fichas y nóminas.
 - [x] V10.6: comparador avanzado de jugadores, temporadas, equipos y competiciones, indicadores por posición y tasas por 90 minutos con control de cobertura.
+- [x] V10.7: directorio, perfiles históricos y comparador de entrenadores.
+- [x] V10.7.1: completar retratos de entrenadores UC (9 de 9).
+- [ ] V10.8: integrar fixture 2027 de Primera División y actualizar Inicio, Competición y próximas fechas.
+- [ ] V11.0: rediseño visual transversal y simplificación de textos, sin modificar el diseño de las canchas.
+- [ ] V11.1: revisión de consistencia visual y experiencia móvil de todas las fichas, filtros y módulos históricos.
+
+#### Prioridades de producto 2027 · hoja de ruta
+
+**V10.8 — Liga de Primera 2027.** Integrar el calendario de todos los equipos, con escudos, localía, fechas, jornada y fuente oficial en el registro interno. La captura entregada por Felipe el 1 de enero contiene las jornadas 1–8 de la primera rueda; comprobar la programación completa antes de incorporarla. Las fechas de jornada no son horarios confirmados de cada partido; no inventar horas, estadios, resultados ni el orden de la segunda rueda. Separar las competiciones, reutilizar los IDs de clubes y conservar el historial. Actualizar el próximo partido, calendario UC, resultados/tabla 2027 y filtros de competición conforme avance el torneo; evitar duplicados al sincronizar.
+
+**V11.0 — Identidad visual Datos Cruzados.** Inspirarse en la referencia móvil entregada por Felipe, no copiar una aplicación ajena: fondo claro, tarjetas más compactas, tipografía de lectura rápida, jerarquía visual clara, escudos y retratos como protagonistas, gráficos de evolución, resultados con color V/E/D, próximos encuentros y plantel en Inicio. Mantener el azul institucional, el rojo como acento y la marca Datos Cruzados. Crear componentes coherentes para escritorio y móvil, navegación compacta y las fichas de partido, jugador y entrenador. Priorizar Inicio y Competición; continuar con Plantilla, Histórico/Estadísticas, Mercado, Análisis y Noticias.
+
+**Canchas (diseño protegido).** Conservar el césped, los retratos circulares, dorsales, nombres, balones por gol/autogol, símbolo de asistencia, tarjetas y flechas/minutos de sustitución. Mantener las dos canchas de la ficha comparativa y las correcciones tácticas ya implementadas; solo adaptar espaciados o escala si es necesario en pantallas pequeñas.
+
+**Simplificación de información.** Retirar explicaciones repetidas, metodologías extensas, etiquetas de proveedores y enlaces de procedencia de la vista principal. Centralizar criterios y fuentes en registros internos y, cuando sea útil, en un detalle secundario discreto; mantener créditos necesarios de imágenes en una vista de información. Presentar los datos disponibles directamente, con estados compactos solo cuando son necesarios para no confundir ausencia de información, cifras parciales, estimaciones tácticas, resultados programados y datos confirmados. No modificar cifras ni ocultar contradicciones en el proceso de rediseño. Mantener la trazabilidad para correcciones futuras.
+
+**V11.1 — Validación transversal.** Comprobar navegación y estados responsive en móvil/escritorio, legibilidad de tablas y comparadores, accesibilidad, carga bajo demanda, ausencia de regresiones en los datos y tests existentes; mantener infraestructura Cloudflare y flujos de despliegue.
 
 Validar localmente con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`. No es necesario volver a importar datos o imágenes.
 
@@ -1095,3 +1112,10 @@ Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tes
 - Regeneración offline con `python -X utf8 scripts/build_historical_coaches.py RUTA/ZIP` (el ZIP debe conservar rutas `raw/coachs/`, `media/coachs/` y `coaches-report.json`). Valida identidad, respuestas, firma, hashes y tamaños y excluye los duplicados; solo escribe el índice derivado y retratos admitidos; no publica el ZIP bruto. El índice de aprox. 1,1 MB se carga bajo demanda. Sin nuevas consultas API-Football ni cambios al archivo base, Worker, D1 o workflows.
 
 Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.
+
+### V10.7.1 · Retratos de entrenadores UC
+
+- Se completan los seis retratos que faltaban en el directorio UC: Gustavo Quinteros, Daniel Garnero, Ariel Holan, Nicolás Núñez, Cristian Paulucci y Rodrigo Valenzuela. Los nueve DT identificados de UC tienen ahora una fotografía local de referencia (34 retratos en las 168 identidades del archivo).
+- Las seis imágenes nuevas proceden de Wikimedia Commons bajo las licencias indicadas en las fichas originales. Se conservan por ID canónico, con autor, fecha informada, enlace a la fuente y licencia en el perfil. La foto de Nicolás Núñez corresponde a su etapa de jugador (2007), la de Garnero a 2012; no se presentan como fotografías de su paso por la banca cruzada.
+- Los PNG son copias de referencia; para Quinteros y Valenzuela se utiliza una versión reducida de Commons. El encuadre circular se realiza exclusivamente en pantalla. Los retratos admitidos de API-Football mantienen prioridad y los demás DT conservan el avatar neutro. Créditos y licencias en `public/historical-coaches/reference/README.md` y `public/historical-coach-portraits.mjs`.
+- Las referencias están separadas del índice generado para preservarlas al regenerar el archivo. No cambian los 28 retratos admitidos desde la API, las identidades, los datos históricos ni el cálculo de métricas; no requiere nuevas consultas, migraciones ni cambios de infraestructura.

@@ -940,7 +940,7 @@ Siguiente subfase de V10.0: validar la descarga real y construir el importador m
 
 La sección Histórico incorpora un explorador independiente del archivo normalizado
 V10.1, sin reemplazar los historiales previos ni los modelos de análisis. Se carga
-solo al pulsar «Explorar temporadas 2018–2026». El índice y catálogo permiten
+solo al pulsar «Explorar temporadas 2018–2026» en V10.2 (desde V10.3.2, al abrir Histórico). El índice y catálogo permiten
 seleccionar una temporada; el resultado, las estadísticas de jugadores, las fichas
 de partido y los perfiles consultan exclusivamente archivos JSON locales bajo
 demanda. No se hacen consultas API-Football desde este explorador.
@@ -974,3 +974,20 @@ de cierre. Los valores del proveedor no se combinan entre variantes en conflicto
 
 Validaciones: `node --test tests/*.test.mjs` y
 `python -m unittest discover -s tests -p 'test_*.py'`.
+
+### V10.3.2 · Histórico unificado y navegación por temporadas
+
+- Sustituye la disposición acumulada de 2026, archivo ampliado, referencia 2024 e historiales aislados por un espacio de consulta único. Al abrir Histórico se carga el índice, catálogo y temporada más reciente; la UC es el equipo inicial. Selector común de temporada, equipo y competición cuando corresponde, y seis vistas: Resumen, Partidos, Clasificación, Plantel, Estadísticas y Enfrentamientos.
+- Resumen con balance V/E/D, goles, clasificación de referencia (con estado de conciliación) y últimos cuatro encuentros finalizados. Partidos paginados, con estadio, resultado y acceso a la ficha existente; se mantienen los eventos, alineaciones y fotografías disponibles. Plantel por jugador/equipo sin duplicación por competición, búsqueda y acceso al perfil. Estadísticas conserva las filas por competición y los rankings del proveedor, sin sumar variantes.
+- Enfrentamientos consulta por defecto las temporadas disponibles 2018–2026; también permite acotar a la temporada seleccionada, equipo, rival y competición. Carga de los demás años solo cuando se abre esta vista. Deduplica por ID de fixture y excluye discrepancias de identidad/resultado; si un año no carga, indica cobertura incompleta. Los balances usan solo FT/AET/PEN disputados con goles válidos; los penales se muestran por separado y no cambian el balance. Localía según fixture, no necesariamente estadio propio. El historial no representa toda la historia del club.
+- Los enlaces anteriores a enfrentamientos conducen a la vista unificada. Se conserva la fuente oficial de 2026, la referencia 2024 y el historial anterior de liga en «Registros oficiales y de referencia anteriores», plegado por defecto. No se mezclan datos oficiales con datos de referencia ni se altera el archivo original, el Worker, D1 o la cuota API.
+- Diseño adaptable: filtros etiquetados, pestañas visibles en móvil, tarjetas y tablas paginadas. Se mantienen carga diferida de perfiles, detalles de partido y estadísticas de temporada, y caché en memoria.
+
+#### Hoja de ruta histórica
+
+- [x] V10.3.2: navegación unificada, resumen, resultados, clasificación, plantel, estadísticas y enfrentamientos multitemporada.
+- [ ] V10.3.3: perfil histórico del jugador por temporadas y equipos, con evolución de partidos, minutos, goles y asistencias; distinguir datos faltantes.
+- [ ] V10.3.4: resumen comparativo de temporadas y campeonatos, rachas y rendimiento local/visitante, condicionado a la cobertura real del proveedor.
+- [ ] V10.3.5: mejorar las posiciones tácticas de referencia que aún presentan discrepancias y completar cruces con fuentes oficiales cuando existan.
+
+Validar localmente con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`. No es necesario volver a importar datos o imágenes.

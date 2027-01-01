@@ -1,5 +1,5 @@
 import {tacticalPresentation} from './tactical-lineups.mjs';
-import {UC,LEAGUE,display,stat,createArchiveLoader,selectFixtures,standingsMessages,adaptHistoricalDetail} from './historical-archive.mjs';
+import {UC,LEAGUE,display,stat,createArchiveLoader,selectFixtures,standingsMessages,adaptHistoricalDetail,historicalFixtures,scoredFixture,historyBalance,historicalRosterRows} from './historical-archive.mjs';
 import {createMatchDetailRenderer} from './api-match-details-ui.mjs';
 import {referenceClub,referencePhase} from './api-football-ui.mjs';
 import {teamIdentity,matchIdentity} from './team-identity.mjs';
@@ -13,7 +13,9 @@ const date=iso=>iso?new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeZone
 const statuses={FT:'Finalizado',AET:'Tras prórroga',PEN:'Por penales',NS:'Programado',CANC:'Cancelado',PST:'Aplazado',AWD:'Adjudicado',WO:'No disputado',INT:'Interrumpido',ABD:'Abandonado'};
 const rankLabels={topscorers:'Goleadores',topassists:'Asistencias',topyellowcards:'Amarillas',topredcards:'Rojas'};
 const rankMetric={topscorers:['goals','total'],topassists:['goals','assists'],topyellowcards:['cards','yellow'],topredcards:['cards','red']};
-const mounts=new WeakSet();
+const mounts=new WeakMap();
+const views=[['summary','Resumen'],['matches','Partidos'],['standings','Clasificación'],['roster','Plantel'],['players','Estadísticas'],['h2h','Enfrentamientos']];
+const positions={Goalkeeper:'Arquero',Defender:'Defensa',Midfielder:'Volante',Attacker:'Delantero'};
 function table(headers,rows,label){
  const wrap=el('div','api-reference-scroll'),t=el('table','api-reference-table'),head=el('thead'),body=el('tbody'),r=el('tr');
  wrap.tabIndex=0;wrap.setAttribute('aria-label',label);t.setAttribute('aria-label',label);
@@ -34,14 +36,22 @@ function dialogFor(root,title){
  }};
 }
 export function mountHistoricalArchive(root,load=createArchiveLoader()){
- if(!root||mounts.has(root))return;mounts.add(root);
- const host=el('div','dc-history-body'),loadButton=button('Explorar temporadas 2018–2026',begin);
- root.append(el('h3','','Archivo histórico 2018–2026'),el('p','muted','Primera División completa y otras competiciones de la UC incluidas en el archivo. Fuente: API-Football; datos de referencia, no oficiales.'),loadButton,host);
+ if(!root)return;
+ if(mounts.has(root))return mounts.get(root);
+ let openView=null,pendingView='summary',pendingRival=null,loading=false;
+ const controller={showView(view,rival=null){if(!views.some(([k])=>k===view))return;pendingView=view;if(rival!=null)pendingRival=rival;if(openView){const selected=pendingRival;pendingRival=null;return openView(view,selected)}else if(!loading)begin()}};
+ mounts.set(root,controller);
+ const host=el('div','dc-history-body'),loadButton=button('Reintentar carga del archivo',begin);
+ loadButton.hidden=true;
+ root.append(host,loadButton);
  async function begin(){
-   loadButton.disabled=true;host.replaceChildren(el('p','muted','Cargando archivo histórico…'));
-   try{const [index,catalog]=await Promise.all([load('index'),load('catalog')]);loadButton.hidden=true;start(index,catalog)}
-   catch{host.replaceChildren(el('p','muted','Archivo ampliado no disponible. Las consultas históricas anteriores permanecen operativas.'));loadButton.disabled=false}
+   if(loading)return;loading=true;loadButton.hidden=true;
+   host.replaceChildren(el('p','muted','Cargando archivo histórico…'));
+   try{const [index,catalog]=await Promise.all([load('index'),load('catalog')]);start(index,catalog)}
+   catch{host.replaceChildren(el('p','muted','Archivo ampliado no disponible. Puedes consultar los registros de referencia anteriores.'));loadButton.hidden=false}
+   finally{loading=false}
  }
+ begin();return controller;
  function start(index,catalog){
    const map=kind=>new Map(catalog[kind].map(x=>[x.id,x.names[0]]));
    const teams=map('teams'),competitions=map('leagues'),players=map('players');
@@ -52,12 +62,35 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
    const score=m=>{const h=club(m.home),a=club(m.away);return matchIdentity({home:h.id,away:a.id,homeTeam:h.team,awayTeam:a.team},m.hg!=null&&m.ag!=null?m.hg+' – '+m.ag:'VS','club-match api-reference-score')};
    const matchDialog=dialogFor(root,'Ficha del partido'),profileDialog=dialogFor(root,'Perfil de referencia');
    const renderDetail=createMatchDetailRenderer({table,teamName,teamBadge:badge,scoreCard:score,phase:r=>referencePhase(r||'Sin fase'),competitionName:compName});
-   const filters=el('div','api-reference-filters'),year=select('Temporada histórica'),team=select('Equipo histórico'),comp=select('Competición histórica'),output=el('div'),section=select('Vista histórica');
+   const filters=el('div','dc-history-filters'),year=select('Temporada histórica'),team=select('Equipo histórico'),comp=select('Competición histórica'),output=el('div','dc-history-output');
+   const tabs=el('div','dc-history-tabs'),tabButtons=new Map();
+   tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Vistas del histórico');
+   for(const [key,label] of views){const b=button(label,()=>switchView(key));b.className='dc-history-tab';tabButtons.set(key,b);tabs.append(b)}
+   const field=(label,input)=>{const f=el('label','dc-history-field');f.append(el('span','',label),input);return f};
+   const yearField=field('Temporada',year),teamField=field('Equipo',team),compField=field('Competición',comp);
+   const scope=select('Período de enfrentamientos'),rival=select('Rival histórico'),scopeField=field('Período',scope),rivalField=field('Rival',rival);
+   option(scope,'all','Todas las temporadas');option(scope,'year','Temporada seleccionada');scope.value='all';
    for(const s of index.seasons)option(year,s.season,s.season);
-   for(const [k,v] of [['matches','Resultados'],['standings','Tabla de posiciones'],['rankings','Rankings de liga'],['players','Estadísticas de jugadores']])option(section,k,v);
-   year.value=String(index.seasons[0].season);section.value='matches';
-   filters.append(year,section,team,comp);host.replaceChildren(filters,output);
-   let season=null,revision=0,page=1;
+   year.value=String(index.seasons[0].season);
+   filters.append(yearField,teamField,compField,scopeField,rivalField);
+   const heading=el('h2','dc-history-season-title'),source=el('p','muted dc-history-source','Fuente: API-Football · archivo de referencia 2018–2026. Primera División y otras competiciones de la UC disponibles.');
+   output.setAttribute('aria-live','polite');
+   host.replaceChildren(heading,filters,tabs,output,source);
+   let season=null,revision=0,page=1,view=pendingView,preferredTeam=String(UC),preferredComp='all',preferredRival=pendingRival,statsSort='minutes',statsView='players',searchText='';
+   function controls(){
+     const h2h=view==='h2h';
+     for(const [key,b] of tabButtons)b.setAttribute('aria-pressed',String(key===view));
+     teamField.hidden=compField.hidden=view==='standings'||(view==='players'&&statsView==='rankings');
+     if(team.children[0])team.children[0].disabled=h2h;
+     scopeField.hidden=rivalField.hidden=!h2h;yearField.hidden=h2h&&scope.value==='all';
+     heading.textContent=h2h?'Historial de enfrentamientos':'Temporada '+year.value;
+   }
+   function switchView(next,rivalId=null){
+     view=next;page=1;searchText='';if(rivalId!=null){preferredRival=rivalId;preferredTeam=String(UC);preferredComp='all';scope.value='all';if(season){team.value=String(UC);comp.value='all'}}
+     if(season&&view!=='h2h'){setSeasonTeams(season);updateCompetitions(season.fixtures)}
+     controls();if(season)return render();
+   }
+   pendingRival=null;openView=switchView;controls();
    const playerLabel=(id,name)=>{
      const label=el('span','dc-history-player'),img=el('img','api-lineup-portrait'),p=matchPortraitFor(id);
      img.src=p?.photo.photo||'players/default.svg';img.alt='';img.loading='lazy';img.onerror=()=>{img.onerror=null;img.src='players/default.svg'};
@@ -79,32 +112,99 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
      s.replaceChildren();option(s,'all',allLabel);for(const id of ids)option(s,id,name(id));
      s.value=ids.some(id=>String(id)===String(preferred))?String(preferred):'all';
    }
+   const sortedTeams=ids=>[...new Set(ids)].sort((a,b)=>teamName(a).localeCompare(teamName(b),'es'));
+   const currentRows=()=>selectFixtures(historicalFixtures([season]).rows,team.value,comp.value);
+   function setSeasonTeams(s){
+     const ids=sortedTeams(s.fixtures.flatMap(m=>[m.home,m.away]));
+     setOptions(team,ids,'Todos los equipos',teamName,preferredTeam);
+     if(preferredTeam!=='all'&&team.value==='all'&&ids.includes(UC))team.value=String(UC);
+   }
+   function updateCompetitions(rows,preferred=preferredComp){
+     setOptions(comp,[...new Set(selectFixtures(rows,team.value,'all').map(m=>m.competition))].sort((a,b)=>a===LEAGUE?-1:b===LEAGUE?1:compName(a).localeCompare(compName(b),'es')),'Todas las competiciones',compName,preferred);
+   }
    async function changeYear(){
-     const r=++revision,y=Number(year.value);season=null;output.replaceChildren(el('p','muted','Cargando temporada…'));
+     const r=++revision,y=Number(year.value);season=null;controls();output.replaceChildren(el('p','muted','Cargando temporada…'));
+     // Keep controls stable while requests are in flight; late responses cannot replace a newer season.
      try{const s=await load('season',y);if(r!==revision)return;season=s;
-       setOptions(team,[...new Set(s.fixtures.flatMap(m=>[m.home,m.away]))].sort((a,b)=>teamName(a).localeCompare(teamName(b),'es')),'Todos los equipos',teamName,UC);
-       setOptions(comp,[...new Set(s.fixtures.map(m=>m.competition))],'Todas las competiciones',compName,'all');
-       page=1;await render();
+       setSeasonTeams(s);
+       updateCompetitions(s.fixtures);page=1;await render();
      }catch{if(r===revision)output.replaceChildren(el('p','muted','No se pudo cargar la temporada.'),button('Reintentar',changeYear))}
+   }
+   function matchCard(m){
+     const card=el('article','api-reference-match dc-history-match'),top=el('div','dc-history-match-top');
+     top.append(el('small','muted',date(m.date)+' · '+(statuses[m.status?.short]||display(m.status?.short))));
+     if(team.value!=='all'&&scoredFixture(m)&&(m.home===Number(team.value)||m.away===Number(team.value))){
+       const result=historyBalance([m],team.value),k=result.wins?'V':result.draws?'E':'D',chip=el('span','dc-history-result dc-history-result-'+k,k);
+       chip.setAttribute('aria-label',({V:'Victoria',E:'Empate',D:'Derrota'})[k]);top.append(chip);
+     }
+     card.append(top,score({...m,hg:m.goals?.home,ag:m.goals?.away}),el('p','muted dc-history-match-meta',(view==='h2h'?'Temporada '+m.season+' · ':'')+compName(m.competition)+' · '+referencePhase(m.round||'Sin fase')));
+     if(m.venue?.name)card.append(el('p','muted dc-history-match-meta',m.venue.name));
+     if(m.status?.short==='PEN'&&m.score?.penalty?.home!=null&&m.score?.penalty?.away!=null)card.append(el('p','muted dc-history-match-meta','Penales: '+m.score.penalty.home+' – '+m.score.penalty.away));
+     if(m.detail){const b=button('Ver ficha del partido',()=>matchDialog.open(b,async(body,current)=>{const d=await load('detail',m.season,m.id);if(!current())return;const adapted=adaptHistoricalDetail(d);const needsReference=adapted.lineups.some(l=>!['reviewed','provider'].includes(tacticalPresentation(l,m.id,{season:m.season,individualStats:adapted.individualStats}).kind));adapted.positionContext={season:m.season,individualStats:adapted.individualStats};if(needsReference){let reference=null;try{reference=await load('positionReference',m.season)}catch{/* Match positions still available offline. */}adapted.positionContext={season:m.season,reference,individualStats:adapted.individualStats}}if(current())renderDetail(adapted,body)}));card.append(b)}
+     return card;
+   }
+   function metrics(items){const grid=el('div','dc-history-metrics');for(const [label,value,tone] of items){const c=el('div','dc-history-metric'+(tone?' '+tone:''));c.append(el('strong','',display(value)),el('span','',label));grid.append(c)}return grid}
+   function balanceBlock(rows,teamId){
+     const b=historyBalance(rows,teamId),wrap=el('div','dc-history-balance');
+     wrap.append(metrics([['Partidos',b.played],['Victorias',b.wins,'win'],['Empates',b.draws,'draw'],['Derrotas',b.losses,'loss'],['GF',b.gf],['GC',b.ga]]));
+     if(b.played){const bar=el('div','dc-history-balance-bar');bar.setAttribute('aria-label',b.wins+' victorias, '+b.draws+' empates, '+b.losses+' derrotas');
+       for(const [k,n] of [['win',b.wins],['draw',b.draws],['loss',b.losses]])if(n){const part=el('span',k);part.style.flexGrow=String(n);bar.append(part)}
+       wrap.append(bar)}
+     return wrap;
+   }
+   function matchList(rows,limit=24,paginate=true){
+     const wrap=el('div'),list=el('div','api-reference-matches dc-history-matches'),total=Math.max(1,Math.ceil(rows.length/limit));
+     page=Math.min(Math.max(1,page),total);
+     for(const m of rows.slice(paginate?(page-1)*limit:0,paginate?page*limit:limit))list.append(matchCard(m));
+     if(!rows.length)list.append(el('p','muted','Sin partidos para estos filtros.'));
+     wrap.append(list);
+     if(paginate&&total>1){const nav=el('div','dc-history-pagination'),prev=button('Anterior',()=>{page--;render()}),next=button('Siguiente',()=>{page++;render()});prev.disabled=page<=1;next.disabled=page>=total;nav.append(prev,el('span','',page+' / '+total),next);wrap.append(nav)}
+     return wrap;
    }
    async function render(){
      if(!season)return;
-     const s=season,r=++revision,view=section.value;
-     team.hidden=comp.hidden=!['matches','players'].includes(view);
-     if(view==='matches'){
-       const rows=selectFixtures(s.fixtures,team.value,comp.value),list=el('div','api-reference-matches');
-       const total=Math.max(1,Math.ceil(rows.length/24));page=Math.min(page,total);
-       output.replaceChildren(el('p','muted',rows.length+' encuentros · '+rows.filter(m=>m.played).length+' disputados según estado del proveedor'),list);
-       for(const m of rows.slice((page-1)*24,page*24)){
-         const card=el('article','api-reference-match');
-         card.append(el('small','muted',date(m.date)+' · '+(statuses[m.status?.short]||display(m.status?.short))),score({...m,hg:m.goals?.home,ag:m.goals?.away}),el('p','muted',compName(m.competition)+' · '+referencePhase(m.round||'Sin fase')));
-         if(m.venue?.name)card.append(el('p','muted',m.venue.name));
-         if(m.detail){const b=button('Ver ficha del partido',()=>matchDialog.open(b,async(body,current)=>{const d=await load('detail',s.season,m.id);if(!current())return;const adapted=adaptHistoricalDetail(d);const needsReference=adapted.lineups.some(l=>!['reviewed','provider'].includes(tacticalPresentation(l,m.id,{season:s.season,individualStats:adapted.individualStats}).kind));adapted.positionContext={season:s.season,individualStats:adapted.individualStats};if(needsReference){let reference=null;try{reference=await load('positionReference',s.season)}catch{/* Match positions still available offline. */}adapted.positionContext={season:s.season,reference,individualStats:adapted.individualStats}}if(current())renderDetail(adapted,body)}));card.append(b)}
-         list.append(card);
+     const s=season,r=++revision;
+     controls();
+     if(view==='summary'){
+       const rows=currentRows(),completed=rows.filter(scoredFixture),selected=team.value!=='all';
+       const title=el('h3','',selected?teamName(Number(team.value)):'Todos los equipos');
+       output.replaceChildren(title,el('p','muted',rows.length+' encuentros registrados · '+completed.length+' con marcador final'));
+       if(selected)output.append(balanceBlock(rows,team.value));
+       else output.append(metrics([['Encuentros',rows.length],['Con marcador final',completed.length],['Goles',completed.reduce((sum,m)=>sum+m.goals.home+m.goals.away,0)]]));
+       if(selected&&(comp.value==='all'||comp.value===String(LEAGUE))){
+         const found=s.standings.flat().filter(t=>t.team.id===Number(team.value));
+         if(found.length===1){const t=found[0],card=el('div','dc-history-standing-summary');card.append(el('h3','','Primera División'),metrics([['Posición',t.rank==null?null:t.rank+'°'],['Puntos',t.points],['PJ',t.all?.played]]),el('p','muted',standingsMessages[s.standingsState]||'Tabla de referencia del proveedor.'),button('Ver clasificación',()=>switchView('standings')));output.append(card)}
        }
-       if(!rows.length)list.append(el('p','muted','Sin partidos para estos filtros.'));
-       const nav=el('div','dc-history-pagination'),prev=button('Anterior',()=>{page--;render()}),next=button('Siguiente',()=>{page++;render()});prev.disabled=page<=1;next.disabled=page>=total;
-       nav.append(prev,el('span','',page+' / '+total),next);output.append(nav);
+       output.append(el('h3','','Últimos partidos'),matchList(completed,4,false),button('Ver todos los partidos',()=>switchView('matches')));
+     }else if(view==='matches'){
+       const rows=currentRows();
+       output.replaceChildren(el('h3','','Partidos'),el('p','muted',rows.length+' encuentros · '+rows.filter(scoredFixture).length+' con marcador final'),matchList(rows));
+     }else if(view==='h2h'){
+       output.replaceChildren(el('p','muted','Cargando enfrentamientos…'));
+       const years=scope.value==='all'?index.seasons.map(v=>v.season):[s.season];
+       const all=await Promise.allSettled(years.map(y=>y===s.season?s:load('season',y)));
+       if(r!==revision)return;
+       const loaded=all.flatMap(x=>x.status==='fulfilled'?[x.value]:[]),{rows,conflicts}=historicalFixtures(loaded);
+       // A head-to-head is always a comparison between two concrete clubs.
+       const availableTeams=sortedTeams(rows.flatMap(m=>[m.home,m.away]));
+       setOptions(team,availableTeams,'Seleccionar equipo',teamName,preferredTeam);
+       if(team.value==='all')team.value=String(availableTeams.includes(UC)?UC:availableTeams[0]??'all');
+       if(team.children[0])team.children[0].disabled=true;
+       const base=Number(team.value),teamRows=selectFixtures(rows,team.value,'all');
+       updateCompetitions(rows);
+       // Keep the selected opponent across competition filters, including zero-match results.
+       const opponents=sortedTeams(teamRows.map(m=>m.home===base?m.away:m.home));
+       const requested=[...teams.keys()].find(id=>id!==base&&(String(id)===String(preferredRival)||club(id).id===preferredRival));
+       if(requested!=null&&!opponents.includes(requested))opponents.push(requested);
+       rival.replaceChildren();for(const id of sortedTeams(opponents))option(rival,id,teamName(id));
+       rival.value=String(requested??(opponents.includes(2315)?2315:opponents[0]??''));rival.disabled=!opponents.length;
+       const games=selectFixtures(teamRows,team.value,comp.value).filter(m=>m.home===Number(rival.value)||m.away===Number(rival.value)),valid=games.filter(scoredFixture);
+       output.replaceChildren(el('h3','',opponents.length?teamName(base)+' vs '+teamName(Number(rival.value)):'Sin rivales disponibles'),el('p','muted','Temporadas consultadas: '+(loaded.map(x=>x.season).join(', ')||'ninguna')+' · '+valid.length+' partidos con marcador final. Cobertura del archivo, no de toda la historia del club.'));
+       if(loaded.length<years.length)output.append(el('p','dc-history-warning','Cobertura incompleta: '+(years.length-loaded.length)+' temporadas no disponibles.'),button('Reintentar',render));
+       if(conflicts.length)output.append(el('p','dc-history-warning',conflicts.length+' identificadores de partido con datos contradictorios excluidos del conjunto.'));
+       output.append(balanceBlock(games,team.value));
+       const splits=el('div','dc-history-splits');for(const [label,subset] of [['Local',games.filter(m=>m.home===base)],['Visitante',games.filter(m=>m.away===base)]]){const b=historyBalance(subset,team.value),card=el('div','dc-history-split');card.append(el('h4','',label),el('strong','',b.played?Math.round(b.wins/b.played*100)+'%':'—'),el('p','muted',b.played+' PJ · '+b.wins+' V · '+b.draws+' E · '+b.losses+' D'),el('p','muted','GF '+b.gf+' · GC '+b.ga));splits.append(card)}
+       output.append(splits,el('p','muted','Localía según el fixture; los penales no cambian el balance de victorias, empates y derrotas.'),el('h3','','Enfrentamientos registrados'),matchList(games));
      }else if(view==='standings'){
        output.replaceChildren(el('p','muted',standingsMessages[s.standingsState]||'Tabla de referencia del proveedor.'));
        for(const group of s.standings){
@@ -112,12 +212,27 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
          output.append(table(['Pos.','Equipo','PJ','PG','PE','PP','GF','GC','DG','Pts'],group.map(t=>({highlight:t.team.id===UC,values:[t.rank,badge(t.team.id),t.all.played,t.all.win,t.all.draw,t.all.lose,t.all.goals.for,t.all.goals.against,t.goalsDiff,t.points]})),'Tabla del proveedor'));
        }
        if(s.standingsReview.length){const detail=el('details','api-reference-group');detail.append(el('summary','',s.standingsReview.length+' filas con diferencias'),table(['Equipo','Métrica','Tabla','Resultados listados'],s.standingsReview.flatMap(r=>Object.entries(r.differences).map(([k,v])=>({values:[teamName(r.team),({played:'PJ',win:'PG',draw:'PE',lose:'PP',gf:'GF',ga:'GC'})[k],v.table,v.finalFixtures]}))),'Revisión de tabla'));output.append(detail)}
-     }else if(view==='rankings'){
-       output.replaceChildren(el('p','muted','Orden original del proveedor para Primera División. No se recalculan posiciones.'));
+     }else if(view==='players'&&statsView==='rankings'){
+       output.replaceChildren(statsControls(),el('p','muted','Orden original del proveedor para Primera División. No se recalculan posiciones.'));
        for(const [k,label] of Object.entries(rankLabels)){
          const group=el('details','api-reference-group'),rows=s.rankings[k]?.rows??[];
          group.append(el('summary','',label),table(['Pos.','Jugador','Equipo',label],rows.flatMap(row=>row.statistics.length?row.statistics.map(v=>({values:[row.rank,playerLabel(row.player.id,row.player.name),badge(v.team.id),stat(v.metrics,...rankMetric[k])]})):[{values:[row.rank,playerLabel(row.player.id,row.player.name),'—','—']}]),label));output.append(group);
        }
+     }else if(view==='roster'){
+       output.replaceChildren(el('p','muted','Cargando plantel histórico…'));
+       try{const d=await load('players',s.season);if(r!==revision)return;
+         const rows=historicalRosterRows(d.rows.filter(v=>(team.value==='all'||v.team===Number(team.value))&&(comp.value==='all'||v.competition===Number(comp.value))));
+         const target=el('div'),search=el('input','dc-history-search');search.type='search';search.placeholder='Buscar jugador';search.setAttribute('aria-label','Buscar jugador histórico');search.value=searchText;
+         function update(){
+           const filtered=rows.filter(v=>(players.get(v.player)||'Jugador '+v.player).toLocaleLowerCase('es').includes(searchText.toLocaleLowerCase('es'))).sort((a,b)=>(players.get(a.player)||'').localeCompare(players.get(b.player)||'','es'));
+           const total=Math.max(1,Math.ceil(filtered.length/36));page=Math.min(page,total);
+           const cards=el('div','dc-history-roster');for(const v of filtered.slice((page-1)*36,page*36)){
+             const card=el('article','dc-history-roster-card');card.append(playerLabel(v.player),el('p','muted',teamName(v.team)+' · '+(v.positions.map(p=>positions[p]||p).join(' / ')||'Posición sin dato')),el('p','muted',v.competitions.map(compName).join(' · ')));cards.append(card)}
+           target.replaceChildren(el('p','muted',filtered.length+' jugadores registrados'),cards);
+           if(total>1){const nav=el('div','dc-history-pagination'),prev=button('Anterior',()=>{page--;update()}),next=button('Siguiente',()=>{page++;update()});prev.disabled=page<=1;next.disabled=page>=total;nav.append(prev,el('span','',page+' / '+total),next);target.append(nav)}
+         }
+         search.addEventListener('input',()=>{searchText=search.value;page=1;update()});output.replaceChildren(el('p','muted','Jugadores registrados por el proveedor en la temporada; no equivale a una nómina oficial completa.'),search,target);update();
+       }catch{if(r===revision)output.replaceChildren(el('p','muted','No se pudo cargar el plantel.'),button('Reintentar',render))}
      }else{
        output.replaceChildren(el('p','muted','Cargando estadísticas de jugadores…'));
        try{const d=await load('players',s.season);if(r!==revision)return;
@@ -130,11 +245,16 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
            target.replaceChildren(table(['Jugador','Equipo','Competición','PJ','Tit.','Min.','G','A'],ordered.slice((page-1)*50,page*50).map(v=>({highlight:v.team===UC,values:[playerLabel(v.player),badge(v.team),compName(v.competition),...v.variants.length===1?[get(v,'appearences'),get(v,'lineups'),get(v,'minutes'),get(v,'goals'),get(v,'assists')]:['En revisión','—','—','—','—']]})),'Estadísticas de temporada'));
            const nav=el('div','dc-history-pagination'),prev=button('Anterior',()=>{page--;update()}),next=button('Siguiente',()=>{page++;update()});prev.disabled=page<=1;next.disabled=page>=total;nav.append(prev,el('span','',page+' / '+total),next);target.append(nav);
          }
-         sort.value='minutes';sort.addEventListener('change',()=>{page=1;update()});output.replaceChildren(el('p','muted',rows.length+' registros por jugador, equipo y competición. Sin acumulación entre competiciones. — = sin dato; variantes en conflicto no se suman.'),sort,target);update();
+         sort.value=statsSort;sort.addEventListener('change',()=>{statsSort=sort.value;page=1;update()});output.replaceChildren(statsControls(),el('p','muted',rows.length+' registros por jugador, equipo y competición. Sin acumulación entre competiciones. — = sin dato; variantes en conflicto no se suman.'),sort,target);update();
        }catch{if(r===revision)output.replaceChildren(el('p','muted','No se pudieron cargar las estadísticas.'),button('Reintentar',render))}
      }
    }
-   year.addEventListener('change',changeYear);for(const x of [section,team,comp])x.addEventListener('change',()=>{page=1;if(season)render()});
+   function statsControls(){const g=el('div','dc-history-subtabs');g.setAttribute('role','group');g.setAttribute('aria-label','Tipo de estadísticas');for(const [k,label] of [['players','Por jugador'],['rankings','Rankings de liga']]){const b=button(label,()=>{statsView=k;page=1;render()});b.setAttribute('aria-pressed',String(k===statsView));g.append(b)}return g}
+   year.addEventListener('change',changeYear);
+   team.addEventListener('change',()=>{preferredTeam=team.value;preferredRival=null;preferredComp='all';if(season&&view!=='h2h')updateCompetitions(season.fixtures);page=1;render()});
+   comp.addEventListener('change',()=>{preferredComp=comp.value;page=1;render()});
+   scope.addEventListener('change',()=>{page=1;render()});
+   rival.addEventListener('change',()=>{preferredRival=rival.value;page=1;render()});
    changeYear();
  }
 }

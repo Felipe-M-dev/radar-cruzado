@@ -61,7 +61,7 @@ test('frontend renders seed and responds to formation, market, news and details 
     assert.match(ids['home-result'].textContent,/Resultado oficial/);
     assert.match(ids['home-result'].textContent,/2026/);
     for(const page of routes){location.hash='#'+page;windowEvents.hashchange();assertPage(page)}
-    location.hash='#historial-liga';windowEvents.hashchange();assertPage('historico');assert.equal(ids['historial-liga'].open,true);
+    location.hash='#historial-liga';windowEvents.hashchange();assertPage('historico');assert.equal(ids['historial-liga'].open,true);assert.equal(ids['history-legacy'].open,true);
     assert.match(ids['api-football-reference'].textContent,/Temporada 2024/);
     assert.match(ids['api-football-reference'].textContent,/Referencia · API-Football/);
     location.hash='#analisis-previo';windowEvents.hashchange();assertPage('analisis');

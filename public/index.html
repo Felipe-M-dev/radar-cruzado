@@ -221,10 +221,14 @@
     </section>
     <section class="page-view" id="view-historico" aria-labelledby="page-historico" hidden>
       <div class="page-heading"><h1 id="page-historico" tabindex="-1">Histórico</h1><p>Temporadas anteriores y antecedentes por rival.</p></div>
-      <section class="panel history-panel" aria-labelledby="history-heading"><div class="panel-title"><h2 id="history-heading">Temporadas disponibles</h2></div><div id="history-seasons"></div>
-      <section id="historical-archive" class="api-reference dc-historical-archive" aria-label="Archivo histórico 2018–2026"></section>
+      <section class="panel history-panel dc-history-panel" aria-label="Explorador histórico">
+      <div id="enfrentamientos"><section id="historical-archive" class="api-reference dc-historical-archive" aria-label="Archivo histórico 2018–2026"></section></div>
+      <details id="history-legacy" class="dc-history-legacy">
+      <summary>Registros oficiales y de referencia anteriores</summary>
+      <p class="muted">Consultas específicas conservadas para contrastar los datos del archivo: resultados oficiales de 2026 y archivo original de 2024.</p>
+      <div id="history-seasons"></div>
       <section id="api-football-reference" class="api-reference" aria-label="Archivo histórico de referencia API-Football"></section>
-      <section id="enfrentamientos" class="head-to-head" aria-labelledby="h2h-heading">
+      <section id="history-official-h2h" class="head-to-head" aria-labelledby="h2h-heading">
         <h3 id="h2h-heading">Historial de enfrentamientos</h3>
         <div class="h2h-filters">
           <select id="h2h-rival" aria-label="Seleccionar rival"></select>
@@ -240,6 +244,7 @@
           <select id="league-venue" aria-label="Localía del historial de liga"><option value="all">Todas las localías</option><option value="home">Local</option><option value="away">Visitante</option></select>
         </div>
         <div id="league-history-results" aria-live="polite"></div>
+      </details>
       </details>
       </section>
     </section>

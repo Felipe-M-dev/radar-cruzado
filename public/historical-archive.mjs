@@ -74,3 +74,37 @@ export function adaptHistoricalDetail(d){
  }
  return {id:m.id,fixture:{...m,hg:m.goals?.home,ag:m.goals?.away,penalties:m.score?.penalty?.home!=null&&m.score?.penalty?.away!=null?[m.score.penalty.home,m.score.penalty.away]:null},venue:m.venue,lineups,events,teamStats,individualStats};
 }
+
+// Historical balances only include final, played matches with a known score.
+// Deduplicate provider fixture IDs; incompatible observations must not be counted.
+export function historicalFixtures(seasons){
+ const seen=new Map(),conflicts=new Set();
+ const key=m=>JSON.stringify([m.home,m.away,m.competition,m.date,m.played,m.status?.short,m.goals?.home,m.goals?.away]);
+ for(const s of seasons)for(const m of s.fixtures){
+   if(!positive(m.id))continue;
+   if(seen.has(m.id)&&key(seen.get(m.id))!==key(m))conflicts.add(m.id);
+   else if(!seen.has(m.id))seen.set(m.id,{...m,season:m.season??s.season});
+ }
+ return {rows:[...seen.values()].filter(m=>!conflicts.has(m.id)).sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))||b.id-a.id),conflicts:[...conflicts]};
+}
+export const scoredFixture=m=>m.played===true&&['FT','AET','PEN'].includes(m.status?.short)&&Number.isInteger(m.goals?.home)&&m.goals.home>=0&&Number.isInteger(m.goals?.away)&&m.goals.away>=0;
+export function historyBalance(rows,team){
+ const id=Number(team),out={played:0,wins:0,draws:0,losses:0,gf:0,ga:0};
+ for(const m of rows){
+  if(!scoredFixture(m)||(m.home!==id&&m.away!==id))continue;
+  const [gf,ga]=m.home===id?[m.goals.home,m.goals.away]:[m.goals.away,m.goals.home];
+  out.played++;out.gf+=gf;out.ga+=ga;
+  out[gf>ga?'wins':gf===ga?'draws':'losses']++;
+ }
+ return out;
+}
+export function historicalRosterRows(rows){
+ const grouped=new Map();
+ for(const v of rows){
+  const key=v.player+':'+v.team;
+  if(!grouped.has(key))grouped.set(key,{player:v.player,team:v.team,competitions:new Set(),positions:new Set()});
+  const r=grouped.get(key);r.competitions.add(v.competition);
+  if(v.variants.length===1){const p=stat(v.variants[0].metrics,'games','position');if(p)r.positions.add(p)}
+ }
+ return [...grouped.values()].map(r=>({...r,competitions:[...r.competitions],positions:[...r.positions]}));
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {archivePath,createArchiveLoader,adaptHistoricalDetail,selectFixtures,standingsMessages} from '../public/historical-archive.mjs';
+import {archivePath,createArchiveLoader,adaptHistoricalDetail,selectFixtures,standingsMessages,historicalFixtures,historyBalance,scoredFixture,historicalRosterRows} from '../public/historical-archive.mjs';
 import {lineupAnnotations} from '../public/match-lineup-reference.mjs';
 import {tacticalRows} from '../public/api-match-details.mjs';
 test('archive loads only requested paths; cached requests retry after failure',async()=>{
@@ -33,7 +33,7 @@ test('adapter preserves missing metrics and does not join unknown identities',()
 test('historical UI fetches on demand; seasons, standings, profiles and match modal are independent',async()=>{
  const {mountHistoricalArchive}=await import('../public/historical-archive-ui.mjs');
  class E{
-  constructor(tag){this.tag=tag;this.children=[];this.listeners={};this.attrs={};this.value='';this._text='';}
+  constructor(tag){this.tag=tag;this.children=[];this.listeners={};this.attrs={};this.style={};this.value='';this._text='';}
   set textContent(v){this._text=String(v);this.children=[]}get textContent(){return this._text+this.children.map(c=>c.textContent).join('')}
   append(...c){this.children.push(...c)}replaceChildren(...c){this._text='';this.children=c}
   setAttribute(k,v){this.attrs[k]=v}addEventListener(k,v){this.listeners[k]=v}
@@ -43,20 +43,51 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
  const walk=(n,p)=>[...(p(n)?[n]:[]),...n.children.flatMap(c=>walk(c,p))];
  const tick=()=>new Promise(r=>setImmediate(r));
  const calls=[],m={id:10,home:2994,away:2315,competition:265,season:2018,date:'2018-05-01T18:00:00Z',status:{short:'FT'},played:true,goals:{home:1,away:0},venue:{name:'Estadio de prueba'},detail:'details/2018/10.json'};
- const load=async(type,y,id)=>{calls.push([type,y,id]);return ({
-  index:{seasons:[{season:2018}]},catalog:{teams:[{id:2994,names:['UC']},{id:2315,names:['Colo-Colo']}],leagues:[{id:265,names:['Primera División']}],players:[{id:10,names:['Jugador']}]},
+ let fail2019=true;
+ const m2={...m,id:20,season:2019,date:'2019-06-01T18:00:00Z',home:2315,away:2994,goals:{home:2,away:2},detail:'details/2019/20.json'};
+ const otherSeason={season:2019,fixtures:[m2],standings:[],standingsState:'reconciled',standingsReview:[],rankings:{}};
+ const load=async(type,y,id)=>{calls.push([type,y,id]);if(type==='season'&&y===2019){if(fail2019){fail2019=false;throw Error('offline')}return otherSeason}return ({
+  index:{seasons:[{season:2018},{season:2019}]},catalog:{teams:[{id:2994,names:['UC']},{id:2315,names:['Colo-Colo']}],leagues:[{id:265,names:['Primera División']}],players:[{id:10,names:['Jugador']}]},
   season:{season:2018,fixtures:[m],standings:[],standingsState:'partial-snapshot',standingsReview:[],rankings:{}},
   players:{rows:[{player:10,team:2994,competition:265,variants:[{metrics:{games:{minutes:90}}}]}]},
   detail:{match:m,lineups:[],events:[],teamStatistics:[],playerStatistics:[]},
   profile:{players:[{id:10,profile:{name:'Jugador',nationality:'Chile',birth:{}}}]}
  })[type]};
  try{
-  const root=new E('section');mountHistoricalArchive(root,load);mountHistoricalArchive(root,load);assert.equal(calls.length,0);
-  await walk(root,n=>n.tag==='button')[0].listeners.click();await tick();assert.deepEqual(calls.map(c=>c[0]),['index','catalog','season']);
+  const root=new E('section');const controller=mountHistoricalArchive(root,load);assert.equal(mountHistoricalArchive(root,load),controller);
+  await tick();assert.deepEqual(calls.map(c=>c[0]),['index','catalog','season']);
   const fixture=walk(root,n=>n.tag==='button'&&n.textContent==='Ver ficha del partido')[0];await fixture.listeners.click();assert.equal(calls.at(-1)[0],'detail');assert.match(root.textContent,/Alineación no informada/);
   const dialogs=walk(root,n=>n.tag==='dialog');assert.equal(dialogs[0].open,true);dialogs[0].close();
-  const view=walk(root,n=>n.attrs['aria-label']==='Vista histórica')[0];view.value='standings';view.listeners.change();assert.match(root.textContent,/Tabla parcial/);
-  view.value='players';view.listeners.change();await tick();assert.equal(calls.at(-1)[0],'players');
-  const p=walk(root,n=>n.tag==='button'&&n.textContent==='Jugador')[0];await p.listeners.click();assert.equal(calls.at(-1)[0],'profile');assert.equal(dialogs[1].open,true);assert.match(dialogs[1].textContent,/Chile/);
+  const clickTab=label=>walk(root,n=>n.tag==='button'&&n.textContent===label)[0].listeners.click();
+  assert.match(root.textContent,/Últimos partidos/);
+  await clickTab('Clasificación');assert.match(root.textContent,/Tabla parcial/);
+  await clickTab('Estadísticas');await tick();assert.equal(calls.at(-1)[0],'players');
+  const p=walk(root,n=>n.tag==='button'&&n.textContent==='Jugador')[0];await p.listeners.click();assert.equal(calls.at(-1)[0],'profile');assert.equal(dialogs[1].open,true);assert.match(dialogs[1].textContent,/Chile/);dialogs[1].close();
+  await clickTab('Plantel');assert.match(root.textContent,/1 jugadores registrados/);
+  await controller.showView('h2h','colo-colo');assert.match(root.textContent,/Universidad Católica vs Colo-Colo/);assert.match(root.textContent,/1 partidos con marcador final/);
+  assert.match(root.textContent,/Temporadas consultadas: 2018/);assert.match(root.textContent,/Cobertura incompleta/);
+  await walk(root,n=>n.tag==='button'&&n.textContent==='Reintentar')[0].listeners.click();
+  assert.match(root.textContent,/Temporadas consultadas: 2018, 2019/);assert.match(root.textContent,/2 partidos con marcador final/);
+  const scope=walk(root,n=>n.attrs['aria-label']==='Período de enfrentamientos')[0];scope.value='year';scope.listeners.change();await tick();
+  assert.match(root.textContent,/1 partidos con marcador final/);
+  assert.equal(calls.filter(c=>c[0]==='detail').length,1);
+  assert.equal(walk(root,n=>n.attrs['aria-pressed']==='true').filter(n=>n.className==='dc-history-tab').length,1);
  }finally{globalThis.document=old}
+});
+
+test('historical balance counts completed scored fixtures only and ignores penalty shootouts',()=>{
+ const m={id:1,home:2994,away:2315,competition:265,date:'2024-05-01',played:true,status:{short:'PEN'},goals:{home:1,away:1}};
+ const another={...m,id:2,date:'2025-05-01',home:2315,away:2994,status:{short:'FT'},goals:{home:0,away:2}};
+ const unknown={...m,id:3,goals:{home:null,away:null}};
+ const cancelled={...m,id:4,status:{short:'CANC'}};
+ const conflict={...m,id:5};
+ const {rows,conflicts}=historicalFixtures([{season:2024,fixtures:[m,unknown,cancelled,conflict]},{season:2025,fixtures:[m,another,{...conflict,goals:{home:3,away:2}}]}]);
+ assert.deepEqual(conflicts,[5]);assert.equal(rows.length,4);assert.equal(rows[0].id,2);
+ assert.equal(scoredFixture(unknown),false);assert.equal(scoredFixture(cancelled),false);
+ assert.deepEqual(historyBalance(rows,2994),{played:2,wins:1,draws:1,losses:0,gf:3,ga:1});
+});
+test('historical plantel groups player by club and records competitions without summing metrics',()=>{
+ const a={player:2,team:2994,competition:265,variants:[{metrics:{games:{position:'Defender'}}}]};
+ const rows=historicalRosterRows([a,{...a,competition:11},{...a,team:2315},{...a,competition:267,variants:[{},{}]}]);
+ assert.equal(rows.length,2);assert.deepEqual(rows[0].competitions,[265,11,267]);assert.deepEqual(rows[0].positions,['Defender']);
 });

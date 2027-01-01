@@ -15,7 +15,7 @@ def target(public, kind, id, extension):
     require(kind in KINDS and type(id) is int and 0<id<10**10 and extension in ('png','jpg'),'Identidad no válida')
     rel=f'players/provider-history/{id}.{extension}' if kind=='players' else f'crests/api-{id}.{extension}'
     p=public/rel
-    require(public in p.resolve().parents,'Destino fuera de public')
+    require(public.resolve() in p.resolve().parents,'Destino fuera de public')
     return p
 
 def read_index(public):

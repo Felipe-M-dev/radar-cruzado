@@ -149,9 +149,10 @@ function renderHeadToHead(){
   const history=rivalHistory(h2hCalendars,rival?.id,{season:$('h2h-season').value,competition:$('h2h-competition').value});
   renderRivalHistory($('h2h-results'),history,rival);
 }
+let historyController=null;
 function openRivalHistory(rivalId){
   $('h2h-rival').value=rivalId;$('h2h-season').value='all';refreshH2hCompetition();$('h2h-competition').value='all';
-  dirtyPages.add('historico');navigate('enfrentamientos');
+  dirtyPages.add('historico');navigate('enfrentamientos');historyController?.showView('h2h',rivalId);
 }
 function renderLeagueArchive(){
  const archive=verifiedLeagueArchive(),select=$('league-team');
@@ -688,7 +689,7 @@ const pageRenderers={
   competicion:()=>{renderUpcomingCalendar();renderCompetition()},
   estadisticas:renderPlayerComparison,
   analisis:renderAnalysis,
-  historico:()=>{mountHistoricalArchive($('historical-archive'));renderHistorySeasons();renderHeadToHead();renderLeagueArchive();renderApiFootballArchive($('api-football-reference'))},
+  historico:()=>{historyController=mountHistoricalArchive($('historical-archive'));renderHistorySeasons();renderHeadToHead();renderLeagueArchive();renderApiFootballArchive($('api-football-reference'))},
   noticias:renderNews
 };
 function renderActivePage(){
@@ -714,6 +715,8 @@ function applyNavigation({scroll=true,focus=true}={}){
     if(a.left<b.left||a.right>b.right)nav.scrollLeft+=a.left+a.width/2-b.left-b.width/2;
   }
   renderActivePage();
+  if(route.page==='historico'&&route.target==='enfrentamientos'&&(!before||before.target!==route.target))historyController?.showView('h2h');
+  if(route.target==='historial-liga')$('history-legacy').open=true;
   if(focus&&(!before||before.page!==route.page||before.target!==route.target)){
     const target=route.target?$(route.target):headingFor(route);
     if(route.target)target.setAttribute('tabindex','-1');

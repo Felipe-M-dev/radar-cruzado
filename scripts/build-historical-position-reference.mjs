@@ -13,8 +13,9 @@ for(const f of readdirSync(join(source,'profiles')).filter(f=>/^\d\d\.json$/.tes
  for(const p of read('profiles/'+f).players){const r=normalizeRole(p.profile?.position);if(r)profiles[p.id]=r}
 }
 mkdirSync(destination,{recursive:true});
+const outputs=new Map();
 for(const year of read('index.json').seasons.map(s=>s.season)){
- const teams={},seasonProfiles={},roles={};
+ const teams={},seasonProfiles={},roles={},matchRoles={};
  const entry=(team,id)=>((teams[team]??={})[id]??={zones:{}});
  const addProfile=id=>{if(profiles[id])seasonProfiles[id]=profiles[id]};
  for(const r of read('seasons/'+year+'-players.json').rows){
@@ -34,7 +35,12 @@ for(const year of read('index.json').seasons.map(s=>s.season)){
  for(const f of readdirSync(join(source,'details',String(year))).filter(f=>/^\d+\.json$/.test(f))){
    const d=adaptHistoricalDetail(read('details/'+year+'/'+f));
    for(const lineup of d.lineups){
-     for(const p of lineup.players)if(Number.isSafeInteger(p.id)&&p.id>0)addProfile(p.id);
+     for(const p of lineup.players)if(Number.isSafeInteger(p.id)&&p.id>0){
+       addProfile(p.id);
+       // Only a uniquely linked individual statistics row, keyed by exact team and ID.
+       const role=normalizeRole(d.individualStats?.[lineup.team]?.players?.[p.id]?.position);
+       if(role){const counts=(matchRoles[lineup.team]??={})[p.id]??={};counts[role]=(counts[role]??0)+1;entry(lineup.team,p.id)}
+     }
      const p=tacticalPresentation(lineup,d.id),slots=formationSlots(lineup.formation);
      // Early API coordinates are systemically unreliable. Only reviewed
      // positions or compatible grids from 2023 onwards inform lateral zones.
@@ -47,8 +53,28 @@ for(const year of read('index.json').seasons.map(s=>s.season)){
      }
    }
  }
+ // If season rows did not settle a role, use repeated match-specific role
+ // observations. Do not silently use a one-off or mixed position as a primary role.
+ for(const [team,players] of Object.entries(matchRoles))for(const [id,counts] of Object.entries(players)){
+   const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]),total=sorted.reduce((n,[,count])=>n+count,0),r=entry(team,id);
+   if(!r.role&&sorted[0][1]>=2&&sorted[0][1]/total>=.75)r.role=sorted[0][0];
+ }
  const output={schemaVersion:1,season:year,profiles:seasonProfiles,seasonTeams:{[year]:teams},acceptedLineups:accepted};
+ outputs.set(year,output);
+}
+ // Reuse observed zones in 2023+ for the SAME team and player, within two
+ // seasons, only when earlier season evidence is unavailable. These are soft
+ // priors, not a historical location or a verified habitual position.
+ for(const [year,output] of outputs){
+   if(year<=2022)for(const [team,players] of Object.entries(output.seasonTeams[year]))for(const [id,r] of Object.entries(players)){
+     if(Object.keys(r.zones).length)continue;
+     const nearby={};
+     for(const [other,o] of outputs)if(other>=2023&&Math.abs(other-year)<=2){
+       for(const [zone,n] of Object.entries(o.seasonTeams[other]?.[team]?.[id]?.zones??{}))nearby[zone]=(nearby[zone]??0)+n;
+     }
+     if(Object.values(nearby).reduce((n,v)=>n+v,0)>=5)r.nearbyZones=nearby;
+   }
  const file=join(destination,year+'.json'),temp=file+'.tmp';
  try{writeFileSync(temp,JSON.stringify(output)+'\n');renameSync(temp,file)}finally{rmSync(temp,{force:true})}
- console.log(year+' · '+Object.keys(seasonProfiles).length+' perfiles · '+accepted+' alineaciones de referencia · '+Buffer.byteLength(JSON.stringify(output))+' bytes');
+ console.log(year+' · '+Object.keys(output.profiles).length+' perfiles · '+output.acceptedLineups+' alineaciones de referencia · '+Buffer.byteLength(JSON.stringify(output))+' bytes');
 }

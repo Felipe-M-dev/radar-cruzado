@@ -988,7 +988,7 @@ Validaciones: `node --test tests/*.test.mjs` y
 - [x] V10.3.2: navegación unificada, resumen, resultados, clasificación, plantel, estadísticas y enfrentamientos multitemporada.
 - [x] V10.3.3: perfil histórico del jugador por temporadas y equipos, con evolución de partidos, minutos, goles y asistencias; distinguir datos faltantes.
 - [x] V10.3.4: resumen comparativo de temporadas y campeonatos, rachas y rendimiento local/visitante, condicionado a la cobertura real del proveedor.
-- [ ] V10.3.5: mejorar las posiciones tácticas de referencia que aún presentan discrepancias y completar cruces con fuentes oficiales cuando existan.
+- [x] V10.3.5: mejorar las posiciones tácticas de referencia que aún presentan discrepancias y completar cruces con fuentes oficiales cuando existan.
 
 Validar localmente con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`. No es necesario volver a importar datos o imágenes.
 
@@ -1019,5 +1019,17 @@ El contraste de los 6.413 registros por jugador/equipo/competición/temporada co
 - La fase regular incluye solo rondas `Regular Season - N`; el registro de liga con ronda Final en 2026 no entra en ese filtro. La comparación de todas las competiciones sí incluye ese registro de referencia y advierte la diferencia. Posición y puntos del proveedor solo se muestran si la tabla está conciliada y sus PJ/PG/PE/PP/GF/GC coinciden con la fase regular registrada. En 2018 la tabla es parcial y en otros años existen diferencias; no se usan como clasificación final.
 - Palmarés institucional independiente de los resultados y tablas del proveedor: campeonatos nacionales 2018, 2019, 2020 y 2021; Supercopas 2019, 2020 y 2021, según [Informe de Gestión 2022 de Cruzados, pág. 52](https://cruzados.cl/wp-content/uploads/2023/05/Informe-de-Gestion-2022-Cruzados.pdf#page=52). No implica un palmarés completo después de 2022.
 - La cobertura por temporada, los resultados sin marcador, las competiciones excluidas y los partidos en conflicto se indican explícitamente. Sin cambios a JSON históricos, imágenes, API, D1 o workflows.
+
+Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.
+
+
+### V10.3.5 · Posiciones tácticas históricas y contraste de alineaciones (2018–2026)
+
+- La cuadrícula de 2018–2022 puede invertir laterales y colocar defensas o volantes en otras líneas incluso si sus dimensiones coinciden con la formación. Salvo contraste documental específico, se calcula una asignación orientativa de los once titulares a la formación informada, sin confiar en dichas coordenadas. La cuadrícula compatible de 2023–2026 permanece como referencia del proveedor, no verificada independientemente. Nunca se modifican las alineaciones brutas, eventos o métricas.
+- Se agregan 17 alineaciones por equipo y partido contrastadas con crónicas y reportes, incluyendo siete sin formación informada originalmente. Ejemplos: final de liga 2018 ante Temuco, Supercopa 2019, Supercopas 2020/2021/2022, Everton 2021 y duelos de 2022. Se exige coincidencia exacta de los once IDs y del equipo/fixture. Las fuentes de texto orientan las líneas, no garantizan el orden lateral; si el esquema difiere del proveedor o falta, se identifica que proviene de la fuente citada. Se conservan las tres correcciones gráficas y dos contrastes de líneas anteriores.
+- Se incorporan roles específicos de UC 2018–2022 (lateral, central, mediocentro, volante ofensivo, extremo, centrodelantero) como afinidades, no posiciones verificadas para cada encuentro. Para estimaciones se consideran los roles del propio partido, los de la temporada, el perfil y observaciones repetidas. Cuando no existen zonas de la temporada, se pueden reutilizar al menos cinco observaciones de cuadrículas compatibles desde 2023, dentro de dos años y exclusivamente del mismo club e ID; su peso es bajo. Los roles específicos documentados no se trasladan automáticamente a otros equipos ni años.
+- Si no hay esquema fiable pero los once jugadores poseen roles generales y un único arquero, se muestra una agrupación esquemática por roles, sin afirmar bandas ni formación. Si no se puede resolver la identidad o la cobertura, queda la lista sin distribución táctica. Los retratos, dorsales, indicadores de eventos y perfiles históricos permanecen intactos.
+- Auditoría local de las 4.618 alineaciones del archivo: 3 contrastadas gráficamente, 19 con líneas contrastadas, 1.879 cuadrículas modernas compatibles, 2.533 estimaciones sin crónica, 155 agrupaciones y 29 sin cuadrícula. Se pasó de 190 sin cuadrícula a 29; una agrupación no implica que se haya recuperado la táctica real. Los resultados pueden reproducirse con `node scripts/audit-historical-lineups.mjs`.
+- El parche incluye los nueve archivos de referencia regenerados con `node scripts/build-historical-position-reference.mjs`. No requiere API-Football, cambios en D1, imágenes nuevas ni importar nuevamente el archivo histórico. La información se carga únicamente al abrir la ficha que la requiere.
 
 Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.

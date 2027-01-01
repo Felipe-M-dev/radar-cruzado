@@ -159,11 +159,12 @@ export function createMatchDetailRenderer({table,teamName,teamBadge,scoreCard,ph
  function lineupPanel(lineup,annotations,used,presentation,year){
    const panel=el('section','api-pitch-panel');
    const title=el('div','api-pitch-title'),name=el('h3','',teamName(lineup.team));
-   title.append(name,el('strong','api-pitch-formation',lineup.formation?(presentation.kind==='estimated'?lineup.formation+' · estimada':['grouped','conflict'].includes(presentation.kind)?lineup.formation+' · informada':lineup.formation):'Sin formación'));
+   const formation=presentation.formation||lineup.formation;
+   title.append(name,el('strong','api-pitch-formation',formation?(presentation.kind==='estimated'?formation+(presentation.sourceLines?' · líneas contrastadas':' · estimada'):['grouped','conflict'].includes(presentation.kind)?formation+' · informada':formation):'Sin formación'));
    const header=el('div','api-pitch-header');header.append(title,el('p','muted api-pitch-coach','DT: '+(lineup.coach||'—')));panel.append(header);
    const {rows,kind,sources}=presentation,className=lineup.team===archive.team?'api-pitch-player uc':'api-pitch-player rival';
    if(rows){
-     const pitch=el('div','api-pitch');pitch.setAttribute('aria-label',kind==='grouped'?'Jugadores agrupados por posición general de '+teamName(lineup.team):kind==='estimated'?'Formación estimada de '+teamName(lineup.team):'Formación '+lineup.formation+' de '+teamName(lineup.team));
+     const pitch=el('div','api-pitch');pitch.setAttribute('aria-label',kind==='grouped'?'Jugadores agrupados por posición general de '+teamName(lineup.team):kind==='estimated'?(presentation.sourceLines?'Formación con líneas contrastadas de ':'Formación estimada de ')+teamName(lineup.team):'Formación '+lineup.formation+' de '+teamName(lineup.team));
      for(const cls of ['api-pitch-box top','api-pitch-box bottom','api-pitch-midline','api-pitch-circle']){const line=el('div',cls);line.setAttribute('aria-hidden','true');pitch.append(line)}
      const layer=el('div','api-pitch-rows api-pitch-lines-'+rows.length);
      for(const players of rows.slice().reverse()){
@@ -176,12 +177,17 @@ export function createMatchDetailRenderer({table,teamName,teamBadge,scoreCard,ph
        layer.append(row);
      }
      pitch.append(layer);panel.append(pitch);
-     if(kind==='grouped')header.append(el('p','muted api-pitch-note','Cuadrícula incompatible · agrupación por posición general, no representa bandas ni esquema táctico.'));
+     if(kind==='grouped')header.append(el('p','muted api-pitch-note',presentation.referenceGroups?'Sin distribución táctica fiable · agrupación por posición general de referencia, sin bandas ni formación.':'Cuadrícula incompatible · agrupación por posición general, no representa bandas ni esquema táctico.'));
      if(kind==='estimated'){
-       const note=el('p','muted api-pitch-note',presentation.note||('Formación estimada por posiciones de referencia ('+presentation.roleCoverage+'/11 con posición'+(presentation.specificCoverage?', '+presentation.specificCoverage+' con rol específico':'')+'). La ubicación y las bandas son orientativas, no verificadas.'));
-       for(const source of sources){const a=el('a','',' · '+source.label);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.append(a)}
+       const note=el('p','muted api-pitch-note',presentation.note||((presentation.earlyGrid?'Cuadrícula histórica no fiable. ':'')+'Formación estimada por posiciones de referencia ('+presentation.roleCoverage+'/11 con posición'+(presentation.specificCoverage?', '+presentation.specificCoverage+' con rol específico':'')+'). La ubicación y las bandas son orientativas, no verificadas.'));
        header.append(note);
+       if(sources.length){
+         const refs=el('details','api-pitch-note muted');refs.append(el('summary','',presentation.sourceLines||presentation.note?'Fuentes de la formación':'Fuentes de posiciones de referencia'));
+         for(const source of sources){const p=el('p');const a=el('a','',source.label);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);refs.append(p)}
+         header.append(refs);
+       }
      }
+     if(kind==='provider'&&year>=2023)header.append(el('p','muted api-pitch-note','Cuadrícula de API-Football · referencia sin contraste independiente.'));
      if(kind==='reviewed'){
        const note=el('p','muted api-pitch-note',(presentation.note||'Formación contrastada')+' · ');
        for(const [i,source] of sources.entries()){

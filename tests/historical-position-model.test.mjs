@@ -53,11 +53,12 @@ test('same-team and same-season zones guide orientation without using corrupt ta
  const other=estimateFormation(l,{season:2019,reference:r});
  assert.equal(other.rows[1][0].id,2);assert.equal(other.rows[1][3].id,5);
 });
-test('valid provider grid remains untouched even with positional reference',()=>{
+test('modern compatible provider grid remains untouched; early grid is only estimated',()=>{
  const l=structuredClone(uc),reviewed=tacticalPresentation(uc,81679);
  reviewed.rows.forEach((r,i)=>r.forEach((p,j)=>{l.players.find(q=>q.id===p.id).grid=(i+1)+':'+(j+1)}));
- const result=tacticalPresentation(l,123,context);
+ const result=tacticalPresentation(l,123,{...context,season:2024});
  assert.equal(result.kind,'provider');assert.deepEqual(ids(result.rows),ids(reviewed.rows));
+ assert.equal(tacticalPresentation(l,123,context).kind,'estimated');
 });
 test('position reference is loaded once per requested season, never with the initial index',async()=>{
  const calls=[];

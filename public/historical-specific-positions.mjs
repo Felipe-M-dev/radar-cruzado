@@ -1,3 +1,4 @@
+import {additionalRoleEvidence} from './historical-lineup-sources.mjs';
 // Evidence-based habitual roles, scoped to the team and season. Not proof of
 // the position in every fixture; players can change roles within a match.
 export const specificPositions={
@@ -28,7 +29,8 @@ export const specificPositionSources={
   ]
  }
 };
-export const rolesFor=(season,team,id)=>specificPositions[season]?.[team]?.[id]??[];
+export const rolesFor=(season,team,id)=>[...new Set([...(specificPositions[season]?.[team]?.[id]??[]),...(additionalRoleEvidence[season]?.[team]?.roles[id]??[])])];
+export const sourcesFor=(season,team)=>[...(specificPositionSources[season]?.[team]??[]),...(additionalRoleEvidence[season]?.[team]?.sources??[])];
 // Costs describe tactical affinity, not an absolute restriction. A left-back
 // can operate farther forward; a centre-forward may play with a partner.
 export function specificCost(roles,s){
@@ -38,10 +40,11 @@ export function specificCost(roles,s){
  const centralForward=s.size<=2?0:center*6;
  const inside=s.size<=2?0:Math.max(0,center-.4)*6;
  const cost={
-  LB:s.role==='D'?wide(-1):s.role==='M'?5+wide(-1):12,
-  RB:s.role==='D'?wide(1):s.role==='M'?5+wide(1):12,
+  LB:s.role==='D'?wide(-1):s.role==='M'?(s.backSize===3?1:5)+wide(-1):12,
+  RB:s.role==='D'?wide(1):s.role==='M'?(s.backSize===3?1:5)+wide(1):12,
   CB:s.role==='D'?inside:10,
-  CM:s.role==='M'?inside: s.role==='D'?8:9,
+  DM:s.role==='M'?(s.zone==='A'?7:inside+(s.row>2?4:0)):s.role==='D'?7:12,
+  CM:s.role==='M'?inside+(s.zone==='A'?2:0): s.role==='D'?8:9,
   AM:s.zone==='A'?inside:s.role==='M'?2+inside:s.role==='F'?3+inside:12,
   LM:s.role==='M'?wide(-1):s.role==='F'?3+wide(-1):10,
   RM:s.role==='M'?wide(1):s.role==='F'?3+wide(1):10,

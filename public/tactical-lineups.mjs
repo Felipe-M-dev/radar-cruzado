@@ -1,8 +1,9 @@
 // A display correction is scoped to an exact fixture and team, never to a
 // player's habitual position. Provider data stays untouched.
 import {tacticalRows} from './api-match-details.mjs';
-import {estimateFormation,formationSlots} from './historical-position-model.mjs';
+import {estimateFormation,formationSlots,groupByReferenceRole} from './historical-position-model.mjs';
 
+import {historicalReportedLineups} from './historical-lineup-sources.mjs';
 import {rolesFor,specificCost} from './historical-specific-positions.mjs';
 // Starting elevens and tactical lines are corroborated by contemporary reports.
 // Exact bands / order within a line are still estimates, not verified coordinates.
@@ -57,8 +58,9 @@ function reviewedRows(lineup,fixtureId,starters,entries=reviewed){
  const entry=entries[fixtureId]?.[lineup.team];
  if(!entry)return null;
  const ids=entry.rows.flat(),map=new Map(starters.map(p=>[p.id,p]));
- if(entry.formation!==lineup.formation||ids.length!==11||new Set(ids).size!==11||ids.some(id=>!map.has(id)))return null;
- return {rows:entry.rows.map(row=>row.map(id=>map.get(id))),kind:'reviewed',sources:entry.sources,note:entry.note};
+ const expected=formationSlots(entry.formation);
+ if(!expected||entry.rows.some((row,i)=>row.length!==expected.filter(s=>s.row===i).length)||(!entry.allowFormationChange&&entry.formation!==lineup.formation)||ids.length!==11||new Set(ids).size!==11||ids.some(id=>!map.has(id)))return null;
+ return {rows:entry.rows.map(row=>row.map(id=>map.get(id))),kind:'reviewed',formation:entry.formation,sources:entry.sources,note:entry.note};
 }
 // Flags obvious contradictions, not legitimate single-role tactical variations.
 // D may be an advanced wingback; a midfielder may cover a defensive slot.
@@ -87,9 +89,13 @@ export function tacticalPresentation(lineup,fixtureId,context){
  if(verified)return verified;
  const contrasted=contextual[fixtureId]?.[lineup.team]&&reviewedRows(lineup,fixtureId,starters,contextual);
  if(contrasted)return {...contrasted,kind:'estimated',roleCoverage:11,note:'Once y líneas contrastados; orden dentro de cada línea orientativo.'};
- const rows=tacticalRows(lineup);
- if(rows&&!gridConflict(rows)&&!specificGridConflict(lineup,rows,context))return {rows,kind:'provider',sources:[]};
- if(context){const estimate=estimateFormation(lineup,context);if(estimate)return estimate}
+ const fromReport=reviewedRows(lineup,fixtureId,starters,historicalReportedLineups);
+ if(fromReport)return {...fromReport,kind:'estimated',roleCoverage:11,sourceLines:true,note:'Once y líneas contrastados con crónica; distribución y bandas orientativas.'+(lineup.formation!==fromReport.formation?' Esquema según la fuente citada.':'')};
+ const rows=tacticalRows(lineup),early=Number.isInteger(context?.season)&&context.season<=2022;
+ // Early grids are not reliable even when the broad role counts happen to fit.
+ if(!early&&rows&&!gridConflict(rows)&&!specificGridConflict(lineup,rows,context))return {rows,kind:'provider',sources:[]};
+ if(context){const estimate=estimateFormation(lineup,context);if(estimate)return {...estimate,formation:lineup.formation,earlyGrid:early};}
+ if(context){const groups=groupByReferenceRole(lineup,context);if(groups)return {rows:groups,kind:'grouped',sources:[],referenceGroups:true};}
  if(!rows)return {rows:null,kind:'unavailable',sources:[]};
  // Never redistribute to exact DM/AM/wing positions without corroboration.
  // The alternative shows only provider role groups, alphabetically in each.

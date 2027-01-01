@@ -1,6 +1,6 @@
 // Estimated starting positions, not historical confirmation. Each player is
 // assigned once to a slot of the reported formation. IDs only.
-import {rolesFor,specificCost,specificPositionSources} from "./historical-specific-positions.mjs";
+import {rolesFor,specificCost,sourcesFor} from "./historical-specific-positions.mjs";
 const roles=new Map(Object.entries({G:'G',D:'D',M:'M',F:'F',Goalkeeper:'G',Defender:'D',Midfielder:'M',Attacker:'F'}));
 export const normalizeRole=v=>roles.get(v)??null;
 export function formationSlots(formation){
@@ -14,7 +14,7 @@ export function formationSlots(formation){
    // Penultimate attacking midfield line of shapes such as 4-2-3-1:
    // attackers and midfielders can both occupy these slots.
    const zone=row===0?'G':row===1?'D':row===last?'F':row===last-1&&last>=4?'A':'M';
-   return {row,col,size,x,role,zone};
+   return {row,col,size,x,role,zone,backSize:lines[0]};
  }));
 }
 const roleCost=(role,slot)=>{
@@ -28,6 +28,7 @@ const roleCost=(role,slot)=>{
  return 25;
 };
 const positive=id=>Number.isSafeInteger(id)&&id>0;
+const specificBroad=r=>['LB','RB','CB'].includes(r)?'D':['DM','CM','AM','LM','RM'].includes(r)?'M':['LW','RW','WF','CF'].includes(r)?'F':null;
 export function estimateFormation(lineup,context){
  const starters=lineup?.players?.filter(p=>p.started)??[],slots=formationSlots(lineup?.formation);
  if(!slots||starters.length!==11||starters.some(p=>!positive(p.id))||new Set(starters.map(p=>p.id)).size!==11)return null;
@@ -35,8 +36,9 @@ export function estimateFormation(lineup,context){
  const rows=starters.map(p=>{
    const ref=season[p.id]??{},match=normalizeRole(context?.individualStats?.[lineup.team]?.players?.[p.id]?.position);
    const original=normalizeRole(p.position),seasonRole=normalizeRole(ref.role),profile=normalizeRole(reference?.profiles?.[p.id]);
-   const first=match||original||seasonRole||profile;
-   return {p,first,match,original,seasonRole,profile,zones:ref.zones??{},specific:rolesFor(context?.season,lineup.team,p.id)};
+   const specific=rolesFor(context?.season,lineup.team,p.id);
+   const first=match||original||seasonRole||specificBroad(specific[0])||profile;
+   return {p,first,match,original,seasonRole,profile,zones:ref.zones??{},specific,nearbyZones:ref.nearbyZones??{}};
  }).sort((a,b)=>a.p.id-b.p.id);
  // A keeper must be known from at least one source; never assign a random one.
  if(rows.filter(p=>p.first==='G').length!==1||rows.filter(p=>p.first).length<9)return null;
@@ -44,17 +46,18 @@ export function estimateFormation(lineup,context){
    if(p.first==='G'||s.role==='G')return p.first===s.role?0:1000;
    // Match-specific roles dominate. Later profile information is only fallback
    // or a small tie-breaker, never an automatic switch of a match role.
-   let v=roleCost(p.first,s)*10+specificCost(p.specific,s)*9;
+   let v=roleCost(p.first,s)*(p.specific.length?5:10)+specificCost(p.specific,s)*9;
    for(const [role,weight] of [[p.original,1],[p.seasonRole,1],[p.profile,.25]])if(role&&role!==p.first)v+=roleCost(role,s)*weight;
    // Zone observations are from compatible 2023+ grids / reviewed matches
    // in the SAME season and club only; no use of corrupt target coordinates.
-   const observations=Object.entries(p.zones).filter(([key,n])=>/^[GDMFA]:-?\d+$/.test(key)&&Number.isFinite(n)&&n>0);
+   const own=Object.entries(p.zones),nearby=own.length?[]:Object.entries(p.nearbyZones);
+   const observations=(own.length?own:nearby).filter(([key,n])=>/^[GDMFA]:-?\d+$/.test(key)&&Number.isFinite(n)&&n>0);
    const total=observations.reduce((n,[,c])=>n+c,0);
-   if(total>=2){
+   if(total>=(own.length?2:5)){
      const expected=observations.reduce((n,[key,c])=>{
        const [z,x]=key.split(':');return n+c*((z===s.zone?0:z===s.role?1:3)+Math.abs(Number(x)/100-s.x));
      },0)/total;
-     v+=expected*3;
+     v+=expected*(own.length?3:2);
    }
    return v;
  }));
@@ -74,5 +77,15 @@ export function estimateFormation(lineup,context){
  let mask=limit-1;
  for(let i=10;i>=0;i--){const j=prev[mask];if(j<0||cost[i][j]>=1000)return null;const s=slots[j];result[s.row][s.col]=rows[i].p;mask^=1<<j}
  const specificCoverage=rows.filter(p=>p.specific.length).length;
- return {rows:result,kind:'estimated',sources:specificCoverage?specificPositionSources[context?.season]?.[lineup.team]??[]:[],roleCoverage:rows.filter(p=>p.first).length,specificCoverage};
+ return {rows:result,kind:'estimated',sources:specificCoverage?sourcesFor(context?.season,lineup.team):[],roleCoverage:rows.filter(p=>p.first).length,specificCoverage};
+}
+
+export function groupByReferenceRole(lineup,context){
+ const players=lineup?.players?.filter(p=>p.started)??[];
+ if(players.length!==11||players.some(p=>!positive(p.id))||new Set(players.map(p=>p.id)).size!==11)return null;
+ const reference=context?.reference,team=reference?.seasonTeams?.[context?.season]?.[lineup.team]??{};
+ const role=p=>normalizeRole(context?.individualStats?.[lineup.team]?.players?.[p.id]?.position)||normalizeRole(p.position)||normalizeRole(team[p.id]?.role)||specificBroad(rolesFor(context?.season,lineup.team,p.id)[0])||normalizeRole(reference?.profiles?.[p.id]);
+ const groups=['G','D','M','F'].map(r=>players.filter(p=>role(p)===r).sort((a,b)=>a.name.localeCompare(b.name,'es')||a.id-b.id));
+ if(groups[0].length!==1||groups.some(g=>g.length>5)||groups.flat().length!==11)return null;
+ return groups.filter(g=>g.length);
 }

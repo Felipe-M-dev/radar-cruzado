@@ -42,7 +42,7 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
  const old=globalThis.document;globalThis.document={createElement:t=>new E(t)};
  const walk=(n,p)=>[...(p(n)?[n]:[]),...n.children.flatMap(c=>walk(c,p))];
  const tick=()=>new Promise(r=>setImmediate(r));
- const calls=[],m={id:10,home:2994,away:2315,competition:265,season:2018,date:'2018-05-01T18:00:00Z',status:{short:'FT'},played:true,goals:{home:1,away:0},venue:{name:'Estadio de prueba'},detail:'details/2018/10.json'};
+ const calls=[],m={id:10,home:2994,away:2315,competition:265,round:'Regular Season - 1',season:2018,date:'2018-05-01T18:00:00Z',status:{short:'FT'},played:true,goals:{home:1,away:0},venue:{name:'Estadio de prueba'},detail:'details/2018/10.json'};
  let fail2019=true;
  const m2={...m,id:20,season:2019,date:'2019-06-01T18:00:00Z',home:2315,away:2994,goals:{home:2,away:2},detail:'details/2019/20.json'};
  const otherSeason={season:2019,fixtures:[m2],standings:[],standingsState:'reconciled',standingsReview:[],rankings:{}};
@@ -80,6 +80,17 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   assert.match(root.textContent,/Temporadas consultadas: 2018, 2019/);assert.match(root.textContent,/2 partidos con marcador final/);
   const scope=walk(root,n=>n.attrs['aria-label']==='Período de enfrentamientos')[0];scope.value='year';scope.listeners.change();await tick();
   assert.match(root.textContent,/1 partidos con marcador final/);
+  fail2019=true;await clickTab('Comparar temporadas');
+  assert.match(root.textContent,/Comparación histórica/);assert.match(root.textContent,/Temporadas no disponibles: 2019/);
+  assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,true);
+  await walk(root,n=>n.tag==='button'&&n.textContent==='Reintentar')[0].listeners.click();
+  assert.doesNotMatch(root.textContent,/Temporadas no disponibles/);
+  assert.equal(walk(root,n=>n.className==='dc-compare-chart-row').length,2);
+  const before=calls.length,metric=walk(root,n=>n.attrs['aria-label']==='Gráfico de evolución')[0];
+  metric.value='gfRate';metric.listeners.change();assert.match(root.textContent,/Goles a favor por partido/);assert.equal(calls.length,before);
+  const pair=walk(root,n=>n.attrs['aria-label']==='Temporada B')[0];pair.value='2018';pair.listeners.change();assert.equal(calls.length,before);
+  await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
+  assert.match(root.textContent,/Últimos partidos/);
   assert.equal(calls.filter(c=>c[0]==='detail').length,1);
   assert.equal(walk(root,n=>n.attrs['aria-pressed']==='true').filter(n=>n.className==='dc-history-tab').length,1);
  }finally{globalThis.document=old}

@@ -987,7 +987,7 @@ Validaciones: `node --test tests/*.test.mjs` y
 
 - [x] V10.3.2: navegación unificada, resumen, resultados, clasificación, plantel, estadísticas y enfrentamientos multitemporada.
 - [x] V10.3.3: perfil histórico del jugador por temporadas y equipos, con evolución de partidos, minutos, goles y asistencias; distinguir datos faltantes.
-- [ ] V10.3.4: resumen comparativo de temporadas y campeonatos, rachas y rendimiento local/visitante, condicionado a la cobertura real del proveedor.
+- [x] V10.3.4: resumen comparativo de temporadas y campeonatos, rachas y rendimiento local/visitante, condicionado a la cobertura real del proveedor.
 - [ ] V10.3.5: mejorar las posiciones tácticas de referencia que aún presentan discrepancias y completar cruces con fuentes oficiales cuando existan.
 
 Validar localmente con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`. No es necesario volver a importar datos o imágenes.
@@ -1010,3 +1010,14 @@ El contraste de los 6.413 registros por jugador/equipo/competición/temporada co
 - Se verifican los totales contra el número de fixtures FT/AET/PEN disputados, deduplicados por ID, y los goles del equipo cuando todos los marcadores están disponibles. Una variante contradictoria, un calendario ausente, una identidad sin respaldo en los encuentros o titularidades mayores a PJ no se convierten en cero. La compatibilidad con el calendario no constituye validación oficial.
 - Un equipo con partidos de una competición pero sin bloque de estadísticas de temporada queda señalado como brecha de cobertura. Los totales y gráficos del filtro se marcan parciales; no se presume participación cero de los jugadores. Se reutiliza la caché de archivos locales, sin nuevas peticiones al proveedor.
 - El resumen revisado de Zampedri para 2024 muestra al menos 27 partidos y 18 goles según las filas compatibles; las cifras de Copa Chile quedan excluidas hasta contar con una revisión específica. Este procedimiento no reemplaza ni mezcla los totales de temporada con la reconstrucción por encuentro.
+
+
+### V10.3.4 · Comparación histórica de temporadas
+
+- Nueva pestaña «Comparar temporadas» dentro de Histórico, centrada en Universidad Católica. Consulta los nueve archivos de temporada bajo demanda y reutiliza su caché, sin descargar estadísticas individuales ni detalles de partido. Permite comparar dos años, cambiar la métrica del gráfico y seleccionar fase regular de Primera División (por defecto), todas las competiciones registradas o una competición disponible.
+- Balance V/E/D, GF/GC, diferencia, porcentajes y goles por partido; localía y máximos de victorias, invicto y derrotas consecutivas según los resultados registrados por fecha de juego. Los partidos cancelados no cuentan; resultados pendientes interrumpen las rachas; los identificadores contradictorios se excluyen. Un empate resuelto por penales se mantiene como empate para el balance. Sin partidos con marcador final, los indicadores aplicables quedan sin dato.
+- La fase regular incluye solo rondas `Regular Season - N`; el registro de liga con ronda Final en 2026 no entra en ese filtro. La comparación de todas las competiciones sí incluye ese registro de referencia y advierte la diferencia. Posición y puntos del proveedor solo se muestran si la tabla está conciliada y sus PJ/PG/PE/PP/GF/GC coinciden con la fase regular registrada. En 2018 la tabla es parcial y en otros años existen diferencias; no se usan como clasificación final.
+- Palmarés institucional independiente de los resultados y tablas del proveedor: campeonatos nacionales 2018, 2019, 2020 y 2021; Supercopas 2019, 2020 y 2021, según [Informe de Gestión 2022 de Cruzados, pág. 52](https://cruzados.cl/wp-content/uploads/2023/05/Informe-de-Gestion-2022-Cruzados.pdf#page=52). No implica un palmarés completo después de 2022.
+- La cobertura por temporada, los resultados sin marcador, las competiciones excluidas y los partidos en conflicto se indican explícitamente. Sin cambios a JSON históricos, imágenes, API, D1 o workflows.
+
+Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.

@@ -994,6 +994,7 @@ Validaciones: `node --test tests/*.test.mjs` y
 - [x] V10.6: comparador avanzado de jugadores, temporadas, equipos y competiciones, indicadores por posición y tasas por 90 minutos con control de cobertura.
 - [x] V10.7: directorio, perfiles históricos y comparador de entrenadores.
 - [x] V10.7.1: completar retratos de entrenadores UC (9 de 9).
+- [x] V10.7.2: ficha de entrenador simplificada y nacionalidades con bandera.
 - [ ] V10.8: integrar fixture 2027 de Primera División y actualizar Inicio, Competición y próximas fechas.
 - [ ] V11.0: rediseño visual transversal y simplificación de textos, sin modificar el diseño de las canchas.
 - [ ] V11.1: revisión de consistencia visual y experiencia móvil de todas las fichas, filtros y módulos históricos.
@@ -1119,3 +1120,9 @@ Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tes
 - Las seis imágenes nuevas proceden de Wikimedia Commons bajo las licencias indicadas en las fichas originales. Se conservan por ID canónico, con autor, fecha informada, enlace a la fuente y licencia en el perfil. La foto de Nicolás Núñez corresponde a su etapa de jugador (2007), la de Garnero a 2012; no se presentan como fotografías de su paso por la banca cruzada.
 - Los PNG son copias de referencia; para Quinteros y Valenzuela se utiliza una versión reducida de Commons. El encuadre circular se realiza exclusivamente en pantalla. Los retratos admitidos de API-Football mantienen prioridad y los demás DT conservan el avatar neutro. Créditos y licencias en `public/historical-coaches/reference/README.md` y `public/historical-coach-portraits.mjs`.
 - Las referencias están separadas del índice generado para preservarlas al regenerar el archivo. No cambian los 28 retratos admitidos desde la API, las identidades, los datos históricos ni el cálculo de métricas; no requiere nuevas consultas, migraciones ni cambios de infraestructura.
+
+### V10.7.2 · Nacionalidades y ficha de entrenador simplificada
+
+- Nacionalidad en español con 13 banderas nacionales PNG locales, cubriendo todos los valores conocidos del archivo actual. La nacionalidad no se infiere del nacimiento; cuando falta, se conserva como desconocida.
+- Encabezado compacto sin menciones a API, IDs ni textos de procedencia; trayectoria y tablas sin columnas técnicas. Se mantienen las métricas, filtros, retratos y fechas, sin modificar los registros originales. Los créditos/licencias de retratos externos se conservan en un apartado plegado al pie.
+- Las banderas son imágenes de dominio público de Flagcdn, servidas localmente. No requiere consultas externas, nueva cuota API ni cambios en D1.

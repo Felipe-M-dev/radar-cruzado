@@ -1642,3 +1642,11 @@ button.api-pitch-name.dc-career-player-link:hover{background:#245e44;text-decora
 .api-pitch-coach .api-detail-link{padding:0;min-height:0;font-size:inherit;text-align:left;line-height:inherit}
 @media(max-width:760px){.dc-coach-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-coach-filters label:last-child{grid-column:1/-1}.dc-coach-pair{grid-template-columns:1fr}}
 @media(max-width:480px){.dc-coach-filters,.dc-coach-query{grid-template-columns:1fr}.dc-coach-panel{padding:10px}.dc-coach-formation{grid-template-columns:58px minmax(0,1fr) 76px;gap:6px;font-size:12px}.dc-coach-photo.large{width:65px;height:65px;flex:0 0 65px}.dc-coach-profile-header{gap:10px}.dc-coach-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Compact nationality label; local flag icons work on Windows without emoji fonts. */
+.dc-coach-profile-header .dc-coach-biography{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;color:var(--muted)}
+.dc-coach-nationality{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600}
+.dc-country-flag{display:inline-block;width:24px;height:auto;max-height:17px;object-fit:contain;border-radius:2px;box-shadow:0 0 0 1px rgba(20,39,61,.12)}
+.dc-country-flag[hidden]{display:none}
+.dc-coach-credits{font-size:12px}
+.dc-coach-credits>summary{font-weight:500;color:var(--muted)}

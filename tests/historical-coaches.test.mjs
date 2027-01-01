@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {coachPortrait,coachPortraitReferences} from '../public/historical-coach-portraits.mjs';
+import {nationalityInfo,sameCountry} from '../public/nationality.mjs';
 import {coachBalance,coachDirectory,coachProfile,coachObservations,resolveCoach,coachNameMatches} from '../public/historical-coaches.mjs';
 const c1={id:1,sourceIds:[1,11],name:'Daniel Óscar Garnero',aliases:['D. Garnero']};
 const c2={id:2,sourceIds:[2],name:'Otro DT',aliases:[]};
@@ -74,7 +75,7 @@ test('curated local references complete UC portrait coverage, without overwritin
  assert.equal(coachPortrait({id:834,photo:'existing.png'}).src,'existing.png');
 });
 
-test('coach profile shows the Wikimedia portrait and attribution for the reconciled ID',async()=>{
+test('coach profile displays a local flag and keeps image attribution folded without technical identifiers',async()=>{
  const {renderHistoricalCoachProfile}=await import('../public/historical-coaches-ui.mjs');
  class E{
    constructor(tag){this.tag=tag;this.children=[];this.style={};this._text=''}
@@ -93,10 +94,46 @@ test('coach profile shows the Wikimedia portrait and attribution for the reconci
    const img=walk(root,n=>n.tag==='img')[0];
    assert.equal(img.src,'historical-coaches/reference/647.png');
    assert.match(root.textContent,/Télam/);
-   assert.match(root.textContent,/Datos biográficos: API-Football · ID 647, 25821/);
+   assert.equal(walk(root,n=>n.className==='dc-country-flag')[0].src,'flags/ar.png');
+   assert.match(root.children[0].textContent,/Argentina/);
+   assert.doesNotMatch(root.textContent,/API-Football|ID fuente|Identidad unificada|proveedor/i);
+   const credit=walk(root,n=>n.className==='api-reference-group dc-coach-credits')[0];
+   assert.equal(credit.tag,'details');assert.ok(!credit.open);
+   assert.doesNotMatch(root.children[0].textContent,/Télam|Créditos|API-Football/);
    const links=walk(root,n=>n.tag==='a');
    assert.ok(links.some(n=>n.href===coachPortraitReferences[647].source));
    assert.ok(links.some(n=>n.href===coachPortraitReferences[647].licenseUrl));
    img.onerror();assert.equal(img.src,'players/default.svg');
+   renderHistoricalCoachProfile(root,{data:d,id:1523,year:'2018',table:()=>new E('table'),teamName:String,teamBadge:String,competitionName:String,matchDetailButton:()=>new E('button')});
+   assert.match(root.children[0].textContent,/España.*Nacimiento: 24-09-1979.*San Sebastián/);
+   assert.doesNotMatch(root.children[0].textContent,/Spain|API-Football|ID 1523/);
+   assert.equal(walk(root,n=>n.className==='dc-country-flag')[0].src,'flags/es.png');
+   assert.equal(walk(root,n=>n.className==='api-reference-group dc-coach-credits').length,0);
+   const unknown={...d.coaches[0],id:999999,nationality:null,birth:{country:'Spain',place:'Madrid'},career:[]};
+   renderHistoricalCoachProfile(root,{data:{...d,coaches:[unknown]},id:unknown.id,table:()=>new E('table'),teamName:String,teamBadge:String,competitionName:String,matchDetailButton:()=>new E('button')});
+   assert.match(root.children[0].textContent,/Nacimiento: Madrid · España/);
+   assert.equal(walk(root,n=>n.className==='dc-country-flag').length,0);
  }finally{globalThis.document=old}
+});
+
+
+test('nationality display translates all 13 recorded nationalities with real local PNG flags, unknown stays unknown',()=>{
+ const d=JSON.parse(readFileSync(new URL('../public/historical-coaches/index.json',import.meta.url)));
+ const known=[...new Set(d.coaches.map(c=>c.nationality).filter(Boolean))];
+ assert.equal(known.length,13);
+ for(const value of known){
+   const info=nationalityInfo(value);assert.ok(info.code&&info.flag&&info.label);
+   const png=readFileSync(new URL('../public/'+info.flag,import.meta.url));
+   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+   assert.ok(png.readUInt32BE(16)>=80);
+ }
+ assert.equal(nationalityInfo('Spain').label,'España');
+ assert.equal(nationalityInfo('Brazil').label,'Brasil');
+ assert.equal(nationalityInfo('Peru').label,'Perú');
+ assert.equal(nationalityInfo('Palestine').label,'Palestina');
+ assert.equal(nationalityInfo('BR').flag,'flags/br.png');
+ assert.ok(sameCountry('Spain','España'));
+ assert.ok(!sameCountry('Spain','Chile'));
+ assert.deepEqual(nationalityInfo('Unknown'),{code:null,label:'Unknown',flag:null});
+ assert.equal(nationalityInfo(null),null);
 });

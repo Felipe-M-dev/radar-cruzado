@@ -995,7 +995,7 @@ Validaciones: `node --test tests/*.test.mjs` y
 - [x] V10.7: directorio, perfiles históricos y comparador de entrenadores.
 - [x] V10.7.1: completar retratos de entrenadores UC (9 de 9).
 - [x] V10.7.2: ficha de entrenador simplificada y nacionalidades con bandera.
-- [ ] V10.8: integrar fixture 2027 de Primera División y actualizar Inicio, Competición y próximas fechas.
+- [x] V10.8: integrar fixture 2027 de Primera División y actualizar Inicio, Competición y próximas fechas.
 - [ ] V11.0: rediseño visual transversal y simplificación de textos, sin modificar el diseño de las canchas.
 - [ ] V11.1: revisión de consistencia visual y experiencia móvil de todas las fichas, filtros y módulos históricos.
 
@@ -1126,3 +1126,10 @@ Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tes
 - Nacionalidad en español con 13 banderas nacionales PNG locales, cubriendo todos los valores conocidos del archivo actual. La nacionalidad no se infiere del nacimiento; cuando falta, se conserva como desconocida.
 - Encabezado compacto sin menciones a API, IDs ni textos de procedencia; trayectoria y tablas sin columnas técnicas. Se mantienen las métricas, filtros, retratos y fechas, sin modificar los registros originales. Los créditos/licencias de retratos externos se conservan en un apartado plegado al pie.
 - Las banderas son imágenes de dominio público de Flagcdn, servidas localmente. No requiere consultas externas, nueva cuota API ni cambios en D1.
+
+### V10.8 · Fixture Liga de Primera 2027
+
+- Calendario íntegro publicado por Campeonato Chileno, consultado el 1 de enero de 2027: 30 jornadas, 240 cruces, 16 equipos, 30 partidos de UC (15 de local y 15 de visita). Fuente: https://www.campeonatochileno.cl/competition/liga-de-primera-2027/ (consulta 01-01-2027). Se incorpora el fin de semana de cada jornada, no el día/hora individual ni el estadio; 00:00 en la publicación no es un horario confirmado.
+- Los 30 encuentros UC integran el calendario vigente junto con Supercopa y Sudamericana. El calendario de todos los equipos se mantiene en una colección separada que referencia el mismo ID de cada partido de UC; no altera los resultados ni las métricas del club. La clasificación 2027 sigue pendiente de publicación.
+- En Competición: selector de jornada (inicialmente la próxima), equipo y todas las fechas, con escudos, localía y resaltado de UC. Próximos encuentros UC con seis tarjetas iniciales y resto desplegable. Los registros retienen la fuente y las fechas; no hay cambios de diseño en las canchas ni de infraestructura.
+- Se reutilizan los escudos existentes y se añade San Luis (Wikimedia Commons, CC BY-SA 4.0; créditos en public/crests/README.md y el detalle plegado del fixture).

@@ -25,6 +25,7 @@ import {sportingData} from './sports-data.mjs';
 import {calendarData} from './calendar-data.mjs';
 import {renderResults,renderStandings} from './competition-ui.mjs';
 import {renderCup} from './cup-ui.mjs';
+import {renderLeagueFixture} from './league-fixture-ui.mjs';
 import {buildPlayerScope,seasonsFor,seasonCalendar} from './player-stats.mjs';
 import {addOption,competitionOptions,renderComparison,createProfileStatistics} from './player-stats-ui.mjs';
 import {pendingOverview,profileFor,fixturesFor} from './sports.mjs';
@@ -159,7 +160,7 @@ function renderLeagueArchive(){
  if(!select.children.length){for(const [id,name] of leagueTeamOptions(archive))addOption(select,id,name);select.value='uc'}
  renderLeagueHistory($('league-history-results'),archive,select.value,$('league-venue').value||'all');
 }
-const peerSelection={};
+const peerSelection={},leagueFixtureSelection={};
 function renderCompetition(){
   const cal=seasonCalendar($('competition-season').value)||calendarData;
   const competition=$('results-competition').value||'all';
@@ -481,16 +482,17 @@ function renderCountdown(now=Date.now()){
 }
 function renderCompetitionCalendar(future,pending){
   const n=$('competition-calendar');clear(n);
-  const list=el('div','competition-calendar-grid');
-  for(const m of [...future,...pending]){
+  const list=el('div','competition-calendar-grid'),more=el('div','competition-calendar-grid');
+  for(const [i,m] of [...future,...pending].entries()){
     const card=el('article','calendar-match');
     card.append(matchIdentity(m),el('span','',fixtureDateLabel(m)),
       competitionLabel(m,[m.phase,m.venue||'Estadio por confirmar']),broadcastLabel(m),link(m.source,'Programación oficial ↗'));
-    if(calendarData.tournaments?.[m.competitionId]){const b=el('button','secondary','Ver fases y programación del torneo');b.type='button';b.onclick=()=>showCompetitionYear(calendarData.season,m.competitionId);card.append(b)}
-    list.append(card);
+    if(m.competitionId!=='liga-primera'&&calendarData.tournaments?.[m.competitionId]){const b=el('button','secondary','Ver fases y programación del torneo');b.type='button';b.onclick=()=>showCompetitionYear(calendarData.season,m.competitionId);card.append(b)}
+    (i<6?list:more).append(card);
   }
   if(list.children.length)n.append(list);
   else n.append(el('p','empty-state','Sin próximos encuentros con programación incorporada.'));
+  if(more.children.length){const details=el('details','calendar-details');details.append(el('summary','','Ver los '+more.children.length+' partidos restantes'),more);n.append(details)}
   n.append(el('p','muted calendar-coverage',coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
   if(sportingData.calendarCheckedOn)n.append(el('p','muted calendar-checked','Calendario revisado: '+sportingData.calendarCheckedOn.split('-').reverse().join('-')+' · Horas de Chile'));
 }
@@ -499,6 +501,7 @@ function renderUpcomingCalendar(){
   const {future,pending}=upcoming(),signature=JSON.stringify([future,pending,sportingData.calendarCheckedOn,sportingData.calendarCoverage]);
   if(signature===calendarSignature)return;
   calendarSignature=signature;renderCompetitionCalendar(future,pending);
+  renderLeagueFixture($('league-fixture'),calendarData,leagueFixtureSelection);
 }
 function renderAnalysis(){
   const match=fixturesFor()[0],now=Date.now();

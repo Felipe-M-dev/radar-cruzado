@@ -43,5 +43,5 @@ export const sportingData = {
   fixtures: calendarData.fixtures,
   calendarCheckedOn: calendarData.checkedOn,
   calendarCoverage: calendarData.coverage,
-  calendarSource: 'https://www.campeonatochileno.cl/ligas/liga-de-primera-mercado-libre/'
+  calendarSource: 'https://www.campeonatochileno.cl/competition/liga-de-primera-2027/'
 };

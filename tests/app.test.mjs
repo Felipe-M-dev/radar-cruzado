@@ -103,6 +103,23 @@ test('frontend renders seed and responds to formation, market, news and details 
     if(fixturesFor().length>1)assert.equal(byClass(ids['next-match'],'calendar-details').length,1);
     assert.ok(byClass(ids['competition-calendar'],'calendar-match').length>=fixturesFor().length);
     assert.ok(ids['competition-calendar'].textContent.includes(coverageNote(sportingData.calendarCoverage,sportingData.season.year)));
+
+    const fixtureRoot=ids['league-fixture'];
+    assert.equal(byClass(fixtureRoot,'league-fixture-match').length,8);
+    assert.equal(byClass(fixtureRoot,'league-fixture-uc').length,1);
+    const jornada=walk(fixtureRoot,n=>n.getAttribute('aria-label')==='Jornada Liga de Primera')[0];
+    const equipo=walk(fixtureRoot,n=>n.getAttribute('aria-label')==='Equipo Liga de Primera')[0];
+    assert.equal(jornada.children.length,31);
+    assert.equal(equipo.children.length,17);
+    jornada.value='11';jornada.listeners.change();
+    assert.equal(byClass(fixtureRoot,'league-fixture-match').length,8);
+    equipo.value='uc';equipo.listeners.change();
+    assert.equal(byClass(fixtureRoot,'league-fixture-match').length,1);
+    assert.match(fixtureRoot.textContent,/Universidad de Chile/);
+    jornada.value='all';jornada.listeners.change();
+    assert.equal(byClass(fixtureRoot,'league-fixture-match').length,30);
+    jornada.value='1';equipo.value='all';equipo.listeners.change();
+
     const historyButtons=walk(ids['history-seasons'],n=>n.tagName==='button');
     historyButtons.find(b=>b.textContent==='Resultados y clasificación').onclick();assertPage('competicion');
     assert.equal(ids['competition-season'].value,'2026');

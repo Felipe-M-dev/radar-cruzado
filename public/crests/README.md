@@ -49,3 +49,8 @@ Fuentes del portal Campeonato Chileno:
 - `deportes-copiapo.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/Club_de_Deportes_Copiap_-_Chile.png
 - `santiago-wanderers.png`: https://www.campeonatochileno.cl/wp-content/uploads/2025/01/Santiago-Wanderers-2.svg
 - `glorias-navales.png`: https://cf3.cl/assets/img/escudos/cf3-logo-glorias-navales-s@b_bco.png (CF3, fuente secundaria; resolución original pequeña).
+
+## Liga de Primera 2027 — V10.8
+
+- `san-luis.png`: https://commons.wikimedia.org/wiki/File:LOGO_SAN_LUIS_DE_QUILLOTA_OFICIAL.png — Patricio Villarroel (2018), recorte de David C. S. (2021); [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Versión PNG reducida por Wikimedia Commons a 250 × 299 px; consulta 01-01-2027. Uso identificativo, sin afirmar afiliación. Créditos también accesibles desde el fixture.
+- Cobreloa y los otros clubes reutilizan los archivos locales documentados anteriormente.

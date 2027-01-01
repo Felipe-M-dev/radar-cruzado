@@ -1650,3 +1650,31 @@ button.api-pitch-name.dc-career-player-link:hover{background:#245e44;text-decora
 .dc-country-flag[hidden]{display:none}
 .dc-coach-credits{font-size:12px}
 .dc-coach-credits>summary{font-weight:500;color:var(--muted)}
+
+/* V10.8 — Fixture de Liga de Primera, compacto y adaptable. */
+.league-fixture-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.league-fixture-field{display:grid;gap:5px;font-size:12px;font-weight:650;color:var(--muted)}
+.league-fixture-field select{width:100%;min-width:0}
+.league-fixture-controls{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.league-fixture-controls button:disabled{opacity:.45;cursor:default}
+.league-fixture-rounds{display:grid;gap:14px}
+.league-fixture-round{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.league-fixture-round-heading{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px;background:var(--interior-soft,#f4f7fc)}
+.league-fixture-round-heading h3{margin:0;color:var(--brand);font-size:15px}
+.league-fixture-round-heading span{font-size:12px}
+.league-fixture-round-heading small{margin-left:auto;font-size:11px}
+.league-fixture-match{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:#fff}
+.league-fixture-match>.club-identity:first-child{justify-self:end;flex-direction:row-reverse;text-align:right}
+.league-fixture-match>.club-identity:last-of-type{justify-self:start}
+.league-fixture-uc{background:#edf3ff;border-left:3px solid var(--brand)}
+.league-fixture-score{text-align:center;color:var(--brand);font-size:13px;white-space:nowrap}
+.league-fixture-date{grid-column:1/-1;text-align:center;color:var(--muted)}
+.league-fixture-credits{margin-top:12px;color:var(--muted);font-size:11px}
+.league-fixture-credits summary{cursor:pointer;color:var(--brand);font-weight:650}
+@media(max-width:560px){
+ .league-fixture-filters{grid-template-columns:1fr}
+ .league-fixture-match{grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);padding:9px 6px;gap:5px}
+ .league-fixture-match .club-identity{font-size:11px;gap:5px}
+ .league-fixture-match .club-mark{width:25px;height:25px;flex-basis:25px}
+ .league-fixture-round-heading small{margin-left:0;flex-basis:100%}
+}

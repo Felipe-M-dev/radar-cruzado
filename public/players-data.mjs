@@ -1,3 +1,4 @@
+import {historicalMediaPhoto} from './historical-media.mjs';
 import {managedPlayerPhotos} from './player-portraits-managed.mjs';
 import {historicalPortraits2024} from './historical-portraits-2024.mjs';
 import {apiProfileData} from './api-profile-data.mjs';
@@ -31,8 +32,24 @@ export function historicalPhotoAliases(historical=historicalPortraits2024,record
  }
  return Object.fromEntries([...links].filter(([id])=>!ambiguous.has(id)));
 }
-export function mergedPlayerPhotos(historical=historicalPortraits2024,managed=managedPlayerPhotos,original=originalPlayerPhotos,records=apiProfileData.records){
- return {...historicalPhotoAliases(historical,records),...managed,...original};
+export function providerMediaAliases(records,mediaIndex){
+ const ids=new Map();
+ for(const r of records){
+  const id=r.link?.localId;
+  if(r.link?.status!=='linked'||typeof id!=='string'||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).test(id)||!Number.isSafeInteger(r.id)||r.id<=0)continue;
+  if(!ids.has(id))ids.set(id,new Set());
+  ids.get(id).add(r.id);
+ }
+ const result={};
+ for(const [id,candidates] of ids){
+  if(candidates.size!==1)continue;
+  const photo=historicalMediaPhoto([...candidates][0],mediaIndex);
+  if(photo)result[id]=photo;
+ }
+ return result;
+}
+export function mergedPlayerPhotos(historical=historicalPortraits2024,managed=managedPlayerPhotos,original=originalPlayerPhotos,records=apiProfileData.records,mediaIndex){
+ return {...providerMediaAliases(records,mediaIndex),...historicalPhotoAliases(historical,records),...managed,...original};
 }
 // Existing local photographs take precedence without duplicating new files.
 export const playerPhotos = mergedPlayerPhotos();

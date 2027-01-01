@@ -9,7 +9,7 @@ export function teamIdentity(team,{id=null,layout='inline'}={}){
  const crest=team?.crest||known?.crest;
  const box=el('span','club-identity club-'+layout),mark=el('span','club-mark');
  const placeholder=()=>el('span','club-placeholder',short);
- if(typeof crest==='string'&&/^crests\/[a-z0-9-]+\.png$/.test(crest)){
+ if(typeof crest==='string'&&/^crests\/(?:[a-z0-9-]+\.png|api-[1-9][0-9]*\.jpg)$/.test(crest)){
   const img=el('img','club-crest');img.src=crest;img.alt='';img.decoding='async';img.loading='lazy';
   img.onerror=()=>mark.replaceChildren(placeholder());mark.append(img);
  }else mark.append(placeholder());

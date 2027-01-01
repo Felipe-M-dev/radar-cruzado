@@ -45,7 +45,7 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
  function start(index,catalog){
    const map=kind=>new Map(catalog[kind].map(x=>[x.id,x.names[0]]));
    const teams=map('teams'),competitions=map('leagues'),players=map('players');
-   const club=id=>{const r=referenceClub(id);if(r.id)return r;const name=teams.get(id)||'Equipo '+id;const local=({2324:'universidad-de-concepcion',2341:'la-serena'})[id];return {id:local||null,team:{name,short:name.split(/\s+/).slice(0,3).map(w=>w[0]).join('').toUpperCase(),...(local?{crest:'crests/'+local+'.png'}:{})}}};
+   const club=id=>referenceClub(id,teams.get(id)||'Equipo '+id);
    const teamName=id=>club(id).team.name;
    const compName=id=>({527:'Supercopa de Chile',1220:'Copa de la Liga'})[id]||competitions.get(id)||'Competición '+id;
    const badge=id=>{const c=club(id);return teamIdentity(c.team,{id:c.id})};
@@ -66,8 +66,11 @@ export function mountHistoricalArchive(root,load=createArchiveLoader()){
        const p=d.players.find(p=>p.id===id)?.profile;
        if(!p){body.replaceChildren(el('p','muted','Sin perfil informado.'));return}
        const name=[p.firstname,p.lastname].filter(Boolean).join(' ')||p.name;
-       body.replaceChildren(el('h3','',name),el('p','muted','Perfil capturado por el proveedor. No representa necesariamente los datos de la temporada elegida.'),
+       const photo=matchPortraitFor(id),heading=el('div','dc-history-player'),avatar=el('img','api-lineup-portrait');
+       avatar.src=photo?.photo.photo||'players/default.svg';avatar.alt='';avatar.onerror=()=>{avatar.onerror=null;avatar.src='players/default.svg'};heading.append(avatar,el('h3','',name));
+       body.replaceChildren(heading,el('p','muted','Perfil capturado por el proveedor. No representa necesariamente los datos de la temporada elegida.'),
          table(['Campo','Dato'],[['Nacionalidad',p.nationality],['Nacimiento',p.birth?.date],['Lugar',p.birth?.place],['Altura',p.height],['Peso',p.weight],['Posición',p.position]].map(values=>({values})),'Perfil de referencia'));
+       if(photo){const credit=el('a','muted','Fotografía de referencia · Fuente');credit.href=photo.photo.photoSource;credit.target='_blank';credit.rel='noopener noreferrer';body.append(credit)}
      }));
      if(!Number.isSafeInteger(id)||id<=0)b.disabled=true;
      label.append(img,b);return label;

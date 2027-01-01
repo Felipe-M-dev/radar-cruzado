@@ -21,7 +21,7 @@ export function classifyMedia(report,{portrait=matchPortraitFor,club=referenceCl
    seen.add(row.id);
    const local=kind==='players'?portrait(row.id)?.photo?.photo:kind==='teams'?(club(row.id)?.team?.crest||(Object.hasOwn(extraClubIds,row.id)?'crests/'+extraClubIds[row.id]+'.png':null)):
      Object.hasOwn(competitionIds,row.id)?'competitions/'+competitionIds[row.id]+'.png':null;
-   const reviewed=typeof local==='string'&&/^(players|crests|competitions)\/[a-zA-Z0-9/_-]+\.(webp|png|svg)$/.test(local)&&exists(local);
+   const reviewed=typeof local==='string'&&/^(players|crests|competitions)\/[a-zA-Z0-9/_-]+\.(webp|png|jpg|svg)$/.test(local)&&exists(local);
    // Reconstruct candidate URL from exact verified positive ID. Never trust
    // arbitrary URLs in raw input or associate by name.
    return {...row,candidate:'https://media.api-sports.io/football/'+kind+'/'+row.id+'.png',

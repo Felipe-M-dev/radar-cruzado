@@ -1509,3 +1509,26 @@ button.api-pitch-name.dc-career-player-link:hover{background:#245e44;text-decora
 .dc-compare-honour strong{font-size:20px;color:#003da5}
 @media(max-width:760px){.dc-compare-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dc-compare-panel{padding:11px}.dc-compare-chart-row{grid-template-columns:42px minmax(0,1fr) 58px;gap:8px}.dc-compare-honours{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:350px){.dc-compare-controls,.dc-compare-honours{grid-template-columns:1fr}}
+
+/* V10.4 · Récords del archivo de UC */
+.dc-record-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.dc-record-content{display:grid;gap:14px;min-width:0}
+.dc-record-panel{min-width:0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.dc-record-panel h4,.dc-record-rival h5{margin:0 0 12px;color:#003da5;font-size:15px}
+.dc-record-panel .muted{font-size:12px}
+.dc-record-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dc-record-streaks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dc-record-streak{display:flex;flex-direction:column;gap:6px;background:#f1f5fb;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-size:12px}
+.dc-record-streak strong{font-size:24px;color:#003da5}
+.dc-record-matches{display:grid;gap:6px}
+.dc-record-match{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;min-width:0}
+.dc-record-match-info,.dc-record-match-result{display:flex;flex-direction:column;gap:5px;min-width:0}
+.dc-record-match-result{align-items:flex-end;text-align:right;flex-shrink:0}
+.dc-record-match-result strong{color:#003da5;font-size:18px}
+.dc-record-match-result button{font-size:12px}
+.dc-record-rival{min-width:0}
+.dc-record-panel .api-reference-scroll{max-width:100%;overflow-x:auto}
+.dc-record-panel .api-reference-table{min-width:0}
+.dc-record-panel .dc-history-player{white-space:normal}
+@media(max-width:850px){.dc-record-pair{grid-template-columns:1fr}.dc-record-streaks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.dc-record-filters{grid-template-columns:1fr;gap:8px}.dc-record-panel{padding:10px}.dc-record-streaks{grid-template-columns:repeat(2,minmax(0,1fr))}}

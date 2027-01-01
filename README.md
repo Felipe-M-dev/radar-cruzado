@@ -989,6 +989,7 @@ Validaciones: `node --test tests/*.test.mjs` y
 - [x] V10.3.3: perfil histórico del jugador por temporadas y equipos, con evolución de partidos, minutos, goles y asistencias; distinguir datos faltantes.
 - [x] V10.3.4: resumen comparativo de temporadas y campeonatos, rachas y rendimiento local/visitante, condicionado a la cobertura real del proveedor.
 - [x] V10.3.5: mejorar las posiciones tácticas de referencia que aún presentan discrepancias y completar cruces con fuentes oficiales cuando existan.
+- [x] V10.4: récords del archivo, rankings de jugadores reconstruidos por partido, goleadas, rachas, rivales y rendimiento por entrenador, estadio y competición.
 
 Validar localmente con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`. No es necesario volver a importar datos o imágenes.
 
@@ -1031,5 +1032,17 @@ Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tes
 - Si no hay esquema fiable pero los once jugadores poseen roles generales y un único arquero, se muestra una agrupación esquemática por roles, sin afirmar bandas ni formación. Si no se puede resolver la identidad o la cobertura, queda la lista sin distribución táctica. Los retratos, dorsales, indicadores de eventos y perfiles históricos permanecen intactos.
 - Auditoría local de las 4.618 alineaciones del archivo: 3 contrastadas gráficamente, 19 con líneas contrastadas, 1.879 cuadrículas modernas compatibles, 2.533 estimaciones sin crónica, 155 agrupaciones y 29 sin cuadrícula. Se pasó de 190 sin cuadrícula a 29; una agrupación no implica que se haya recuperado la táctica real. Los resultados pueden reproducirse con `node scripts/audit-historical-lineups.mjs`.
 - El parche incluye los nueve archivos de referencia regenerados con `node scripts/build-historical-position-reference.mjs`. No requiere API-Football, cambios en D1, imágenes nuevas ni importar nuevamente el archivo histórico. La información se carga únicamente al abrir la ficha que la requiere.
+
+Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.
+
+
+### V10.4 · Récords y análisis histórico de Universidad Católica
+
+- Nueva pestaña «Récords» con filtros independientes por edición y competición (fase regular de Primera División por defecto). Tres vistas: Equipo (balance, rachas, goleadas con acceso a las fichas, rivales por porcentaje de victorias y competición), Jugadores (ranking por goles, asistencias o participaciones observadas, fotos y perfiles enlazados, comparación de dos jugadores) y Entrenadores y estadios (balance V/E/D, GF/GC y porcentaje de victorias).
+- Índice derivado de solo los fixtures UC y sus fichas normalizadas: 376 encuentros listados, 369 con marcador final válido, 130 IDs de jugadores con participación observada; 369 fichas coincidentes y onces con once IDs válidos, 368 cronologías de goles conciliadas, 369 DT identificados y 362 partidos con estadio identificable. No se presupone cobertura total de la historia del club.
+- Goles por eventos deduplicados y reconciliados con ambos marcadores; no incluyen tandas ni autogoles como goles propios del jugador. En el archivo completo se identifican 566 goles de UC por ID, 16 autogoles rivales a favor y cuatro goles sin atribución (586 GF). Las asistencias requieren gol normal e ID coincidente; las participaciones se acreditan por el XI, sustituciones, minutos positivos o eventos con el ID exacto del plantel del partido. No se presentan ceros como ausencia confirmada, ni se mezclan con los acumulados de estadísticas de temporada.
+- Rachas dentro de una edición, ordenadas por fecha; partidos cancelados omitidos, resultados pendientes interrumpen secuencias. Los partidos contradictorios se excluyen y, si existen, no se publica una racha. Los penales no alteran V/E/D. Las goleadas se ordenan por diferencia de goles, con empate resuelto por fecha.
+- Entrenadores por ID informado por API-Football; pueden existir IDs distintos para la misma persona, sin fusión automática. Estadios por ID o, si falta ID, nombre y ciudad normalizados con coincidencia no ambigua. No se validan las asignaciones contra fuentes externas. Rivalidad conforme a la muestra del filtro; mínimo configurable y tabla completa accesible.
+- Regenerar el índice local con `node scripts/build-historical-records.mjs` tras actualizar el archivo histórico. No consume cuota API, no modifica datos base, imágenes, Worker, D1 ni workflows. Se carga bajo demanda un único JSON compacto (aprox. 354 kB sin compresión) y se comparte caché; los filtros secundarios no vuelven a descargarlo.
 
 Validar con `node --test tests/*.test.mjs` y `python -m unittest discover -s tests -p 'test_*.py'`.

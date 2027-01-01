@@ -7,6 +7,7 @@ export const stat=(m,g,k)=>m?.[g]?.[k]??null;
 export function archivePath(type,year,id){
   if(['index','catalog'].includes(type))return type+'.json';
   if(type==='profile'&&positive(id))return 'profiles/'+String(id%32).padStart(2,'0')+'.json';
+  if(type==='records')return 'historical-records/index.json';
   if(!validYear(year))throw Error('Temporada no válida');
   if(type==='positionReference')return 'historical-positions/'+year+'.json';
   if(type==='season')return 'seasons/'+year+'.json';
@@ -19,11 +20,12 @@ export function createArchiveLoader(fetcher=(...a)=>fetch(...a)){
   return async(type,year,id)=>{
     const path=archivePath(type,year,id);
     if(!cache.has(path)){
-      const promise=Promise.resolve().then(()=>fetcher(type==='positionReference'?path:'historical-data/'+path)).then(async r=>{
+      const promise=Promise.resolve().then(()=>fetcher(['positionReference','records'].includes(type)?path:'historical-data/'+path)).then(async r=>{
         if(!r.ok)throw Error('HTTP '+r.status);
         const d=await r.json();
         if(d.schemaVersion!==1||(['season','players','positionReference'].includes(type)&&d.season!==year)||
-          (type==='detail'&&(d.match?.id!==id||d.match?.season!==year)))throw Error('Archivo incompatible');
+          (type==='detail'&&(d.match?.id!==id||d.match?.season!==year))||
+          (type==='records'&&(!Array.isArray(d.records)||!Array.isArray(d.years)||!Array.isArray(d.conflicts)||!Array.isArray(d.exclusions))))throw Error('Archivo incompatible');
         return d;
       }).catch(e=>{cache.delete(path);throw e});
       cache.set(path,promise);

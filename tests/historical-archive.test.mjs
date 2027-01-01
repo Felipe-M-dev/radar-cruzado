@@ -11,6 +11,10 @@ test('archive loads only requested paths; cached requests retry after failure',a
  await Promise.all([load('season',2024),load('season',2024)]);
  assert.deepEqual(calls,['historical-data/seasons/2024.json','historical-data/seasons/2024.json']);
  assert.equal(archivePath('profile',null,34),'profiles/02.json');
+ assert.equal(archivePath('records'),'historical-records/index.json');
+ const records={schemaVersion:1,years:[2024],conflicts:[],records:[],exclusions:[]};
+ const recordsLoader=createArchiveLoader(async url=>{assert.equal(url,'historical-records/index.json');return {ok:true,json:async()=>records}});
+ assert.equal(await recordsLoader('records'),records);
  assert.throws(()=>archivePath('detail',2027,123));assert.throws(()=>archivePath('detail',2024,'../x'));
 });
 test('historical rows distinguish missing score and filters, partial snapshot explicit',()=>{
@@ -51,6 +55,7 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   season:{season:2018,fixtures:[m],standings:[],standingsState:'partial-snapshot',standingsReview:[],rankings:{}},
   players:{season:y,rows:[{player:10,team:y===2019?2315:2994,competition:265,variants:[{metrics:{games:{minutes:90,appearences:1,lineups:1},goals:{total:1,assists:0}}}]}]},
   detail:{match:m,lineups:[{team:2994,coach:{name:'DT'},formation:null,startXI:[{id:10,name:'Jugador',number:9,pos:'F',grid:null},{id:0,name:'Desconocido',number:20,pos:'M',grid:null}],substitutes:[]}],events:[],teamStatistics:[],playerStatistics:[]},
+  records:{schemaVersion:1,years:[2019,2018],conflicts:[],exclusions:[],records:[{...m,coach:{id:1,name:'DT prueba'},players:[{id:10,pj:1,g:1,a:0},{id:11,pj:1,g:0,a:1}],goalEvents:true,appearanceEvidence:true,detailMatched:true,unattributed:0,ownGoalsFor:0},{...m2,players:[{id:10,pj:1,g:0,a:0}],unattributed:2}]},
   profile:{players:[{id:10,profile:{name:'Jugador',nationality:'Chile',birth:{}}}]}
  })[type]};
  try{
@@ -92,6 +97,16 @@ test('historical UI fetches on demand; seasons, standings, profiles and match mo
   await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
   assert.match(root.textContent,/Últimos partidos/);
   assert.equal(calls.filter(c=>c[0]==='detail').length,1);
+  assert.equal(calls.filter(c=>c[0]==='records').length,0);
+  await clickTab('Récords');assert.match(root.textContent,/Récords históricos/);
+  assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,true);
+  assert.match(root.textContent,/Mayores victorias/);await walk(root,n=>n.tag==='button'&&n.textContent==='Ver ficha del partido')[0].listeners.click();assert.equal(dialogs[0].open,true);dialogs[0].close();
+  const beforeRecords=calls.length;await clickTab('Jugadores');assert.match(root.textContent,/Ranking acumulado en UC/);assert.match(root.textContent,/Comparar dos jugadores/);
+  const ranking=walk(root,n=>n.attrs['aria-label']==='Ranking de jugadores')[0];ranking.value='a';ranking.listeners.change();assert.equal(calls.length,beforeRecords);
+  await clickTab('Entrenadores y estadios');assert.match(root.textContent,/DT prueba/);
+  const recordYear=walk(root,n=>n.attrs['aria-label']==='Período de récords')[0];recordYear.value='2019';recordYear.listeners.change();assert.doesNotMatch(root.textContent,/DT prueba/);
+  await clickTab('Resumen');assert.equal(walk(root,n=>n.className==='dc-history-filters')[0].hidden,false);
+  await clickTab('Récords');assert.equal(walk(root,n=>n.attrs['aria-label']==='Período de récords')[0].value,'2019');
   assert.equal(walk(root,n=>n.attrs['aria-pressed']==='true').filter(n=>n.className==='dc-history-tab').length,1);
  }finally{globalThis.document=old}
 });
